@@ -14,19 +14,91 @@
         "Wrong password or email!": "Wrong password or email!",
         "You have to sign up first!": "You have to sign up first!"
     },
-  "RegBusiness": {
-    "title": "ENTER YOUR BUSINESS DETAILS"
+    "RegBusiness": {
+      "title": "ENTER YOUR BUSINESS DETAILS"
+    },
+    "RegisterUser": {
+      "title": "REGISTER"
+    },
+    "Navbar": {
+      "deliverTo": "Deliver to",
+      "country": "Country",
+      "all": "All",
+      "search": "Search",
+      "language": "EN",
+      "returnsOrders": "Returns & Orders",
+      "todaysDeals": "Today's Deals",
+      "buyAgain": "Buy Again",
+      "customerService": "Customer Service",
+      "giftCards": "Gift Cards",
+      "sell": "Sell",
+      "browsingHistory": "Browsing History",
+      "registry": "Registry"
+    },
+    "Categories": {
+      "cook": "COOK WITH EASE",
+      "toys": "TOYS",
+      "cozy": "COZY & HOMEY",
+      "selfCare": "SELF-CARE & BEAUTY",
+      "chemicals": "HOUSEHOLD CHEMICALS",
+      "fitness": "ACTIVE & FIT",
+      "appliances": "HOME APPLIANCES",
+      "pet": "PET CARE",
+      "smart": "SMART DEVICES",
+      "style": "STYLE & COMFORT",
+      "travel": "TRAVEL WITH COMFORT",
+      "books": "BOOKS",
+      "kids": "THINGS FOR KIDS",
+      "stationery": "STATIONERY ESSENTIALS"
+    },  
+    "Recommendations":{
+      "title": "Recommendations based on your views",
+      "comforter": "Elegant Comfort Luxurious, Softest, Coziest 10-PIECE Bed-in-a-Bag",
+      "blanket": "Bedsure White Throw Blanket for Couch - Cozy Soft Blanket",
+      "book": "The Housemaid",
+      "laptop": "LENOVO IdeaPad 1 Laptop, 15.6\" FHD Display, Intel Celeron N4500"
+    },
+    "Footer": {
+      "getToKnowUs": "GET TO KNOW US",
+      "careers": "Careers",
+      "blog": "Blog",
+      "aboutAgora": "About Agora",
+      "investorRelations": "Investor Relations",
+      "devices": "Agora Devices",
+      "science": "Agora Science",
 
+      "makeMoneyWithUs": "MAKE MONEY WITH US",
+      "sellProducts": "Sell products on Agora",
+      "sellBusiness": "Sell on Agora Business",
+      "sellApps": "Sell apps on Agora",
+      "affiliate": "Become an Affiliate",
+      "advertise": "Advertise Your Products",
+      "selfPublish": "Self-Publish with Us",
+      "hostHub": "Host an Agora Hub",
+      "seeMoreMoney": "See More Make Money with Us",
+
+      "paymentProducts": "AGORA PAYMENT PRODUCTS",
+      "businessCard": "Agora Business Card",
+      "shopPoints": "Shop with Points",
+      "reloadBalance": "Reload Your Balance",
+      "currencyConverter": "Agora Currency Converter",
+
+      "letUsHelpYou": "LET US HELP YOU",
+      "covid": "Agora and COVID-19",
+      "account": "Your Account",
+      "orders": "Your Orders",
+      "shippingRates": "Shipping Rates & Policies",
+      "returns": "Returns & Replacements",
+      "manageDevices": "Manage Your Content and Devices",
+      "help": "Help",
+
+      "deliverTo": "Deliver to",
+      "country": "Country"
   },
-
-  "RegisterUser": {
-    "title": "REGISTER"
-  },
-
-  "AdminBusiness": {
-    "dashboard": "Dashboard",
-    "mystores": "My stores",
-    "addStore": "+ Add store",
-    "review": "Reviews"
-  }
+    "AdminBusiness": {
+      "dashboard": "Dashboard",
+      "mystores": "My stores",
+      "addStore": "+ Add store",
+      "review": "Reviews"
+    }
 }
