@@ -13,8 +13,80 @@
         "You already have account!": "У вас вже є акаунт!",
         "Wrong password or email!": "Неправильний пароль або email!",
         "You have to sign up first!": "Ви повинні спочатку зареєструватися!"
+    },
+    "Navbar": {
+        "deliverTo": "Доставка в",
+        "country": "Країна",
+        "all": "Усі",
+        "search": "Пошук",
+        "language": "UA",
+        "returnsOrders": "Повернення та замовлення",
+        "todaysDeals": "Сьогоднішні пропозиції",
+        "buyAgain": "Купити знову",
+        "customerService": "Служба підтримки",
+        "giftCards": "Подарункові картки",
+        "sell": "Продати",
+        "browsingHistory": "Історія переглядів",
+        "registry": "Реєстр"
+    },
+    "Categories": {
+        "cook": "ГОТУВАТИ ЛЕГКО",
+        "toys": "ІГРАШКИ",
+        "cozy": "ЗАТИШОК ТА КОМФОРТ",
+        "selfCare": "ДОГЛЯД І КРАСА",
+        "chemicals": "ПОБУТОВА ХІМІЯ",
+        "fitness": "АКТИВНІСТЬ І ФІТНЕС",
+        "appliances": "ПОБУТОВА ТЕХНІКА",
+        "pet": "ДОГЛЯД ЗА ТВАРИНАМИ",
+        "smart": "РОЗУМНІ ПРИСТРОЇ",
+        "style": "СТИЛЬ І КОМФОРТ",
+        "travel": "ПОДОРОЖ ЗІ ЗРУЧНІСТЮ",
+        "books": "КНИГИ",
+        "kids": "ДЛЯ ДІТЕЙ",
+        "stationery": "КАНЦЕЛЯРСЬКІ ТОВАРИ"
+    },
+    "Recommendations":{
+        "title": "Рекомендації на основі ваших переглядів",
+        "comforter": "Елегантна м'яка ковдра, найзатишніший комплект з 10 предметів",
+        "blanket": "Біла плед-ковдра Bedsure для дивану – м'яка і затишна",
+        "book": "Господарка",
+        "laptop": "Ноутбук LENOVO IdeaPad 1, 15.6\" FHD, Intel Celeron N4500"
+    },
+    "Footer": {
+        "getToKnowUs": "ДІЗНАЙТЕСЯ ПРО НАС",
+        "careers": "Кар'єра",
+        "blog": "Блог",
+        "aboutAgora": "Про Agora",
+        "investorRelations": "Взаємовідносини з інвесторами",
+        "devices": "Пристрої Agora",
+        "science": "Наука Agora",
+    
+        "makeMoneyWithUs": "ЗАРОБЛЯЙТЕ З НАМИ",
+        "sellProducts": "Продавати товари на Agora",
+        "sellBusiness": "Продавати на Agora Business",
+        "sellApps": "Продавати додатки на Agora",
+        "affiliate": "Ставайте афіліатом",
+        "advertise": "Рекламуйте свої продукти",
+        "selfPublish": "Самостійна публікація з нами",
+        "hostHub": "Хостіть Agora Hub",
+        "seeMoreMoney": "Більше можливостей заробити",
+    
+        "paymentProducts": "ПЛАТІЖНІ ПРОДУКТИ AGORA",
+        "businessCard": "Бізнес-картка Agora",
+        "shopPoints": "Купувати за бали",
+        "reloadBalance": "Поповнити баланс",
+        "currencyConverter": "Конвертер валют Agora",
+    
+        "letUsHelpYou": "МИ ГОТОВІ ДОПОМОГТИ",
+        "covid": "Agora та COVID-19",
+        "account": "Ваш акаунт",
+        "orders": "Ваші замовлення",
+        "shippingRates": "Тарифи та політика доставки",
+        "returns": "Повернення та відшкодування",
+        "manageDevices": "Керування вмістом та пристроями",
+        "help": "Допомога",
 
-
-
+        "deliverTo": "Доставка в",
+        "country": "Країна"
+        } 
     }
-}
