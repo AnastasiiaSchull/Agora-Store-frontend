@@ -13,8 +13,12 @@
         "You already have account!": "Vous avez déjà un compte !",
         "Wrong password or email!": "Mot de passe ou email incorrect !",
         "You have to sign up first!": "Vous devez d'abord vous inscrire !"
+    },
 
-
-
-    }
+    "AdminBusiness": {
+      "dashboard": "Tableau de bord",
+      "mystores": "Mes magasins",
+      "addStore": "+ Ajouter un magasin",
+      "review": "Avis"
+  }
 }

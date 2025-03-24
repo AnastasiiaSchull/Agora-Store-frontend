@@ -21,5 +21,12 @@
 
   "RegisterUser": {
     "title": "REGISTER"
+  },
+
+  "AdminBusiness": {
+    "dashboard": "Dashboard",
+    "mystores": "My stores",
+    "addStore": "+ Add store",
+    "review": "Reviews"
   }
 }

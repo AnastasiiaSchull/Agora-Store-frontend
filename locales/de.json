@@ -14,5 +14,11 @@
          "Wrong password or email!": "Falsches Passwort oder falsche E-Mail!",
          "You have to sign up first!": "Sie müssen sich zuerst anmelden!"
 
-    }
+    },
+    "AdminBusiness": {
+    "dashboard": "Armaturenbrett",
+    "mystores": "Meine geschäfte",
+    "addStore": "+ Geschäft hinzufügen",
+    "review": "Bewertungen"
+  }
 }
