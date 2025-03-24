@@ -13,6 +13,79 @@
          "You already have account!": "Sie haben bereits ein Konto!",
          "Wrong password or email!": "Falsches Passwort oder falsche E-Mail!",
          "You have to sign up first!": "Sie müssen sich zuerst anmelden!"
-
+        },
+        "Navbar": {
+            "deliverTo": "Liefern nach",
+            "country": "Land",
+            "all": "Alle",
+            "search": "Suche",
+            "language": "DE",
+            "returnsOrders": "Rücksendungen & Bestellungen",
+            "todaysDeals": "Angebote des Tages",
+            "buyAgain": "Erneut kaufen",
+            "customerService": "Kundenservice",
+            "giftCards": "Geschenkkarten",
+            "sell": "Verkaufen",
+            "browsingHistory": "Browserverlauf",
+            "registry": "Registry"
+        },
+        "Categories": {
+            "cook": "MIT LEICHTIGKEIT KOCHEN",
+            "toys": "SPIELZEUG",
+            "cozy": "GEMÜTLICH & HEIMELIG",
+            "selfCare": "SELBSTPFLEGE & SCHÖNHEIT",
+            "chemicals": "HAUSHALTSCHEMIKALIEN",
+            "fitness": "AKTIV & FIT",
+            "appliances": "HAUSGERÄTE",
+            "pet": "HAUSTIERBEDARF",
+            "smart": "INTELLIGENTE GERÄTE",
+            "style": "STIL & KOMFORT",
+            "travel": "REISEN MIT KOMFORT",
+            "books": "BÜCHER",
+            "kids": "FÜR KINDER",
+            "stationery": "SCHREIBWAREN & ZUBEHÖR"
+        },
+        "Recommendations":{
+            "title": "Empfehlungen basierend auf Ihren Ansichten",
+            "comforter": "Eleganter Komfort – Luxuriöses, Weichstes, Gemütlichstes 10-teiliges Bett-Set",
+            "blanket": "Bedsure Weiße Decke für Sofa – Kuschelig und weich",
+            "book": "Die Haushaltshilfe",
+            "laptop": "LENOVO IdeaPad 1 Laptop, 15,6\" FHD Display, Intel Celeron N4500"
+            },    
+        "Footer": {
+            "getToKnowUs": "LERNEN SIE UNS KENNEN",
+            "careers": "Karriere",
+            "blog": "Blog",
+            "aboutAgora": "Über Agora",
+            "investorRelations": "Investor Relations",
+            "devices": "Agora Geräte",
+            "science": "Agora Wissenschaft",
+    
+            "makeMoneyWithUs": "GELD VERDIENEN MIT UNS",
+            "sellProducts": "Produkte auf Agora verkaufen",
+            "sellBusiness": "Auf Agora Business verkaufen",
+            "sellApps": "Apps auf Agora verkaufen",
+            "affiliate": "Affiliate-Partner werden",
+            "advertise": "Werbung für Ihre Produkte",
+            "selfPublish": "Veröffentlichen Sie selbst mit uns",
+            "hostHub": "Agora Hub hosten",
+            "seeMoreMoney": "Mehr Möglichkeiten, Geld zu verdienen",
+            "paymentProducts": "AGORA ZAHLUNGSPRODUKTE",
+            "businessCard": "Agora Business-Karte",
+            "shopPoints": "Mit Punkten einkaufen",
+            "reloadBalance": "Ihr Guthaben aufladen",
+            "currencyConverter": "Agora Währungsrechner",
+    
+            "letUsHelpYou": "LASSEN SIE UNS IHNEN HELFEN",
+            "covid": "Agora und COVID-19",
+            "account": "Ihr Konto",
+            "orders": "Ihre Bestellungen",
+            "shippingRates": "Versandkosten & Richtlinien",
+            "returns": "Rücksendungen & Erstattungen",
+            "manageDevices": "Verwalten Sie Ihre Inhalte und Geräte",
+            "help": "Hilfe",
+            "deliverTo": "Liefern nach",
+            "country": "Land"
+      }
+              
     }
-}
