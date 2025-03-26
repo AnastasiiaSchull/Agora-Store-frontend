@@ -1,98 +1,112 @@
 {
-    "HomePage": {
-        "title" : "Sup"
-    },
-    "Auth" : {
-        "title" : "LOG IN",
-        "forgetPassword": "Mot de passe oublié?",
-        "rememberMe" : "Souviens-toi de moi",
-        "continue": "CONTINUER",
-        "signUp": "S'inscrire",
-        "dontHaveAccount": "Vous n'avez pas de compte ?",
-        "continueWithGoogle": "Continuer avec Google",
-        "You already have account!": "Vous avez déjà un compte !",
-        "Wrong password or email!": "Mot de passe ou email incorrect !",
-        "You have to sign up first!": "Vous devez d'abord vous inscrire !"
-    },
-    "Navbar": {
-        "deliverTo": "Livrer à",
-        "country": "Pays",
-        "all": "Tout",
-        "search": "Rechercher",
-        "language": "FR",
-        "returnsOrders": "Retours & Commandes",
-        "todaysDeals": "Offres du jour",
-        "buyAgain": "Acheter encore",
-        "customerService": "Service client",
-        "giftCards": "Cartes cadeaux",
-        "sell": "Vendre",
-        "browsingHistory": "Historique de navigation",
-        "registry": "Registre"
-        },      
-    "Categories": {
-        "cook": "CUISINER AVEC FACILITÉ",
-        "toys": "JOUETS",
-        "cozy": "DOUX & CONFORTABLE",
-        "selfCare": "SOINS ET BEAUTÉ",
-        "chemicals": "PRODUITS MÉNAGERS",
-        "fitness": "ACTIF & EN FORME",
-        "appliances": "APPAREILS ÉLECTROMÉNAGERS",
-        "pet": "SOINS POUR ANIMAUX",
-        "smart": "APPAREILS INTELLIGENTS",
-        "style": "STYLE & CONFORT",
-        "travel": "VOYAGE AVEC CONFORT",
-        "books": "LIVRES",
-        "kids": "CHOSES POUR LES ENFANTS",
-        "stationery": "FOURNITURES DE BUREAU"
-        },
-    "Recommendations":{
-        "title": "Recommandations basées sur vos vues",
-        "comforter": "Couette de luxe, douce et confortable 10-PIÈCES",
-        "blanket": "Couverture blanche Bedsure pour canapé - douce et confortable",
-        "book": "La Femme de Ménage",
-        "laptop": "Ordinateur portable LENOVO IdeaPad 1, écran 15,6\" FHD, Intel Celeron N4500"
-        },
-    "Footer": {
-        "getToKnowUs": "FAITES CONNAISSANCE AVEC NOUS",
-        "careers": "Carrières",
-        "blog": "Blog",
-        "aboutAgora": "À propos d'Agora",
-        "investorRelations": "Relations avec les investisseurs",
-        "devices": "Appareils Agora",
-        "science": "Science Agora",
-    
-        "makeMoneyWithUs": "GAGNEZ DE L'ARGENT AVEC NOUS",
-        "sellProducts": "Vendre des produits sur Agora",
-        "sellBusiness": "Vendre sur Agora Business",
-        "sellApps": "Vendre des applications sur Agora",
-        "affiliate": "Devenez affilié",
-        "advertise": "Faites de la publicité pour vos produits",
-        "selfPublish": "Auto-édition avec nous",
-        "hostHub": "Hébergez un hub Agora",
-        "seeMoreMoney": "Voir plus d'opportunités de gain",
-    
-        "paymentProducts": "PRODUITS DE PAIEMENT AGORA",
-        "businessCard": "Carte commerciale Agora",
-        "shopPoints": "Acheter avec des points",
-        "reloadBalance": "Recharger votre solde",
-        "currencyConverter": "Convertisseur de devises Agora",
-    
-        "letUsHelpYou": "NOUS SOMMES LÀ POUR VOUS AIDER",
-        "covid": "Agora et COVID-19",
-        "account": "Votre compte",
-        "orders": "Vos commandes",
-        "shippingRates": "Tarifs et politiques de livraison",
-        "returns": "Retours & Remboursements",
-        "manageDevices": "Gérez votre contenu et vos appareils",
-        "help": "Aide",
+  "HomePage": {
+    "title": "Sup"
+  },
+  "Auth": {
+    "title": "LOG IN",
+    "forgetPassword": "Mot de passe oublié?",
+    "rememberMe": "Souviens-toi de moi",
+    "continue": "CONTINUER",
+    "signUp": "S'inscrire",
+    "dontHaveAccount": "Vous n'avez pas de compte ?",
+    "continueWithGoogle": "Continuer avec Google",
+    "You already have account!": "Vous avez déjà un compte !",
+    "Wrong password or email!": "Mot de passe ou email incorrect !",
+    "You have to sign up first!": "Vous devez d'abord vous inscrire !"
+  },
+  "Navbar": {
+    "deliverTo": "Livrer à",
+    "country": "Pays",
+    "all": "Tout",
+    "search": "Rechercher",
+    "language": "FR",
+    "returnsOrders": "Retours & Commandes",
+    "todaysDeals": "Offres du jour",
+    "buyAgain": "Acheter encore",
+    "customerService": "Service client",
+    "giftCards": "Cartes cadeaux",
+    "sell": "Vendre",
+    "browsingHistory": "Historique de navigation",
+    "registry": "Registre"
+  },
+  "Categories": {
+    "cook": "CUISINER AVEC FACILITÉ",
+    "toys": "JOUETS",
+    "cozy": "DOUX & CONFORTABLE",
+    "selfCare": "SOINS ET BEAUTÉ",
+    "chemicals": "PRODUITS MÉNAGERS",
+    "fitness": "ACTIF & EN FORME",
+    "appliances": "APPAREILS ÉLECTROMÉNAGERS",
+    "pet": "SOINS POUR ANIMAUX",
+    "smart": "APPAREILS INTELLIGENTS",
+    "style": "STYLE & CONFORT",
+    "travel": "VOYAGE AVEC CONFORT",
+    "books": "LIVRES",
+    "kids": "CHOSES POUR LES ENFANTS",
+    "stationery": "FOURNITURES DE BUREAU"
+  },
+  "Recommendations": {
+    "title": "Recommandations basées sur vos vues",
+    "comforter": "Couette de luxe, douce et confortable 10-PIÈCES",
+    "blanket": "Couverture blanche Bedsure pour canapé - douce et confortable",
+    "book": "La Femme de Ménage",
+    "laptop": "Ordinateur portable LENOVO IdeaPad 1, écran 15,6\" FHD, Intel Celeron N4500"
+  },
+  "Footer": {
+    "getToKnowUs": "FAITES CONNAISSANCE AVEC NOUS",
+    "careers": "Carrières",
+    "blog": "Blog",
+    "aboutAgora": "À propos d'Agora",
+    "investorRelations": "Relations avec les investisseurs",
+    "devices": "Appareils Agora",
+    "science": "Science Agora",
 
-        "deliverTo": "Livrer à",
-        "country": "Pays"
-    },
-    "AdminBusiness": {
-      "dashboard": "Tableau de bord",
-      "mystores": "Mes magasins",
-      "addStore": "+ Ajouter un magasin",
-      "review": "Avis"
+    "makeMoneyWithUs": "GAGNEZ DE L'ARGENT AVEC NOUS",
+    "sellProducts": "Vendre des produits sur Agora",
+    "sellBusiness": "Vendre sur Agora Business",
+    "sellApps": "Vendre des applications sur Agora",
+    "affiliate": "Devenez affilié",
+    "advertise": "Faites de la publicité pour vos produits",
+    "selfPublish": "Auto-édition avec nous",
+    "hostHub": "Hébergez un hub Agora",
+    "seeMoreMoney": "Voir plus d'opportunités de gain",
+
+    "paymentProducts": "PRODUITS DE PAIEMENT AGORA",
+    "businessCard": "Carte commerciale Agora",
+    "shopPoints": "Acheter avec des points",
+    "reloadBalance": "Recharger votre solde",
+    "currencyConverter": "Convertisseur de devises Agora",
+
+    "letUsHelpYou": "NOUS SOMMES LÀ POUR VOUS AIDER",
+    "covid": "Agora et COVID-19",
+    "account": "Votre compte",
+    "orders": "Vos commandes",
+    "shippingRates": "Tarifs et politiques de livraison",
+    "returns": "Retours & Remboursements",
+    "manageDevices": "Gérez votre contenu et vos appareils",
+    "help": "Aide",
+
+    "deliverTo": "Livrer à",
+    "country": "Pays"
+  },
+  "AdminBusiness": {
+    "dashboard": "Tableau de bord",
+    "mystores": "Mes magasins",
+    "addStore": "+ Ajouter un magasin",
+    "review": "Avis"
+  },
+  "RegisterUser": {
+    "title": "REGISTRE",
+    "FirstName": "Nom",
+    "LastName": "Nom de famille",
+    "Email": "Email",
+    "PhoneNumber": "Numéro de téléphone",
+    "Password": "Mot de passe",
+    "ConfirmPassword": "Confirmez le mot de passe",
+    "InvalidEmail": "Format d'e-mail invalide!",
+    "PasswordRequirements": "Le mot de passe doit comporter au moins 6 caractères et inclure une lettre majuscule, une lettre minuscule et un caractère spécial.",
+    "PasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
+    "RegistrationSuccess": "✅ Inscription réussie!",
+    "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer."
   }
 }

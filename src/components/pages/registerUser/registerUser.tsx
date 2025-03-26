@@ -29,7 +29,7 @@ function RegisterUserPage() {
 
     const validateEmail = (email: string) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        setEmailError(emailRegex.test(email) ? "" : "Invalid email format");
+        setEmailError(emailRegex.test(email) ? "" : locale("InvalidEmail"));
     };
 
     const validatePassword = (password: string) => {
@@ -37,7 +37,7 @@ function RegisterUserPage() {
         setPasswordError(
             passwordRegex.test(password)
                 ? ""
-                : "Password must be at least 6 characters long and include an uppercase letter, a lowercase letter, and a special character."
+                : locale("PasswordRequirements")
         );
     };
 
@@ -47,7 +47,7 @@ function RegisterUserPage() {
         setSubmitSuccess("");
 
         if (formData.password !== formData.confirmPassword) {
-            setSubmitError("Passwords do not match");
+            setSubmitError(locale("PasswordsDoNotMatch"));
             return;
         }
 
@@ -66,12 +66,12 @@ function RegisterUserPage() {
                 throw new Error("Failed to register user");
             }
 
-            setSubmitSuccess("✅ Registration successful!");
+            setSubmitSuccess(locale("RegistrationSuccess"));
             setTimeout(() => {
                 router.push("/en"); // Перенаправление на страницу входа
             }, 2000);
         } catch (error) {
-            setSubmitError("❌ Registration failed. Please try again.");
+            setSubmitError(locale("RegistrationFailed"));
         }
     };
 
@@ -79,11 +79,11 @@ function RegisterUserPage() {
         <form className="container" onSubmit={handleSubmit}>
             <div className="title">{locale("title")}</div>
 
-            <input type="text" placeholder="First name" name="name" required onChange={handleChange} />
-            <input type="text" placeholder="Last name" name="surname" required onChange={handleChange} />
+            <input type="text" placeholder={locale("FirstName")} name="name" required onChange={handleChange} />
+            <input type="text" placeholder={locale("LastName")} name="surname" required onChange={handleChange} />
             <input
                 type="email"
-                placeholder="Email"
+                placeholder={locale("Email")}
                 name="email"
                 required
                 onChange={(e) => {
@@ -92,11 +92,11 @@ function RegisterUserPage() {
                 }}
             />
             {emailError && <p className="error-text">{emailError}</p>}
-            <input type="tel" placeholder="Phone number" name="phoneNumber" required onChange={handleChange} />
+            <input type="tel" placeholder={locale("PhoneNumber")} name="phoneNumber" required onChange={handleChange} />
 
             <input
                 type="password"
-                placeholder="Password"
+                placeholder={locale("Password")}
                 name="password"
                 required
                 onChange={(e) => {
@@ -107,13 +107,13 @@ function RegisterUserPage() {
             {passwordError && <p className="error-text">{passwordError}</p>}
             <input
                 type="password"
-                placeholder="Confirm Password"
+                placeholder={locale("ConfirmPassword")}
                 name="confirmPassword"
                 required
                 onChange={handleChange}
             />
             {formData.confirmPassword && formData.confirmPassword !== formData.password && (
-                <p className="error-text">Passwords do not match</p>
+                <p className="error-text">{locale("PasswordsDoNotMatch")}</p>
             )}
 
             {submitError && <p className="error-text">{submitError}</p>}

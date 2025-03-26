@@ -17,9 +17,20 @@
     "RegBusiness": {
       "title": "ENTER YOUR BUSINESS DETAILS"
     },
-    "RegisterUser": {
-      "title": "REGISTER"
-    },
+  "RegisterUser": {
+    "title": "REGISTER",
+    "FirstName": "First name",
+    "LastName": "Last name",
+    "Email": "Email",
+    "PhoneNumber": "Phone number",
+    "Password": "Password",
+    "ConfirmPassword": "Confirm Password",
+    "InvalidEmail": "Invalid email format!",
+    "PasswordRequirements": "Password must be at least 6 characters long and include an uppercase letter, a lowercase letter, and a special character.",
+    "PasswordsDoNotMatch": "Passwords do not match",
+    "RegistrationSuccess": "✅ Registration successful!",
+    "RegistrationFailed": "❌ Registration failed. Please try again."
+  },
     "Navbar": {
       "deliverTo": "Deliver to",
       "country": "Country",
