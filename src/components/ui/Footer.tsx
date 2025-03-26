@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import "@/styles/main.css";
 
 
 export function Footer() {

@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import "../../styles/main.css";
+import "@/styles/main.css";
 
 export function NavMenu() {
   const t = useTranslations("Navbar");

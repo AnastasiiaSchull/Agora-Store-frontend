@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SearchBar } from "../ui/SearchBar";
 import { NavMenu } from "../ui/NavMenu";
 import { useTranslations } from "next-intl";
-import "../../styles/main.css";
+import "@/styles/main.css";
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
