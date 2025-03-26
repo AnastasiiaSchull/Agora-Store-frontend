@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import "../../styles/main.css";
+import "@/styles/main.css";
 
 export function SearchBar() {
   const t = useTranslations("Navbar");
