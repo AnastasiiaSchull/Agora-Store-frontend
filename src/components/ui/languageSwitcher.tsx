@@ -2,13 +2,14 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import { ChangeEvent } from "react";
-import "@/styles/auth.css";
+import "@/styles/main.css";
+import Image from "next/image";
 
 const languages = [
-  { code: "en", label: "English"},
-  { code: "de", label: "Deutsch"},
-  { code: "fr", label: "Franch"},
-  { code: "ua", label: "Ukrain"},
+  { code: "en", label: "EN" },
+  { code: "de", label: "DE" },
+  { code: "fr", label: "FR" },
+  { code: "ua", label: "UA" },
 ];
 
 export default function LanguageSwitcher() {
@@ -21,19 +22,21 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <div className="language-select-div">
-      <select onChange={changeLanguage} defaultValue={pathname.split("/")[1]} className="language-select">
+    <div className="navbar-lang">
+      <Image src="/icons/globe.svg" alt="Language" width={20} height={20} />
+      <select
+        onChange={changeLanguage}
+        defaultValue={pathname.split("/")[1]}
+        className="language-select"
+      >
         {languages.map((lang) => (
-          <option key={lang.code} value={lang.code} className="language-option">
+          <option key={lang.code} value={lang.code}>
             {lang.label}
           </option>
         ))}
       </select>
-    </div> 
-   
-  
+    </div>
   );
-  
 }
  
 

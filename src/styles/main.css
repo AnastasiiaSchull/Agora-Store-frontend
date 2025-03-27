@@ -83,7 +83,16 @@
   align-items: center;
   gap: 5px;
   font-weight: 500;
- 
+  cursor: pointer;
+}
+
+.navbar-lang select {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: transparent;  
+  font-weight: 500;
+  appearance: none;
 }
 
 .navbar-returns {
