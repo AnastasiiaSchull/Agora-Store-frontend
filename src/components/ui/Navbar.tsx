@@ -3,7 +3,8 @@ import Link from "next/link";
 import { SearchBar } from "../ui/SearchBar";
 import { NavMenu } from "../ui/NavMenu";
 import { useTranslations } from "next-intl";
-import "../../styles/main.css";
+import "@/styles/main.css";
+import LanguageSwitcher from "@/components/ui/languageSwitcher";
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
@@ -32,10 +33,7 @@ export default function Navbar() {
 
       {/* локализация, заказы, профиль, корзина */}
       <div className="navbar-icons">
-      <div className="navbar-lang">
-        <Image src="/icons/globe.svg" alt="Language" width={20} height={20} />
-        <span>{t("language")}</span>
-      </div>
+      <LanguageSwitcher />
 
           <Link href="/" className="navbar-returns">{t("returnsOrders")}</Link>
           <Image src="/icons/user.svg" alt="User" width={24} height={22} />

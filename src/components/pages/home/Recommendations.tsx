@@ -1,5 +1,5 @@
 import Image from "next/image";
-import "../../styles/main.css";
+import "@/styles/main.css";
 import { useTranslations } from "next-intl";
 
 
@@ -47,11 +47,13 @@ export function Recommendations() {
               src={product.image}
               alt={product.title}
               width={310}
-              height={310}                     
+              height={310}    
+                 
             />
 
             <div >
               <p className="recommendation-title">{product.title}</p>
+
               <div className="recommendation-rating">
                 <span className="recommendation-rating-number">{product.rating}</span>
                 <div className="recommendation-stars">
