@@ -1,12 +1,12 @@
 import {useTranslations} from 'next-intl';
-import AdminPageBusiness from '@/components/pages/administrationBusiness/adminPageBusiness';
+import Dashboard from '@/components/pages/sellerProfile/dashboard';
 
 function AdministrationBusiness() {
     const t = useTranslations('HomePage');
     return (
-      <div>
-         <AdminPageBusiness/>
-      </div>
+      
+         <Dashboard/>
+      
     );
 }
 export default AdministrationBusiness;

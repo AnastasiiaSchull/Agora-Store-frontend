@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import "@/styles/adminBusiness.css";
 
+
 function AdminPageBusiness() {
   const locale = useTranslations("AdminBusiness");
   const [activeMenu, setActiveMenu] = useState("dashboard");
@@ -95,7 +96,7 @@ function AdminPageBusiness() {
         )}
         {activeMenu === "dashboard" && (
           <div>
-          {/* Lev, it's for you!!!*/}  
+            
           </div>
         )}
         {activeMenu === "mystores"}

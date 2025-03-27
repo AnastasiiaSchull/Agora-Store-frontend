@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 @theme {
   --font-sans: var(--font-geist-sans);
@@ -21,4 +21,20 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+  
 }
+ */
+
+ /* Lev added code lower, just to try. We have to discuss it*/
+
+
+body{
+  
+
+margin: 0;
+padding: 0;
+
+overflow-x: hidden;
+/* background-color: rgb(1, 1, 39); */
+}
+ 

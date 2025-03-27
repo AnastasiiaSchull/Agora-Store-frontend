@@ -1,11 +1,11 @@
 {
     "HomePage": {
-        "title" : "Sup"
+        "title": "Sup"
     },
-    "Auth" : {
-        "title" : "ЛОГІН",
+    "Auth": {
+        "title": "ЛОГІН",
         "forgetPassword": "Забули пароль?",
-        "rememberMe" : "Запам'ятати мене",
+        "rememberMe": "Запам'ятати мене",
         "continue": "ПРОДОВЖИТИ",
         "signUp": "Зареєструватися",
         "dontHaveAccount": "У вас немає облікового запису?",
@@ -45,7 +45,7 @@
         "kids": "ДЛЯ ДІТЕЙ",
         "stationery": "КАНЦЕЛЯРСЬКІ ТОВАРИ"
     },
-    "Recommendations":{
+    "Recommendations": {
         "title": "Рекомендації на основі ваших переглядів",
         "comforter": "Елегантна м'яка ковдра, найзатишніший комплект з 10 предметів",
         "blanket": "Біла плед-ковдра Bedsure для дивану – м'яка і затишна",
@@ -60,7 +60,6 @@
         "investorRelations": "Взаємовідносини з інвесторами",
         "devices": "Пристрої Agora",
         "science": "Наука Agora",
-    
         "makeMoneyWithUs": "ЗАРОБЛЯЙТЕ З НАМИ",
         "sellProducts": "Продавати товари на Agora",
         "sellBusiness": "Продавати на Agora Business",
@@ -70,13 +69,11 @@
         "selfPublish": "Самостійна публікація з нами",
         "hostHub": "Хостіть Agora Hub",
         "seeMoreMoney": "Більше можливостей заробити",
-    
         "paymentProducts": "ПЛАТІЖНІ ПРОДУКТИ AGORA",
         "businessCard": "Бізнес-картка Agora",
         "shopPoints": "Купувати за бали",
         "reloadBalance": "Поповнити баланс",
         "currencyConverter": "Конвертер валют Agora",
-    
         "letUsHelpYou": "МИ ГОТОВІ ДОПОМОГТИ",
         "covid": "Agora та COVID-19",
         "account": "Ваш акаунт",
@@ -85,14 +82,16 @@
         "returns": "Повернення та відшкодування",
         "manageDevices": "Керування вмістом та пристроями",
         "help": "Допомога",
-
         "deliverTo": "Доставка в",
         "country": "Країна"
-        },
+    },
     "AdminBusiness": {
         "dashboard": "Панель",
+        "DASHBOARD": "ПАНЕЛЬ",
         "mystores": "Мої магазини",
         "addStore": "+ Додати магазин",
-        "review": "Відгуки"
+        "review": "Відгуки",
+        "Weekly sales": "Тижневі продажі",
+        "Sale by category": "Продажі по категоріях"
     }
 }

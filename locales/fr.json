@@ -1,11 +1,11 @@
 {
     "HomePage": {
-        "title" : "Sup"
+        "title": "Sup"
     },
-    "Auth" : {
-        "title" : "LOG IN",
+    "Auth": {
+        "title": "LOG IN",
         "forgetPassword": "Mot de passe oublié?",
-        "rememberMe" : "Souviens-toi de moi",
+        "rememberMe": "Souviens-toi de moi",
         "continue": "CONTINUER",
         "signUp": "S'inscrire",
         "dontHaveAccount": "Vous n'avez pas de compte ?",
@@ -28,7 +28,7 @@
         "sell": "Vendre",
         "browsingHistory": "Historique de navigation",
         "registry": "Registre"
-        },      
+    },
     "Categories": {
         "cook": "CUISINER AVEC FACILITÉ",
         "toys": "JOUETS",
@@ -44,14 +44,14 @@
         "books": "LIVRES",
         "kids": "CHOSES POUR LES ENFANTS",
         "stationery": "FOURNITURES DE BUREAU"
-        },
-    "Recommendations":{
+    },
+    "Recommendations": {
         "title": "Recommandations basées sur vos vues",
         "comforter": "Couette de luxe, douce et confortable 10-PIÈCES",
         "blanket": "Couverture blanche Bedsure pour canapé - douce et confortable",
         "book": "La Femme de Ménage",
         "laptop": "Ordinateur portable LENOVO IdeaPad 1, écran 15,6\" FHD, Intel Celeron N4500"
-        },
+    },
     "Footer": {
         "getToKnowUs": "FAITES CONNAISSANCE AVEC NOUS",
         "careers": "Carrières",
@@ -60,7 +60,6 @@
         "investorRelations": "Relations avec les investisseurs",
         "devices": "Appareils Agora",
         "science": "Science Agora",
-    
         "makeMoneyWithUs": "GAGNEZ DE L'ARGENT AVEC NOUS",
         "sellProducts": "Vendre des produits sur Agora",
         "sellBusiness": "Vendre sur Agora Business",
@@ -70,13 +69,11 @@
         "selfPublish": "Auto-édition avec nous",
         "hostHub": "Hébergez un hub Agora",
         "seeMoreMoney": "Voir plus d'opportunités de gain",
-    
         "paymentProducts": "PRODUITS DE PAIEMENT AGORA",
         "businessCard": "Carte commerciale Agora",
         "shopPoints": "Acheter avec des points",
         "reloadBalance": "Recharger votre solde",
         "currencyConverter": "Convertisseur de devises Agora",
-    
         "letUsHelpYou": "NOUS SOMMES LÀ POUR VOUS AIDER",
         "covid": "Agora et COVID-19",
         "account": "Votre compte",
@@ -85,14 +82,16 @@
         "returns": "Retours & Remboursements",
         "manageDevices": "Gérez votre contenu et vos appareils",
         "help": "Aide",
-
         "deliverTo": "Livrer à",
         "country": "Pays"
     },
     "AdminBusiness": {
-      "dashboard": "Tableau de bord",
-      "mystores": "Mes magasins",
-      "addStore": "+ Ajouter un magasin",
-      "review": "Avis"
-  }
+        "dashboard": "Tableau de bord",
+        "DASHBOARD": "TABLEAU DE BORD",
+        "mystores": "Mes magasins",
+        "addStore": "+ Ajouter un magasin",
+        "review": "Avis",
+        "Weekly sales": "Ventes hebdomadaires",
+        "Sale by category": "Vente par catégorie"
+    }
 }
