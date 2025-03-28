@@ -1,8 +1,11 @@
 "use client"
+import { Roboto_Condensed } from 'next/font/google';
+const robotoCondensed = Roboto_Condensed({subsets: ['latin'],  weight: ['400', '600']});
 
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import "@/styles/adminBusiness.css";
+import SellerReviewsPage from '@/components/pages/administrationBusiness/sellerReviewsPage';
 
 function AdminPageBusiness() {
   const locale = useTranslations("AdminBusiness");
@@ -43,7 +46,7 @@ function AdminPageBusiness() {
     <div className="container">
       {/* Sidebar */}
       <div className="sidebar">
-        <div className="logo">LOGO</div>
+        <div className={`${robotoCondensed.className} logo`}>LOGO</div>
         {menuItems.map((item) => (
           <div key={item.id} className="menu-item-container">
             <button
@@ -54,7 +57,7 @@ function AdminPageBusiness() {
                   setActiveMenu(item.id);
                 }
               }}
-              className={`menu-item ${activeMenu === item.id ? "active" : ""}`}
+              className={`${robotoCondensed.className} menu-item ${activeMenu === item.id ? "active" : ""}`}
             >
               {item.name}
               {item.subItems && (
@@ -82,21 +85,17 @@ function AdminPageBusiness() {
 
       {/* Content Area */}
       <div className="content">
-      <div className="page-title">
+      <div className= {`${robotoCondensed.className} page-title`}>
   {menuItems.find((item) => item.id === activeMenu)?.name ||
     stores.find((store) => store.id === activeMenu)?.name }
 </div>
         {activeMenu === "review" && (
-          <div className="reviews">
-            <div className="review-card">Total Reviews: </div>
-            <div className="review-card">Average Rating: </div>
-            <div className="review-card"></div>
-          </div>
+        <div>
+          <SellerReviewsPage/>
+        </div>          
         )}
         {activeMenu === "dashboard" && (
-          <div>
-          {/* Lev, it's for you!!!*/}  
-          </div>
+          <div></div>
         )}
         {activeMenu === "mystores"}
         {stores.some((store) => store.id === activeMenu) && (
