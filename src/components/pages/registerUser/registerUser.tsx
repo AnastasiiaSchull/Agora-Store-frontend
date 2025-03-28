@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import SubmitButton from "@/components/ui/submitButton";
 import "@/styles/regUser.css";
+import LanguageSwitcher from "@/components/ui/languageSwitcher";
+import Image from "next/image";
 
 function RegisterUserPage() {
     const locale = useTranslations("RegisterUser");
@@ -76,6 +78,10 @@ function RegisterUserPage() {
     };
 
     return (
+        <div className="main-div">
+        <div className="right-section">
+            <div className="center-div">
+                <div className="form-div">
         <form className="container" onSubmit={handleSubmit}>
             <div className="title">{locale("title")}</div>
 
@@ -122,7 +128,21 @@ function RegisterUserPage() {
             <div className="btn-container">
                 <SubmitButton />
             </div>
-        </form>
+                    </form>
+                </div>
+            </div>
+            </div>
+
+            <div className="left-section">
+                <Image
+                    src="/52b77e8ceb16e0801b375cb91226bde0.jpeg"
+                    alt="Sunflowers"
+                    layout="fill"
+                    objectFit="cover"
+                />
+                <LanguageSwitcher />
+            </div>
+        </div>
     );
 }
 
