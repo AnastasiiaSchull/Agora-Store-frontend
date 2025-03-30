@@ -3,8 +3,10 @@ import { Roboto_Condensed } from 'next/font/google';
 const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '600'] });
 
 import { useTranslations } from "next-intl";
-import "@/styles/adminBusiness.css";
+import "@/styles/menuProfile.css";
+import "@/styles/reviewSeller.css";
 import { useEffect, useState } from 'react';
+import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -55,9 +57,12 @@ function SellerReviewsPage() {
   // Округляем средний рейтинг до целого числа для отображения звездочек
   const roundedAverageRating = Math.round(Number(averageRating));
 
-
   return (
     <div>
+      <div className="main-div">
+      <div className="left-section"><SellerProfile/>{/* Here will be the menu */}</div>
+      <div className="right-section">
+      <div className={`${robotoCondensed.className} page-title`}>Reviews</div >
       <div className="reviews">
         <div className="review-card"><div>Total Reviews:</div><div className="review-card-res">{totalReviews}</div></div>
         <div className="review-card"><div>Average Rating:</div><div className="review-card-res">{averageRating} <StarRating rating={roundedAverageRating} /></div></div>
@@ -97,6 +102,8 @@ function SellerReviewsPage() {
           </div>
         ))}
       </div>
+    </div>
+    </div>
     </div>
   );
 }

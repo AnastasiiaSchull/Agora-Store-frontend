@@ -1,18 +1,27 @@
-"use client"
-import { Roboto_Condensed } from 'next/font/google';
-const robotoCondensed = Roboto_Condensed({subsets: ['latin'],  weight: ['400', '600']});
+"use client";
 
+import { Roboto_Condensed } from "next/font/google";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import "@/styles/adminBusiness.css";
-import SellerReviewsPage from '@/components/pages/sellerProfile/sellerReviewsPage';
+import "@/styles/menuProfile.css";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
+const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
 function AdminPageBusiness() {
   const locale = useTranslations("AdminBusiness");
   const [activeMenu, setActiveMenu] = useState("dashboard");
-  const [showSubMenu, setShowSubMenu] = useState(false);
+  const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const [stores, setStores] = useState<{ name: string; id: string }[]>([]);
+  const pathname = usePathname();
+  const currentLocale = pathname.split("/")[1];
+  const router = useRouter(); 
+
+  const handleNavigation = (url: string) => {
+    router.push(url); 
+    window.location.href = url; // Принудительно перезагружаем страницу, чтобы меню растягивалось по размеру страницы
+  };
 
   // fetch для магазинов
   /*useEffect(() => {    
@@ -28,85 +37,69 @@ function AdminPageBusiness() {
   useEffect(() => {
     setStores([
       { name: "Store1", id: "1" },
-      { name: "Store2", id: "2" }
+      { name: "Store2", id: "2" },
     ]);
   }, []);
-  //
 
   const menuItems = [
-    { name: locale("dashboard"), id: "dashboard" },
+    { name: locale("dashboard"), id: "dashboard", href: `/${currentLocale}/seller-profile` },
     {
       name: locale("mystores"),
       id: "mystores",
-      subItems: [...stores, { name: locale("addStore"), id: "addstore" }],
+      subItems: [
+        ...stores.map((store) => ({
+          name: store.name,
+          id: store.id,
+          href: `/${currentLocale}/stores/${store.id}`, 
+        })),
+        { name: locale("addStore"), id: "addstore", href: `/${currentLocale}/stores/add` },
+      ],
     },
-    { name: locale("review"), id: "review" },
+    { name: locale("review"), id: "review", href: `/${currentLocale}/seller-review` },
   ];
 
   return (
-    <div className="container">
-      {/* Sidebar */}
-      <div className="sidebar">
-        <div className={`${robotoCondensed.className} logo`}>LOGO</div>
-        {menuItems.map((item) => (
-          <div key={item.id} className="menu-item-container">
-            <button
-              onClick={() => {
-                if (item.subItems) {
-                  setShowSubMenu(!showSubMenu);
-                } else {
-                  setActiveMenu(item.id);
-                }
-              }}
-              className={`${robotoCondensed.className} menu-item ${activeMenu === item.id ? "active" : ""}`}
-            >
-              {item.name}
-              {item.subItems && (
-                <span className={`arrow ${showSubMenu ? "up" : "down"}`}>▼</span>
-              )}
-            </button>
-            {item.subItems && showSubMenu && (
-              <div className="submenu">
-                {item.subItems.map((subItem) => (
-                  <button
-                    key={subItem.id}
-                    onClick={() => setActiveMenu(subItem.id)}
-                    className={`submenu-item ${
-                      activeMenu === subItem.id ? "active" : ""
-                    }`}
-                  >
-                    {subItem.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Content Area */}
-      <div className="content">
-      <div className= {`${robotoCondensed.className} page-title`}>
-  {menuItems.find((item) => item.id === activeMenu)?.name ||
-    stores.find((store) => store.id === activeMenu)?.name }
-</div>
-        {activeMenu === "review" && (
-        <div>
-          <SellerReviewsPage/>
-        </div>          
-        )}
-        {activeMenu === "dashboard" && (
-          <div></div>
-        )}
-        {activeMenu === "mystores"}
-        {stores.some((store) => store.id === activeMenu) && (
-          <div></div>
-        )}
-        {activeMenu === "addstore" && (
-          <div></div>
-        )}
-      </div>
+    <div className="sidebar">
+      <div className={`${robotoCondensed.className} logo`}>LOGO</div>
+      {menuItems.map((item) => (
+        <div key={item.id} className="menu-item-container">
+          <Link
+            href={item.href || "#"}
+            className={`${robotoCondensed.className} menu-item ${activeMenu === item.id ? "active" : ""}`}
+            onClick={(e) => {
+              if (item.subItems) {
+                e.preventDefault();
+                setOpenSubMenu(openSubMenu === item.id ? null : item.id); 
+              } else {
+                setActiveMenu(item.id);                
+                handleNavigation(item.href);
+              }
+            }}
+          >
+            {item.name}
+            {item.subItems && <span className={`arrow ${openSubMenu === item.id ? "up" : "down"}`}>▼</span>}
+          </Link>
+          {item.subItems && openSubMenu === item.id && (
+            <div className="submenu">
+              {item.subItems.map((subItem) => (
+                <Link
+                  key={subItem.id}
+                  href={subItem.href}
+                  className={`submenu-item ${activeMenu === subItem.id ? "active" : ""}`}
+                  onClick={() => {
+                    setActiveMenu(subItem.id);
+                    handleNavigation(subItem.href);
+                  }}
+                >
+                  {subItem.name}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   );
 }
+
 export default AdminPageBusiness;
