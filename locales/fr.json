@@ -60,7 +60,6 @@
     "investorRelations": "Relations avec les investisseurs",
     "devices": "Appareils Agora",
     "science": "Science Agora",
-
     "makeMoneyWithUs": "GAGNEZ DE L'ARGENT AVEC NOUS",
     "sellProducts": "Vendre des produits sur Agora",
     "sellBusiness": "Vendre sur Agora Business",
@@ -70,13 +69,11 @@
     "selfPublish": "Auto-édition avec nous",
     "hostHub": "Hébergez un hub Agora",
     "seeMoreMoney": "Voir plus d'opportunités de gain",
-
     "paymentProducts": "PRODUITS DE PAIEMENT AGORA",
     "businessCard": "Carte commerciale Agora",
     "shopPoints": "Acheter avec des points",
     "reloadBalance": "Recharger votre solde",
     "currencyConverter": "Convertisseur de devises Agora",
-
     "letUsHelpYou": "NOUS SOMMES LÀ POUR VOUS AIDER",
     "covid": "Agora et COVID-19",
     "account": "Votre compte",
@@ -85,7 +82,6 @@
     "returns": "Retours & Remboursements",
     "manageDevices": "Gérez votre contenu et vos appareils",
     "help": "Aide",
-
     "deliverTo": "Livrer à",
     "country": "Pays"
   },
@@ -96,7 +92,16 @@
     "addStore": "+ Ajouter un magasin",
     "review": "Avis",
     "Weekly sales": "Ventes hebdomadaires",
-    "Sale by category": "Vente par catégorie"
+    "Sale by category": "Vente par catégorie",
+    "Monthly revenue": "Revenu mensuel",
+    "Total sales": "Ventes totales",
+    "Total users": "Total d'utilisateurs",
+    "Total orders": "Total des commandes",
+    "Total revenue": "Chiffre d'affaires total",
+    "Rating": "Notation",
+    "Shops":  "Boutiques",
+    "Orders": "Orders",
+    "Name": "Nom"
   },
   "RegisterUser": {
     "title": "REGISTRE",

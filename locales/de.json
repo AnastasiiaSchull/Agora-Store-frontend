@@ -60,7 +60,6 @@
     "investorRelations": "Investor Relations",
     "devices": "Agora Geräte",
     "science": "Agora Wissenschaft",
-
     "makeMoneyWithUs": "GELD VERDIENEN MIT UNS",
     "sellProducts": "Produkte auf Agora verkaufen",
     "sellBusiness": "Auf Agora Business verkaufen",
@@ -75,7 +74,6 @@
     "shopPoints": "Mit Punkten einkaufen",
     "reloadBalance": "Ihr Guthaben aufladen",
     "currencyConverter": "Agora Währungsrechner",
-
     "letUsHelpYou": "LASSEN SIE UNS IHNEN HELFEN",
     "covid": "Agora und COVID-19",
     "account": "Ihr Konto",
@@ -94,7 +92,16 @@
     "addStore": "+ Geschäft hinzufügen",
     "review": "Bewertungen",
     "Weekly sales": "Wöchentliche Angebote",
-    "Sale by category": "Verkauf nach Kategorie"
+    "Sale by category": "Verkauf nach Kategorie",
+    "Monthly revenue": "Monatlicher Umsatz",
+    "Total sales": "Gesamtumsatz",
+    "Total users": "Gesamtnutzer",
+    "Total orders": "Bestellungen gesamt",
+    "Total revenue": "Gesamtumsatz",
+    "Rating": "Bewertung",
+    "Shops":  "Geschäfte",
+    "Orders": "Bestellungen",
+    "Name": "Name"
   },
   "RegisterUser": {
     "title": "REGISTRIEREN",

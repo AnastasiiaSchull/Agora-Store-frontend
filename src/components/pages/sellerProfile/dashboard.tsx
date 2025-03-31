@@ -78,23 +78,23 @@ function Dashboard() {
 
           <div className="upper-info">
             <div className="child-of-upper-info">
-              <label>Total sales</label>
+              <label>{locale("Total sales")}</label>
               <h2>201</h2>
             </div>
             <div className="child-of-upper-info">
-              <label>Total users</label>
+              <label>{locale("Total users")}</label>
               <h2>23</h2>
             </div>
             <div className="child-of-upper-info">
-              <label>Total orders</label>
+              <label>{locale("Total orders")}</label>
               <h2>502</h2>
             </div>
             <div className="child-of-upper-info">
-              <label>Total revenue</label>
+              <label>{locale("Total revenue")}</label>
               <h2>5000</h2>
             </div>
             <div className="child-of-upper-info">
-              <label>Rating</label>
+              <label>{locale("Rating")}</label>
               <h2>5</h2>
             </div>
           </div>

@@ -96,7 +96,16 @@
     "addStore": "+ Додати магазин",
     "review": "Відгуки",
     "Weekly sales": "Тижневі продажі",
-    "Sale by category": "Продажі по категоріях"
+    "Sale by category": "Продажі по категоріях",
+    "Monthly revenue": "Щомісячний дохід",
+    "Total sales": "Обсяг продажів",
+    "Total users": "Користувачі",
+    "Total orders": "Всього замовлень",
+    "Total revenue": "Загальний дохід",
+    "Rating": "Рейтинг",
+    "Shops":  "Магазини",
+    "Orders": "Замовлення",
+    "Name": "Назва"
   },
   "RegisterUser": {
     "title": "РЕЄСТРАЦІЯ",

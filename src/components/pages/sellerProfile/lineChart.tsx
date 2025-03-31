@@ -22,7 +22,7 @@ const CustomLineChart: React.FC<SaleByCategoryProps> = ({ data }) => {
   const locale = useTranslations("AdminBusiness");
   return (
     <div >
-      <label className="label">{locale("Sale by category")}</label>
+      <label className="label">{locale("Monthly revenue")}</label>
       <div className="child-of-block-chart">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data}>
