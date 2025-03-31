@@ -1,9 +1,12 @@
 import "@/styles/profile.css";
+import { Roboto_Condensed } from 'next/font/google';
+const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '600'] });
 import { useTranslations } from "next-intl";
 import CustomBarChart from "./barChart";
 import CustomPieChart from "./pieChart";
 import CustomLineChart from "./lineChart"; 
 import ShopTable from "./shopsCharts";
+import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
 
 function Dashboard() {
   const locale = useTranslations("AdminBusiness");
@@ -70,11 +73,9 @@ function Dashboard() {
   return (
     <div>
       <div className="main-div">
-        <div className="left-section">
-          
-        </div>
+      <div className="left-section"><SellerProfile/></div>
         <div className="right-section">
-          <h1>{locale("DASHBOARD")}</h1>
+          <h1 className={`${robotoCondensed.className}`}>{locale("DASHBOARD")}</h1>
 
           <div className="upper-info">
             <div className="child-of-upper-info">
