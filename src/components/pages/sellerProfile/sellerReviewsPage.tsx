@@ -62,10 +62,10 @@ function SellerReviewsPage() {
       <div className="main-div">
       <div className="left-section"><SellerProfile/>{/* Here will be the menu */}</div>
       <div className="right-section">
-      <div className={`${robotoCondensed.className} page-title`}>Reviews</div >
+      <div className={`${robotoCondensed.className} page-title`}>{locale("review")}</div >
       <div className="reviews">
-        <div className="review-card"><div>Total Reviews:</div><div className="review-card-res">{totalReviews}</div></div>
-        <div className="review-card"><div>Average Rating:</div><div className="review-card-res">{averageRating} <StarRating rating={roundedAverageRating} /></div></div>
+        <div className="review-card">{locale("totalReviews")}:<div className="review-card-res">{totalReviews}</div></div>
+        <div className="review-card">{locale("averageRating")}:<div className="review-card-res">{averageRating} <StarRating rating={roundedAverageRating} /></div></div>
         <div className="review-card">
           {sortedRatingCounts.map(({ rating, count }) => (
             <div key={rating} className="rating-bar">

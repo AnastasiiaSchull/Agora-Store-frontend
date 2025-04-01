@@ -15,7 +15,21 @@
         "You have to sign up first!": "You have to sign up first!"
     },
     "RegBusiness": {
-      "title": "ENTER YOUR BUSINESS DETAILS"
+      "title": "ENTER YOUR BUSINESS DETAILS",
+      "businessPhone": "Business Phone",
+      "contactInformation": "Contact information",
+      "passwordRequirement": "Passwords must be at least 6 characters",
+      "businessInformation": "Business information",
+      "businessAddress": "Business address",
+      "businessName": "Store name",
+      "ifManyAddress": "Have multiple locations? Use the address shown on official documents like tax forms",
+      "selectCountry": "Select a country",
+      "appartement" : "Appartement",
+      "building": "Building",
+      "street": "Street",
+      "city": "City",
+      "ZIPcode": "ZIP code"
+
     },
   "RegisterUser": {
     "title": "REGISTER",
@@ -113,8 +127,8 @@
     "addStore": "+ Add store",
     "review": "Reviews",
     "Weekly sales": "Weekly sales",
-    "Sale by category": "Sale by categorys"
-    
-
+    "Sale by category": "Sale by categorys",
+    "totalReviews": "Total Reviews",
+    "averageRating": "Average rating"
   }
 }

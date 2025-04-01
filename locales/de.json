@@ -94,7 +94,9 @@
     "addStore": "+ Geschäft hinzufügen",
     "review": "Bewertungen",
     "Weekly sales": "Wöchentliche Angebote",
-    "Sale by category": "Verkauf nach Kategorie"
+    "Sale by category": "Verkauf nach Kategorie",
+    "totalReviews": "Gesamtbewertungen",
+    "averageRating": "Durchschnittsbewertung"
   },
   "RegisterUser": {
     "title": "REGISTRIEREN",
@@ -109,5 +111,21 @@
     "PasswordsDoNotMatch": "Passwörter stimmen nicht überein",
     "RegistrationSuccess": "✅ Registrierung erfolgreich!",
     "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut."
+  },
+  "RegBusiness": {
+    "title": "GEBEN SIE IHRE GESCHÄFTSDATEN EIN",
+    "businessPhone": "Geschäftstelefon",
+    "contactInformation": "Kontaktinformationen",
+    "passwordRequirement": "Das Passwort muss mindestens 6 Zeichen lang sein",
+    "businessInformation": "Geschäftsinformationen",
+    "businessAddress": "Geschäftsadresse",
+    "businessName": "Name des Geschäfts",
+    "ifManyAddress": "Haben Sie mehrere Standorte? Verwenden Sie die Adresse, die auf offiziellen Dokumenten wie Steuerformularen angegeben ist",
+    "selectCountry": "Wählen Sie ein Land",
+    "appartement" : "Wohnung",
+    "building": "Gebäude",
+    "street": "Strabe",
+    "city": "Stadt",
+    "ZIPcode": "PLZ"
   }
 }

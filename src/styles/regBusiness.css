@@ -1,5 +1,5 @@
 .container {
-  width: 400px;
+  width: 310px;
   margin: auto;
   font-family: Roboto, sans-serif;
 }
@@ -23,7 +23,7 @@
 
 .info-div {
   width: 310px;
-  height: 30px;
+  height: 45px;
   font-size: 12px;  
 }
 
