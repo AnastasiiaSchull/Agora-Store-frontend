@@ -137,7 +137,7 @@
     "RequestFailed": "Anforderung fehlgeschlagen",
     "CheckEmail": "Wenn ein Konto mit dieser E-Mail-Adresse vorhanden ist, erhalten Sie eine E-Mail mit Anweisungen zum Zurücksetzen Ihres Passworts.",
     "Email": "Email",
-    "InvalidEmail": "Ungültiges E-Mail-Format"
+    "InvalidEmail": "Ungültiges E-Mail-Format",
     "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut."
   },
   "RegBusiness": {
