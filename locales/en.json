@@ -1,24 +1,24 @@
 {
-    "HomePage": {
-        "title" : "Sup"
-    },
-    "Auth" : {
-        "title" : "LOG IN",
-        "forgetPassword": "Forgot password?",
-        "rememberMe" : "Remember me",
-        "continue": "CONTINUE",
-        "signUp": "Sign up",
-        "dontHaveAccount": "Don't you have an account?",
-        "continueWithGoogle": "Continue with Google",
-        "You already have account!": "You already have account!",
-        "Wrong password or email!": "Wrong password or email!",
-        "You have to sign up first!": "You have to sign up first!"
-    },
-    "RegBusiness": {
-      "title": "ENTER YOUR BUSINESS DETAILS"
-    },
+  "HomePage": {
+    "title": "Sup"
+  },
+  "Auth": {
+    "title": "LOG IN",
+    "forgetPassword": "Forgot password?",
+    "rememberMe": "Remember me",
+    "continue": "CONTINUE",
+    "signUp": "Sign up",
+    "dontHaveAccount": "Don't you have an account?",
+    "continueWithGoogle": "Continue with Google",
+    "You already have account!": "You already have account!",
+    "Wrong password or email!": "Wrong password or email!",
+    "You have to sign up first!": "You have to sign up first!"
+  },
+  "RegBusiness": {
+    "title": "ENTER YOUR BUSINESS DETAILS"
+  },
   "RegisterUser": {
-    "title": "REGISTER",
+    "title": "CREATE ACCOUNT",
     "FirstName": "First name",
     "LastName": "Last name",
     "Email": "Email",
@@ -29,82 +29,84 @@
     "PasswordRequirements": "Password must be at least 6 characters long and include an uppercase letter, a lowercase letter, and a special character.",
     "PasswordsDoNotMatch": "Passwords do not match",
     "RegistrationSuccess": "✅ Registration successful!",
-    "RegistrationFailed": "❌ Registration failed. Please try again."
+    "RegistrationFailed": "❌ Registration failed. Please try again.",
+    "doHaveAccount": "Do you have an account?",
+    "logIn": "Log in"
   },
-    "Navbar": {
-      "deliverTo": "Deliver to",
-      "country": "Country",
-      "all": "All",
-      "search": "Search",
-      "language": "EN",
-      "returnsOrders": "Returns & Orders",
-      "todaysDeals": "Today's Deals",
-      "buyAgain": "Buy Again",
-      "customerService": "Customer Service",
-      "giftCards": "Gift Cards",
-      "sell": "Sell",
-      "browsingHistory": "Browsing History",
-      "registry": "Registry"
-    },
-    "Categories": {
-      "cook": "COOK WITH EASE",
-      "toys": "TOYS",
-      "cozy": "COZY & HOMEY",
-      "selfCare": "SELF-CARE & BEAUTY",
-      "chemicals": "HOUSEHOLD CHEMICALS",
-      "fitness": "ACTIVE & FIT",
-      "appliances": "HOME APPLIANCES",
-      "pet": "PET CARE",
-      "smart": "SMART DEVICES",
-      "style": "STYLE & COMFORT",
-      "travel": "TRAVEL WITH COMFORT",
-      "books": "BOOKS",
-      "kids": "THINGS FOR KIDS",
-      "stationery": "STATIONERY ESSENTIALS"
-    },  
-    "Recommendations":{
-      "title": "Recommendations based on your views",
-      "comforter": "Elegant Comfort Luxurious, Softest, Coziest 10-PIECE Bed-in-a-Bag",
-      "blanket": "Bedsure White Throw Blanket for Couch - Cozy Soft Blanket",
-      "book": "The Housemaid",
-      "laptop": "LENOVO IdeaPad 1 Laptop, 15.6\" FHD Display, Intel Celeron N4500"
-    },
-    "Footer": {
-      "getToKnowUs": "GET TO KNOW US",
-      "careers": "Careers",
-      "blog": "Blog",
-      "aboutAgora": "About Agora",
-      "investorRelations": "Investor Relations",
-      "devices": "Agora Devices",
-      "science": "Agora Science",
+  "Navbar": {
+    "deliverTo": "Deliver to",
+    "country": "Country",
+    "all": "All",
+    "search": "Search",
+    "language": "EN",
+    "returnsOrders": "Returns & Orders",
+    "todaysDeals": "Today's Deals",
+    "buyAgain": "Buy Again",
+    "customerService": "Customer Service",
+    "giftCards": "Gift Cards",
+    "sell": "Sell",
+    "browsingHistory": "Browsing History",
+    "registry": "Registry"
+  },
+  "Categories": {
+    "cook": "COOK WITH EASE",
+    "toys": "TOYS",
+    "cozy": "COZY & HOMEY",
+    "selfCare": "SELF-CARE & BEAUTY",
+    "chemicals": "HOUSEHOLD CHEMICALS",
+    "fitness": "ACTIVE & FIT",
+    "appliances": "HOME APPLIANCES",
+    "pet": "PET CARE",
+    "smart": "SMART DEVICES",
+    "style": "STYLE & COMFORT",
+    "travel": "TRAVEL WITH COMFORT",
+    "books": "BOOKS",
+    "kids": "THINGS FOR KIDS",
+    "stationery": "STATIONERY ESSENTIALS"
+  },
+  "Recommendations": {
+    "title": "Recommendations based on your views",
+    "comforter": "Elegant Comfort Luxurious, Softest, Coziest 10-PIECE Bed-in-a-Bag",
+    "blanket": "Bedsure White Throw Blanket for Couch - Cozy Soft Blanket",
+    "book": "The Housemaid",
+    "laptop": "LENOVO IdeaPad 1 Laptop, 15.6\" FHD Display, Intel Celeron N4500"
+  },
+  "Footer": {
+    "getToKnowUs": "GET TO KNOW US",
+    "careers": "Careers",
+    "blog": "Blog",
+    "aboutAgora": "About Agora",
+    "investorRelations": "Investor Relations",
+    "devices": "Agora Devices",
+    "science": "Agora Science",
 
-      "makeMoneyWithUs": "MAKE MONEY WITH US",
-      "sellProducts": "Sell products on Agora",
-      "sellBusiness": "Sell on Agora Business",
-      "sellApps": "Sell apps on Agora",
-      "affiliate": "Become an Affiliate",
-      "advertise": "Advertise Your Products",
-      "selfPublish": "Self-Publish with Us",
-      "hostHub": "Host an Agora Hub",
-      "seeMoreMoney": "See More Make Money with Us",
+    "makeMoneyWithUs": "MAKE MONEY WITH US",
+    "sellProducts": "Sell products on Agora",
+    "sellBusiness": "Sell on Agora Business",
+    "sellApps": "Sell apps on Agora",
+    "affiliate": "Become an Affiliate",
+    "advertise": "Advertise Your Products",
+    "selfPublish": "Self-Publish with Us",
+    "hostHub": "Host an Agora Hub",
+    "seeMoreMoney": "See More Make Money with Us",
 
-      "paymentProducts": "AGORA PAYMENT PRODUCTS",
-      "businessCard": "Agora Business Card",
-      "shopPoints": "Shop with Points",
-      "reloadBalance": "Reload Your Balance",
-      "currencyConverter": "Agora Currency Converter",
+    "paymentProducts": "AGORA PAYMENT PRODUCTS",
+    "businessCard": "Agora Business Card",
+    "shopPoints": "Shop with Points",
+    "reloadBalance": "Reload Your Balance",
+    "currencyConverter": "Agora Currency Converter",
 
-      "letUsHelpYou": "LET US HELP YOU",
-      "covid": "Agora and COVID-19",
-      "account": "Your Account",
-      "orders": "Your Orders",
-      "shippingRates": "Shipping Rates & Policies",
-      "returns": "Returns & Replacements",
-      "manageDevices": "Manage Your Content and Devices",
-      "help": "Help",
+    "letUsHelpYou": "LET US HELP YOU",
+    "covid": "Agora and COVID-19",
+    "account": "Your Account",
+    "orders": "Your Orders",
+    "shippingRates": "Shipping Rates & Policies",
+    "returns": "Returns & Replacements",
+    "manageDevices": "Manage Your Content and Devices",
+    "help": "Help",
 
-      "deliverTo": "Deliver to",
-      "country": "Country"
+    "deliverTo": "Deliver to",
+    "country": "Country"
   },
   "AdminBusiness": {
     "dashboard": "Dashboard",
@@ -114,7 +116,27 @@
     "review": "Reviews",
     "Weekly sales": "Weekly sales",
     "Sale by category": "Sale by categorys"
-    
 
+
+  },
+  "ResetPassword": {
+    "title": "RESET PASSWORD",
+    "InvalidEmail": "Invalid email format",
+    "PasswordRequirements": "Password must be at least 6 characters long and include an uppercase letter, a lowercase letter, and a special character.",
+    "PasswordsDoNotMatch": "Passwords do not match",
+    "ResetSuccess": "✅ Reset successful!",
+    "ResetFailed": "❌ Reset failed. Please try again.",
+    "Email": "Email",
+    "NewPassword": "New password",
+    "ConfirmPassword": "Confirm password",
+    "RequestFailed": "Request failed",
+    "InvalidToken": "Invalid token"
+  },
+  "ForgotPassword": {
+    "title": "FORGOT PASSWORD",
+    "RequestFailed": "Request failed",
+    "CheckEmail": "If an account with this email exists, you will receive an email with instructions on how to reset your password.",
+    "Email": "Email",
+    "InvalidEmail": "Invalid email format"
   }
 }

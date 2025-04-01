@@ -7,6 +7,7 @@ import SubmitButton from "@/components/ui/submitButton";
 import "@/styles/regUser.css";
 import LanguageSwitcher from "@/components/ui/languageSwitcher";
 import Image from "next/image";
+import GoogleAuth from "./googleAuth";
 
 function RegisterUserPage() {
     const locale = useTranslations("RegisterUser");
@@ -79,58 +80,74 @@ function RegisterUserPage() {
 
     return (
         <div className="main-div">
-        <div className="right-section">
-            <div className="center-div">
-                <div className="form-div">
-        <form className="container" onSubmit={handleSubmit}>
-            <div className="title">{locale("title")}</div>
+            <div className="right-section">
+                <div className="center-div">
+                    <div className="form-div">
+                        <form className="container" onSubmit={handleSubmit}>
+                            <h1>{locale("title")}</h1>
 
-            <input type="text" placeholder={locale("FirstName")} name="name" required onChange={handleChange} />
-            <input type="text" placeholder={locale("LastName")} name="surname" required onChange={handleChange} />
-            <input
-                type="email"
-                placeholder={locale("Email")}
-                name="email"
-                required
-                onChange={(e) => {
-                    handleChange(e);
-                    validateEmail(e.target.value);
-                }}
-            />
-            {emailError && <p className="error-text">{emailError}</p>}
-            <input type="tel" placeholder={locale("PhoneNumber")} name="phoneNumber" required onChange={handleChange} />
+                            <input type="text" placeholder={locale("FirstName")} name="name" required onChange={handleChange} />
+                            <input type="text" placeholder={locale("LastName")} name="surname" required onChange={handleChange} />
+                            <input
+                                type="email"
+                                placeholder={locale("Email")}
+                                name="email"
+                                required
+                                onChange={(e) => {
+                                    handleChange(e);
+                                    validateEmail(e.target.value);
+                                }}
+                            />
+                            {emailError && <p className="error-text">{emailError}</p>}
+                            <input type="tel" placeholder={locale("PhoneNumber")} name="phoneNumber" required onChange={handleChange} />
 
-            <input
-                type="password"
-                placeholder={locale("Password")}
-                name="password"
-                required
-                onChange={(e) => {
-                    handleChange(e);
-                    validatePassword(e.target.value);
-                }}
-            />
-            {passwordError && <p className="error-text">{passwordError}</p>}
-            <input
-                type="password"
-                placeholder={locale("ConfirmPassword")}
-                name="confirmPassword"
-                required
-                onChange={handleChange}
-            />
-            {formData.confirmPassword && formData.confirmPassword !== formData.password && (
-                <p className="error-text">{locale("PasswordsDoNotMatch")}</p>
-            )}
+                            <input
+                                type="password"
+                                placeholder={locale("Password")}
+                                name="password"
+                                required
+                                onChange={(e) => {
+                                    handleChange(e);
+                                    validatePassword(e.target.value);
+                                }}
+                            />
+                            {passwordError && <p className="error-text">{passwordError}</p>}
+                            <input
+                                type="password"
+                                placeholder={locale("ConfirmPassword")}
+                                name="confirmPassword"
+                                required
+                                onChange={handleChange}
+                            />
+                            {formData.confirmPassword && formData.confirmPassword !== formData.password && (
+                                <p className="error-text">{locale("PasswordsDoNotMatch")}</p>
+                            )}
 
-            {submitError && <p className="error-text">{submitError}</p>}
-            {submitSuccess && <p className="success-text">{submitSuccess}</p>}
+                            {submitError && <p className="error-text">{submitError}</p>}
+                            {submitSuccess && <p className="success-text">{submitSuccess}</p>}
 
-            <div className="btn-container">
-                <SubmitButton />
-            </div>
-                    </form>
+                            <div className="btn-container">
+                                <SubmitButton />
+                            </div>
+
+                            <div className="separator">
+                                <div className="line"></div>
+                                <span className="or">or</span>
+                                <div className="line"></div>
+                            </div>
+
+                            <div className="google-btn">
+                                <div className="btn-container">
+                                    <GoogleAuth />
+                                </div>
+                            </div>
+
+                            <p>
+                                {locale("doHaveAccount")} <a href="/en/login">{locale("logIn")}</a>
+                            </p>
+                        </form>
+                    </div>
                 </div>
-            </div>
             </div>
 
             <div className="left-section">
