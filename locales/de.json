@@ -106,7 +106,7 @@
     "averageRating": "Durchschnittsbewertung"
   },
   "RegisterUser": {
-    "title": "REGISTRIEREN",
+    "title": "EIN KONTO ERSTELLEN",
     "FirstName": "Vorname",
     "LastName": "Nachname",
     "Email": "Email",
@@ -117,6 +117,27 @@
     "PasswordRequirements": "Das Passwort muss mindestens 6 Zeichen lang sein und einen Großbuchstaben, einen Kleinbuchstaben und ein Sonderzeichen enthalten.",
     "PasswordsDoNotMatch": "Passwörter stimmen nicht überein",
     "RegistrationSuccess": "✅ Registrierung erfolgreich!",
+    "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "doHaveAccount": "Besitzen Sie bereits ein Konto?",
+    "logIn": "Einloggen"
+  },
+  "ResetPassword": {
+    "title": "PASSWORT ZURÜCKSETZEN",
+    "InvalidEmail": "Ungültiges E-Mail-Format",
+    "PasswordRequirements": "Das Passwort muss mindestens 6 Zeichen lang sein und einen Großbuchstaben, einen Kleinbuchstaben und ein Sonderzeichen enthalten.",
+    "PasswordsDoNotMatch": "Passwörter stimmen nicht überein",
+    "ResetSuccess": "✅ Zurücksetzen erfolgreich!",
+    "ResetFailed": "❌ Zurücksetzen fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "Email": "Email",
+    "NewPassword": "Neues Passwort",
+    "ConfirmPassword": "Passwort bestätigen"
+  },
+  "ForgotPassword": {
+    "title": "PASSWORT VERGESSEN",
+    "RequestFailed": "Anforderung fehlgeschlagen",
+    "CheckEmail": "Wenn ein Konto mit dieser E-Mail-Adresse vorhanden ist, erhalten Sie eine E-Mail mit Anweisungen zum Zurücksetzen Ihres Passworts.",
+    "Email": "Email",
+    "InvalidEmail": "Ungültiges E-Mail-Format"
     "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut."
   },
   "RegBusiness": {

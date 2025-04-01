@@ -106,6 +106,8 @@
     "averageRating": "Note moyenne"
   },
   "RegisterUser": {
+    "title": "CRÉER UN COMPTE",
+    "FirstName": "Nom",
     "title": "REGISTRE",
     "FirstName": "Prénom",
     "LastName": "Nom de famille",
@@ -117,6 +119,27 @@
     "PasswordRequirements": "Le mot de passe doit comporter au moins 6 caractères et inclure une lettre majuscule, une lettre minuscule et un caractère spécial.",
     "PasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
     "RegistrationSuccess": "✅ Inscription réussie!",
+    "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer.",
+    "doHaveAccount": "Avez-vous un compte?",
+    "logIn": "Se connecter"
+  },
+  "ResetPassword": {
+    "title": "RÉINITIALISER LE MOT DE PASSE",
+    "InvalidEmail": "Format d'e-mail invalide",
+    "PasswordRequirements": "Le mot de passe doit comporter au moins 6 caractères et inclure une lettre majuscule, une lettre minuscule et un caractère spécial.",
+    "PasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
+    "ResetSuccess": "✅ Réinitialisation réussie!",
+    "ResetFailed": "❌ Échec de la réinitialisation. Veuillez réessayer.",
+    "Email": "Email",
+    "NewPassword": "Nouveau mot de passe",
+    "ConfirmPassword": "Confirmez le mot de passe"
+  },
+  "ForgotPassword": {
+    "title": "MOT DE PASSE OUBLIÉ",
+    "RequestFailed": "La demande a échoué",
+    "CheckEmail": "Si un compte avec cet e-mail existe, vous recevrez un e-mail contenant des instructions sur la façon de réinitialiser votre mot de passe.",
+    "Email": "Email",
+    "InvalidEmail": "Format d'e-mail invalide"
     "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer."
   },
   "RegBusiness": {
