@@ -101,11 +101,13 @@
     "Rating": "Notation",
     "Shops":  "Boutiques",
     "Orders": "Orders",
-    "Name": "Nom"
+    "Name": "Nom",
+    "totalReviews": "Total d'Avis",
+    "averageRating": "Note moyenne"
   },
   "RegisterUser": {
     "title": "REGISTRE",
-    "FirstName": "Nom",
+    "FirstName": "Prénom",
     "LastName": "Nom de famille",
     "Email": "Email",
     "PhoneNumber": "Numéro de téléphone",
@@ -116,5 +118,21 @@
     "PasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
     "RegistrationSuccess": "✅ Inscription réussie!",
     "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer."
+  },
+  "RegBusiness": {
+    "title": "ENTREZ LES DETAILS DE VOTRE ENTREPRISE",
+    "businessPhone": "Téléphone professionnel",
+    "contactInformation": "Coordonnées",
+    "passwordRequirement": "Le mot de passe doit comporter au moins 6 caractères",
+    "businessInformation": "Informations commerciales",
+    "businessAddress": "Adresse professionnelle",
+    "businessName": "Nome du magasin",
+    "ifManyAddress": "Avez-vous plusieurs emplacements ? Utilisez l'adresse indiquée sur les documents officiels, comme les formulaires fiscaux",
+    "selectCountry": "Sélectionnez un pays",
+    "appartement" : "Appartement",
+    "building": "Batiment",
+    "street": "Rue",
+    "city": "Ville",
+    "ZIPcode": "Code postal"
   }
 }

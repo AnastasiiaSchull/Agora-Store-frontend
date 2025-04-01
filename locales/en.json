@@ -1,22 +1,36 @@
 {
-  "HomePage": {
-    "title": "Sup"
-  },
-  "Auth": {
-    "title": "LOG IN",
-    "forgetPassword": "Forgot password?",
-    "rememberMe": "Remember me",
-    "continue": "CONTINUE",
-    "signUp": "Sign up",
-    "dontHaveAccount": "Don't you have an account?",
-    "continueWithGoogle": "Continue with Google",
-    "You already have account!": "You already have account!",
-    "Wrong password or email!": "Wrong password or email!",
-    "You have to sign up first!": "You have to sign up first!"
-  },
-  "RegBusiness": {
-    "title": "ENTER YOUR BUSINESS DETAILS"
-  },
+    "HomePage": {
+        "title" : "Sup"
+    },
+    "Auth" : {
+        "title" : "LOG IN",
+        "forgetPassword": "Forgot password?",
+        "rememberMe" : "Remember me",
+        "continue": "CONTINUE",
+        "signUp": "Sign up",
+        "dontHaveAccount": "Don't you have an account?",
+        "continueWithGoogle": "Continue with Google",
+        "You already have account!": "You already have account!",
+        "Wrong password or email!": "Wrong password or email!",
+        "You have to sign up first!": "You have to sign up first!"
+    },
+    "RegBusiness": {
+      "title": "ENTER YOUR BUSINESS DETAILS",
+      "businessPhone": "Business Phone",
+      "contactInformation": "Contact information",
+      "passwordRequirement": "Passwords must be at least 6 characters",
+      "businessInformation": "Business information",
+      "businessAddress": "Business address",
+      "businessName": "Store name",
+      "ifManyAddress": "Have multiple locations? Use the address shown on official documents like tax forms",
+      "selectCountry": "Select a country",
+      "appartement" : "Appartement",
+      "building": "Building",
+      "street": "Street",
+      "city": "City",
+      "ZIPcode": "ZIP code"
+
+    },
   "RegisterUser": {
     "title": "REGISTER",
     "FirstName": "First name",
@@ -118,6 +132,8 @@
     "Rating": "Rating",
     "Shops":  "Shops",
     "Orders": "Orders",
-    "Name": "Name"
+    "Name": "Name",
+    "totalReviews": "Total Reviews",
+    "averageRating": "Average rating"
   }
 }

@@ -105,7 +105,9 @@
     "Rating": "Рейтинг",
     "Shops":  "Магазини",
     "Orders": "Замовлення",
-    "Name": "Назва"
+    "Name": "Назва",
+    "totalReviews": "Всього Відгуків",
+    "averageRating": "Середній рейтинг"
   },
   "RegisterUser": {
     "title": "РЕЄСТРАЦІЯ",
@@ -120,5 +122,21 @@
     "PasswordsDoNotMatch": "Паролі не збігаються",
     "RegistrationSuccess": "✅ Реєстрація успішна!",
     "RegistrationFailed": "❌ Помилка реєстрації. Спробуйте ще раз."
+  },
+  "RegBusiness": {
+    "title": "ВВЕДІТЬ ІНФОРМАЦІЮ ПРО СВОЮ КОМПАНІЮ",
+    "businessPhone": "Службовий телефон",
+    "contactInformation": "Контактна інформація",
+    "passwordRequirement": "Пароль має містити принаймні 6 символів",
+    "businessInformation": "Бізнес-інформація",
+    "businessAddress": "Бізнес адреса",
+    "businessName": "Назва магазину",
+    "ifManyAddress": "Маєте кілька локацій? Використовуйте адресу, зазначену в офіційних документах, таких як податкові форми",
+    "selectCountry": "Виберіть країну",
+    "appartement" : "Квартира",
+    "building": "Будівля",
+    "street": "Вулиця",
+    "city": "Місто",
+    "ZIPcode": "Поштовий індекс"
   }
 }
