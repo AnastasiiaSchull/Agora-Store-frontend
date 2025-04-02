@@ -12,7 +12,9 @@
     "continueWithGoogle": "Continuer avec Google",
     "You already have account!": "Vous avez déjà un compte !",
     "Wrong password or email!": "Mot de passe ou email incorrect !",
-    "You have to sign up first!": "Vous devez d'abord vous inscrire !"
+    "You have to sign up first!": "Vous devez d'abord vous inscrire !",
+    "customer": "CLIENT",
+    "seller": "VENDEUR"
   },
   "Navbar": {
     "deliverTo": "Livrer à",
@@ -99,12 +101,14 @@
     "Total orders": "Total des commandes",
     "Total revenue": "Chiffre d'affaires total",
     "Rating": "Notation",
-    "Shops":  "Boutiques",
+    "Shops": "Boutiques",
     "Orders": "Orders",
-    "Name": "Nom"
+    "Name": "Nom",
+    "totalReviews": "Total d'Avis",
+    "averageRating": "Note moyenne"
   },
   "RegisterUser": {
-    "title": "REGISTRE",
+    "title": "CRÉER UN COMPTE",
     "FirstName": "Nom",
     "LastName": "Nom de famille",
     "Email": "Email",
@@ -115,6 +119,46 @@
     "PasswordRequirements": "Le mot de passe doit comporter au moins 6 caractères et inclure une lettre majuscule, une lettre minuscule et un caractère spécial.",
     "PasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
     "RegistrationSuccess": "✅ Inscription réussie!",
+    "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer.",
+    "doHaveAccount": "Avez-vous un compte?",
+    "logIn": "Se connecter"
+  },
+  "ResetPassword": {
+    "title": "RÉINITIALISER LE MOT DE PASSE",
+    "InvalidEmail": "Format d'e-mail invalide",
+    "PasswordRequirements": "Le mot de passe doit comporter au moins 6 caractères et inclure une lettre majuscule, une lettre minuscule et un caractère spécial.",
+    "PasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
+    "ResetSuccess": "✅ Réinitialisation réussie!",
+    "ResetFailed": "❌ Échec de la réinitialisation. Veuillez réessayer.",
+    "Email": "Email",
+    "NewPassword": "Nouveau mot de passe",
+    "ConfirmPassword": "Confirmez le mot de passe"
+  },
+  "ForgotPassword": {
+    "title": "MOT DE PASSE OUBLIÉ",
+    "RequestFailed": "La demande a échoué",
+    "CheckEmail": "Si un compte avec cet e-mail existe, vous recevrez un e-mail contenant des instructions sur la façon de réinitialiser votre mot de passe.",
+    "Email": "Email",
+    "InvalidEmail": "Format d'e-mail invalide",
     "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer."
+  },
+  "RegBusiness": {
+    "title": "ENTREZ LES DETAILS DE VOTRE ENTREPRISE",
+    "businessPhone": "Téléphone professionnel",
+    "contactInformation": "Coordonnées",
+    "passwordRequirement": "Le mot de passe doit comporter au moins 6 caractères",
+    "businessInformation": "Informations commerciales",
+    "businessAddress": "Adresse professionnelle",
+    "businessName": "Nome du magasin",
+    "ifManyAddress": "Avez-vous plusieurs emplacements ? Utilisez l'adresse indiquée sur les documents officiels, comme les formulaires fiscaux",
+    "selectCountry": "Sélectionnez un pays",
+    "appartement": "Appartement",
+    "building": "Batiment",
+    "street": "Rue",
+    "city": "Ville",
+    "ZIPcode": "Code postal"
+  },
+  "RegisterTransition": {
+    "title": "INSCRIVEZ-VOUS EN TANT QUE..."
   }
 }

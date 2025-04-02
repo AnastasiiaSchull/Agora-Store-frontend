@@ -5,11 +5,15 @@ import { useTranslations } from "next-intl";
 import "@/styles/auth.css";
 import "@/styles/regBusiness.css";
 import SubmitButton from "@/components/ui/submitButton";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter} from "next/navigation";
 
 function RegisterBusinessPage() {
-  const locale = useTranslations("RegBusiness");  
+  const locale = useTranslations("RegBusiness");
+  const localeUs = useTranslations("RegisterUser");  
   const router = useRouter();
+  const pathname = usePathname();
+  const currentLocale = pathname.split("/")[1]; 
+  
   const [countries, setCountries] = useState<{ id: number; name: string }[]>([]);
   const [formData, setFormData] = useState({
     name: "",
@@ -52,7 +56,7 @@ function RegisterBusinessPage() {
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    setEmailError(emailRegex.test(email) ? "" : "Invalid email format");
+    setEmailError(emailRegex.test(email) ? "" : localeUs("InvalidEmail"));
   };
 
   const validatePassword = (password: string) => {
@@ -60,7 +64,7 @@ function RegisterBusinessPage() {
     setPasswordError(
       passwordRegex.test(password)
         ? ""
-        : "Password must be at least 6 characters long and include at least one uppercase letter, one lowercase letter, and one special character."
+        : localeUs("PasswordRequirements")
     );
   };
 
@@ -70,7 +74,7 @@ function RegisterBusinessPage() {
     setSubmitSuccess("");
 
     if (formData.password !== formData.confirmPassword) {
-      setSubmitError("Passwords do not match");
+      setSubmitError(localeUs("PasswordsDoNotMatch"));
       return;
     }
 
@@ -90,13 +94,13 @@ function RegisterBusinessPage() {
         throw new Error("Failed to register business");
       }
 
-      setSubmitSuccess("✅ Registration successful!");
+      setSubmitSuccess(localeUs("RegistrationSuccess"));
       setTimeout(() => {
-        router.push("http://localhost:3000/en"); // Перенаправление на Home Page
+        router.push(`/${currentLocale}/`); // Перенаправление на Home Page
       }, 2000);
       
     } catch (error) {
-      setSubmitError("❌ Registration failed. Please try again.");
+      setSubmitError(localeUs("RegistrationFailed"));
     }
 };
 
@@ -104,12 +108,12 @@ function RegisterBusinessPage() {
     <form className="container" onSubmit={handleSubmit}>
       <div className="title">{locale("title")}</div>
 
-      <div className="section-title">Contact information</div>
-      <input type="text" placeholder="First name" name="name" required onChange={handleChange} />
-      <input type="text" placeholder="Last name" name="surname" required onChange={handleChange} />
+      <div className="section-title">{locale("contactInformation")}</div>
+      <input type="text" placeholder={localeUs("FirstName")} name="name" required onChange={handleChange} />
+      <input type="text" placeholder={localeUs("LastName")} name="surname" required onChange={handleChange} />
       <input
         type="email"
-        placeholder="Email"
+        placeholder={localeUs("Email")}
         name="email"
         required
         onChange={(e) => {
@@ -118,13 +122,13 @@ function RegisterBusinessPage() {
         }}
       />
       {emailError && <p className="error-text">{emailError}</p>}
-      <input type="tel" placeholder="Business phone" name="phoneNumber" required onChange={handleChange} />
+      <input type="tel" placeholder={locale("businessPhone")} name="phoneNumber" required onChange={handleChange} />
 
-      <div className="section-title">Password</div>
-      <div className="info-div">Passwords must be at least 6 characters.</div>
+      <div className="section-title">{localeUs("Password")}</div>
+      <div className="info-div">{locale("passwordRequirement")}.</div>
       <input
         type="password"
-        placeholder="Password"
+        placeholder={localeUs("Password")}
         name="password"
         required
         onChange={(e) => {
@@ -135,29 +139,27 @@ function RegisterBusinessPage() {
       {passwordError && <p className="error-text">{passwordError}</p>}
       <input
         type="password"
-        placeholder="Confirm Password"
+        placeholder={localeUs("ConfirmPassword")}
         name="confirmPassword"
         required
         onChange={handleChange}
       />
       {formData.confirmPassword && formData.confirmPassword !== formData.password && (
-        <p className="error-text">Passwords do not match</p>
+        <p className="error-text">{localeUs("PasswordsDoNotMatch")}</p>
       )}
 
-      <div className="section-title">Business information</div>
-      <input type="text" placeholder="Business name" name="storeName" required onChange={handleChange} />
+      <div className="section-title">{locale("businessInformation")}</div>
+      <input type="text" placeholder={locale("businessName")} name="storeName" required onChange={handleChange} />
 
-      <div className="section-title">Business address</div>
-      <div className="info-div">
-        Have multiple locations? Use the address shown on official documents like tax forms.
-      </div>
-      <input type="text" placeholder="Appartement" name="appartement" onChange={handleChange} />
-      <input type="text" placeholder="Building" name="building" required onChange={handleChange} />
-      <input type="text" placeholder="Street" name="street" required onChange={handleChange} />
-      <input type="text" placeholder="ZIP code" name="postalCode" required onChange={handleChange} />
-      <input type="text" placeholder="City" name="city" required onChange={handleChange} />
+      <div className="section-title">{locale("businessAddress")}</div>
+      <div className="info-div">{locale("ifManyAddress")}.</div>
+      <input type="text" placeholder={locale("appartement")} name="appartement" onChange={handleChange} />
+      <input type="text" placeholder={locale("building")} name="building" required onChange={handleChange} />
+      <input type="text" placeholder={locale("street")} name="street" required onChange={handleChange} />
+      <input type="text" placeholder={locale("ZIPcode")} name="postalCode" required onChange={handleChange} />
+      <input type="text" placeholder={locale("city")} name="city" required onChange={handleChange} />
       <select className="select-input" name="countryId" required onChange={handleChange}>
-        <option value="">Select a country</option>
+        <option value="">{locale("selectCountry")}</option>
         {countries.map((country) => (
           <option key={country.id} value={country.id}>
             {country.name}

@@ -12,13 +12,28 @@
     "continueWithGoogle": "Continue with Google",
     "You already have account!": "You already have account!",
     "Wrong password or email!": "Wrong password or email!",
-    "You have to sign up first!": "You have to sign up first!"
+    "You have to sign up first!": "You have to sign up first!",
+    "customer": "CUSTOMER",
+    "seller": "SELLER"
   },
   "RegBusiness": {
-    "title": "ENTER YOUR BUSINESS DETAILS"
+    "title": "ENTER YOUR BUSINESS DETAILS",
+    "businessPhone": "Business Phone",
+    "contactInformation": "Contact information",
+    "passwordRequirement": "Passwords must be at least 6 characters",
+    "businessInformation": "Business information",
+    "businessAddress": "Business address",
+    "businessName": "Store name",
+    "ifManyAddress": "Have multiple locations? Use the address shown on official documents like tax forms",
+    "selectCountry": "Select a country",
+    "appartement": "Appartement",
+    "building": "Building",
+    "street": "Street",
+    "city": "City",
+    "ZIPcode": "ZIP code"
   },
   "RegisterUser": {
-    "title": "REGISTER",
+    "title": "CREATE ACCOUNT",
     "FirstName": "First name",
     "LastName": "Last name",
     "Email": "Email",
@@ -29,7 +44,9 @@
     "PasswordRequirements": "Password must be at least 6 characters long and include an uppercase letter, a lowercase letter, and a special character.",
     "PasswordsDoNotMatch": "Passwords do not match",
     "RegistrationSuccess": "✅ Registration successful!",
-    "RegistrationFailed": "❌ Registration failed. Please try again."
+    "RegistrationFailed": "❌ Registration failed. Please try again.",
+    "doHaveAccount": "Do you have an account?",
+    "logIn": "Log in"
   },
   "Navbar": {
     "deliverTo": "Deliver to",
@@ -77,6 +94,7 @@
     "investorRelations": "Investor Relations",
     "devices": "Agora Devices",
     "science": "Agora Science",
+
     "makeMoneyWithUs": "MAKE MONEY WITH US",
     "sellProducts": "Sell products on Agora",
     "sellBusiness": "Sell on Agora Business",
@@ -86,11 +104,13 @@
     "selfPublish": "Self-Publish with Us",
     "hostHub": "Host an Agora Hub",
     "seeMoreMoney": "See More Make Money with Us",
+
     "paymentProducts": "AGORA PAYMENT PRODUCTS",
     "businessCard": "Agora Business Card",
     "shopPoints": "Shop with Points",
     "reloadBalance": "Reload Your Balance",
     "currencyConverter": "Agora Currency Converter",
+
     "letUsHelpYou": "LET US HELP YOU",
     "covid": "Agora and COVID-19",
     "account": "Your Account",
@@ -99,6 +119,7 @@
     "returns": "Returns & Replacements",
     "manageDevices": "Manage Your Content and Devices",
     "help": "Help",
+
     "deliverTo": "Deliver to",
     "country": "Country"
   },
@@ -110,14 +131,30 @@
     "review": "Reviews",
     "Weekly sales": "Weekly sales",
     "Sale by category": "Sale by categorys",
-    "Monthly revenue": "Monthly revenue",
-    "Total sales": "Total sales",
-    "Total users": "Total users",
-    "Total orders": "Total orders",
-    "Total revenue": "Total revenue",
-    "Rating": "Rating",
-    "Shops":  "Shops",
-    "Orders": "Orders",
-    "Name": "Name"
+    "totalReviews": "Total Reviews",
+    "averageRating": "Average rating"
+  },
+  "ResetPassword": {
+    "title": "RESET PASSWORD",
+    "InvalidEmail": "Invalid email format",
+    "PasswordRequirements": "Password must be at least 6 characters long and include an uppercase letter, a lowercase letter, and a special character.",
+    "PasswordsDoNotMatch": "Passwords do not match",
+    "ResetSuccess": "✅ Reset successful!",
+    "ResetFailed": "❌ Reset failed. Please try again.",
+    "Email": "Email",
+    "NewPassword": "New password",
+    "ConfirmPassword": "Confirm password",
+    "RequestFailed": "Request failed",
+    "InvalidToken": "Invalid token"
+  },
+  "ForgotPassword": {
+    "title": "FORGOT PASSWORD",
+    "RequestFailed": "Request failed",
+    "CheckEmail": "If an account with this email exists, you will receive an email with instructions on how to reset your password.",
+    "Email": "Email",
+    "InvalidEmail": "Invalid email format"
+  },
+  "RegisterTransition": {
+    "title": "SIGN UP AS..."
   }
 }
