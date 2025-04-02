@@ -12,7 +12,9 @@
     "continueWithGoogle": "Weiter mit Google",
     "You already have account!": "Sie haben bereits ein Konto!",
     "Wrong password or email!": "Falsches Passwort oder falsche E-Mail!",
-    "You have to sign up first!": "Sie müssen sich zuerst anmelden!"
+    "You have to sign up first!": "Sie müssen sich zuerst anmelden!",
+    "customer": "KUNDE",
+    "seller": "VERKÄUFER"
   },
   "Navbar": {
     "deliverTo": "Liefern nach",
@@ -99,7 +101,7 @@
     "Total orders": "Bestellungen gesamt",
     "Total revenue": "Gesamtumsatz",
     "Rating": "Bewertung",
-    "Shops":  "Geschäfte",
+    "Shops": "Geschäfte",
     "Orders": "Bestellungen",
     "Name": "Name",
     "totalReviews": "Gesamtbewertungen",
@@ -150,10 +152,13 @@
     "businessName": "Name des Geschäfts",
     "ifManyAddress": "Haben Sie mehrere Standorte? Verwenden Sie die Adresse, die auf offiziellen Dokumenten wie Steuerformularen angegeben ist",
     "selectCountry": "Wählen Sie ein Land",
-    "appartement" : "Wohnung",
+    "appartement": "Wohnung",
     "building": "Gebäude",
     "street": "Strabe",
     "city": "Stadt",
     "ZIPcode": "PLZ"
+  },
+  "RegisterTransition": {
+    "title": "REGISTRIEREN ALS..."
   }
 }

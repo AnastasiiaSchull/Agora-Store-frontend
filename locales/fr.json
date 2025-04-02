@@ -12,7 +12,9 @@
     "continueWithGoogle": "Continuer avec Google",
     "You already have account!": "Vous avez déjà un compte !",
     "Wrong password or email!": "Mot de passe ou email incorrect !",
-    "You have to sign up first!": "Vous devez d'abord vous inscrire !"
+    "You have to sign up first!": "Vous devez d'abord vous inscrire !",
+    "customer": "CLIENT",
+    "seller": "VENDEUR"
   },
   "Navbar": {
     "deliverTo": "Livrer à",
@@ -99,7 +101,7 @@
     "Total orders": "Total des commandes",
     "Total revenue": "Chiffre d'affaires total",
     "Rating": "Notation",
-    "Shops":  "Boutiques",
+    "Shops": "Boutiques",
     "Orders": "Orders",
     "Name": "Nom",
     "totalReviews": "Total d'Avis",
@@ -150,10 +152,13 @@
     "businessName": "Nome du magasin",
     "ifManyAddress": "Avez-vous plusieurs emplacements ? Utilisez l'adresse indiquée sur les documents officiels, comme les formulaires fiscaux",
     "selectCountry": "Sélectionnez un pays",
-    "appartement" : "Appartement",
+    "appartement": "Appartement",
     "building": "Batiment",
     "street": "Rue",
     "city": "Ville",
     "ZIPcode": "Code postal"
+  },
+  "RegisterTransition": {
+    "title": "INSCRIVEZ-VOUS EN TANT QUE..."
   }
 }

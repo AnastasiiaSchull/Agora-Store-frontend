@@ -100,12 +100,28 @@ label{
     padding-top: 30px;
     padding-bottom: 30px;
 }
+.btn-container2 {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
 .submit-btn{
     background-color: #000;
     color: white;
     font-size: 16px;
     font-weight: 600;
     
+}
+.customer-btn {
+    background-color: #000;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+.seller-btn {
+    background-color: #000;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
 }
 .separator {
     display: flex;

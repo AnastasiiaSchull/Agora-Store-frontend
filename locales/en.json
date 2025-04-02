@@ -12,7 +12,9 @@
     "continueWithGoogle": "Continue with Google",
     "You already have account!": "You already have account!",
     "Wrong password or email!": "Wrong password or email!",
-    "You have to sign up first!": "You have to sign up first!"
+    "You have to sign up first!": "You have to sign up first!",
+    "customer": "CUSTOMER",
+    "seller": "SELLER"
   },
   "RegBusiness": {
     "title": "ENTER YOUR BUSINESS DETAILS",
@@ -151,5 +153,8 @@
     "CheckEmail": "If an account with this email exists, you will receive an email with instructions on how to reset your password.",
     "Email": "Email",
     "InvalidEmail": "Invalid email format"
+  },
+  "RegisterTransition": {
+    "title": "SIGN UP AS..."
   }
 }

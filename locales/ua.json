@@ -12,7 +12,9 @@
     "continueWithGoogle": "Продовжити з Google",
     "You already have account!": "У вас вже є акаунт!",
     "Wrong password or email!": "Неправильний пароль або email!",
-    "You have to sign up first!": "Ви повинні спочатку зареєструватися!"
+    "You have to sign up first!": "Ви повинні спочатку зареєструватися!",
+    "customer": "ПОКУПЕЦЬ",
+    "seller": "ПРОДАВЕЦЬ"
   },
   "Navbar": {
     "deliverTo": "Доставка в",
@@ -103,7 +105,7 @@
     "Total orders": "Всього замовлень",
     "Total revenue": "Загальний дохід",
     "Rating": "Рейтинг",
-    "Shops":  "Магазини",
+    "Shops": "Магазини",
     "Orders": "Замовлення",
     "Name": "Назва",
     "totalReviews": "Всього Відгуків",
@@ -154,10 +156,13 @@
     "businessName": "Назва магазину",
     "ifManyAddress": "Маєте кілька локацій? Використовуйте адресу, зазначену в офіційних документах, таких як податкові форми",
     "selectCountry": "Виберіть країну",
-    "appartement" : "Квартира",
+    "appartement": "Квартира",
     "building": "Будівля",
     "street": "Вулиця",
     "city": "Місто",
     "ZIPcode": "Поштовий індекс"
+  },
+  "RegisterTransition": {
+    "title": "ЗАРЕЄСТРУВАТИСЯ ЯК..."
   }
 }
