@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import "@/styles/menuProfile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { fetchStores } from '@/services/fetchStores';
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
@@ -23,22 +24,8 @@ function AdminPageBusiness() {
     window.location.href = url; // Принудительно перезагружаем страницу, чтобы меню растягивалось по размеру страницы
   };
 
-  // fetch для магазинов
-  /*useEffect(() => {    
-    fetch("/api/stores")
-      .then((response) => response.json())
-      .then((data) => {
-        setStores(data);
-      })
-      .catch((error) => console.error("Error fetching stores:", error));
-  }, []);*/
-
-  // заменить useEffect на fetch для магазинов:
   useEffect(() => {
-    setStores([
-      { name: "Store1", id: "1" },
-      { name: "Store2", id: "2" },
-    ]);
+    fetchStores().then(setStores);
   }, []);
 
   const menuItems = [
@@ -50,7 +37,7 @@ function AdminPageBusiness() {
         ...stores.map((store) => ({
           name: store.name,
           id: store.id,
-          href: `/${currentLocale}/stores/${store.id}`, 
+          href: `/${currentLocale}/stores/${store.id}`           
         })),
         { name: locale("addStore"), id: "addstore", href: `/${currentLocale}/stores/add` },
       ],
