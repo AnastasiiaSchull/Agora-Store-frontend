@@ -2,7 +2,11 @@ import { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
-    devIndicators: false
+    devIndicators: false,
+    experimental: {
+        authInterrupts: true,
+    },
+
 };
 
 const withNextIntl = createNextIntlPlugin();

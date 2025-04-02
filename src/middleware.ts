@@ -1,9 +1,84 @@
 import createMiddleware from 'next-intl/middleware';
-import {routing} from './i18n/routing';
- 
-export default createMiddleware(routing);
- 
+import { routing } from './i18n/routing';
+import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers'
+
+
+const checkUserRole = async (req: NextRequest) => {
+  try {
+    const cookieStore = await cookies();
+    const jwt = cookieStore.get('jwt')?.value ?? "";
+
+    const response = await fetch('http://localhost:5193/api/account/get-user-role', {
+      method: 'GET',
+      headers: {
+        "Content-Type": "application/json",
+        "JWT": `${jwt}`
+      },
+
+    });
+    console.log("inside fetch");
+    if (!response.ok) {
+      if (response.status === 401) {
+        return 'redirect-to-login';
+      }
+
+      return 'access-denied';
+    }
+
+    const data = await response.json();
+    return data.role;
+
+  } catch (error) {
+    console.error("Error fetching user role:", error);
+    return 'error';
+  }
+};
+
+
+export default async function middleware(req: NextRequest) {
+  const pathname = req.nextUrl.pathname;
+  const locale = pathname.split("/")[1];
+  const supportedLocales = ["en", "de", "fr", "ua"];
+  const currentLocale = supportedLocales.includes(locale) ? locale : "en";
+
+  const path = req.nextUrl.pathname;//current link path
+  let isPrivateLink: boolean = false;
+
+  const privateLinks = [ //the list of private links for every role
+    { role: "Seller", link: `/${currentLocale}/seller-profile` }
+  ]; 
+
+  for (const item of privateLinks) { // here i sort through every items in list
+    if (path == item.link) { //if current path and some link coincided, i begin checking others field
+      isPrivateLink = true; 
+      const result = await checkUserRole(req); //here i make request to the back-end side 
+      const role = result;
+      if (result === 'redirect-to-login') {
+        
+        return NextResponse.redirect(new URL(`/${currentLocale}/login`, req.url));
+      }
+      if(role == item.role){ //if the role (which i got from backend) coincided with the role from item
+        return createMiddleware(routing)(req); // i allow user go to the page 
+        
+      }
+     
+    }
+
+  };
+
+  if(isPrivateLink){
+    return NextResponse.redirect(new URL(`/${currentLocale}/403`, req.url));
+  }
+  else{
+    return createMiddleware(routing)(req);
+  }
+
+  
+
+}
+
+
 export const config = {
-  // Match only internationalized pathnames
   matcher: ['/', '/(de|en|fr|ua)/:path*']
 };
