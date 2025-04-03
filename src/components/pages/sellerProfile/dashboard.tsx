@@ -7,9 +7,18 @@ import CustomPieChart from "./pieChart";
 import CustomLineChart from "./lineChart"; 
 import ShopTable from "./shopsCharts";
 import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
+import { cookies } from 'next/headers';
+import decryptData from "@/services/session"
 
-function Dashboard() {
+async function  Dashboard () {
   const locale = useTranslations("AdminBusiness");
+  /*get session section*/
+  const cookieStore = await cookies();
+  let userId:string = cookieStore.get('userId')?.value ?? "";
+  let role:string = cookieStore.get('role')?.value ?? "";
+  const responsedUserId = await decryptData(userId);
+  const responsedRole = await decryptData(role);
+  
 
   const data = [
     { name: "HHuhduich", sales: 600 },
