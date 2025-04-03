@@ -11,16 +11,15 @@ import { fetchStores } from '@/services/fetchStores';
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
 function AdminPageBusiness() {
-  const locale = useTranslations("AdminBusiness");
-  const [activeMenu, setActiveMenu] = useState("dashboard");
+  const locale = useTranslations("AdminBusiness"); 
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const [stores, setStores] = useState<{ name: string; id: string }[]>([]);
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
-  const router = useRouter(); 
+  const router = useRouter();
 
   const handleNavigation = (url: string) => {
-    router.push(url); 
+    router.push(url);
     window.location.href = url; // Принудительно перезагружаем страницу, чтобы меню растягивалось по размеру страницы
   };
 
@@ -37,7 +36,7 @@ function AdminPageBusiness() {
         ...stores.map((store) => ({
           name: store.name,
           id: store.id,
-          href: `/${currentLocale}/stores/${store.id}`           
+          href: `/${currentLocale}/stores/${store.id}`
         })),
         { name: locale("addStore"), id: "addstore", href: `/${currentLocale}/stores/add` },
       ],
@@ -45,38 +44,46 @@ function AdminPageBusiness() {
     { name: locale("review"), id: "review", href: `/${currentLocale}/seller-review` },
   ];
 
+  // Функция для определения, активен ли пункт меню
+  const isActive = (href: string) => {
+    return pathname === href || pathname.startsWith(href);
+  };
+
+  const isSubMenuActive = (subItems?: { href: string }[]) => {
+    return subItems?.some(subItem => isActive(subItem.href));
+  };
+
+
   return (
     <div className="sidebar">
       <div className={`${robotoCondensed.className} logo`}>LOGO</div>
-      {menuItems.map((item) => (
+      {menuItems.map((item) => {
+      const isCurrentSubMenuOpen = openSubMenu === item.id || isSubMenuActive(item.subItems);
+      return (
         <div key={item.id} className="menu-item-container">
           <Link
-            href={item.href || "#"}
-            className={`${robotoCondensed.className} menu-item ${activeMenu === item.id ? "active" : ""}`}
+            href={item.href ?? "#"}
+            className={`${robotoCondensed.className} menu-item ${isActive(item.href ?? "#") ? "active" : ""}`}
             onClick={(e) => {
               if (item.subItems) {
                 e.preventDefault();
-                setOpenSubMenu(openSubMenu === item.id ? null : item.id); 
+                setOpenSubMenu(isCurrentSubMenuOpen ? null : item.id); // Оставляем подменю открытым, если один из его элементов активен
               } else {
-                setActiveMenu(item.id);                
-                handleNavigation(item.href);
+                handleNavigation(item.href ?? "#");
               }
             }}
           >
             {item.name}
-            {item.subItems && <span className={`arrow ${openSubMenu === item.id ? "up" : "down"}`}>▼</span>}
+            {item.subItems && <span className={`arrow ${isCurrentSubMenuOpen ? "up" : "down"}`}>▼</span>}
           </Link>
-          {item.subItems && openSubMenu === item.id && (
+          {item.subItems && isCurrentSubMenuOpen && (
             <div className="submenu">
               {item.subItems.map((subItem) => (
                 <Link
                   key={subItem.id}
                   href={subItem.href}
-                  className={`submenu-item ${activeMenu === subItem.id ? "active" : ""}`}
-                  onClick={() => {
-                    setActiveMenu(subItem.id);
-                    handleNavigation(subItem.href);
-                  }}
+                  className={`submenu-item ${isActive(subItem.href) ? "active" : ""}`}
+                  onClick={() => handleNavigation(subItem.href)}
                 >
                   {subItem.name}
                 </Link>
@@ -84,9 +91,11 @@ function AdminPageBusiness() {
             </div>
           )}
         </div>
-      ))}
-    </div>
-  );
+      );
+    })}
+  </div>
+);
 }
+
 
 export default AdminPageBusiness;
