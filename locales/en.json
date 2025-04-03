@@ -132,7 +132,16 @@
     "Weekly sales": "Weekly sales",
     "Sale by category": "Sale by categorys",
     "totalReviews": "Total Reviews",
-    "averageRating": "Average rating"
+    "averageRating": "Average rating",
+    "Monthly revenue": "Monthly revenue",
+    "Total sales": "Total sales",
+    "Total users": "Total users",
+    "Total orders": "Total orders",
+    "Total revenue": "Total revenue",
+    "Rating": "Rating",
+    "Shops":  "Shops",
+    "Orders": "Orders",
+    "Name": "Name"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
