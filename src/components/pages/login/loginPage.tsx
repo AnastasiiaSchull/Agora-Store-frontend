@@ -10,6 +10,7 @@ import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter} from "next/navigation";
 import { login } from "@/services/auth";
 
+
   
 function LoginPage() {
   const locale = useTranslations("Auth");
@@ -31,6 +32,7 @@ function LoginPage() {
         const errorData = await response.json();
         router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorData.message)}`);
       } else {
+      
         router.push(`/${currentLocale}/`);
       }
     } catch (error) {
