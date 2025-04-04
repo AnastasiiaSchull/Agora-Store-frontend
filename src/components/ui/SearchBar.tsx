@@ -3,12 +3,18 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useRouter, usePathname } from "next/navigation";
 import "@/styles/main.css";
 
 export function SearchBar() {
   const t = useTranslations("Navbar");
+  const router = useRouter();
   const [categories, setCategories] = useState<{ id: number; name: string }[]>([]);
+  const [query, setQuery] = useState("");
+  const pathname = usePathname();
+  const currentLocale = pathname.split("/")[1];
 
+  
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -28,6 +34,13 @@ export function SearchBar() {
     fetchCategories();
   }, []);
 
+  const handleSearch = () => {
+    if (query.trim()) {   
+      router.push(`/${currentLocale}/products/search?query=${query}`);
+
+    }
+  };
+
   return (
     <div className="search-bar">
     {/* выпадающий список категорий */}
@@ -43,10 +56,20 @@ export function SearchBar() {
       </div>
 
       {/* поле ввода */}
-      <input type="text" placeholder={t("search")} className="search-input" />
+      <input type="text"
+            placeholder={t("search")} 
+            className="search-input" 
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+               if (e.key === "Enter") handleSearch();
+             }}
+           />
 
       {/* иконка поиска */}
-      <Image src="/icons/search.svg" alt="Search" className="search-icon" width={25} height={30} />
+      <Image src="/icons/search.svg" alt="Search" className="search-icon" width={25} height={30}   onClick={handleSearch}
+        style={{ cursor: "pointer" }}
+      />
     </div>
   );
 }

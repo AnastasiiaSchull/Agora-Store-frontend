@@ -156,5 +156,9 @@
   },
   "RegisterTransition": {
     "title": "SIGN UP AS..."
+  },
+  "Search": {
+    "resultsFor": "Search results for",
+    "noResults": "No products found"
   }
 }
