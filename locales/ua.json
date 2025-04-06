@@ -89,7 +89,8 @@
     "help": "Допомога",
 
     "deliverTo": "Доставка в",
-    "country": "Країна"
+    "country": "Країна",
+    "languageCode": "UA"
   },
   "AdminBusiness": {
     "dashboard": "Панель",

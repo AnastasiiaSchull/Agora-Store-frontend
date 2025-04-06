@@ -77,7 +77,7 @@ export function Footer() {
     
     <div className="navbar-lang">
       <img src="/icons/globe.svg" alt="Language"  />
-      <span>EN</span>
+      <span>{t("languageCode")}</span>
     </div>
 
     {/* location и страна */}

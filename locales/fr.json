@@ -85,7 +85,8 @@
     "manageDevices": "Gérez votre contenu et vos appareils",
     "help": "Aide",
     "deliverTo": "Livrer à",
-    "country": "Pays"
+    "country": "Pays",
+    "languageCode": "FR"
   },
   "AdminBusiness": {
     "dashboard": "Tableau de bord",

@@ -1,44 +1,55 @@
 "use client";
 
 import { useRouter, usePathname } from "next/navigation";
-import { ChangeEvent } from "react";
-import "@/styles/main.css";
+import { useState } from "react";
 import Image from "next/image";
+import "@/styles/main.css";
 
 const languages = [
-  { code: "en", label: "EN" },
-  { code: "de", label: "DE" },
-  { code: "fr", label: "FR" },
-  { code: "ua", label: "UA" },
+    { code: "en", label: "EN", flag: "/icons/flags/gb.svg" },
+    { code: "fr", label: "FR", flag: "/icons/flags/fr.svg" },
+    { code: "de", label: "DE", flag: "/icons/flags/de.svg" },
+    { code: "ua", label: "UA", flag: "/icons/flags/ua.svg" },
 ];
 
 export default function LanguageSwitcher() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const changeLanguage = (event: ChangeEvent<HTMLSelectElement>) => {
-    const newLocale = event.target.value;
-    router.push(`/${newLocale}${pathname.replace(/^\/[a-z]{2}/, "")}`);
+  const currentLocale = pathname.split("/")[1];
+  const [isOpen, setIsOpen] = useState(false);
+
+  const currentLang = languages.find((lang) => lang.code === currentLocale) || languages[0];
+
+  const changeLanguage = (code: string) => {
+    router.push(`/${code}${pathname.replace(/^\/[a-z]{2}/, "")}`);
+    setIsOpen(false);
   };
 
   return (
     <div className="navbar-lang">
-      <Image src="/icons/globe.svg" alt="Language" width={20} height={20} />
-      <select
-        onChange={changeLanguage}
-        defaultValue={pathname.split("/")[1]}
-        className="language-select"
-      >
-        {languages.map((lang) => (
-          <option key={lang.code} value={lang.code}>
-            {lang.label}
-          </option>
-        ))}
-      </select>
+    <div className="language-select-custom" onClick={() => setIsOpen(!isOpen)}>
+      <Image src={currentLang.flag} alt={currentLang.label}  className="flag-icon" width={24} height={16} />
+      <span>{currentLang.label}</span>
     </div>
-  );
+  
+    {isOpen && (
+      <div className="language-options">
+        {languages.map((lang) => (
+          <div
+          key={lang.code}
+          className="language-option"
+          onClick={() => changeLanguage(lang.code)}
+        >
+          <Image src={lang.flag} alt={lang.label}  className="flag-icon"  width={24} height={16} />
+          <span>{lang.label}</span>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
+);
 }
- 
 
 
 

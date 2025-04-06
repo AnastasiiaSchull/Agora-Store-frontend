@@ -85,7 +85,8 @@
     "manageDevices": "Verwalten Sie Ihre Inhalte und Geräte",
     "help": "Hilfe",
     "deliverTo": "Liefern nach",
-    "country": "Land"
+    "country": "Land",
+    "languageCode": "DE"
   },
   "AdminBusiness": {
     "dashboard": "Armaturenbrett",
