@@ -4,11 +4,11 @@ import "@/styles/profile.css"
 import { useTranslations } from "next-intl";
 import { useState, useEffect } from 'react';
 
-interface WeeklySalesProps {
-    data: { day: string; sales: number }[];
-}
-
-const CustomBarChart: React.FC<WeeklySalesProps> = ({ data }) => {
+interface CustomBarChartProps {
+    data: { dayOfWeek: string; quantityOfSales: number }[];
+  }
+  
+const CustomBarChart: React.FC<CustomBarChartProps> = ({ data }) => {
     const locale = useTranslations("AdminBusiness");
     const [isClient, setIsClient] = useState(false);
 
@@ -27,10 +27,10 @@ const CustomBarChart: React.FC<WeeklySalesProps> = ({ data }) => {
                 <ResponsiveContainer>
                 <BarChart  data={data} className='chart'>
                 <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="day" />
+                    <XAxis dataKey="dayOfWeek" />
                     <YAxis />
                     <Tooltip />
-                    <Bar dataKey="sales" fill="#ffa600"/>
+                    <Bar dataKey="quantityOfSales" fill="#ffa600"/>
                 </BarChart>
                 </ResponsiveContainer>
                 

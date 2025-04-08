@@ -9,15 +9,18 @@ import ShopTable from "./shopsCharts";
 import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
+import { GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
 
 async function  Dashboard () {
   const locale = useTranslations("AdminBusiness");
   /*get session section*/
   const cookieStore = await cookies();
-  let userId:string = cookieStore.get('userId')?.value ?? "";
-  let role:string = cookieStore.get('role')?.value ?? "";
-  const responsedUserId = await decryptData(userId);
-  const responsedRole = await decryptData(role);
+  let id:string = cookieStore.get('id')?.value ?? "";
+  const weeklyStatistics = await GetWeeklyStatisticsGeneral(id);
+  const transformedWeeklyStatistics = weeklyStatistics.map((item) => ({
+    dayOfWeek: item.dayOfWeek,  
+    quantityOfSales: item.quantityOfSales, 
+  }));
   
 
   const data = [
@@ -30,15 +33,7 @@ async function  Dashboard () {
     { name: "zbtztzntzz", sales: 60 },
   ];
   /* use fetch here*/
-  const data2 = [
-    { day: "Su", sales: 600 },
-    { day: "Mon", sales: 550 },
-    { day: "Tu", sales: 350 },
-    { day: "We", sales: 400 },
-    { day: "Th", sales: 350 },
-    { day: "Fr", sales: 250 },
-    { day: "Sa", sales: 336 },
-  ];
+ 
 
   
   const data3 = [
@@ -109,7 +104,7 @@ async function  Dashboard () {
             </div>
           </div>
           <div className="charts">
-            <CustomBarChart data={data2}/>
+            <CustomBarChart data={transformedWeeklyStatistics}/>
             <CustomPieChart data={data} />
             
           </div>
