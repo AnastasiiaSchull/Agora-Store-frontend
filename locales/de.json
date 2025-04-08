@@ -157,7 +157,10 @@
     "building": "Gebäude",
     "street": "Strabe",
     "city": "Stadt",
-    "ZIPcode": "PLZ"
+    "ZIPcode": "PLZ",
+    "EmailAlreadyExists": "Diese e-mail wird bereits verwendet.",
+    "EmailCheckError": "E-mail kann derzeit nicht bestätigt werden.",
+    "FixErrorsBeforeSubmitting": "Bitte beheben Sie alle fehler vor dem absenden."
   },
   "RegisterTransition": {
     "title": "REGISTRIEREN ALS..."

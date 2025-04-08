@@ -30,7 +30,10 @@
     "building": "Building",
     "street": "Street",
     "city": "City",
-    "ZIPcode": "ZIP code"
+    "ZIPcode": "ZIP code",
+    "EmailAlreadyExists": "This email is already in use.",
+    "EmailCheckError": "Unable to verify email right now.",
+    "FixErrorsBeforeSubmitting": "Please fix all errors before submitting."
   },
   "RegisterUser": {
     "title": "CREATE ACCOUNT",
