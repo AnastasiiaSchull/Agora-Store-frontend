@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 
 interface SaleByCategoryProps {
-  data: { name: string; orders: number; revenue: number }[];
+  data: { storeName: string; totalOrders: number; totalRevenue: number }[];
  
 }
 const ShopTable: React.FC<SaleByCategoryProps> = ({ data }) => {
@@ -22,9 +22,9 @@ const ShopTable: React.FC<SaleByCategoryProps> = ({ data }) => {
         <tbody>
           {data.map((shop, index) => (
             <tr key={index}>
-              <td>{shop.name}</td>
-              <td>{shop.orders}</td>
-              <td>{shop.revenue}</td>
+              <td>{shop.storeName}</td>
+              <td>{shop.totalOrders}</td>
+              <td>{shop.totalRevenue}</td>
             </tr>
           ))}
         </tbody>
