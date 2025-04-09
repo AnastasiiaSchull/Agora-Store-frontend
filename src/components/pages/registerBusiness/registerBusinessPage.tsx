@@ -53,11 +53,30 @@ function RegisterBusinessPage() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-
-  const validateEmail = (email: string) => {
+  
+  const validateEmail = async (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    setEmailError(emailRegex.test(email) ? "" : localeUs("InvalidEmail"));
+  
+    if (!emailRegex.test(email)) {
+      setEmailError(localeUs("InvalidEmail"));
+      return;
+    }
+  
+    try {
+      // check if email already exists
+      const response = await fetch(`http://localhost:5193/api/account/check-email?email=${encodeURIComponent(email)}`);
+      const data = await response.json();
+      if (data.exists) {
+         setEmailError(locale("EmailAlreadyExists"));
+      } else {
+         setEmailError("");
+      }
+    } catch (error) {
+      console.error("Error checking email:", error);
+      setEmailError(locale("EmailCheckError")); 
+    }
   };
+  
 
   const validatePassword = (password: string) => {
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{6,}$/;
@@ -72,6 +91,11 @@ function RegisterBusinessPage() {
     e.preventDefault();
     setSubmitError("");
     setSubmitSuccess("");
+
+    if (emailError) {
+      setSubmitError(locale("FixErrorsBeforeSubmitting"));
+      return;
+    }
 
     if (formData.password !== formData.confirmPassword) {
       setSubmitError(localeUs("PasswordsDoNotMatch"));
@@ -117,10 +141,9 @@ function RegisterBusinessPage() {
         placeholder={localeUs("Email")}
         name="email"
         required
-        onChange={(e) => {
-          handleChange(e);
-          validateEmail(e.target.value);
-        }}
+        onChange={handleChange}
+        //onBlur — срабатывает, когда элемент теряет фокус
+        onBlur={(e) => validateEmail(e.target.value)}
       />
       {emailError && <p className="error-text">{emailError}</p>}
       <input type="tel" placeholder={locale("businessPhone")} name="phoneNumber" required onChange={handleChange} />
