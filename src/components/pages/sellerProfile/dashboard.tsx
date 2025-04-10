@@ -9,17 +9,25 @@ import ShopTable from "./shopsCharts";
 import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
-import { GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
+import { GetInfoAbtStores, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
 
 async function  Dashboard () {
   const locale = useTranslations("AdminBusiness");
   /*get session section*/
   const cookieStore = await cookies();
   let id:string = cookieStore.get('id')?.value ?? "";
+
   const weeklyStatistics = await GetWeeklyStatisticsGeneral(id);
   const transformedWeeklyStatistics = weeklyStatistics.map((item) => ({
     dayOfWeek: item.dayOfWeek,  
     quantityOfSales: item.quantityOfSales, 
+  }));
+  
+  const infoAbtStoresStatistics = await GetInfoAbtStores(id);
+  const transformedinfoAbtStoresStatistics = infoAbtStoresStatistics.map((item) => ({
+    storeName: item.storeName,
+    totalOrders: item.totalOrders,
+    totalRevenue: item.totalRevenue
   }));
   
 
@@ -69,10 +77,7 @@ async function  Dashboard () {
     { date: "8.04", thisMonth: 300, lastMonth: 5000 },
     { date: "9.04", thisMonth: 600, lastMonth: 5000 },
   ];
-  const data4 = [
-    { name: "Shop A", orders: 58, revenue: 8000 },
-    { name: "Shop B", orders: 405, revenue: 20000 },
-  ];
+
   
   return (
     <div>
@@ -111,7 +116,7 @@ async function  Dashboard () {
           <div className="block-chart">
             <CustomLineChart data={data3}/>
           </div>
-          <ShopTable data={data4}/>
+          <ShopTable data={transformedinfoAbtStoresStatistics}/>
         </div>
       </div>
     </div>

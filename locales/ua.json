@@ -161,7 +161,10 @@
     "building": "Будівля",
     "street": "Вулиця",
     "city": "Місто",
-    "ZIPcode": "Поштовий індекс"
+    "ZIPcode": "Поштовий індекс",
+    "EmailAlreadyExists": "Ця електронна адреса вже використовкється.",
+    "EmailCheckError": "Зараз неможливо підтвердити електрону адресу.",
+    "FixErrorsBeforeSubmitting": "Виправте всі помилки перед надсиланням."
   },
   "RegisterTransition": {
     "title": "ЗАРЕЄСТРУВАТИСЯ ЯК..."

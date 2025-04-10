@@ -1,20 +1,39 @@
 import decryptData from "@/services/session"
 
 export async function GetWeeklyStatisticsGeneral(id: string): Promise<ChartData[]> {
-    try {
-       
+  try {
+
     const responsedId = await decryptData(id);
 
-      const response = await fetch(`http://localhost:5193/api/statistics/weekly-by-sales-general/${responsedId}`); 
-      if (!response.ok) {
-        throw new Error("Failed to fetch");
-      }
-      const data = await response.json();
-      console.log(data);
-      return data;
-      
-    } catch (error) {
-      console.error("Error fetching stores:", error);
-      return [];
+    const response = await fetch(`http://localhost:5193/api/statistics/weekly-by-sales-general/${responsedId}`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch");
     }
+    const data = await response.json();
+    console.log(data);
+    return data;
+
+  } catch (error) {
+    console.error("Error fetching stores:", error);
+    return [];
   }
+}
+
+export async function GetInfoAbtStores(sellerId:string): Promise<InfoAbtStoresData[]>{
+  try{
+    const responsedId = await decryptData(sellerId);
+
+    const response = await fetch(`http://localhost:5193/api/statistics/info-abt-stores/${responsedId}`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch");
+    }
+    const data = await response.json();
+    console.log(data);
+    return data;
+  }
+  catch(error){
+    console.error("Error fetching stores:", error);
+    return [];
+  }
+
+}
