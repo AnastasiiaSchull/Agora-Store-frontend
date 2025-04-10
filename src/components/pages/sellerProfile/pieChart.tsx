@@ -5,16 +5,16 @@ import "@/styles/profile.css";
 import { useTranslations } from "next-intl";
 
 interface SaleByCategoryProps {
-    data: { name: string; sales: number }[];
+    data: { categoryName: string; quantityOfSales: number }[];
    
 }
 const COLORS = ["#1f78b4", "#a6cee3", "#efe3c2", "#1b6699", "#052a5e"];
 const CustomPieChart: React.FC<SaleByCategoryProps> = ({ data }) => {
     const locale = useTranslations("AdminBusiness");
 
-    const renderLabel = (entry: { sales: number; name: string }) => {
-        const total = data.reduce((acc, item) => acc + item.sales, 0);
-        const percentage = ((entry.sales / total) * 100).toFixed(2);
+    const renderLabel = (entry: { quantityOfSales: number; categoryName: string }) => {
+        const total = data.reduce((acc, item) => acc + item.quantityOfSales, 0);
+        const percentage = ((entry.quantityOfSales / total) * 100).toFixed(2);
         return `${percentage}%`;
     };
 
@@ -26,11 +26,12 @@ const CustomPieChart: React.FC<SaleByCategoryProps> = ({ data }) => {
                     <PieChart>
                         <Pie
                             data={data}
-                            dataKey="sales"
+                            dataKey="quantityOfSales"
                             label={renderLabel}
                             labelLine={false}
                             innerRadius="50%"
                             outerRadius="80%"
+                            nameKey="categoryName"
                         >
                             {data.map((entry, index) => (
                                 <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -43,7 +44,7 @@ const CustomPieChart: React.FC<SaleByCategoryProps> = ({ data }) => {
                             verticalAlign="bottom"
                             align="left"
                             payload={data.map((entry, index) => ({
-                                value: entry.name,
+                                value: entry.categoryName,
                                 type: "square",
                                 color: COLORS[index % COLORS.length],
                             }))}

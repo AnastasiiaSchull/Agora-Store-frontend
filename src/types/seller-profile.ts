@@ -12,3 +12,7 @@ interface MonthyRevenue {
     thisMonth: number;
     lastMonth: number;
 }
+interface SalesByCategory {
+    categoryName: string;
+    quantityOfSales: number;
+}

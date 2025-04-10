@@ -13,7 +13,6 @@ const decryptData = async (cookie: string) => {
   }
 
   const key = CryptoJS.SHA256(secretKey);
-  console.log("COOKIE: ", cookie);
   const iv = CryptoJS.enc.Hex.parse("00000000000000000000000000000000"); 
 
   try {

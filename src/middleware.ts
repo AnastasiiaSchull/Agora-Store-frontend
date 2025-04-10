@@ -17,7 +17,7 @@ const checkUserRole = async (req: NextRequest) => {
       },
 
     });
-    console.log("inside fetch");
+    
     if (!response.ok) {
       if (response.status === 401) {
         return 'redirect-to-login';
@@ -58,7 +58,7 @@ export default async function middleware(req: NextRequest) {
         
         return NextResponse.redirect(new URL(`/${currentLocale}/login`, req.url));
       }
-      console.log(role);
+      
       if(role == item.role){ //if the role (which i got from backend) coincided with the role from item
         
         return createMiddleware(routing)(req); // i allow user go to the page 

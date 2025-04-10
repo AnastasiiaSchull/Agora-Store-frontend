@@ -54,3 +54,21 @@ export async function GetMonthyRevenueGeneral(sellerId:string): Promise<MonthyRe
   }
 
 }
+
+export async function GetSalesByCategoryGeneral(sellerId:string): Promise<SalesByCategory[]>{
+  try{
+    const responsedId = await decryptData(sellerId);
+    const response = await fetch(`http://localhost:5193/api/statistics/category-sales/${responsedId}`);
+   
+    if (!response.ok) {
+      throw new Error("Failed to fetch");
+    }
+    const data = await response.json();
+    return data;
+  }
+  catch(error){
+    console.error("Error fetching stores:", error);
+    return [];
+  }
+
+}

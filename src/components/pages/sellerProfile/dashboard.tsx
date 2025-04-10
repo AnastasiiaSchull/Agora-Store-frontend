@@ -9,7 +9,7 @@ import ShopTable from "./shopsCharts";
 import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
-import { GetInfoAbtStores, GetMonthyRevenueGeneral, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
+import { GetInfoAbtStores, GetMonthyRevenueGeneral, GetSalesByCategoryGeneral, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
 
 async function  Dashboard () {
   const locale = useTranslations("AdminBusiness");
@@ -38,6 +38,11 @@ async function  Dashboard () {
     lastMonth: item.lastMonth
   }));
   
+  const salesByCategoryStatistics = await GetSalesByCategoryGeneral(id);
+  const transformedSalesByCategoryStatistics = salesByCategoryStatistics.map((item) => ({
+    categoryName: item.categoryName,
+    quantityOfSales: item.quantityOfSales
+  }));
 
   const data = [
     { name: "HHuhduich", sales: 600 },
@@ -83,7 +88,7 @@ async function  Dashboard () {
           </div>
           <div className="charts">
             <CustomBarChart data={transformedWeeklyStatistics}/>
-            <CustomPieChart data={data} />
+            <CustomPieChart data={transformedSalesByCategoryStatistics} />
             
           </div>
           <div className="block-chart">
