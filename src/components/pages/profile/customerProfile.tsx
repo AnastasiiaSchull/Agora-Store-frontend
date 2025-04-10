@@ -12,7 +12,7 @@ type UserInfo = {
 export default function CustomerProfile({ userId }: { userId: string }) {
   const [user, setUser] = useState<UserInfo | null>(null);
   const [loading, setLoading] = useState(true);
-
+  console.log("ID. " + userId);
   useEffect(() => {
     const fetchProfile = async () => {
       try {

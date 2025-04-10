@@ -9,7 +9,7 @@ import ShopTable from "./shopsCharts";
 import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
-import { GetInfoAbtStores, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
+import { GetInfoAbtStores, GetMonthyRevenueGeneral, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
 
 async function  Dashboard () {
   const locale = useTranslations("AdminBusiness");
@@ -30,6 +30,14 @@ async function  Dashboard () {
     totalRevenue: item.totalRevenue
   }));
   
+   
+  const monthlyRevenueStatistics = await GetMonthyRevenueGeneral(id);
+  const transformedMonthlyRevenueStatistics = monthlyRevenueStatistics.map((item) => ({
+    date: item.date,
+    thisMonth: item.thisMonth,
+    lastMonth: item.lastMonth
+  }));
+  
 
   const data = [
     { name: "HHuhduich", sales: 600 },
@@ -42,41 +50,6 @@ async function  Dashboard () {
   ];
   /* use fetch here*/
  
-
-  
-  const data3 = [
-    { date: "9.03", thisMonth: 2000, lastMonth: 1500 },
-    { date: "10.03", thisMonth: 3000, lastMonth: 2000 },
-    { date: "11.03", thisMonth: 4000, lastMonth: 3500 },
-    { date: "12.03", thisMonth: 2500, lastMonth: 3000 },
-    { date: "13.03", thisMonth: 4500, lastMonth: 4000 },
-    { date: "14.03", thisMonth: 3500, lastMonth: 2500 },
-    { date: "15.03", thisMonth: 6000, lastMonth: 5000 },
-    { date: "16.03", thisMonth: 5000, lastMonth: 4500 },
-    { date: "17.03", thisMonth: 4000, lastMonth: 3000 },
-    { date: "18.03", thisMonth: 3500, lastMonth: 2000 },
-    { date: "19.03", thisMonth: 5000, lastMonth: 4500 },
-    { date: "20.03", thisMonth: 4000, lastMonth: 3000 },
-    { date: "21.03", thisMonth: 3000, lastMonth: 2500 },
-    { date: "22.03", thisMonth: 4000, lastMonth: 3500 },
-    { date: "23.03", thisMonth: 4500, lastMonth: 3000 },
-    { date: "24.03", thisMonth: 5500, lastMonth: 4000 },
-    { date: "25.03", thisMonth: 6000, lastMonth: 5000 },
-    { date: "26.03", thisMonth: 4500, lastMonth: 3000 },
-    { date: "27.03", thisMonth: 5500, lastMonth: 4000 },
-    { date: "28.03", thisMonth: 6000, lastMonth: 5000 },
-    { date: "29.03", thisMonth: 300, lastMonth: 1500 },
-    { date: "30.03", thisMonth: 9000, lastMonth: 5000 },
-    { date: "1.04", thisMonth: 3050, lastMonth: 5000 },
-    { date: "2.04", thisMonth: 900, lastMonth: 5000 },
-    { date: "3.04", thisMonth: 300, lastMonth: 5000 },
-    { date: "4.04", thisMonth: 9000, lastMonth: 5000 },
-    { date: "5.04", thisMonth: 3050, lastMonth: 5000 },
-    { date: "6.04", thisMonth: 900, lastMonth: 5000 },
-    { date: "7.04", thisMonth: 9000, lastMonth: 5000 },
-    { date: "8.04", thisMonth: 300, lastMonth: 5000 },
-    { date: "9.04", thisMonth: 600, lastMonth: 5000 },
-  ];
 
   
   return (
@@ -114,7 +87,7 @@ async function  Dashboard () {
             
           </div>
           <div className="block-chart">
-            <CustomLineChart data={data3}/>
+            <CustomLineChart data={transformedMonthlyRevenueStatistics}/>
           </div>
           <ShopTable data={transformedinfoAbtStoresStatistics}/>
         </div>

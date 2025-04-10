@@ -14,11 +14,11 @@ import {
 import "@/styles/profile.css";
 import { useTranslations } from "next-intl";
 
-interface SaleByCategoryProps {
+interface MonthlyRevenueProps {
   data: { date: string; thisMonth: number; lastMonth: number }[];
  
 }
-const CustomLineChart: React.FC<SaleByCategoryProps> = ({ data }) => {
+const CustomLineChart: React.FC<MonthlyRevenueProps> = ({ data }) => {
   const locale = useTranslations("AdminBusiness");
   return (
     <div >

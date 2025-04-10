@@ -10,7 +10,6 @@ export async function GetWeeklyStatisticsGeneral(id: string): Promise<ChartData[
       throw new Error("Failed to fetch");
     }
     const data = await response.json();
-    console.log(data);
     return data;
 
   } catch (error) {
@@ -28,7 +27,25 @@ export async function GetInfoAbtStores(sellerId:string): Promise<InfoAbtStoresDa
       throw new Error("Failed to fetch");
     }
     const data = await response.json();
-    console.log(data);
+    return data;
+  }
+  catch(error){
+    console.error("Error fetching stores:", error);
+    return [];
+  }
+
+}
+
+
+export async function GetMonthyRevenueGeneral(sellerId:string): Promise<MonthyRevenue[]>{
+  try{
+    const responsedId = await decryptData(sellerId);
+
+    const response = await fetch(`http://localhost:5193/api/statistics/revenue/general-monthly/${responsedId}`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch");
+    }
+    const data = await response.json();
     return data;
   }
   catch(error){

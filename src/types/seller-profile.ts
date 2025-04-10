@@ -7,3 +7,8 @@ interface InfoAbtStoresData {
     totalOrders: number;
     totalRevenue: number;
 }
+interface MonthyRevenue {
+    date: string;
+    thisMonth: number;
+    lastMonth: number;
+}
