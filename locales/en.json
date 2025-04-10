@@ -49,7 +49,9 @@
     "RegistrationSuccess": "✅ Registration successful!",
     "RegistrationFailed": "❌ Registration failed. Please try again.",
     "doHaveAccount": "Do you have an account?",
-    "logIn": "Log in"
+    "logIn": "Log in",
+    "EmailAlreadyExists": "This email is already in use.",
+    "EmailCheckError": "Unable to verify email right now."
   },
   "Navbar": {
     "deliverTo": "Deliver to",

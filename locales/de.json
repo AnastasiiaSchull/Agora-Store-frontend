@@ -122,7 +122,9 @@
     "RegistrationSuccess": "✅ Registrierung erfolgreich!",
     "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "doHaveAccount": "Besitzen Sie bereits ein Konto?",
-    "logIn": "Einloggen"
+    "logIn": "Einloggen",
+    "EmailAlreadyExists": "Diese e-mail wird bereits verwendet.",
+    "EmailCheckError": "E-mail kann derzeit nicht bestätigt werden."
   },
   "ResetPassword": {
     "title": "PASSWORT ZURÜCKSETZEN",

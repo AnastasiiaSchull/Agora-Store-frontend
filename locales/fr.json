@@ -122,7 +122,9 @@
     "RegistrationSuccess": "✅ Inscription réussie!",
     "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer.",
     "doHaveAccount": "Avez-vous un compte?",
-    "logIn": "Se connecter"
+    "logIn": "Se connecter",
+    "EmailAlreadyExists": "Cet e-mail est déjà utitlisé.",
+    "EmailCheckError": "Impossible de vérifier e-mail pour le moment."
   },
   "ResetPassword": {
     "title": "RÉINITIALISER LE MOT DE PASSE",

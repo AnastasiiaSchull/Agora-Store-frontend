@@ -30,9 +30,27 @@ function RegisterUserPage() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const validateEmail = (email: string) => {
+    const validateEmail = async (email: string) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        setEmailError(emailRegex.test(email) ? "" : locale("InvalidEmail"));
+
+        if (!emailRegex.test(email)) {
+            setEmailError(locale("InvalidEmail"));
+            return;
+        }
+
+        try {
+            // check if email already exists
+            const response = await fetch(`http://localhost:5193/api/account/check-email?email=${encodeURIComponent(email)}`);
+            const data = await response.json();
+            if (data.exists) {
+                setEmailError(locale("EmailAlreadyExists"));
+            } else {
+                setEmailError("");
+            }
+        } catch (error) {
+            console.error("Error checking email:", error);
+            setEmailError(locale("EmailCheckError"));
+        }
     };
 
     const validatePassword = (password: string) => {
@@ -94,10 +112,8 @@ function RegisterUserPage() {
                                 placeholder={locale("Email")}
                                 name="email"
                                 required
-                                onChange={(e) => {
-                                    handleChange(e);
-                                    validateEmail(e.target.value);
-                                }}
+                                onChange={handleChange}
+                                onBlur={(e) => validateEmail(e.target.value)}
                             />
                             {emailError && <p className="error-text">{emailError}</p>}
                             <input type="tel" placeholder={locale("PhoneNumber")} name="phoneNumber" required onChange={handleChange} />
