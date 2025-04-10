@@ -147,6 +147,27 @@
   text-align: center;
 }
 
+ 
+.user-menu {
+  display: flex;
+  align-items: center;
+}
+
+.user-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.user-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
 /* бургер и "All" */
 .navbar-burger {
   display: flex;
@@ -516,4 +537,6 @@
     background-color: #d1d5db;
     margin: 50px 0; 
   }
+  
+ 
   

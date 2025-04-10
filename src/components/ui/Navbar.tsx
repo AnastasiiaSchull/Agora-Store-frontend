@@ -5,6 +5,7 @@ import { NavMenu } from "../ui/NavMenu";
 import { useTranslations } from "next-intl";
 import "@/styles/main.css";
 import LanguageSwitcher from "@/components/ui/languageSwitcher";
+import UserMenu from "@/components/ui/userMenu"; 
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
@@ -34,9 +35,8 @@ export default function Navbar() {
       {/* локализация, заказы, профиль, корзина */}
       <div className="navbar-icons">
       <LanguageSwitcher />
-
-          <Link href="/" className="navbar-returns">{t("returnsOrders")}</Link>
-          <Image src="/icons/user.svg" alt="User" width={24} height={22} />
+          <Link href="/" className="navbar-returns">{t("returnsOrders")}</Link>         
+          <UserMenu />
           <Image src="/icons/cart.svg" alt="Cart" width={30} height={30} />
       </div>
       </div>
