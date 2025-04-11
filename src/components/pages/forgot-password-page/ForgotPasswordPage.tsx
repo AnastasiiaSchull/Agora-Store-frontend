@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import { useTranslations } from "next-intl";
-import SubmitButton from "@/components/ui/submitButton";
+import SubmitButton from "@/components/ui/SubmitButton";
 import "@/styles/regUser.css";
-import LanguageSwitcher from "@/components/ui/languageSwitcher";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
 
 function ForgotPasswordPage() {

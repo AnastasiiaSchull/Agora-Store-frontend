@@ -7,8 +7,8 @@ import "@/styles/menuProfile.css";
 import "@/styles/profile.css";
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from "next/navigation"; 
-import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
-import { fetchStores } from '@/services/fetchStores';
+import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
+import { fetchStores } from '@/services/fetch-stores';
 
 
 function StoresPage() {

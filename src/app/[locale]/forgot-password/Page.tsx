@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import ForgotPasswordPage from '@/components/pages/forgotPasswordPage/forgotPasswordPage';
+import ForgotPasswordPage from '@/components/pages/forgot-password-page/ForgotPasswordPage';
 import "@/styles/regUser.css";
 
 function ForgotPassword() {

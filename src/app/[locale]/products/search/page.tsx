@@ -1,4 +1,4 @@
-import SearchResults from "@/components/pages/products/searchResults";
+import SearchResults from "@/components/pages/products/SearchResults";
 
 function SearchPage() {
   return <SearchResults />;

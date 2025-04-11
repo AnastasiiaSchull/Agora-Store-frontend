@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { categoryMap } from "@/utils/categoryMap"; 
+import { categoryMap } from "@/utils/category-map"; 
 
 export default function SearchResults() {
   const searchParams = useSearchParams();

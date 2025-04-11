@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import LoginPage from '@/components/pages/login/loginPage';
+import LoginPage from '@/components/pages/login/LoginPage';
 import "@/styles/auth.css"
 
 function Login() {

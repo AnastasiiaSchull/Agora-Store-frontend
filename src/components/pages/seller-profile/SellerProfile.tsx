@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import "@/styles/menuProfile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { fetchStores } from '@/services/fetchStores';
+import { fetchStores } from '@/services/fetch-stores';
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 

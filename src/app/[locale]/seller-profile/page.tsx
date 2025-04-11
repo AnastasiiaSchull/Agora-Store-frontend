@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import Dashboard from '@/components/pages/sellerProfile/dashboard';
+import Dashboard from '@/components/pages/seller-profile/Dashboard';
 
 function AdministrationBusiness() {
     const t = useTranslations('HomePage');

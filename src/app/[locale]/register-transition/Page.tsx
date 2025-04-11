@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import RegisterTransitionPage from '@/components/pages/registerTransition/registerTransition';
+import RegisterTransitionPage from '@/components/pages/register-transition/RegisterTransition';
 import "@/styles/regUser.css";
 
 function RegisterTransition() {

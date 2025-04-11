@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import SellerReviewsPage from '@/components/pages/sellerProfile/sellerReviewsPage';
+import SellerReviewsPage from '@/components/pages/seller-profile/SellerReviewsPage';
 
 function SellerReviews() {
     const t = useTranslations('HomePage');

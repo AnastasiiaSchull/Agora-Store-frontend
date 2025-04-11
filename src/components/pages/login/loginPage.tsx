@@ -3,9 +3,9 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import "@/styles/auth.css";
-import SubmitButton from "@/components/ui/submitButton";
-import GoogleAuth from "./googleAuth";
-import LanguageSwitcher from "@/components/ui/languageSwitcher";
+import SubmitButton from "@/components/ui/SubmitButton";
+import GoogleAuth from "./GoogleAuth";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter} from "next/navigation";
 import { login } from "@/services/auth";

@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import RegisterUserPage from '@/components/pages/registerUser/registerUser';
+import RegisterUserPage from '@/components/pages/register-user/RegisterUser';
 import "@/styles/regUser.css";
 
 function RegisterUser() {

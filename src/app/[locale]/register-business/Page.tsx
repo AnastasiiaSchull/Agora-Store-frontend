@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import RegisterBusinessPage from '@/components/pages/registerBusiness/registerBusinessPage';
+import RegisterBusinessPage from '@/components/pages/register-business/RegisterBusinessPage';
 import "@/styles/regBusiness.css"
 
 function RegisterBusiness() {

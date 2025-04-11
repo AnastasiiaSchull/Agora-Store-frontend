@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import "@/styles/menuProfile.css";
 import "@/styles/reviewSeller.css";
 import { useEffect, useState } from 'react';
-import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
+import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 
 function StarRating({ rating }: { rating: number }) {
   return (

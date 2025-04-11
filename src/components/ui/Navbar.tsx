@@ -4,8 +4,8 @@ import { SearchBar } from "../ui/SearchBar";
 import { NavMenu } from "../ui/NavMenu";
 import { useTranslations } from "next-intl";
 import "@/styles/main.css";
-import LanguageSwitcher from "@/components/ui/languageSwitcher";
-import UserMenu from "@/components/ui/userMenu"; 
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import UserMenu from "@/components/ui/UserMenu"; 
 
 export default function Navbar() {
   const t = useTranslations("Navbar");

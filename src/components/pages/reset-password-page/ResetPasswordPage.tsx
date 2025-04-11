@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
-import SubmitButton from "@/components/ui/submitButton";
-import LanguageSwitcher from "@/components/ui/languageSwitcher";
+import SubmitButton from "@/components/ui/SubmitButton";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
 
 function ResetPasswordPage() {

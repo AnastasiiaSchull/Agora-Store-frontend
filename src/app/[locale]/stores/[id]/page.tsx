@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import StoresPage from '@/components/pages/sellerProfile/storesPage';
+import StoresPage from '@/components/pages/seller-profile/StoresPage';
 
 function Stores() {
     return (
