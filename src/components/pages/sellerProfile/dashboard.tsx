@@ -9,7 +9,7 @@ import ShopTable from "./shopsCharts";
 import SellerProfile from '@/components/pages/sellerProfile/sellerProfile';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
-import { GetInfoAbtStores, GetMonthyRevenueGeneral, GetSalesByCategoryGeneral, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
+import { GetInfoAbtStores, GetMonthyRevenueGeneral, GetSalesByCategoryGeneral, GetTotalStatisticsGeneral, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
 
 async function  Dashboard () {
   const locale = useTranslations("AdminBusiness");
@@ -44,17 +44,8 @@ async function  Dashboard () {
     quantityOfSales: item.quantityOfSales
   }));
 
-  const data = [
-    { name: "HHuhduich", sales: 600 },
-    { name: "gbgbf", sales: 550 },
-    { name: "fbgfgbgf", sales: 350 },
-    { name: "ofjvfojv", sales: 400 },
-    { name: "fvbrbztbz", sales: 400 },
-    { name: "jggggjg", sales: 60 },
-    { name: "zbtztzntzz", sales: 60 },
-  ];
-  /* use fetch here*/
- 
+  const totalStatistics: TotalStatisticsGeneral = await GetTotalStatisticsGeneral(id);
+
 
   
   return (
@@ -66,24 +57,24 @@ async function  Dashboard () {
 
           <div className="upper-info">
             <div className="child-of-upper-info">
-              <label>{locale("Total sales")}</label>
-              <h2>201</h2>
+              <label>{locale("Total products")}</label>
+              <h2>{totalStatistics.totalProducts}</h2>
             </div>
             <div className="child-of-upper-info">
               <label>{locale("Total users")}</label>
-              <h2>23</h2>
+              <h2>{totalStatistics.totalCustomers}</h2>
             </div>
             <div className="child-of-upper-info">
               <label>{locale("Total orders")}</label>
-              <h2>502</h2>
+              <h2>{totalStatistics.totalOrderItems}</h2>
             </div>
             <div className="child-of-upper-info">
               <label>{locale("Total revenue")}</label>
-              <h2>5000</h2>
+              <h2>{totalStatistics.totalRevenue}</h2>
             </div>
             <div className="child-of-upper-info">
               <label>{locale("Rating")}</label>
-              <h2>5</h2>
+              <h2>{totalStatistics.rating}</h2>
             </div>
           </div>
           <div className="charts">

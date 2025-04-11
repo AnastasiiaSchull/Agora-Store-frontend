@@ -16,3 +16,13 @@ interface SalesByCategory {
     categoryName: string;
     quantityOfSales: number;
 }
+
+
+interface TotalStatisticsGeneral {
+    totalProducts: number;
+    totalOrderItems:number;
+    totalRevenue: string;
+    totalCustomers: number;
+    rating: number;
+    
+}

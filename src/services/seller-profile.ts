@@ -72,3 +72,20 @@ export async function GetSalesByCategoryGeneral(sellerId:string): Promise<SalesB
   }
 
 }
+export async function GetTotalStatisticsGeneral(sellerId:string): Promise<TotalStatisticsGeneral>{
+  try{
+    const responsedId = await decryptData(sellerId);
+    const response = await fetch(`http://localhost:5193/api/statistics/total-statistics-general/${responsedId}`);
+   
+    if (!response.ok) {
+      throw new Error("Failed to fetch");
+    }
+    const data = await response.json();
+    return data as TotalStatisticsGeneral; 
+  }
+  catch(error){
+    console.error("Error fetching stores:", error);
+    throw error;
+  }
+
+}
