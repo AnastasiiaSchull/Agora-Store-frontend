@@ -3,8 +3,8 @@ import { Roboto_Condensed } from 'next/font/google';
 const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '600'] });
 
 import { useTranslations } from "next-intl";
-import "@/styles/menuProfile.css";
-import "@/styles/reviewSeller.css";
+import "@/styles/menu-profile.css";
+import "@/styles/review-seller.css";
 import { useEffect, useState } from 'react';
 import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 

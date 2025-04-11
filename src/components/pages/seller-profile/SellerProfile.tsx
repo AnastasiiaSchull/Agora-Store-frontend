@@ -3,7 +3,7 @@
 import { Roboto_Condensed } from "next/font/google";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import "@/styles/menuProfile.css";
+import "@/styles/menu-profile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { fetchStores } from '@/services/fetch-stores';
