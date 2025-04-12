@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import RegisterTransitionPage from '@/components/pages/register-transition/RegisterTransition';
-import "@/styles/regUser.css";
+import "@/styles/reg-user.css";
 
 function RegisterTransition() {
     const t = useTranslations('HomePage');

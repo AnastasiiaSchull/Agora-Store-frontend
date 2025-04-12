@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import "@/styles/auth.css";
-import "@/styles/regBusiness.css";
+import "@/styles/reg-business.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { usePathname, useRouter} from "next/navigation";
 

@@ -8,12 +8,12 @@ export function NavMenu() {
   const locale = useLocale();
 
   const navItems = [
-    { key: "todaysDeals", href: "/todaysDeals" },
-    { key: "buyAgain", href: "/buyAgain" },
-    { key: "customerService", href: "/customerService" },
-    { key: "giftCards", href: "/giftCards" },
+    { key: "todaysDeals", href: "/todays-deals" },
+    { key: "buyAgain", href: "/buy-again" },
+    { key: "customerService", href: "/customer-service" },
+    { key: "giftCards", href: "/gift-cards" },
     { key: "sell", href: "/sell" },
-    { key: "browsingHistory", href: "/browsingHistory" },
+    { key: "browsingHistory", href: "/browsing-history" },
     { key: "registry", href: "/registry" }
   ];
 

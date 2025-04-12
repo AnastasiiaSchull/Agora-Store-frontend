@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import CustomerButton from "@/components/ui/CustomerButton";
-import "@/styles/regUser.css";
+import "@/styles/reg-user.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import SellerButton from "@/components/ui/SellerButton";
 import Image from "next/image";
@@ -18,11 +18,11 @@ function RegisterTransitionPage() {
                         <h1>{locale("title")}</h1>
 
                         <div className="btn-container2">
-                            <a href="/en/registerUser"><CustomerButton /></a>
+                            <a href="/en/register-user"><CustomerButton /></a>
                         </div>
 
                         <div className="btn-container2">
-                            <a href="/en/registerBusiness"><SellerButton /></a>
+                            <a href="/en/register-business"><SellerButton /></a>
                         </div>
                     </div>
                 </div>

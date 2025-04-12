@@ -93,7 +93,7 @@ function LoginPage() {
                 <GoogleAuth />
               </div>
               <p>
-                {locale("dontHaveAccount")} <a href="/en/registerUser">{locale("signUp")}</a>
+                {locale("dontHaveAccount")} <a href="/en/register-user">{locale("signUp")}</a>
               </p>
             </form>
           </div>
