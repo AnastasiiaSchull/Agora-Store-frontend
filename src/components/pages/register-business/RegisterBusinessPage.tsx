@@ -6,6 +6,7 @@ import "@/styles/auth.css";
 import "@/styles/reg-business.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { usePathname, useRouter} from "next/navigation";
+import PasswordInput from "@/components/ui/PasswordInput";
 
 function RegisterBusinessPage() {
   const locale = useTranslations("RegBusiness");
@@ -150,22 +151,22 @@ function RegisterBusinessPage() {
 
       <div className="section-title">{localeUs("Password")}</div>
       <div className="info-div">{locale("passwordRequirement")}.</div>
-      <input
-        type="password"
+      <PasswordInput 
         placeholder={localeUs("Password")}
         name="password"
         required
+        className="register-business-input"
         onChange={(e) => {
           handleChange(e);
           validatePassword(e.target.value);
         }}
       />
       {passwordError && <p className="error-text">{passwordError}</p>}
-      <input
-        type="password"
+      <PasswordInput 
         placeholder={localeUs("ConfirmPassword")}
         name="confirmPassword"
         required
+        className="register-business-input"
         onChange={handleChange}
       />
       {formData.confirmPassword && formData.confirmPassword !== formData.password && (

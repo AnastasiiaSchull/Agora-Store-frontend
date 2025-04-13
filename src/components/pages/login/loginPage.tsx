@@ -9,7 +9,7 @@ import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter} from "next/navigation";
 import { login } from "@/services/auth";
-
+import PasswordInput from "@/components/ui/PasswordInput";
 
   
 function LoginPage() {
@@ -55,12 +55,11 @@ function LoginPage() {
                 name="email"
                 required
               ></input>
-              <input
-                placeholder="Password"
-                type="password"
+              <PasswordInput
                 name="password"
+                placeholder="Password"
                 required
-              ></input>
+              />
 
               <div className="error-div">
                 {error && <p style={{ color: "red" }}>{locale(error)}</p>}

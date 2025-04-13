@@ -7,6 +7,7 @@ import "@/styles/reg-user.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
 
+
 function ForgotPasswordPage() {
     const locale = useTranslations("ForgotPassword");
     const [email, setEmail] = useState("");

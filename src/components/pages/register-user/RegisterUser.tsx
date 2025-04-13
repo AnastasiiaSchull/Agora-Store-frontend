@@ -8,6 +8,8 @@ import "@/styles/reg-user.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
 import GoogleAuth from "./GoogleAuth";
+import PasswordInput from "@/components/ui/PasswordInput";
+
 
 function RegisterUserPage() {
     const locale = useTranslations("RegisterUser");
@@ -117,23 +119,22 @@ function RegisterUserPage() {
                             />
                             {emailError && <p className="error-text">{emailError}</p>}
                             <input type="tel" placeholder={locale("PhoneNumber")} name="phoneNumber" required onChange={handleChange} />
-
-                            <input
-                                type="password"
+                            <PasswordInput
                                 placeholder={locale("Password")}
                                 name="password"
                                 required
+                                 className="register-user-input"
                                 onChange={(e) => {
                                     handleChange(e);
                                     validatePassword(e.target.value);
                                 }}
                             />
                             {passwordError && <p className="error-text">{passwordError}</p>}
-                            <input
-                                type="password"
+                            <PasswordInput
                                 placeholder={locale("ConfirmPassword")}
                                 name="confirmPassword"
                                 required
+                                className="register-user-input"
                                 onChange={handleChange}
                             />
                             {formData.confirmPassword && formData.confirmPassword !== formData.password && (
