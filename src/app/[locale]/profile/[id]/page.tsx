@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import CustomerProfile from "@/components/pages/profile/CustomerProfile";
+import CustomerProfile from "@/components/pages/customer-profile/CustomerProfile";
 
 export default function ProfilePage() {
   const { id } = useParams();

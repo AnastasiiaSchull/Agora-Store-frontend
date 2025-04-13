@@ -1,40 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-type UserInfo = {
-  name: string;
-  surname: string;
-  email: string;
-  role: string;
-};
+import { fetchUserProfile, UserInfo } from "@/services/user";
 
 export default function CustomerProfile({ userId }: { userId: string }) {
   const [user, setUser] = useState<UserInfo | null>(null);
   const [loading, setLoading] = useState(true);
   console.log("ID. " + userId);
   useEffect(() => {
-    const fetchProfile = async () => {
+    const loadUser = async () => {
       try {
-        const res = await fetch(`http://localhost:5193/api/account/get-user/${userId}`, {
-          method: "GET",
-          credentials: "include",
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          setUser(data);
-        } else {
-          console.error("ошибка загрузки профиля");
-        }
+        const data = await fetchUserProfile(userId);
+        setUser(data);
       } catch (error) {
-        console.error("ошибка запроса:", error);
+        console.error("Ошибка при загрузке профиля:", error);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchProfile();
+    loadUser();
   }, [userId]);
 
   if (loading) return <div>loading...</div>;

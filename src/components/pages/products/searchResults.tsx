@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { categoryMap } from "@/utils/category-map"; 
+import { searchProductsByName } from "@/services/products";
 
 export default function SearchResults() {
   const searchParams = useSearchParams();
@@ -14,22 +15,17 @@ export default function SearchResults() {
   const mappedQuery = categoryMap[query ?? ""] ?? query;
   
   useEffect(() => {
-    const fetchProducts = async () => {
+    const loadProducts = async () => {
       if (!query) return;
       try {
-        const res = await fetch(`http://localhost:5193/api/products/search?name=${mappedQuery}`)
-
-        if (res.ok) {
-          const data = await res.json();
-          setProducts(data);
-        } else {
-          console.error("Ошибка запроса:", res.status);
-        }
+        const data = await searchProductsByName(mappedQuery);
+        setProducts(data);
       } catch (error) {
-        console.error("Ошибка поиска:", error);
+        console.error("ошибка при поиске:", error);
       }
     };
-    fetchProducts();
+
+    loadProducts();
   }, [query]);
 
    return (

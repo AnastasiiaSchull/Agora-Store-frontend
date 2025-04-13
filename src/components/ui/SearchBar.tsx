@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRouter, usePathname } from "next/navigation";
 import "@/styles/main.css";
+import { fetchCategories } from "@/services/categories";
 
 export function SearchBar() {
   const t = useTranslations("Navbar");
@@ -13,31 +14,16 @@ export function SearchBar() {
   const [query, setQuery] = useState("");
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
-
-  
+ 
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const response = await fetch("http://localhost:5193/api/categories");
-        const data = await response.json();
-         // сортируем name по алфавиту
-        const sorted = data.sort((a: { name: string }, b: { name: string }) =>
-          a.name.localeCompare(b.name)
-        );
-
-      setCategories(sorted);
-      } catch (error) {
-        console.error("Error fetching categories:", error);
-      }
-    };
-  
-    fetchCategories();
+    fetchCategories()
+      .then(setCategories)
+      .catch((err) => console.error("Ошибка:", err));
   }, []);
 
   const handleSearch = () => {
     if (query.trim()) {   
       router.push(`/${currentLocale}/products/search?query=${query}`);
-
     }
   };
 

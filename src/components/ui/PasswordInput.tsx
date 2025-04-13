@@ -2,7 +2,6 @@
 
 import { useState, useRef } from "react";
 import { Eye, EyeOff } from "lucide-react";//npm install lucide-react
-
 import "@/styles/password-input.css"; 
 
 type PasswordInputProps = {
@@ -50,7 +49,8 @@ export default function PasswordInput({
         className="password-toggle-button"
         aria-label="Toggle password visibility"
       >
-        {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+        {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+
       </button>
     </div>
   );

@@ -4,13 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLocale } from "next-intl";
-
 import "@/styles/main.css";
-
-type RoleResponse = {
-  role: string;
-  userId: number;
-};
+import { getUserRole, RoleResponse } from "@/services/user";
 
 export default function UserMenu() {
   const [userInfo, setUserInfo] = useState<RoleResponse | null>(null);
@@ -19,25 +14,9 @@ export default function UserMenu() {
 
   useEffect(() => {
     const fetchRole = async () => {
-      try {
-        console.log("получение роли");
-        const res = await fetch("http://localhost:5193/api/account/get-user-role", {
-          method: "GET",
-          credentials: "include",
-        });
-
-        if (res.ok) {
-          const data: RoleResponse = await res.json();
-          console.log("получены данные:", data);
-          setUserInfo(data);
-        } else {
-          console.warn("ответ - :", res.status);
-        }
-      } catch (err) {
-        console.error("ошибка при получении роли:", err);
-      } finally {
-        setIsLoading(false);
-      }
+      const data = await getUserRole();
+      setUserInfo(data);
+      setIsLoading(false);
     };
 
     fetchRole();
