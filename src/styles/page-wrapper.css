@@ -1,0 +1,10 @@
+.pageWrapper {
+    padding: 40px 65px;
+  }
+  
+  @media (max-width: 768px) {
+    .pageWrapper {
+      padding: 20px 25px;
+    }
+  }
+  

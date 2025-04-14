@@ -10,10 +10,7 @@
   body {
     font-family: 'Roboto Condensed', sans-serif; 
     background-color: white;
-    color: black;
-    margin: 60px;
-    margin-left: 65px;
-    margin-top: 40px;
+    color: black; 
   }
   
  /* Navbar */
