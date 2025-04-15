@@ -7,6 +7,7 @@ import "@/styles/review-seller.css";
 import { cookies } from 'next/headers';
 import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 import { fetchReviews } from '@/services/fetch-reviews';
+import decryptData from "@/services/session"
 
 
 function StarRating({ rating }: { rating: number }) {
@@ -24,7 +25,25 @@ export default async function SellerReviewsPage() {
   const locale = useTranslations("AdminBusiness");
   /*get session section*/
   const cookieStore = await cookies();
-  let id:string = cookieStore.get('id')?.value ?? "";
+  //let id:string = cookieStore.get('id')?.value ?? "";
+  const id = cookieStore.get("id")?.value;
+
+if (!id) {
+  throw new Error("Cookie 'id' is missing");
+}
+
+let sellerId: string | null;
+
+try {
+  sellerId = await decryptData(id);
+} catch (error) {
+  console.error("Error while decrypting sellerId:", error);
+  throw new Error("SellerId can't be decrypting");
+}
+
+if (!sellerId) {
+  return null;
+}
   const reviews = await fetchReviews(id);
 
   // Подсчет количества отзывов для каждого рейтинга (от 1 до 5)
@@ -46,7 +65,9 @@ export default async function SellerReviewsPage() {
   return (
     <div>
       <div className="main-div">
-      <div className="left-section"><SellerProfile/>{/* Here will be the menu */}</div>
+      <div className="left-section">
+          <SellerProfile sellerId={sellerId} />
+      </div>
       <div className="right-section">
       <div className={`${robotoCondensed.className} page-title`}>{locale("review")}</div >
       <div className="reviews">

@@ -1,13 +1,13 @@
-// src/services/fetch-stores.ts
 
 export type Store = {
   id: number;
   name: string;
 };
 
-export async function fetchStores(): Promise<Store[]> {
+
+export async function fetchStores(sellerId: string): Promise<Store[]> {
   try {
-    const response = await fetch('http://localhost:5193/api/stores/1/stores', {
+    const response = await fetch(`http://localhost:5193/api/stores/${sellerId}/stores`, {
       cache: 'no-store',
     });
 
@@ -21,3 +21,4 @@ export async function fetchStores(): Promise<Store[]> {
     return [];
   }
 }
+
