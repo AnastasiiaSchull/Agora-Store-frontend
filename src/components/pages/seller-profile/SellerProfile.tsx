@@ -6,27 +6,31 @@ import { useTranslations } from "next-intl";
 import "@/styles/menu-profile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { fetchStores } from '@/services/fetch-stores';
+import { fetchStores, Store } from '@/services/fetch-stores';
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
-function AdminPageBusiness() {
+function SellerProfile() {
   const locale = useTranslations("AdminBusiness"); 
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
-  const [stores, setStores] = useState<{ name: string; id: string }[]>([]);
+  const [stores, setStores] = useState<Store[]>([]);
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
   const router = useRouter();
 
   const handleNavigation = (url: string) => {
     router.push(url);
-    window.location.href = url; // Принудительно перезагружаем страницу, чтобы меню растягивалось по размеру страницы
+    //window.location.href = url; // Принудительно перезагружаем страницу, чтобы меню растягивалось по размеру страницы
   };
 
   useEffect(() => {
-    fetchStores().then(setStores);
-  }, []);
+    const loadStores = async () => {
+      const data = await fetchStores();
+      setStores(data);
+    };
 
+    loadStores();
+  }, []);
   const menuItems = [
     { name: locale("dashboard"), id: "dashboard", href: `/${currentLocale}/seller-profile` },
     {
@@ -46,7 +50,7 @@ function AdminPageBusiness() {
 
   // Функция для определения, активен ли пункт меню
   const isActive = (href: string) => {
-    return pathname === href || pathname.startsWith(href);
+    return pathname === href;
   };
 
   const isSubMenuActive = (subItems?: { href: string }[]) => {
@@ -98,4 +102,4 @@ function AdminPageBusiness() {
 }
 
 
-export default AdminPageBusiness;
+export default SellerProfile;

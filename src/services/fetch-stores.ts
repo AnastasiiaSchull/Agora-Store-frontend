@@ -1,14 +1,21 @@
-// fetchStores.ts
-export async function fetchStores() {
+// src/services/fetch-stores.ts
+
+export type Store = {
+  id: number;
+  name: string;
+};
+
+export async function fetchStores(): Promise<Store[]> {
   try {
-    // заменить idSeller
-    const response = await fetch('http://localhost:5193/api/stores/1/stores'); 
+    const response = await fetch('http://localhost:5193/api/stores/1/stores', {
+      cache: 'no-store',
+    });
+
     if (!response.ok) {
       throw new Error("Failed to fetch stores");
     }
-    const data = await response.json();
-    console.log(data);
-    return data;
+
+    return await response.json();
   } catch (error) {
     console.error("Error fetching stores:", error);
     return [];
