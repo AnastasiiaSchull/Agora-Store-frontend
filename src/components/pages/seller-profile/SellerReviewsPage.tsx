@@ -1,12 +1,13 @@
-"use client"
 import { Roboto_Condensed } from 'next/font/google';
 const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '600'] });
 
 import { useTranslations } from "next-intl";
 import "@/styles/menu-profile.css";
 import "@/styles/review-seller.css";
-import { useEffect, useState } from 'react';
+import { cookies } from 'next/headers';
 import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
+import { fetchReviews } from '@/services/fetch-reviews';
+
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -19,28 +20,13 @@ function StarRating({ rating }: { rating: number }) {
     </div>
   );
 }
-function SellerReviewsPage() {
+export default async function SellerReviewsPage() {
   const locale = useTranslations("AdminBusiness");
-  const [reviews, setReviews] = useState<{ userName: string; userSunname: string; date: string; comment: string; rating: string }[]>([]);;
+  /*get session section*/
+  const cookieStore = await cookies();
+  let id:string = cookieStore.get('id')?.value ?? "";
+  const reviews = await fetchReviews(id);
 
-  // В fetch заменить sellerId
-  useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        const response = await fetch('http://localhost:5193/api/seller-reviews/1/reviews');
-        const data = await response.json();
-        console.log("Fetched reviews:", data);
-        if (Array.isArray(data)) {
-          setReviews(data);
-        } else {
-          console.error("Invalid data format:", data);
-        }
-      } catch (error) {
-        console.error("Error fetching reviews:", error);
-      }
-    };
-    fetchReviews();
-  }, []);
   // Подсчет количества отзывов для каждого рейтинга (от 1 до 5)
   const ratingCounts = [1, 2, 3, 4, 5].map((rating) => ({
     rating,
@@ -52,7 +38,7 @@ function SellerReviewsPage() {
   const averageRating =
     totalReviews > 0
       ? (reviews.reduce((sum, r) => sum + Number(r.rating), 0) / totalReviews).toFixed(1)
-      : "No reviews";
+      : locale("noReviews");
 
   // Округляем средний рейтинг до целого числа для отображения звездочек
   const roundedAverageRating = Math.round(Number(averageRating));
@@ -92,7 +78,7 @@ function SellerReviewsPage() {
           <div key={index} className="reviewContainer">
             <hr />
             <div className={`${robotoCondensed.className} reviewAuthor`}>
-              {review.userName} {review.userSunname}
+              {review.userName} {review.userSurname}
             </div>
             <p>{review.comment}</p>
             <div className="reviewDate">
@@ -108,4 +94,3 @@ function SellerReviewsPage() {
   );
 }
 
-export default SellerReviewsPage;
