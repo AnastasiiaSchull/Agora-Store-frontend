@@ -36,12 +36,12 @@ function AdminPageBusiness() {
         ...stores.map((store) => ({
           name: store.name,
           id: store.id,
-          href: `/${currentLocale}/stores/${store.id}`
+          href: `/${currentLocale}/seller-profile/stores/${store.id}`
         })),
-        { name: locale("addStore"), id: "addstore", href: `/${currentLocale}/stores/add` },
+        { name: locale("addStore"), id: "addstore", href: `/${currentLocale}/seller-profile/stores/add` },
       ],
     },
-    { name: locale("review"), id: "review", href: `/${currentLocale}/seller-review` },
+    { name: locale("review"), id: "review", href: `/${currentLocale}/seller-profile/reviews` },
   ];
 
   // Функция для определения, активен ли пункт меню

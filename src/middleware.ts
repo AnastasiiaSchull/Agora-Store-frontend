@@ -46,11 +46,12 @@ export default async function middleware(req: NextRequest) {
   let isPrivateLink: boolean = false;
 
   const privateLinks = [ //the list of private links for every role
-    { role: "Seller", link: `/${currentLocale}/seller-profile` }
+    { role: "Seller", link: `/${currentLocale}/seller-profile/:path*` }
   ]; 
 
   for (const item of privateLinks) { // here i sort through every items in list
-    if (path == item.link) { //if current path and some link coincided, i begin checking others field
+    const baseLink = item.link.replace(":path*", "").replace(/\/$/, "");
+    if (path === baseLink || path.startsWith(baseLink + "/")) { //if current path and some link coincided, i begin checking others field
       isPrivateLink = true; 
       const result = await checkUserRole(req); //here i make request to the back-end side 
       const role = result;
