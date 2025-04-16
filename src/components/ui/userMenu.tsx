@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { getUserRole, RoleResponse, fetchUserProfile, UserInfo } from "@/services/user";
+import { logout } from "@/services/auth";
 
 export default function UserMenu() {
   const [userInfo, setUserInfo] = useState<(RoleResponse & UserInfo) | null>(null);
@@ -37,7 +38,7 @@ export default function UserMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return null;
 
   const profileLink = userInfo
     ? (userInfo.role === "Seller" || userInfo.role === "Admin")
@@ -45,9 +46,10 @@ export default function UserMenu() {
       : `/${locale}/profile/${userInfo.userId}`
     : `/${locale}/login`;
 
-  const handleLogout = () => {
-    console.log("Logout clicked");
-  };
+    const handleLogout = async () => {
+      await logout();
+      window.location.reload();
+    };
 
   return (
     <div className="user-menu relative" ref={menuRef}>
