@@ -28,6 +28,17 @@ h1 {
     /*   padding: 20px; */
 }
 
+.upper-infostore {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Автоматически подстраивает количество колонок */
+    align-content: start;
+    gap: 20px;
+    margin-top: 40px;
+    margin-left: 65px;
+    margin-right: 150px;
+
+}
 .upper-info {
     display: grid;
     grid-auto-flow: column;
@@ -41,6 +52,7 @@ h1 {
     margin-right: 150px;
 
 }
+
 
 .child-of-upper-info {
     background-color: #ffffff;
@@ -243,3 +255,35 @@ h1 {
         width: 1240px;
     }
 }
+
+/* Контейнер для легенды */
+.legend-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  
+  /* Стиль для списка (первый и второй блок легенды) */
+  .legend-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    width: 45%;
+  }
+  
+  /* Стиль для каждого элемента в списке легенды */
+  .legend-item {
+    display: flex;
+    align-items: center;
+  }
+  
+  .legend-color-box {
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    flex-shrink: 0; /* Убедимся, что элементы не будут сжиматься */
+  }
+  
+  .legend-label {
+    font-size: 8px;
+  }

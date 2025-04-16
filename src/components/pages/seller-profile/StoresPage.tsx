@@ -7,6 +7,10 @@ import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 import { fetchStores } from '@/services/fetch-stores';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
+import CustomBarChart from "./BarChart";
+import CustomLineChart from "./LineChart"; 
+import { GetWeeklyStatisticsStore, GetMonthyRevenueStore, GetTotalStatisticsStore, GetTop10ProductsStore } from "@/services/store-profile";
+import CustomBarChartHorizontal from './BarChartHorizontal';
 
 type Props = {
   storeId: number;
@@ -39,6 +43,27 @@ export default async function StoresPage({ storeId }: Props) {
   const stores = await fetchStores(sellerId);
   const store = stores.find((s) => s.id === storeId);
 
+  const weeklyStatistics = await GetWeeklyStatisticsStore(storeId);
+  const transformedWeeklyStatistics = weeklyStatistics.map((item) => ({
+      dayOfWeek: item.dayOfWeek,  
+      quantityOfSales: item.quantityOfSales, 
+    }));
+
+    const topProducts = await GetTop10ProductsStore(storeId);
+    const transformedtopProducts = topProducts.map((item) => ({
+        productName: item.productName,  
+        quantitySold: item.quantitySold, 
+      }));
+
+    const monthlyRevenueStatistics = await GetMonthyRevenueStore(storeId);
+    const transformedMonthlyRevenueStatistics = monthlyRevenueStatistics.map((item) => ({
+      date: item.date,
+      thisMonth: item.thisMonth,
+      lastMonth: item.lastMonth
+    }));
+    
+    const totalStatistics: TotalStatisticsStore = await GetTotalStatisticsStore(storeId);
+
   return (
     <div className="main-div">
       <div className="left-section">
@@ -50,6 +75,32 @@ export default async function StoresPage({ storeId }: Props) {
         ) : (
           <h1 className={`${robotoCondensed.className} page-title`}>Store not found</h1>
         )}
+
+         <div className="upper-infostore">
+            <div className="child-of-upper-info">
+              <label>Total products</label>
+              <h2>{totalStatistics.totalSoldItems}</h2>
+            </div>
+            <div className="child-of-upper-info">
+              <label>Total users</label>
+              <h2>{totalStatistics.totalCustomers}</h2>
+            </div>
+            <div className="child-of-upper-info">
+            <label>Total orders</label>
+            <h2>{totalStatistics.totalOrderItems}</h2>
+            </div>
+            <div className="child-of-upper-info">
+              <label>Total revenue</label>
+              <h2>{totalStatistics.totalRevenue}</h2>
+            </div>
+          </div>
+          <div className="charts">
+            <CustomBarChart data={transformedWeeklyStatistics}/>
+            <CustomBarChartHorizontal data={transformedtopProducts}/>
+            </div>
+          <div className="block-chart">
+            <CustomLineChart data={transformedMonthlyRevenueStatistics}/>
+          </div>
       </div>
     </div>
   );
