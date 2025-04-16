@@ -29,7 +29,14 @@
     "giftCards": "Подарункові картки",
     "sell": "Продати",
     "browsingHistory": "Історія переглядів",
-    "registry": "Реєстр"
+    "registry": "Список побажань",
+    "login": "Увійти",
+    "register": "Реєстрація",
+    "sellOnAgora": "Продавати на Agora",
+    "hello": "Привіт",
+    "profile": "Профіль",
+    "logout": "Вийти",
+    "becomeSeller": "Стати продавцем"
   },
   "Categories": {
     "cook": "ГОТУВАТИ ЛЕГКО",

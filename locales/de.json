@@ -29,7 +29,14 @@
     "giftCards": "Geschenkkarten",
     "sell": "Verkaufen",
     "browsingHistory": "Browserverlauf",
-    "registry": "Registry"
+    "registry": "Wunschliste",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "sellOnAgora": "Bei Agora verkaufen",
+    "hello": "Hallo",
+    "profile": "Profil",
+    "logout": "Abmelden",
+    "becomeSeller": "Verkäufer werden"
   },
   "Categories": {
     "cook": "MIT LEICHTIGKEIT KOCHEN",
