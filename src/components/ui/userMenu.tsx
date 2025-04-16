@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 import { getUserRole, RoleResponse, fetchUserProfile, UserInfo } from "@/services/user";
 import { logout } from "@/services/auth";
+import { useTranslations } from "next-intl";
 
 export default function UserMenu() {
   const [userInfo, setUserInfo] = useState<(RoleResponse & UserInfo) | null>(null);
@@ -12,6 +13,7 @@ export default function UserMenu() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const locale = useLocale();
+  const t = useTranslations("Navbar");
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -55,7 +57,7 @@ export default function UserMenu() {
     <div className="user-menu relative" ref={menuRef}>
       <div className="cursor-pointer" onClick={() => setDropdownOpen(!dropdownOpen)}>
         {userInfo ? (
-          <span>Hello, {userInfo.name}</span>
+          <span>{t("hello")}, {userInfo.name}</span>
         ) : (
           <img src="/icons/user.svg" alt="User" width={20} height={20} />
         )}
@@ -65,17 +67,17 @@ export default function UserMenu() {
         <div className="dropdown">
           {!userInfo ? (
             <>
-              <Link href={`/${locale}/login`} className="dropdown-item">Login</Link>
-              <Link href={`/${locale}/register-user`} className="dropdown-item">Register</Link>
-              <Link href={`/${locale}/register-business`} className="dropdown-item">Sell on Agora</Link>
+              <Link href={`/${locale}/login`} className="dropdown-item">{t("login")}</Link>
+              <Link href={`/${locale}/register-user`} className="dropdown-item">{t("register")}</Link>
+              <Link href={`/${locale}/register-business`} className="dropdown-item">{t("sellOnAgora")}</Link>
             </>
           ) : (
             <>
-              <Link href={profileLink} className="dropdown-item">Profile</Link>
+              <Link href={profileLink} className="dropdown-item">{t("profile")}</Link>
               {userInfo.role === "Customer" && (
-                <Link href={`/${locale}/register-seller`} className="dropdown-item">Become a Seller</Link>
+                <Link href={`/${locale}/register-seller`} className="dropdown-item">{t("becomeSeller")}</Link>
               )}
-              <button onClick={handleLogout} className="dropdown-item">Logout</button>
+              <button onClick={handleLogout} className="dropdown-item">{t("logout")}</button>
             </>
           )}
         </div>

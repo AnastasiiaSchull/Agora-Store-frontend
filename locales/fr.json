@@ -29,7 +29,14 @@
     "giftCards": "Cartes cadeaux",
     "sell": "Vendre",
     "browsingHistory": "Historique de navigation",
-    "registry": "Registre"
+    "registry": "Liste de souhaits",
+    "login": "Connexion",
+    "register": "S'inscrire",
+    "sellOnAgora": "Vendre sur Agora",
+    "hello": "Bonjour",
+    "profile": "Profil",
+    "logout": "Déconnexion",
+    "becomeSeller": "Devenir vendeur"
   },
   "Categories": {
     "cook": "CUISINER AVEC FACILITÉ",
