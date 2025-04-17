@@ -108,7 +108,7 @@ function RegisterUserPage() {
                             <h1>{locale("title")}</h1>
 
                             <input type="text" placeholder={locale("FirstName")} name="name" required onChange={handleChange} />
-                            <input type="text" placeholder={locale("LastName")} name="surname" required onChange={handleChange} />
+                            <input type="text" placeholder={locale("LastName")} name="surname" required onChange={handleChange} />                            
                             <input
                                 type="email"
                                 placeholder={locale("Email")}
@@ -160,9 +160,11 @@ function RegisterUserPage() {
                                 </div>
                             </div>
 
-                            <p>
-                                {locale("doHaveAccount")} <a href="/en/login">{locale("logIn")}</a>
-                            </p>
+                            <div className="account">
+                                <p>
+                                    {locale("doHaveAccount")} <a href="/en/login">{locale("logIn")}</a>
+                                </p>
+                            </div>
                         </form>
                     </div>
                 </div>
