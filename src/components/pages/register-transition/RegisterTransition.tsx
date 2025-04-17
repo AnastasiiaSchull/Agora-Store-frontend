@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import CustomerButton from "@/components/ui/customerButton";
 import "@/styles/reg-user.css";
-import LanguageSwitcher from "@/components/ui/languageSwitcher";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import SellerButton from "@/components/ui/sellerButton";
 import Image from "next/image";
 
