@@ -48,6 +48,7 @@ p {
     color: red;
     font-size: 12px;
     margin-top: 5px;
+    margin-left: 45px;
 }
 
 .success-text {
@@ -108,4 +109,15 @@ h1 {
 
 .google-btn {
     margin-left: 40px;
+}
+
+.input-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.account {
+    margin-left: 45px;
 }
