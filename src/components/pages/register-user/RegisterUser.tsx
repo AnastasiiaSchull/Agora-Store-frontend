@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import SubmitButton from "@/components/ui/SubmitButton";
 import "@/styles/reg-user.css";
-import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import LanguageSwitcher from "@/components/ui/languageSwitcher";
 import Image from "next/image";
 import GoogleAuth from "./GoogleAuth";
 import PasswordInput from "@/components/ui/PasswordInput";
@@ -27,6 +27,8 @@ function RegisterUserPage() {
     const [passwordError, setPasswordError] = useState("");
     const [submitError, setSubmitError] = useState("");
     const [submitSuccess, setSubmitSuccess] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -68,6 +70,8 @@ function RegisterUserPage() {
         e.preventDefault();
         setSubmitError("");
         setSubmitSuccess("");
+        setIsSubmitting(true); // start submitting
+
 
         if (formData.password !== formData.confirmPassword) {
             setSubmitError(locale("PasswordsDoNotMatch"));
@@ -96,6 +100,8 @@ function RegisterUserPage() {
             }, 2000);
         } catch (error) {
             setSubmitError(locale("RegistrationFailed"));
+        }finally {
+            setIsSubmitting(false); // stop submitting
         }
     };
 
@@ -145,7 +151,7 @@ function RegisterUserPage() {
                             {submitSuccess && <p className="success-text">{submitSuccess}</p>}
 
                             <div className="btn-container">
-                                <SubmitButton />
+                                <SubmitButton isLoading={isSubmitting} color="white"/>
                             </div>
 
                             <div className="separator">

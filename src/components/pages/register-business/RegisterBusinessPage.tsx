@@ -14,7 +14,8 @@ function RegisterBusinessPage() {
   const router = useRouter();
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1]; 
-  
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [countries, setCountries] = useState<{ id: number; name: string }[]>([]);
   const [formData, setFormData] = useState({
     name: "",
@@ -92,6 +93,7 @@ function RegisterBusinessPage() {
     e.preventDefault();
     setSubmitError("");
     setSubmitSuccess("");
+    setIsSubmitting(true); // start loading
 
     if (emailError) {
       setSubmitError(locale("FixErrorsBeforeSubmitting"));
@@ -127,7 +129,10 @@ function RegisterBusinessPage() {
       
     } catch (error) {
       setSubmitError(localeUs("RegistrationFailed"));
+    } finally {
+      setIsSubmitting(false); // end loading
     }
+    
 };
 
   return (
@@ -196,7 +201,7 @@ function RegisterBusinessPage() {
       {submitSuccess && <p className="success-text">{submitSuccess}</p>}
 
       <div className="btn-container">
-        <SubmitButton />
+          <SubmitButton isLoading={isSubmitting} color="white"/>
       </div>
     </form>
   );
