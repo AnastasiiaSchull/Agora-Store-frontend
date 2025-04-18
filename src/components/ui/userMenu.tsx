@@ -68,14 +68,13 @@ export default function UserMenu() {
           {!userInfo ? (
             <>
               <Link href={`/${locale}/login`} className="dropdown-item">{t("login")}</Link>
-              <Link href={`/${locale}/register-user`} className="dropdown-item">{t("register")}</Link>
-              <Link href={`/${locale}/register-business`} className="dropdown-item">{t("sellOnAgora")}</Link>
+              <Link href={`/${locale}/register-transition`} className="dropdown-item">{t("register")}</Link>           
             </>
           ) : (
             <>
               <Link href={profileLink} className="dropdown-item">{t("profile")}</Link>
               {userInfo.role === "Customer" && (
-                <Link href={`/${locale}/register-seller`} className="dropdown-item">{t("becomeSeller")}</Link>
+                <Link href={`/${locale}/register-business`} className="dropdown-item">{t("becomeSeller")}</Link>
               )}
               <button onClick={handleLogout} className="dropdown-item">{t("logout")}</button>
             </>

@@ -1,10 +1,10 @@
 "use client"
 
 import { useTranslations } from "next-intl";
-import CustomerButton from "@/components/ui/customerButton";
+import CustomerButton from "@/components/ui/CustomerButton";
 import "@/styles/reg-user.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
-import SellerButton from "@/components/ui/sellerButton";
+import SellerButton from "@/components/ui/SellerButton";
 import Image from "next/image";
 
 function RegisterTransitionPage() {
