@@ -70,7 +70,7 @@ const CustomBarChartHorizontal: React.FC<CustomBarChartProps> = ({ data }) => {
 
   return (
     <div className='child-of-charts'>
-      <label className='label'>Top 10 Most Popular Products</label>
+      <label className='label'>{locale("Top10Products")}</label>
       <div style={{ width: "85%", height: "80%" }}>
         <ResponsiveContainer>
           <BarChart

@@ -118,7 +118,10 @@
     "Orders": "Замовлення",
     "Name": "Назва",
     "totalReviews": "Всього Відгуків",
-    "averageRating": "Середній рейтинг"
+    "averageRating": "Середній рейтинг",
+    "storeNotFound": "Магазин не знайдено",
+    "Top10Products": "10 найпопулярніших товарів за тиждень"
+
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

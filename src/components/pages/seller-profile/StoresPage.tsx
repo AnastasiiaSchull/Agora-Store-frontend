@@ -3,6 +3,7 @@ const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '
 
 import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
+import { getTranslations } from 'next-intl/server';
 import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 import { fetchStores } from '@/services/fetch-stores';
 import { cookies } from 'next/headers';
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export default async function StoresPage({ storeId }: Props) {
+  const locale = await getTranslations('AdminBusiness');
   /*get session section*/
   const cookieStore = await cookies();
   //let id:string = cookieStore.get('id')?.value ?? "";
@@ -73,24 +75,25 @@ export default async function StoresPage({ storeId }: Props) {
         {store ? (
           <h1 className={`${robotoCondensed.className} page-title`}>{store.name}</h1>
         ) : (
-          <h1 className={`${robotoCondensed.className} page-title`}>Store not found</h1>
+          <h1 className={`${robotoCondensed.className} page-title`}>{locale('storeNotFound')}
+</h1>
         )}
 
          <div className="upper-infostore">
             <div className="child-of-upper-info">
-              <label>Total products</label>
+              <label>{locale('Total products')}</label>
               <h2>{totalStatistics.totalSoldItems}</h2>
             </div>
             <div className="child-of-upper-info">
-              <label>Total users</label>
+              <label>{locale('Total users')}</label>
               <h2>{totalStatistics.totalCustomers}</h2>
             </div>
             <div className="child-of-upper-info">
-            <label>Total orders</label>
+            <label>{locale('Total orders')}</label>
             <h2>{totalStatistics.totalOrderItems}</h2>
             </div>
             <div className="child-of-upper-info">
-              <label>Total revenue</label>
+              <label>{locale('Total revenue')}</label>
               <h2>{totalStatistics.totalRevenue}</h2>
             </div>
           </div>

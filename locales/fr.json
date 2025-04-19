@@ -114,7 +114,9 @@
     "Orders": "Orders",
     "Name": "Nom",
     "totalReviews": "Total d'Avis",
-    "averageRating": "Note moyenne"
+    "averageRating": "Note moyenne",
+    "storeNotFound": "Magasin Non Trouvé",
+    "Top10Products": "10 produits les plus populaires de la semaine"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

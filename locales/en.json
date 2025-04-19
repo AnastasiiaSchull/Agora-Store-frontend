@@ -155,7 +155,9 @@
     "Rating": "Rating",
     "Shops":  "Shops",
     "Orders": "Orders",
-    "Name": "Name"
+    "Name": "Name",
+    "storeNotFound": "Store Not Found",
+    "Top10Products": "Top 10 Most Popular Products of the Week"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

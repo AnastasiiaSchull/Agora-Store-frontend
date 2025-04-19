@@ -114,7 +114,10 @@
     "Orders": "Bestellungen",
     "Name": "Name",
     "totalReviews": "Gesamtbewertungen",
-    "averageRating": "Durchschnittsbewertung"
+    "averageRating": "Durchschnittsbewertung",
+    "storeNotFound": "Geschäft Nicht Gefunden",
+    "Top10Products": "Top 10 der beliebtesten Produkte der Woche"
+
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
