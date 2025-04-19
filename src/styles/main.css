@@ -589,3 +589,7 @@
     background-color: #f0f0f0;
   }
   
+  /* убираем нативную стилизацию <select>, чтобы скрыть рамку и стрелку, в Opera */
+  .search-dropdown select {
+   appearance: none;
+}
