@@ -174,4 +174,9 @@ label{
     margin-right: auto;
     padding-top: 15px;
 }
-
+.spinner-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 45px; /* высота кнопки, чтобы не прыгало */
+  }

@@ -27,6 +27,8 @@ function RegisterUserPage() {
     const [passwordError, setPasswordError] = useState("");
     const [submitError, setSubmitError] = useState("");
     const [submitSuccess, setSubmitSuccess] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -68,6 +70,8 @@ function RegisterUserPage() {
         e.preventDefault();
         setSubmitError("");
         setSubmitSuccess("");
+        setIsSubmitting(true); // start submitting
+
 
         if (formData.password !== formData.confirmPassword) {
             setSubmitError(locale("PasswordsDoNotMatch"));
@@ -96,6 +100,8 @@ function RegisterUserPage() {
             }, 2000);
         } catch (error) {
             setSubmitError(locale("RegistrationFailed"));
+        }finally {
+            setIsSubmitting(false); // stop submitting
         }
     };
 
@@ -108,7 +114,7 @@ function RegisterUserPage() {
                             <h1>{locale("title")}</h1>
 
                             <input type="text" placeholder={locale("FirstName")} name="name" required onChange={handleChange} />
-                            <input type="text" placeholder={locale("LastName")} name="surname" required onChange={handleChange} />
+                            <input type="text" placeholder={locale("LastName")} name="surname" required onChange={handleChange} />                            
                             <input
                                 type="email"
                                 placeholder={locale("Email")}
@@ -145,7 +151,7 @@ function RegisterUserPage() {
                             {submitSuccess && <p className="success-text">{submitSuccess}</p>}
 
                             <div className="btn-container">
-                                <SubmitButton />
+                                <SubmitButton isLoading={isSubmitting} color="white"/>
                             </div>
 
                             <div className="separator">
@@ -160,9 +166,11 @@ function RegisterUserPage() {
                                 </div>
                             </div>
 
-                            <p>
-                                {locale("doHaveAccount")} <a href="/en/login">{locale("logIn")}</a>
-                            </p>
+                            <div className="account">
+                                <p>
+                                    {locale("doHaveAccount")} <a href="/en/login">{locale("logIn")}</a>
+                                </p>
+                            </div>
                         </form>
                     </div>
                 </div>

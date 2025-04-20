@@ -15,7 +15,26 @@ async function  Dashboard () {
   const locale = await getTranslations("AdminBusiness");
   /*get session section*/
   const cookieStore = await cookies();
-  let id:string = cookieStore.get('id')?.value ?? "";
+  //let id:string = cookieStore.get('id')?.value ?? "";
+  const id = cookieStore.get("id")?.value;
+
+if (!id) {
+  throw new Error("Cookie 'id' is missing");
+}
+
+let sellerId: string | null;
+
+try {
+  sellerId = await decryptData(id);
+} catch (error) {
+  console.error("Error while decrypting sellerId:", error);
+  throw new Error("SellerId can't be decrypting");
+}
+
+if (!sellerId) {
+  return null;
+}
+
 
   const weeklyStatistics = await GetWeeklyStatisticsGeneral(id);
   const transformedWeeklyStatistics = weeklyStatistics.map((item) => ({
@@ -51,7 +70,7 @@ async function  Dashboard () {
   return (
     <div>
       <div className="main-div">
-      <div className="left-section"><SellerProfile/></div>
+      <div className="left-section"><SellerProfile sellerId={sellerId} /></div>
         <div className="right-section">
           <h1 className={`${robotoCondensed.className}`}>{locale("DASHBOARD")}</h1>
 

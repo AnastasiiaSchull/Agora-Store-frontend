@@ -10,6 +10,7 @@ import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter} from "next/navigation";
 import { login } from "@/services/auth";
 import PasswordInput from "@/components/ui/PasswordInput";
+import React, {useState } from "react";
 
   
 function LoginPage() {
@@ -19,9 +20,13 @@ function LoginPage() {
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1]; 
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+
   
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setIsLoading(true); // start loading
+
     const formData = new FormData(event.currentTarget);
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
@@ -37,6 +42,9 @@ function LoginPage() {
       }
     } catch (error) {
       console.error("Error", error);
+    }
+    finally {
+      setIsLoading(false); //stop loading
     }
   };
   
@@ -81,7 +89,7 @@ function LoginPage() {
               </div>
 
               <div className="btn-container">
-                <SubmitButton />
+                  <SubmitButton isLoading={isLoading} color="white" />
               </div>
               <div className="separator">
                 <div className="line"></div>

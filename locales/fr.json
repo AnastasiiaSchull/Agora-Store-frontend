@@ -29,7 +29,14 @@
     "giftCards": "Cartes cadeaux",
     "sell": "Vendre",
     "browsingHistory": "Historique de navigation",
-    "registry": "Registre"
+    "registry": "Liste de souhaits",
+    "login": "Connexion",
+    "register": "S'inscrire",
+    "sellOnAgora": "Vendre sur Agora",
+    "hello": "Bonjour",
+    "profile": "Profil",
+    "logout": "Déconnexion",
+    "becomeSeller": "Devenir vendeur"
   },
   "Categories": {
     "cook": "CUISINER AVEC FACILITÉ",
@@ -106,8 +113,10 @@
     "Orders": "Orders",
     "Name": "Nom",
     "totalReviews": "Total d'Avis",
+    "NEW ORDERS" : "NOUVELLES COMMANDES",
     "averageRating": "Note moyenne",
-    "NEW ORDERS" : "NOUVELLES COMMANDES"
+    "storeNotFound": "Magasin Non Trouvé",
+    "Top10Products": "10 produits les plus populaires de la semaine"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

@@ -29,7 +29,14 @@
     "giftCards": "Geschenkkarten",
     "sell": "Verkaufen",
     "browsingHistory": "Browserverlauf",
-    "registry": "Registry"
+    "registry": "Wunschliste",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "sellOnAgora": "Bei Agora verkaufen",
+    "hello": "Hallo",
+    "profile": "Profil",
+    "logout": "Abmelden",
+    "becomeSeller": "Verkäufer werden"
   },
   "Categories": {
     "cook": "MIT LEICHTIGKEIT KOCHEN",
@@ -107,7 +114,10 @@
     "Name": "Name",
     "totalReviews": "Gesamtbewertungen",
     "averageRating": "Durchschnittsbewertung",
-    "NEW ORDERS": "NEUE BESTELLUNGEN"
+    "NEW ORDERS": "NEUE BESTELLUNGEN",
+    "storeNotFound": "Geschäft Nicht Gefunden",
+    "Top10Products": "Top 10 der beliebtesten Produkte der Woche"
+
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

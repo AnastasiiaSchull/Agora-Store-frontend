@@ -10,27 +10,33 @@ import { fetchStores, Store } from '@/services/fetch-stores';
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
-function SellerProfile() {
+type SellerProfileProps = {
+  sellerId: string;
+};
+
+function SellerProfile({ sellerId }: SellerProfileProps) {
   const locale = useTranslations("AdminBusiness"); 
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const [stores, setStores] = useState<Store[]>([]);
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
   const router = useRouter();
-
+  console.log("Fetch seller id " + sellerId);
   const handleNavigation = (url: string) => {
     router.push(url);
     //window.location.href = url; // Принудительно перезагружаем страницу, чтобы меню растягивалось по размеру страницы
   };
 
+  
   useEffect(() => {
     const loadStores = async () => {
-      const data = await fetchStores();
+      if (!sellerId) return;
+      const data = await fetchStores(sellerId);
       setStores(data);
     };
-
+  
     loadStores();
-  }, []);
+  }, [sellerId]);
   const menuItems = [
     { name: locale("dashboard"), id: "dashboard", href: `/${currentLocale}/seller-profile` },
     {

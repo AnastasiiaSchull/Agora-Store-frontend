@@ -30,7 +30,14 @@
     "giftCards": "Подарункові картки",
     "sell": "Продати",
     "browsingHistory": "Історія переглядів",
-    "registry": "Реєстр"
+    "registry": "Список побажань",
+    "login": "Увійти",
+    "register": "Реєстрація",
+    "sellOnAgora": "Продавати на Agora",
+    "hello": "Привіт",
+    "profile": "Профіль",
+    "logout": "Вийти",
+    "becomeSeller": "Стати продавцем"
   },
   "Categories": {
     "cook": "ГОТУВАТИ ЛЕГКО",
@@ -99,6 +106,7 @@
     "mystores": "Мої магазини",
     "addStore": "+ Додати магазин",
     "review": "Відгуки",
+    "noReviews": "Немає відгуків",
     "Weekly sales": "Тижневі продажі",
     "Sale by category": "Продажі по категоріях",
     "Monthly revenue": "Щомісячний дохід",
@@ -111,7 +119,10 @@
     "Orders": "Замовлення",
     "Name": "Назва",
     "totalReviews": "Всього Відгуків",
-    "averageRating": "Середній рейтинг"
+    "averageRating": "Середній рейтинг",
+    "storeNotFound": "Магазин не знайдено",
+    "Top10Products": "10 найпопулярніших товарів за тиждень"
+
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

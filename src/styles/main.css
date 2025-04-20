@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto'); 
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600&display=swap');
 
 * {
     margin: 0;
@@ -123,6 +123,7 @@
   gap: 6px;
   z-index: 10;
   width: max-content;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .language-option:hover {
@@ -261,7 +262,7 @@
 
   .search-bar {
     max-width: 700px;
-    width: 100%;
+    width: 100%;  
   }
 }
 
@@ -535,5 +536,60 @@
     margin: 50px 0; 
   }
   
- 
+ /*User dropdown menu in Navbar */
+  .user-menu {
+    position: relative; 
+  }
   
+  .user-menu span {
+    font-weight:normal;
+    font-family: 'Roboto Condensed', sans-serif;
+  }
+  
+  .user-menu .dropdown {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 0.5rem;
+    z-index: 1000;
+  }
+
+  .dropdown {
+    position: absolute;
+    left: 50%; /* ставим левый край по центру родителя */
+    transform: translateX(-50%);/* сдвигаем назад на половину ширины дропдауна */
+    top: 100%;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 0.5rem;
+    z-index: 1000;
+    border-radius: 6px;
+    min-width: 100px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    text-align: left;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight:normal;
+    color: black;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  
+  .dropdown-item:hover {
+    background-color: #f0f0f0;
+  }
+  
+  /* убираем нативную стилизацию <select>, чтобы скрыть рамку и стрелку, в Opera */
+  .search-dropdown select {
+   appearance: none;
+}

@@ -3,28 +3,107 @@ const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '
 
 import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
+import { getTranslations } from 'next-intl/server';
 import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 import { fetchStores } from '@/services/fetch-stores';
+import { cookies } from 'next/headers';
+import decryptData from "@/services/session"
+import CustomBarChart from "./BarChart";
+import CustomLineChart from "./LineChart"; 
+import { GetWeeklyStatisticsStore, GetMonthyRevenueStore, GetTotalStatisticsStore, GetTop10ProductsStore } from "@/services/store-profile";
+import CustomBarChartHorizontal from './BarChartHorizontal';
 
 type Props = {
   storeId: number;
 };
 
 export default async function StoresPage({ storeId }: Props) {
-  const stores = await fetchStores();
+  const locale = await getTranslations('AdminBusiness');
+  /*get session section*/
+  const cookieStore = await cookies();
+  //let id:string = cookieStore.get('id')?.value ?? "";
+  const id = cookieStore.get("id")?.value;
+
+  if (!id) {
+    throw new Error("Cookie 'id' is missing");
+  }
+  
+  let sellerId: string | null;
+  
+  try {
+    sellerId = await decryptData(id);
+  } catch (error) {
+    console.error("Error while decrypting sellerId:", error);
+    throw new Error("SellerId can't be decrypting");
+  }
+  
+  if (!sellerId) {
+    return null;
+  }
+  
+
+  const stores = await fetchStores(sellerId);
   const store = stores.find((s) => s.id === storeId);
+
+  const weeklyStatistics = await GetWeeklyStatisticsStore(storeId);
+  const transformedWeeklyStatistics = weeklyStatistics.map((item) => ({
+      dayOfWeek: item.dayOfWeek,  
+      quantityOfSales: item.quantityOfSales, 
+    }));
+
+    const topProducts = await GetTop10ProductsStore(storeId);
+    const transformedtopProducts = topProducts.map((item) => ({
+        productName: item.productName,  
+        quantitySold: item.quantitySold, 
+      }));
+
+    const monthlyRevenueStatistics = await GetMonthyRevenueStore(storeId);
+    const transformedMonthlyRevenueStatistics = monthlyRevenueStatistics.map((item) => ({
+      date: item.date,
+      thisMonth: item.thisMonth,
+      lastMonth: item.lastMonth
+    }));
+    
+    const totalStatistics: TotalStatisticsStore = await GetTotalStatisticsStore(storeId);
 
   return (
     <div className="main-div">
       <div className="left-section">
-        <SellerProfile />
+        <SellerProfile sellerId={sellerId} />
       </div>
       <div className="right-section">
         {store ? (
           <h1 className={`${robotoCondensed.className} page-title`}>{store.name}</h1>
         ) : (
-          <h1 className={`${robotoCondensed.className} page-title`}>Store not found</h1>
+          <h1 className={`${robotoCondensed.className} page-title`}>{locale('storeNotFound')}
+</h1>
         )}
+
+         <div className="upper-infostore">
+            <div className="child-of-upper-info">
+              <label>{locale('Total products')}</label>
+              <h2>{totalStatistics.totalSoldItems}</h2>
+            </div>
+            <div className="child-of-upper-info">
+              <label>{locale('Total users')}</label>
+              <h2>{totalStatistics.totalCustomers}</h2>
+            </div>
+            <div className="child-of-upper-info">
+            <label>{locale('Total orders')}</label>
+            <h2>{totalStatistics.totalOrderItems}</h2>
+            </div>
+            <div className="child-of-upper-info">
+              <label>{locale('Total revenue')}</label>
+              <h2>{totalStatistics.totalRevenue}</h2>
+            </div>
+          </div>
+          <div className="charts">
+            <CustomBarChart data={transformedWeeklyStatistics}/>
+            <CustomBarChartHorizontal data={transformedtopProducts}/>
+            </div>
+          <div className="block-chart">
+            <CustomLineChart data={transformedMonthlyRevenueStatistics}/>
+          </div>
       </div>
     </div>
   );
