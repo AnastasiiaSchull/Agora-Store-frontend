@@ -1,7 +1,7 @@
 import "@/styles/profile.css";
 import { Roboto_Condensed } from 'next/font/google';
 const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '600'] });
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import CustomBarChart from "./BarChart";
 import CustomPieChart from "./PieChart";
 import CustomLineChart from "./LineChart"; 
@@ -12,7 +12,7 @@ import decryptData from "@/services/session"
 import { GetInfoAbtStores, GetMonthyRevenueGeneral, GetSalesByCategoryGeneral, GetTotalStatisticsGeneral, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
 
 async function  Dashboard () {
-  const locale = useTranslations("AdminBusiness");
+  const locale = await getTranslations("AdminBusiness");
   /*get session section*/
   const cookieStore = await cookies();
   let id:string = cookieStore.get('id')?.value ?? "";

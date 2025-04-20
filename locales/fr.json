@@ -106,7 +106,8 @@
     "Orders": "Orders",
     "Name": "Nom",
     "totalReviews": "Total d'Avis",
-    "averageRating": "Note moyenne"
+    "averageRating": "Note moyenne",
+    "NEW ORDERS" : "NOUVELLES COMMANDES"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

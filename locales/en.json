@@ -147,7 +147,8 @@
     "Rating": "Rating",
     "Shops":  "Shops",
     "Orders": "Orders",
-    "Name": "Name"
+    "Name": "Name",
+    "NEW ORDERS": "NEW ORDERS"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

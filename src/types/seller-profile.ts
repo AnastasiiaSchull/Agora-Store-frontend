@@ -24,5 +24,16 @@ interface TotalStatisticsGeneral {
     totalRevenue: string;
     totalCustomers: number;
     rating: number;
-    
+}
+
+interface OrderItem {
+    date: string;
+    name: string;
+    quantity: number;
+    priceAtMoment: number;
+    status: string;
+    productDTO: {
+        name: string;
+    };
+
 }

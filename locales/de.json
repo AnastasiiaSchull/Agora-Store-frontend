@@ -106,7 +106,8 @@
     "Orders": "Bestellungen",
     "Name": "Name",
     "totalReviews": "Gesamtbewertungen",
-    "averageRating": "Durchschnittsbewertung"
+    "averageRating": "Durchschnittsbewertung",
+    "NEW ORDERS": "NEUE BESTELLUNGEN"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

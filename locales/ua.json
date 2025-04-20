@@ -14,7 +14,8 @@
     "Wrong password or email!": "Неправильний пароль або email!",
     "You have to sign up first!": "Ви повинні спочатку зареєструватися!",
     "customer": "ПОКУПЕЦЬ",
-    "seller": "ПРОДАВЕЦЬ"
+    "seller": "ПРОДАВЕЦЬ",
+    "NEW ORDERS": "НОВІ ЗАМОВЛЕННЯ"
   },
   "Navbar": {
     "deliverTo": "Доставка в",
