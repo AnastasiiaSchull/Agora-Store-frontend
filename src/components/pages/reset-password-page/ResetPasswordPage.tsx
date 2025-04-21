@@ -65,7 +65,7 @@ function ResetPasswordPage() {
                 <div className="center-div">
                     <div className="form-div">
                         <form className="container" onSubmit={handleSubmit}>
-                            <div className="title">{locale("title")}</div>
+                            <h1 className="forgotPassword">{locale("title")}</h1>
 
                             <input
                                 type="password"
