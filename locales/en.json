@@ -14,7 +14,8 @@
     "Wrong password or email!": "Wrong password or email!",
     "You have to sign up first!": "You have to sign up first!",
     "customer": "CUSTOMER",
-    "seller": "SELLER"
+    "seller": "SELLER",
+    "SendLink": "SEND LINK"
   },
   "RegBusiness": {
     "title": "ENTER YOUR BUSINESS DETAILS",
@@ -175,7 +176,8 @@
     "RequestFailed": "Request failed",
     "CheckEmail": "If an account with this email exists, you will receive an email with instructions on how to reset your password.",
     "Email": "Email",
-    "InvalidEmail": "Invalid email format"
+    "InvalidEmail": "Invalid email format",
+    "Description": "Enter the mail that you used when you signed up to recover your password. You will receive a password reset link."
   },
   "RegisterTransition": {
     "title": "SIGN UP AS..."

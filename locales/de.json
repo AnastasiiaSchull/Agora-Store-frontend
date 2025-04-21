@@ -14,7 +14,8 @@
     "Wrong password or email!": "Falsches Passwort oder falsche E-Mail!",
     "You have to sign up first!": "Sie müssen sich zuerst anmelden!",
     "customer": "KUNDE",
-    "seller": "VERKÄUFER"
+    "seller": "VERKÄUFER",
+    "SendLink": "LINK SENDEN"
   },
   "Navbar": {
     "deliverTo": "Liefern nach",
@@ -151,7 +152,8 @@
     "CheckEmail": "Wenn ein Konto mit dieser E-Mail-Adresse vorhanden ist, erhalten Sie eine E-Mail mit Anweisungen zum Zurücksetzen Ihres Passworts.",
     "Email": "Email",
     "InvalidEmail": "Ungültiges E-Mail-Format",
-    "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut."
+    "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "Description": "Geben Sie die E-Mail-Adresse ein, die Sie bei der Anmeldung verwendet haben, um Ihr Passwort wiederherzustellen. Sie erhalten einen Link zum Zurücksetzen des Passworts."
   },
   "RegBusiness": {
     "title": "GEBEN SIE IHRE GESCHÄFTSDATEN EIN",
