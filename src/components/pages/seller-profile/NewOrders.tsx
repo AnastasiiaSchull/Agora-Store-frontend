@@ -3,7 +3,7 @@ import decryptData from "@/services/session"
 import { Roboto_Condensed } from 'next/font/google';
 import {getTranslations} from "next-intl/server";
 const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '600'] });
-import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
+import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
 import { GetNewOrders } from "@/services/order";
 import OrderItems from "@/components/pages/seller-profile/OrderItems";
 import "@/styles/profile.css";
@@ -29,8 +29,9 @@ async function NewOrders ( { id }: Props) {
     return (
         <div>
           <div className="main-div">
-          <div className="left-section"><SellerProfile/></div>
-              {/*replace with new menu*/}
+          <div className="left-section">
+            <StoreProfile storeId={id}/>
+          </div>
             <div className="right-section">
               <h1 className={`${robotoCondensed.className}`}>{locale("NEW ORDERS")}</h1>
                 <OrderItems data={transformednewOrders}/>

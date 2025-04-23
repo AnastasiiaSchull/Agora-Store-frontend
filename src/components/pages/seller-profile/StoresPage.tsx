@@ -4,7 +4,7 @@ const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '
 import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
 import { getTranslations } from 'next-intl/server';
-import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
+import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
 import { fetchStores } from '@/services/fetch-stores';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
@@ -69,7 +69,7 @@ export default async function StoresPage({ storeId }: Props) {
   return (
     <div className="main-div">
       <div className="left-section">
-        <SellerProfile sellerId={sellerId} />
+          <StoreProfile storeId={storeId} />
       </div>
       <div className="right-section">
         {store ? (
