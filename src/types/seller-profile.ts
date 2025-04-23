@@ -26,6 +26,14 @@ interface TotalStatisticsGeneral {
     rating: number;
 }
 
+interface Review {
+    userName: string;
+    userSurname: string;
+    date: string;
+    comment: string;
+    rating: string;
+  }  
+
 interface OrderItem {
     date: string;
     name: string;

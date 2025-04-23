@@ -1,13 +1,5 @@
 import decryptData from "@/services/session"
 
-export interface Review {
-  userName: string;
-  userSurname: string;
-  date: string;
-  comment: string;
-  rating: string;
-}
-
 export async function fetchReviews(sellerId: string): Promise<Review[]> {
   try {
     const responsedId = await decryptData(sellerId);
