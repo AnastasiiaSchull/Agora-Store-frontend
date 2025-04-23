@@ -42,4 +42,3 @@ export type UserInfo = {
       return null;
     }
   }
-  
