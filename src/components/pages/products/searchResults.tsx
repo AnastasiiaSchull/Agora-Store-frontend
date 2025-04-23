@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { categoryMap } from "@/utils/category-map"; 
-import { searchProductsByName } from "@/services/products";
+import { searchProductsByName, fetchAllProducts } from "@/services/products";
 import Fuse from "fuse.js";
 import type { Product } from "@/types/product";
 
@@ -15,7 +15,7 @@ export default function SearchResults() {
   const translate = useTranslations("Search");
   const tCategories= useTranslations("Categories");
   const mappedQuery = categoryMap[query ?? ""] ?? query;
- 
+
   useEffect(() => {
     const loadProducts = async () => {
       if (!query) return;
@@ -27,11 +27,12 @@ export default function SearchResults() {
             setProducts(data);
             return true;
           }
+          // если пришёл пустой массив — не считается найденным
+        return false;
         } catch (err) {
           console.warn("Ошибка поиска:", err);
           return false; //при ошибке, продолжаем
         }
-        return false;
       };
   
       // сначала пробуем найти товары mappedQuery
@@ -45,7 +46,7 @@ export default function SearchResults() {
         if (!retryFound) {
           //если всё ещё пусто , то fuzzy
           try {
-            const allData = await searchProductsByName("");
+            const allData = await fetchAllProducts();
              //товары, начинающиеся с запроса
             const directMatch = allData.filter(p =>
               p.name?.toLowerCase().startsWith(mappedQuery.toLowerCase())
@@ -59,7 +60,8 @@ export default function SearchResults() {
             const fuse = new Fuse<Product>(allData, {
               keys: ["name", "brand.name", "subcategory.name", "category.name"],
               includeScore: true, 
-              threshold: 0.6,      
+              threshold: 0.4, 
+              distance: 200,     
               ignoreLocation: true 
             });
   
@@ -74,7 +76,10 @@ export default function SearchResults() {
             const parts = mappedQuery.split(" ");
             const partialMatches = allData.filter(p =>
               parts.some(part =>
-                p.name?.toLowerCase().includes(part.toLowerCase())
+                p.name?.toLowerCase().includes(part) ||
+                p.brand?.name?.toLowerCase().includes(part) ||
+                p.category?.name?.toLowerCase().includes(part) ||
+                p.subcategory?.name?.toLowerCase().includes(part)
               )
             );
             if (partialMatches.length > 0) {

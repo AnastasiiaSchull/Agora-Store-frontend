@@ -11,4 +11,9 @@ export async function searchProductsByName(name: string) {
     return await response.json();
   }
   
+  export  const fetchAllProducts = async () => {
+    const response = await fetch("http://localhost:5193/api/products/all");
+    if (!response.ok) throw new Error("Не удалось получить все товары");
+    return await response.json();
+  };
   
