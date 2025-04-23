@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { useRouter, usePathname } from "next/navigation";
 import "@/styles/main.css";
 import { fetchCategories } from "@/services/categories";
+import VoiceSearchButton from "@/components/ui/VoiceSearchButton";
+
 
 export function SearchBar() {
   const t = useTranslations("Navbar");
@@ -56,6 +58,7 @@ export function SearchBar() {
       <Image src="/icons/search.svg" alt="Search" className="search-icon" width={25} height={30}   onClick={handleSearch}
         style={{ cursor: "pointer" }}
       />
+      <VoiceSearchButton setQuery={setQuery} />
     </div>
   );
 }
