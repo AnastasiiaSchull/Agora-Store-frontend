@@ -16,7 +16,7 @@
     align-items: flex-start;
     justify-content: space-between;
     padding: 15px 0;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #969696;
 }
 
 .order-item:last-child {
@@ -99,10 +99,53 @@
     display: flex;
     font-weight: 600;
     color: #000000;
-    border-bottom: 1px solid #ddd;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #969696;
+
 
 }
 .order-header > div:nth-child(1) { width: 21%; }
 .order-header > div:nth-child(2) { width: 36%; }
 .order-header > div:nth-child(3) { width: 32%;}
 .order-header > div:nth-child(4) { width: 0; }
+
+.pagination-select{
+    margin-left: 900px;
+}
+.pagination{
+    display: flex;
+    justify-content: center;
+    margin-right: 100px;
+}
+
+@media (min-width: 1600px) {
+    .item-list-container {
+        width: 1300px;
+    }
+    .order-header > div:nth-child(1) { width: 22%; }
+    .order-header > div:nth-child(2) { width: 35%; }
+    .order-header > div:nth-child(3) { width: 34%;}
+
+    .pagination-select{
+        margin-left: 1210px;
+    }
+    .pagination{
+        margin-right: 0;
+    }
+}
+
+@media (min-width: 1900px) {
+    .item-list-container {
+        width: 1450px;
+    }
+    .order-header > div:nth-child(1) { width: 22.5%; }
+    .order-header > div:nth-child(2) { width: 34%; }
+    .order-header > div:nth-child(3) { width: 35.5%;}
+
+    .pagination-select{
+        margin-left: 1360px;
+    }
+    .pagination{
+        margin-left: 240px;
+    }
+}

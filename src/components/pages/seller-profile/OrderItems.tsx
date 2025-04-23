@@ -12,8 +12,14 @@ interface OrderItemProps {
     }[];
 }
 
+const statuses = [
+    { status: "Pending", color: "#FFBF0026" },
+    { status: "Processing", color: "#7790ED26" },
 
-
+];
+const getStatusColor = (status: string) => {
+    return statuses.find((s) => s.status === status)?.color || "#eeeeee";
+}
 const OrderItems: React.FC<OrderItemProps> = ({ data }) => {
     console.log(data);
     return (
@@ -41,7 +47,7 @@ const OrderItems: React.FC<OrderItemProps> = ({ data }) => {
                         </div>
                     </div>
 
-                    <div className="order-status">{item.status}</div>
+                    <div className="order-status" style={{ backgroundColor: getStatusColor(item.status) }}>{item.status}</div>
 
                     <div className="order-actions">
                         <button>Buy Shipping</button>
