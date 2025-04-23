@@ -4,7 +4,7 @@ const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '
 import { getTranslations } from 'next-intl/server';
 import "@/styles/menu-profile.css";
 import "@/styles/review-seller-product.css";
-import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
+import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
 import { fetchProductReviews } from '@/services/fetch-product-reviews';
 
 type Props = {
@@ -31,7 +31,7 @@ export default async function ProductReviewsPage({ storeId }: Props) {
     <div>
       <div className="main-div">
         <div className="left-section">
-          <SellerProfile sellerId={'1'} />{/*replace with new menu*/}
+          <StoreProfile storeId={storeId} />
         </div>
         <div className="right-section">
           <div className={`${robotoCondensed.className} page-title`}>{locale("review")}</div >

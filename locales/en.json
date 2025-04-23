@@ -158,7 +158,13 @@
     "Name": "Name",
     "NEW ORDERS": "NEW ORDERS",
     "storeNotFound": "Store Not Found",
-    "Top10Products": "Top 10 Most Popular Products of the Week"
+    "Top10Products": "Top 10 Most Popular Products of the Week",
+    "order": "Order",
+    "newOrders" : "New Orders",
+    "allOrders" : "All Orders",
+    "newReturns" : "New Returns",
+    "allReturns" : "All Returns",
+    "product": "Product"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
