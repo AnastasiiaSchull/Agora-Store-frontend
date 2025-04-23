@@ -31,16 +31,17 @@ body{
   display: flex;
   width: 330px; 
   flex-direction: column;
-  margin-bottom: 10px;
 }
 
 .menu-item {
+  display: flex;
+  align-items: center; 
   width: 100%;
   height: 70px;
+  align-items: center; /* выравнивание по вертикали */
   background: transparent;
   color: white;
   font-size: 30px;
-  font-family: "Roboto", sans-serif;
   font-weight: 600;
   text-align: left;
   padding-left: 110px; 
@@ -96,11 +97,11 @@ body{
   background: none;
   border: none;
   color: white;
-  font-size: 16px;
+  font-size: 23px;
   text-align: left;
   padding: 5px 5px 5px 110px;
-  margin-bottom: 10px;
   cursor: pointer;
+  height: 40px;
 }
 
 .submenu-item.active {

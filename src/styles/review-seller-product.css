@@ -16,7 +16,7 @@
   flex-grow: 1; /* Позволяет правой части растягиваться */
 }
 .left-section {
-  flex: 0 0 415px;
+  flex: 0 0 330px;
   background: #181818;
 }
 
