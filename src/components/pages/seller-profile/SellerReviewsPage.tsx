@@ -3,7 +3,7 @@ const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '
 
 import { useTranslations } from "next-intl";
 import "@/styles/menu-profile.css";
-import "@/styles/review-seller.css";
+import "@/styles/review-seller-product.css";
 import { cookies } from 'next/headers';
 import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 import { fetchReviews } from '@/services/fetch-reviews';

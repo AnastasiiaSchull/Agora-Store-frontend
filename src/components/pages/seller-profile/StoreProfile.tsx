@@ -1,0 +1,100 @@
+"use client";
+
+import { Roboto_Condensed } from "next/font/google";
+import React, { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import "@/styles/menu-profile.css";
+import "@/styles/menu-profile.css";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+
+const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
+
+type StoreProfileProps = {
+  storeId: number;
+};
+
+function StoreProfile({ storeId }: StoreProfileProps) {
+  const locale = useTranslations("AdminBusiness"); 
+  const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
+  const pathname = usePathname();
+  const currentLocale = pathname.split("/")[1];
+  const router = useRouter();
+
+  const handleNavigation = (url: string) => {
+    router.push(url);
+    //window.location.href = url; // Принудительно перезагружаем страницу, чтобы меню растягивалось по размеру страницы
+  };
+
+  
+    const menuItems = [
+    { name: locale("dashboard"), id: "dashboard", href: `/${currentLocale}/seller-profile/stores/${storeId}`},
+    {
+      name: locale("order"),
+      id: "order",
+      subItems: [
+        { name: locale("newOrders"), id: "newOrders", href: `/${currentLocale}/seller-profile/stores/${storeId}/new-orders`},
+        { name: locale("allOrders"), id: "allOrders", href: "#"},
+        { name: locale("newReturns"), id: "newReturns", href: "#"},
+        { name: locale("allReturns"), id: "allReturns", href: "#"},
+      ],
+    },
+    { name: locale("product"), id: "product", href: "#"},
+    { name: locale("review"), id: "review", href: `/${currentLocale}/seller-profile/stores/${storeId}/product-reviews`},
+  ];
+
+  // Функция для определения, активен ли пункт меню
+  const isActive = (href: string) => {
+    return pathname === href;
+  };
+
+  const isSubMenuActive = (subItems?: { href: string }[]) => {
+    return subItems?.some(subItem => isActive(subItem.href));
+  };
+
+
+  return (
+    <div className="sidebar">
+      <div className={`${robotoCondensed.className} logo`}>LOGO</div>
+      {menuItems.map((item) => {
+      const isCurrentSubMenuOpen = openSubMenu === item.id || isSubMenuActive(item.subItems);
+      return (
+        <div key={item.id} className="menu-item-container">
+          <Link
+            href={item.href ?? "#"}
+            className={`${robotoCondensed.className} menu-item ${isActive(item.href ?? "#") ? "active" : ""}`}
+            onClick={(e) => {
+              if (item.subItems) {
+                e.preventDefault();
+                setOpenSubMenu(isCurrentSubMenuOpen ? null : item.id); // Оставляем подменю открытым, если один из его элементов активен
+              } else {
+                handleNavigation(item.href ?? "#");
+              }
+            }}
+          >
+            {item.name}
+            {item.subItems && <span className={`arrow ${isCurrentSubMenuOpen ? "up" : "down"}`}>▼</span>}
+          </Link>
+          {item.subItems && isCurrentSubMenuOpen && (
+            <div className="submenu">
+              {item.subItems.map((subItem) => (
+                <Link
+                  key={subItem.id}
+                  href={subItem.href}
+                  className={`submenu-item ${isActive(subItem.href) ? "active" : ""}`}
+                  onClick={() => handleNavigation(subItem.href)}
+                >
+                  {subItem.name}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+);
+}
+
+
+export default StoreProfile;

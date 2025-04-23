@@ -24,5 +24,24 @@ interface TotalStatisticsGeneral {
     totalRevenue: string;
     totalCustomers: number;
     rating: number;
-    
+}
+
+interface Review {
+    userName: string;
+    userSurname: string;
+    date: string;
+    comment: string;
+    rating: string;
+  }  
+
+interface OrderItem {
+    date: string;
+    name: string;
+    quantity: number;
+    priceAtMoment: number;
+    status: string;
+    productDTO: {
+        name: string;
+    };
+
 }

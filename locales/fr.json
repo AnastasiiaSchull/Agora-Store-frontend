@@ -14,7 +14,8 @@
     "Wrong password or email!": "Mot de passe ou email incorrect !",
     "You have to sign up first!": "Vous devez d'abord vous inscrire !",
     "customer": "CLIENT",
-    "seller": "VENDEUR"
+    "seller": "VENDEUR",
+    "SendLink": "ENVOYER LE LIEN"
   },
   "Navbar": {
     "deliverTo": "Livrer à",
@@ -101,7 +102,6 @@
     "mystores": "Mes magasins",
     "addStore": "+ Ajouter un magasin",
     "review": "Avis",
-    "noReviews": "Aucun avis",
     "Weekly sales": "Ventes hebdomadaires",
     "Sale by category": "Vente par catégorie",
     "Monthly revenue": "Revenu mensuel",
@@ -114,6 +114,7 @@
     "Orders": "Orders",
     "Name": "Nom",
     "totalReviews": "Total d'Avis",
+    "NEW ORDERS" : "NOUVELLES COMMANDES",
     "averageRating": "Note moyenne",
     "storeNotFound": "Magasin Non Trouvé",
     "Top10Products": "10 produits les plus populaires de la semaine"
@@ -153,7 +154,8 @@
     "CheckEmail": "Si un compte avec cet e-mail existe, vous recevrez un e-mail contenant des instructions sur la façon de réinitialiser votre mot de passe.",
     "Email": "Email",
     "InvalidEmail": "Format d'e-mail invalide",
-    "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer."
+    "RegistrationFailed": "❌ L'inscription a échoué. Veuillez réessayer.",
+    "Description": "Saisissez l'adresse e-mail utilisée lors de votre inscription pour récupérer votre mot de passe. Vous recevrez un lien de réinitialisation."
   },
   "RegBusiness": {
     "title": "ENTREZ LES DETAILS DE VOTRE ENTREPRISE",

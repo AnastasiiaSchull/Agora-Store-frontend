@@ -14,7 +14,8 @@
     "Wrong password or email!": "Falsches Passwort oder falsche E-Mail!",
     "You have to sign up first!": "Sie müssen sich zuerst anmelden!",
     "customer": "KUNDE",
-    "seller": "VERKÄUFER"
+    "seller": "VERKÄUFER",
+    "SendLink": "LINK SENDEN"
   },
   "Navbar": {
     "deliverTo": "Liefern nach",
@@ -101,7 +102,6 @@
     "mystores": "Meine geschäfte",
     "addStore": "+ Geschäft hinzufügen",
     "review": "Bewertungen",
-    "noReviews": "Keine Bewertungen",
     "Weekly sales": "Wöchentliche Angebote",
     "Sale by category": "Verkauf nach Kategorie",
     "Monthly revenue": "Monatlicher Umsatz",
@@ -115,6 +115,7 @@
     "Name": "Name",
     "totalReviews": "Gesamtbewertungen",
     "averageRating": "Durchschnittsbewertung",
+    "NEW ORDERS": "NEUE BESTELLUNGEN",
     "storeNotFound": "Geschäft Nicht Gefunden",
     "Top10Products": "Top 10 der beliebtesten Produkte der Woche"
 
@@ -154,7 +155,8 @@
     "CheckEmail": "Wenn ein Konto mit dieser E-Mail-Adresse vorhanden ist, erhalten Sie eine E-Mail mit Anweisungen zum Zurücksetzen Ihres Passworts.",
     "Email": "Email",
     "InvalidEmail": "Ungültiges E-Mail-Format",
-    "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut."
+    "RegistrationFailed": "❌ Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "Description": "Geben Sie die E-Mail-Adresse ein, die Sie bei der Anmeldung verwendet haben, um Ihr Passwort wiederherzustellen. Sie erhalten einen Link zum Zurücksetzen des Passworts."
   },
   "RegBusiness": {
     "title": "GEBEN SIE IHRE GESCHÄFTSDATEN EIN",

@@ -14,7 +14,8 @@
     "Wrong password or email!": "Wrong password or email!",
     "You have to sign up first!": "You have to sign up first!",
     "customer": "CUSTOMER",
-    "seller": "SELLER"
+    "seller": "SELLER",
+    "SendLink": "SEND LINK"
   },
   "RegBusiness": {
     "title": "ENTER YOUR BUSINESS DETAILS",
@@ -142,7 +143,6 @@
     "mystores": "My stores",
     "addStore": "+ Add store",
     "review": "Reviews",
-    "noReviews": "No reviews",
     "Weekly sales": "Weekly sales",
     "Sale by category": "Sale by categorys",
     "totalReviews": "Total Reviews",
@@ -156,8 +156,15 @@
     "Shops":  "Shops",
     "Orders": "Orders",
     "Name": "Name",
+    "NEW ORDERS": "NEW ORDERS",
     "storeNotFound": "Store Not Found",
-    "Top10Products": "Top 10 Most Popular Products of the Week"
+    "Top10Products": "Top 10 Most Popular Products of the Week",
+    "order": "Order",
+    "newOrders" : "New Orders",
+    "allOrders" : "All Orders",
+    "newReturns" : "New Returns",
+    "allReturns" : "All Returns",
+    "product": "Product"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -177,7 +184,8 @@
     "RequestFailed": "Request failed",
     "CheckEmail": "If an account with this email exists, you will receive an email with instructions on how to reset your password.",
     "Email": "Email",
-    "InvalidEmail": "Invalid email format"
+    "InvalidEmail": "Invalid email format",
+    "Description": "Enter the mail that you used when you signed up to recover your password. You will receive a password reset link."
   },
   "RegisterTransition": {
     "title": "SIGN UP AS..."

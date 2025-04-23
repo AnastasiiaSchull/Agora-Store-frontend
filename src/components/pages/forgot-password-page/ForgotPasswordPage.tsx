@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useTranslations } from "next-intl";
-import SubmitButton from "@/components/ui/SubmitButton";
+import SendLinkButton from "@/components/ui/SendLinkButton";
 import "@/styles/reg-user.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
@@ -50,23 +50,29 @@ function ForgotPasswordPage() {
                 <div className="center-div">
                     <div className="form-div">
                         <form className="container" onSubmit={handleSubmit}>
-                        <div className="title">{locale("title")}</div>
-                            <input
-                                type="email"
-                                placeholder={locale("Email")}
-                                value={email}
-                                required
-                                onChange={(e) => {
-                                    setEmail(e.target.value);
-                                    validateEmail(e.target.value);
-                                }}
-                            />
-                        {emailError && <p className="error-text">{emailError}</p>}
-                        {error && <p className="error-text">{error}</p>}
-                        {message && <p className="success-text">{message}</p>}
-                        <div className="btn-container">
-                            <SubmitButton />
-                        </div>
+                            <h1 className="forgotPassword">{locale("title")}?</h1>
+
+                            <div>
+                                <p className="forgot">{locale("Description")}</p>
+                            
+                                <input
+                                    type="email"
+                                    placeholder={locale("Email")}
+                                    value={email}
+                                    required
+                                    onChange={(e) => {
+                                        setEmail(e.target.value);
+                                        validateEmail(e.target.value);
+                                    }}
+                                />
+                                {emailError && <p className="error-text">{emailError}</p>}
+                                {error && <p className="error-text">{error}</p>}
+                                {message && <p className="success-text">{message}</p>}
+                            </div>
+
+                            <div className="btn-container">
+                                <SendLinkButton />
+                            </div>
                         </form>
                     </div>
                 </div>
