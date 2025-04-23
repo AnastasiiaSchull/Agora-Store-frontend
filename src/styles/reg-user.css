@@ -121,3 +121,16 @@ h1 {
 .account {
     margin-left: 45px;
 }
+
+.forgotPassword {
+    margin-left: 45px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.forgot {
+    text-align: left;
+    margin-left: 45px;
+    height: 57px;
+    margin-bottom: 20px;
+}
