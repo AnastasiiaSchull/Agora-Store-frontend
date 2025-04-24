@@ -21,12 +21,14 @@ const CustomBarChartHorizontal: React.FC<CustomBarChartProps> = ({ data }) => {
 
   if (!isClient) return null;
 
-  const sortedData = [...data].sort((a, b) => b.quantitySold - a.quantitySold);
-
+  //const sortedData = [...data].sort((a, b) => b.quantitySold - a.quantitySold);
+  const sortedData = [...data].sort((a, b) => a.quantitySold - b.quantitySold); 
   const colors = [
-    "#1e90ff", "#4682b4", "#5f9ea0", "#f0e68c", "#f7d700", "#ffd700", 
-    "#a9a9a9", "#d3d3d3", "#808080", "#c0c0c0"
-  ];
+    "#1e90ff", "#4682b4", "#5f9ea0",
+    "#76d7c4", "#ffcc80", "#ffa500",
+    "#ff8c00", "#e67e22", "#ff7f50", 
+    "#b0b0b0", "#a9a9a9"
+  ];  
 
   const renderCustomLegend = () => {
     const midIndex = Math.ceil(sortedData.length / 2);
@@ -128,7 +130,9 @@ const CustomBarChartHorizontal: React.FC<CustomBarChartProps> = ({ data }) => {
                 )}
               />
               {sortedData.map((_, index) => (
-                <Cell key={index} fill={colors[index % colors.length]} />
+                <Cell key={index} 
+                fill={colors[index % colors.length]}
+                style={{ minWidth: 25 }}   />
               ))}
             </Bar>
           </BarChart>

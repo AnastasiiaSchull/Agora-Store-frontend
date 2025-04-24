@@ -1,5 +1,6 @@
-export async function fetchProductReviews(storeId: string): Promise<ProductReview[]> {
+export async function fetchProductReviews(storeId: number): Promise<ProductReview[]> {
   try {
+    console.log("Fetching reviews for store:", storeId);
 
     const res = await fetch(`http://localhost:5193/api/product-reviews/store/${storeId}`, {
       cache: 'no-store',
