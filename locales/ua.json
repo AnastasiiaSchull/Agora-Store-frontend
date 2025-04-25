@@ -122,7 +122,13 @@
     "totalReviews": "Всього Відгуків",
     "averageRating": "Середній рейтинг",
     "storeNotFound": "Магазин не знайдено",
-    "Top10Products": "10 найпопулярніших товарів за тиждень"
+    "Top10Products": "10 найпопулярніших товарів за тиждень",
+    "order": "Замовлення",
+    "newOrders" : "Нові замовлення",
+    "allOrders" : "Всі замовлення",
+    "newReturns" : "Нові повернення",
+    "allReturns" : "Всі повернення",
+    "product": "Продукт"
 
   },
   "RegisterUser": {
