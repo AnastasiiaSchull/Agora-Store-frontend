@@ -4,10 +4,13 @@ const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '
 import { getTranslations } from 'next-intl/server';
 import "@/styles/menu-profile.css";
 import "@/styles/review-seller-product.css";
+import "@/styles/profile.css"
 import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
 import { fetchProductReviews } from '@/services/fetch-product-reviews';
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import ProductReviewsClientPart from './ProductReviewsClientPart';
+
 
 type Props = {
   storeId: number;
@@ -26,12 +29,25 @@ function StarRating({ rating }: { rating: number }) {
     </div>
   );
 }
+
 export default async function ProductReviewsPage({ storeId, page, pageSize }: Props) {
   const locale = await getTranslations('AdminBusiness');
 
   const reviews = await fetchProductReviews(storeId);
+
   const totalCount = reviews.length;
   const paginatedReviews = reviews.slice((page - 1) * pageSize, page * pageSize);
+
+  const formattedReviews = reviews.map((review) => ({
+    'Name': `${review.userName} ${review.userSurname}`,
+    'Comment': review.comment,
+    'Rating': review.rating,
+    'Date': review.date,
+    'Product': review.productName,
+    'Description': review.productDescription,
+    'Product Rating': review.productRating,
+  }));
+
 
   return (
     <div>
@@ -46,6 +62,13 @@ export default async function ProductReviewsPage({ storeId, page, pageSize }: Pr
               page={page}
               pageSize={pageSize}
               totalCount={totalCount}
+            />
+          </div>
+          <div className={"export-button"}>
+            <ProductReviewsClientPart
+              data={formattedReviews}
+              fileName="product_reviews.xlsx"
+              label="EXPORT"
             />
           </div>
           <div>
