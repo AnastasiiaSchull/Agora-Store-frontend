@@ -155,6 +155,7 @@
     "Rating": "Rating",
     "Shops":  "Shops",
     "Orders": "Orders",
+    "ORDERS": "ORDERS",
     "Name": "Name",
     "NEW ORDERS": "NEW ORDERS",
     "storeNotFound": "Store Not Found",

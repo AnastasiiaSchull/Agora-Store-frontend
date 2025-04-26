@@ -59,12 +59,10 @@
 .order-status {
     width: 101px;
     height: 30px;
-    color: #FFBF00;
-    background-color: #ffeaad;
     padding: 6px 12px;
     text-align: center;
     align-self: center;
-    border: solid 1px #FFBF00;
+    border: solid 1px white;
     font-weight: 600;
     font-size: 16px;
 }

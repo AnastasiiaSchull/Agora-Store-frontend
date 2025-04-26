@@ -34,7 +34,7 @@ function StoreProfile({ storeId }: StoreProfileProps) {
       id: "order",
       subItems: [
         { name: locale("newOrders"), id: "newOrders", href: `/${currentLocale}/seller-profile/stores/${storeId}/new-orders`},
-        { name: locale("allOrders"), id: "allOrders", href: "#"},
+        { name: locale("allOrders"), id: "allOrders", href: `/${currentLocale}/seller-profile/stores/${storeId}/orders`},
         { name: locale("newReturns"), id: "newReturns", href: "#"},
         { name: locale("allReturns"), id: "allReturns", href: "#"},
       ],
