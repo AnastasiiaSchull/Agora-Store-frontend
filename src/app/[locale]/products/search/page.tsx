@@ -1,7 +1,5 @@
-import SearchResults from "@/components/pages/products/SearchResults";
+import SearchServer from "@/components/pages/products/SearchServer";
 
-function SearchPage() {
-  return <SearchResults />;
+export default function SearchPage({ searchParams }: { searchParams: { query?: string } }) {
+  return <SearchServer searchParams={searchParams} />;
 }
-
-export default SearchPage;
