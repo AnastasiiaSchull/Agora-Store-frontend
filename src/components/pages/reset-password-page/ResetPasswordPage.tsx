@@ -40,10 +40,12 @@ function ResetPasswordPage() {
         }
 
         try {
+            const email = searchParams.get("email");
+
             const response = await fetch("http://localhost:5193/api/account/reset-password", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ token, password })
+                body: JSON.stringify({ email, token, newPassword: password })
             });
 
             const data = await response.json();
@@ -53,7 +55,7 @@ function ResetPasswordPage() {
             }
 
             setMessage(locale("ResetSuccess"));
-            setTimeout(() => router.push("/login"), 2000);
+            setTimeout(() => router.push("/en/login"), 2000);
         } catch (error) {
             setError(locale("RequestFailed"));
         }

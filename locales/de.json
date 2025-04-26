@@ -118,7 +118,13 @@
     "averageRating": "Durchschnittsbewertung",
     "NEW ORDERS": "NEUE BESTELLUNGEN",
     "storeNotFound": "Geschäft Nicht Gefunden",
-    "Top10Products": "Top 10 der beliebtesten Produkte der Woche"
+    "Top10Products": "Top 10 der beliebtesten Produkte der Woche",
+    "order": "Bestellung",
+    "newOrders" : "Neue Bestellungen",
+    "allOrders" : "Alle Bestellungen",
+    "newReturns" : "Neue Rücksendungen",
+    "allReturns" : "Alle Rücksendungen",
+    "product": "Produkt"
 
   },
   "RegisterUser": {

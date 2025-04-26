@@ -118,7 +118,13 @@
     "NEW ORDERS" : "NOUVELLES COMMANDES",
     "averageRating": "Note moyenne",
     "storeNotFound": "Magasin Non Trouvé",
-    "Top10Products": "10 produits les plus populaires de la semaine"
+    "Top10Products": "10 produits les plus populaires de la semaine",
+    "order": "Command",
+    "newOrders" : "Nouvelles commandes",
+    "allOrders" : "Toutes commandes",
+    "newReturns" : "Nouveaux retours",
+    "allReturns" : "Toutes retours",
+    "product": "Produit"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

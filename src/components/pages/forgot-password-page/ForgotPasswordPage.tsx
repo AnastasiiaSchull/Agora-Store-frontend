@@ -67,7 +67,7 @@ function ForgotPasswordPage() {
                                 />
                                 {emailError && <p className="error-text">{emailError}</p>}
                                 {error && <p className="error-text">{error}</p>}
-                                {message && <p className="success-text">{message}</p>}
+                                {message && <p className="success-text" style={{ marginLeft: "45px" }}>{message}</p>}
                             </div>
 
                             <div className="btn-container">
