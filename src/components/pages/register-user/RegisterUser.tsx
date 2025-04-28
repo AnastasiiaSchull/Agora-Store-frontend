@@ -15,7 +15,7 @@ function RegisterUserPage() {
     const locale = useTranslations("RegisterUser");
     const router = useRouter();
     const [formData, setFormData] = useState({
-        name: "",
+        productName: "",
         surname: "",
         email: "",
         phoneNumber: "",

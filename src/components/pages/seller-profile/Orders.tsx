@@ -7,6 +7,8 @@ import OrderItems from "@/components/pages/seller-profile/OrderItems";
 import "@/styles/profile.css";
 import {PaginationWithLinks} from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import ProductReviewsClientPart from "@/components/pages/seller-profile/ProductReviewsClientPart";
+import ExportOrdersPart from "@/components/pages/seller-profile/ExportOrdersPart";
 
 interface Props {
     id: number;
@@ -24,13 +26,11 @@ async function Orders({ id, page, pageSize }: Props) {
 
     const transformedOrders = paginatedOrders.map((item) => ({
         date: item.date,
-        name: item.name,
         quantity: item.quantity,
         priceAtMoment: item.priceAtMoment,
         status: item.status,
-        productDTO: {
-            name: item.productDTO.name,
-        },
+        productName: item.productDTO.name,
+
     }));
 
     return (
@@ -41,6 +41,13 @@ async function Orders({ id, page, pageSize }: Props) {
             <div className="right-section">
                 <h1 className={`${robotoCondensed.className}`}>{locale("ORDERS")}</h1>
 
+                <div className={"export-button"}>
+                    <ExportOrdersPart
+                        data={transformedOrders}
+                        fileName="orders.xlsx"
+                        label="EXPORT"
+                    />
+                </div>
                 <div className={"pagination-select"}>
                     <PaginationClientSelect
                         page={page}

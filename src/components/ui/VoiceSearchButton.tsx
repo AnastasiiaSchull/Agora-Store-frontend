@@ -21,7 +21,7 @@ type Props = {
   const [isRecording, setIsRecording] = useState(false);
 
   useEffect(() => {
-    navigator.permissions?.query({ name: 'microphone' as PermissionName }).then((res) => {
+    navigator.permissions?.query({ productName: 'microphone' as PermissionName }).then((res) => {
       if (res.state === 'denied') {
         alert('Микрофон заблокирован');
       }

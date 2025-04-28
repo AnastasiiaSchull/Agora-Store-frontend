@@ -6,9 +6,8 @@ interface OrderItemProps {
         quantity: number;
         priceAtMoment: number;
         status: string;
-        productDTO: {
-            name: string;
-        };
+        productName: string;
+
     }[];
 }
 
@@ -43,7 +42,7 @@ const OrderItems: React.FC<OrderItemProps> = ({ data }) => {
                     </div>
 
                     <div className="order-details">
-                        <a href="#">{item.productDTO.name}</a>
+                        <a href="#">{item.productName}</a>
                         <div className="qty-subtotal">
                             Quantity: {item.quantity}
                             <br />

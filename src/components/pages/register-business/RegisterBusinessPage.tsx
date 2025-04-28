@@ -18,7 +18,7 @@ function RegisterBusinessPage() {
 
   const [countries, setCountries] = useState<{ id: number; name: string }[]>([]);
   const [formData, setFormData] = useState({
-    name: "",
+    productName: "",
     surname: "",
     email: "",
     phoneNumber: "",
