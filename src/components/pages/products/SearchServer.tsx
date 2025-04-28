@@ -1,0 +1,39 @@
+import { searchProductsByName, fetchAllProducts } from "@/services/products";
+import { getTranslations } from "next-intl/server";
+import SearchResultsClient from "@/components/pages/products/SearchResultsClient";
+import Fuse from "fuse.js";
+import { categoryMap } from "@/utils/category-map";
+
+export default async function SearchServer({ searchParams }: { searchParams: { query?: string } }) {
+  const query = searchParams.query ?? "";
+  const mappedQuery = categoryMap[query] ?? query;
+
+  const t = await getTranslations("Search");
+  const tCategories = await getTranslations("Categories");
+
+  const resultsForText = t("resultsFor");
+  const noResultsText = t("noResults");
+  const categoryName = tCategories.has(mappedQuery) ? tCategories(mappedQuery) : mappedQuery;
+
+  let products = await searchProductsByName(mappedQuery);
+  if (!products.length) {
+    const all = await fetchAllProducts();
+    const fuse = new Fuse(all, {
+      keys: ["name", "brand.name", "subcategory.name", "category.name"],
+      includeScore: true,
+      threshold: 0.4,
+      distance: 200,
+      ignoreLocation: true,
+    });
+    products = fuse.search(mappedQuery).map((r) => r.item);
+  }
+
+  return (
+    <SearchResultsClient
+      resultsForText={resultsForText}
+      noResultsText={noResultsText}
+      categoryName={categoryName}
+      products={products}
+    />
+  );
+}
