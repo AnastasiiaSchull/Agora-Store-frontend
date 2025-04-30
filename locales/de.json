@@ -186,5 +186,10 @@
   },
   "RegisterTransition": {
     "title": "REGISTRIEREN ALS..."
+  },
+  "Search": {
+    "resultsFor": "Ergebnisse für:",
+    "noResults": "Keine Ergebnisse gefunden"
   }
+
 }

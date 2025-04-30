@@ -4,16 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import Recorder from "recorder-js";
 import { useRouter, usePathname } from "next/navigation";
 import { Mic, MicOff } from "lucide-react";
+import { useLocale } from "next-intl";
 
 type Props = {
-  setQuery: (text: string) => void; //пропс от SearchBar
+  setQuery: (q: { display: string; actual: string }) => void; //пропс от SearchBar
   onClear?: () => void;
 };
 
   export default function VoiceSearchButton({ setQuery }: Props) {
   const router = useRouter();
   const pathname = usePathname();
-  const currentLocale = pathname.split("/")[1];
+  //const currentLocale = pathname.split("/")[1];
+  const currentLocale = useLocale();
 
   const [recorder, setRecorder] = useState<Recorder | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -84,16 +86,22 @@ const handleClick = async () => {
       });
 
       const data = await res.json();
-      console.log("Распознанный текст:", data.translatedText);
+      console.log("Распознанный текст:", data.text);
+      console.log("перевод:", data.translatedText);
 
-      if (data.translatedText) {
-        const cleaned = data.translatedText.trim().replace(/\.$/, "");
-        setQuery(cleaned);
-
-        if (cleaned === "") {
-          setIsRecording(false);
-        }
+      if (data.translatedText && data.text) {
+        const original = data.text.trim().replace(/\.$/, "");
+        const translated = data.translatedText.trim().replace(/\.$/, "");
+              setQuery({ display: original, actual: translated });
       }
+
+      // if (data.translatedText) {
+      //   const cleaned = data.translatedText.trim().replace(/\.$/, "");
+      //   setQuery(cleaned);
+      //   if (cleaned === "") {
+      //     setIsRecording(false);
+      //   }
+      // }
     }, 3000);
   } catch (err) {
     console.error("Ошибка записи:", err);
