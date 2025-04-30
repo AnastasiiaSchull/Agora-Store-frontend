@@ -14,20 +14,35 @@ export default async function SearchServer({ searchParams }: { searchParams: { q
   const resultsForText = t("resultsFor");
   const noResultsText = t("noResults");
   const categoryName = tCategories.has(mappedQuery) ? tCategories(mappedQuery) : mappedQuery;
-
+ 
+  // сначала обычный поиск
   let products = await searchProductsByName(mappedQuery);
+  // если ничего не найдено —fuse.js
   if (!products.length) {
     const all = await fetchAllProducts();
     const fuse = new Fuse(all, {
       keys: ["name", "brand.name", "subcategory.name", "category.name"],
       includeScore: true,
-      threshold: 0.4,
-      distance: 200,
+      threshold: 0.5,
+      distance: 500,
       ignoreLocation: true,
+      ignoreFieldNorm: true,
     });
-    products = fuse.search(mappedQuery).map((r) => r.item);
-  }
 
+    // пробуем как есть
+    let fuseResults = fuse.search(mappedQuery);
+
+    // если не найдено —  версия без пробелов
+    if (!fuseResults.length && mappedQuery.includes(" ")) {
+      const queryWithoutSpaces = mappedQuery.replace(/\s+/g, "");
+      fuseResults = fuse.search(queryWithoutSpaces);
+    }
+    console.log("search for:", mappedQuery);
+    console.log("res:", fuseResults);
+    
+    products = fuseResults.map((r) => r.item);
+  }
+  
   return (
     <SearchResultsClient
       resultsForText={resultsForText}

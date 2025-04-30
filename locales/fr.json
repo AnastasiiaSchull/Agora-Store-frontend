@@ -185,5 +185,10 @@
   },
   "RegisterTransition": {
     "title": "INSCRIVEZ-VOUS EN TANT QUE..."
+  },
+  "Search": {
+    "resultsFor": "Résultats pour :",
+    "noResults": "Aucun résultat trouvé"
   }
+ 
 }

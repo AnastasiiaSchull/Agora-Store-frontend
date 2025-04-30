@@ -191,5 +191,10 @@
   },
   "RegisterTransition": {
     "title": "ЗАРЕЄСТРУВАТИСЯ ЯК..."
+  },
+  "Search": {
+    "resultsFor": "Результати для:",
+    "noResults": "Нічого не знайдено"
   }
+  
 }
