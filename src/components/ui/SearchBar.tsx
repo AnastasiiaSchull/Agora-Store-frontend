@@ -13,7 +13,11 @@ export function SearchBar() {
   const t = useTranslations("Navbar");
   const router = useRouter();
   const [categories, setCategories] = useState<{ id: number; name: string }[]>([]);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState<{ display: string; actual: string }>({
+    display: "",
+    actual: "",
+  });
+  
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
  
@@ -24,11 +28,12 @@ export function SearchBar() {
   }, []);
 
   const handleSearch = () => {
-    if (query.trim()) {   
-      router.push(`/${currentLocale}/products/search?query=${query}`);
+    const value = query.actual.trim();
+    if (value) {
+      router.push(`/${currentLocale}/products/search?query=${encodeURIComponent(value)}`);
     }
   };
-
+  
   return (
     <div className="search-bar">
     {/* выпадающий список категорий */}
@@ -47,8 +52,10 @@ export function SearchBar() {
       <input type="text"
             placeholder={t("search")} 
             className="search-input" 
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={query.display}
+            onChange={(e) =>
+              setQuery({ display: e.target.value, actual: e.target.value }) // пользователь вручную вводит —используем одно и то же
+            }
             onKeyDown={(e) => {
                if (e.key === "Enter") handleSearch();
              }}
