@@ -339,3 +339,32 @@ body{
   cursor: pointer;
   font-size: 20px;
 }
+
+.pagination-select{
+  margin-left: 1015px;
+
+}
+.pagination{
+  display: flex;
+  justify-content: center;
+  margin-right: 100px;
+}
+
+@media (min-width: 1600px) {
+
+  .pagination-select{
+    margin-left: 1240px;
+  }
+  .pagination{
+    margin-right: 0;
+  }
+}
+@media (min-width: 1900px) {
+
+  .pagination-select{
+    margin-left: 1390px;
+  }
+  .pagination{
+    margin-left: 240px;
+  }
+}

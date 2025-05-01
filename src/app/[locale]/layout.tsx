@@ -3,10 +3,11 @@ import {getMessages} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
 import type { Metadata } from 'next';
-import { Roboto } from 'next/font/google';
-import "@/styles/globals.css"
 
-const roboto = Roboto({ subsets: ['latin'], weight: ['400', '600'] });
+import "@/styles/globals.css"
+import { Roboto_Condensed } from 'next/font/google';
+
+const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '600'] });
 export const metadata:Metadata = {
   title: "Agora",
    description: "This is huge internet marketplace"
@@ -32,7 +33,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       
-      <body className={roboto.className}>
+      <body className={robotoCondensed.className}>
       <NextIntlClientProvider messages={messages} >
           {children}
         </NextIntlClientProvider>

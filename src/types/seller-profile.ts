@@ -36,7 +36,6 @@ interface Review {
 
 interface OrderItem {
     date: string;
-    name: string;
     quantity: number;
     priceAtMoment: number;
     status: string;

@@ -5,6 +5,7 @@ import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
 import { GetNewOrders } from "@/services/order";
 import OrderItems from "@/components/pages/seller-profile/OrderItems";
 import "@/styles/profile.css";
+import "@/styles/globals.css";
 import {PaginationWithLinks} from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
 
@@ -24,13 +25,11 @@ async function NewOrders({ id, page, pageSize }: Props) {
 
     const transformedOrders = paginatedOrders.map((item) => ({
         date: item.date,
-        name: item.name,
         quantity: item.quantity,
         priceAtMoment: item.priceAtMoment,
         status: item.status,
-        productDTO: {
-            name: item.productDTO.name,
-        },
+        productName: item.productDTO.name,
+
     }));
 
     return (

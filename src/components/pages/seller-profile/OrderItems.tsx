@@ -1,5 +1,6 @@
+"use client"
 import "@/styles/order.css";
-//
+
 interface OrderItemProps {
     data: {
         date: string;
@@ -14,6 +15,10 @@ interface OrderItemProps {
 const statuses = [
     { status: "Pending", backColor: "#FFBF0026", color: "#FFBF00" },
     { status: "Processing", backColor: "#7790ED26", color: "#7790ED" },
+    { status: "Shipped", backColor: "#6F42C126", color: "#6F42C1" },
+    { status: "Delivered", backColor: "#28A74526", color: "#28A745" },
+    { status: "Cancelled", backColor: "#DC354526", color: "#DC3545" },
+    { status: "Refunded", backColor: "#6C757D26", color: "#6C757D" },
     { status: "Completed", backColor: "#19875426", color: "#198754" },
 
 ];
