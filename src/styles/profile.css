@@ -18,6 +18,8 @@ h1 {
 .left-section {
     flex: 0 0 330px;
     background: #181818;
+    min-width: 330px;
+    max-width: 330px;
 }
 
 .right-section {

@@ -64,6 +64,7 @@ body{
   font-weight: 600;
   text-transform: uppercase;  
   margin: 50px 64px 0px 64px;
+  text-align: left;
 }
 
 .store-name {
@@ -95,6 +96,7 @@ body{
 
 .submenu-item {
   background: none;
+  align-items: center; /* выравнивание по вертикали */
   border: none;
   color: white;
   font-size: 23px;
