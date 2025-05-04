@@ -100,7 +100,7 @@
     "dashboard": "Tableau de bord",
     "DASHBOARD": "TABLEAU DE BORD",
     "mystores": "Mes magasins",
-    "addStore": "+ Ajouter un magasin",
+    "addStore": "Ajouter un magasin",
     "review": "Avis",
     "Weekly sales": "Ventes hebdomadaires",
     "Sale by category": "Vente par catégorie",
@@ -124,7 +124,12 @@
     "allOrders" : "Toutes commandes",
     "newReturns" : "Nouveaux retours",
     "allReturns" : "Toutes retours",
-    "product": "Produit"
+    "product": "Produit",
+    "storeName": "Nom du magasin",
+    "storeDescription": "Description du magasin",
+    "basicInfo": "Informations de base",
+    "storeAddedSuccess": "Magasin ajouté avec succès!",
+    "storeAddFailed": "Échec de l'ajout du magasin"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

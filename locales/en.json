@@ -141,7 +141,7 @@
     "dashboard": "Dashboard",
     "DASHBOARD": "DASHBOARD",
     "mystores": "My stores",
-    "addStore": "+ Add store",
+    "addStore": "Add store",
     "review": "Reviews",
     "Weekly sales": "Weekly sales",
     "Sale by category": "Sale by categorys",
@@ -165,7 +165,12 @@
     "allOrders" : "All Orders",
     "newReturns" : "New Returns",
     "allReturns" : "All Returns",
-    "product": "Product"
+    "product": "Product",
+    "storeName": "Store Name",
+    "storeDescription" : "Store Description",
+    "basicInfo": "Basic Information",
+    "storeAddedSuccess": "✅ Store successfully added!",
+    "storeAddFailed": "❌ Failed to add store"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
