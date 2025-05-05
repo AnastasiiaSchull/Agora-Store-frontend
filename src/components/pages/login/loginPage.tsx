@@ -37,7 +37,8 @@ function LoginPage() {
         const errorData = await response.json();
         router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorData.message)}`);
       } else {
-      
+        const data = await response.json();
+        localStorage.setItem("userId", data.userId);
         router.push(`/${currentLocale}/`);
       }
     } catch (error) {
@@ -83,7 +84,7 @@ function LoginPage() {
                   />
                   <label htmlFor="rememberMe">{locale("rememberMe")}</label>
                 </div>
-                <a href="#" className="forgot-password">
+                <a href="/en/forgot-password" className="forgot-password">
                   {locale("forgetPassword")}
                 </a>
               </div>
