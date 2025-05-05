@@ -129,7 +129,10 @@
     "storeDescription": "Description du magasin",
     "basicInfo": "Informations de base",
     "storeAddedSuccess": "Magasin ajouté avec succès!",
-    "storeAddFailed": "Échec de l'ajout du magasin"
+    "storeAddFailed": "Échec de l'ajout du magasin",
+    "noStatisticsAvailable": "Aucune donnée de vente disponible pour le moment",
+    "noTopProductsData": "Aucune donnée sur les meilleurs produits disponible pour le moment",
+    "noMonthlyRevenueData": "Aucune donnée sur le chiffre d'affaires mensuel disponible pour le moment"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
