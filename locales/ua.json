@@ -134,8 +134,10 @@
     "storeDescription": "Опис магазину",
     "basicInfo": "Основна інформація",
     "storeAddedSuccess": "Магазин успішно додано!",
-    "storeAddFailed": "Не вдалося додати магазин"
-
+    "storeAddFailed": "Не вдалося додати магазин",
+    "noStatisticsAvailable": "Поки немає даних про продажі",
+    "noTopProductsData": "Поки немає даних про топ-продукти",
+    "noMonthlyRevenueData": "Поки немає даних про щомісячну виручку"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

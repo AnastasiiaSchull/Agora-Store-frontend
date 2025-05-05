@@ -176,6 +176,7 @@ label{
 }
 .spinner-wrapper {
     display: flex;
+    width: 310px;
     justify-content: center;
     align-items: center;
     height: 45px; /* высота кнопки, чтобы не прыгало */
