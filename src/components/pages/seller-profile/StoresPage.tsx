@@ -9,7 +9,7 @@ import { fetchStores } from '@/services/fetch-stores';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
 import CustomBarChart from "./BarChart";
-import CustomLineChart from "./LineChart"; 
+import CustomLineChart from "./LineChart";
 import { GetWeeklyStatisticsStore, GetMonthyRevenueStore, GetTotalStatisticsStore, GetTop10ProductsStore } from "@/services/store-profile";
 import CustomBarChartHorizontal from './BarChartHorizontal';
 
@@ -27,83 +27,97 @@ export default async function StoresPage({ storeId }: Props) {
   if (!id) {
     throw new Error("Cookie 'id' is missing");
   }
-  
+
   let sellerId: string | null;
-  
+
   try {
     sellerId = await decryptData(id);
   } catch (error) {
     console.error("Error while decrypting sellerId:", error);
     throw new Error("SellerId can't be decrypting");
   }
-  
+
   if (!sellerId) {
     return null;
   }
-  
+
 
   const stores = await fetchStores(sellerId);
   const store = stores.find((s) => s.id === storeId);
 
   const weeklyStatistics = await GetWeeklyStatisticsStore(storeId);
   const transformedWeeklyStatistics = weeklyStatistics.map((item) => ({
-      dayOfWeek: item.dayOfWeek,  
-      quantityOfSales: item.quantityOfSales, 
-    }));
+    dayOfWeek: item.dayOfWeek,
+    quantityOfSales: item.quantityOfSales,
+  }));
 
-    const topProducts = await GetTop10ProductsStore(storeId);
-    const transformedtopProducts = topProducts.map((item) => ({
-        productName: item.productName,  
-        quantitySold: item.quantitySold, 
-      }));
+  const topProducts = await GetTop10ProductsStore(storeId);
+  const transformedtopProducts = topProducts.map((item) => ({
+    productName: item.productName,
+    quantitySold: item.quantitySold,
+  }));
 
-    const monthlyRevenueStatistics = await GetMonthyRevenueStore(storeId);
-    const transformedMonthlyRevenueStatistics = monthlyRevenueStatistics.map((item) => ({
-      date: item.date,
-      thisMonth: item.thisMonth,
-      lastMonth: item.lastMonth
-    }));
-    
-    const totalStatistics: TotalStatisticsStore = await GetTotalStatisticsStore(storeId);
+  const monthlyRevenueStatistics = await GetMonthyRevenueStore(storeId);
+  const transformedMonthlyRevenueStatistics = monthlyRevenueStatistics.map((item) => ({
+    date: item.date,
+    thisMonth: item.thisMonth,
+    lastMonth: item.lastMonth
+  }));
+
+  const totalStatistics: TotalStatisticsStore = await GetTotalStatisticsStore(storeId);
 
   return (
     <div className="main-div">
       <div className="left-section">
-          <StoreProfile storeId={storeId} />
+        <StoreProfile storeId={storeId} />
       </div>
       <div className="right-section">
         {store ? (
           <h1 className={`${robotoCondensed.className} page-title`}>{store.name}</h1>
         ) : (
           <h1 className={`${robotoCondensed.className} page-title`}>{locale('storeNotFound')}
-</h1>
+          </h1>
         )}
 
-         <div className="upper-infostore">
-            <div className="child-of-upper-info">
-              <label>{locale('Total products')}</label>
-              <h2>{totalStatistics.totalSoldItems}</h2>
-            </div>
-            <div className="child-of-upper-info">
-              <label>{locale('Total users')}</label>
-              <h2>{totalStatistics.totalCustomers}</h2>
-            </div>
-            <div className="child-of-upper-info">
+        <div className="upper-infostore">
+          <div className="child-of-upper-info">
+            <label>{locale('Total products')}</label>
+            <h2>{totalStatistics.totalSoldItems}</h2>
+          </div>
+          <div className="child-of-upper-info">
+            <label>{locale('Total users')}</label>
+            <h2>{totalStatistics.totalCustomers}</h2>
+          </div>
+          <div className="child-of-upper-info">
             <label>{locale('Total orders')}</label>
             <h2>{totalStatistics.totalOrderItems}</h2>
-            </div>
-            <div className="child-of-upper-info">
-              <label>{locale('Total revenue')}</label>
-              <h2>{totalStatistics.totalRevenue}</h2>
-            </div>
           </div>
-          <div className="charts">
-            <CustomBarChart data={transformedWeeklyStatistics}/>
-            <CustomBarChartHorizontal data={transformedtopProducts}/>
-            </div>
-          <div className="block-chart">
-            <CustomLineChart data={transformedMonthlyRevenueStatistics}/>
+          <div className="child-of-upper-info">
+            <label>{locale('Total revenue')}</label>
+            <h2>{totalStatistics.totalRevenue}</h2>
           </div>
+        </div>
+        <div className="charts">
+          {transformedWeeklyStatistics.length > 0 ? (
+            <CustomBarChart data={transformedWeeklyStatistics} />
+          ) : (
+            <div className='child-of-charts-epmty'><p>{locale("noStatisticsAvailable")}</p></div>
+          )}
+
+          {transformedtopProducts.length > 0 ? (
+            <CustomBarChartHorizontal data={transformedtopProducts} />
+          ) : (
+            <div className='child-of-charts-epmty'><p>{locale("noTopProductsData")}</p></div>
+          )}
+        </div>
+
+        <div className="block-chart-empty">
+          {transformedMonthlyRevenueStatistics.length > 0 ? (
+            <CustomLineChart data={transformedMonthlyRevenueStatistics} />
+          ) : (
+            <p>{locale("noMonthlyRevenueData")}</p>
+          )}
+        </div>
       </div>
     </div>
   );

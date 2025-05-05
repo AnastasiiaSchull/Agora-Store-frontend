@@ -64,21 +64,23 @@ function AddStoreForm({ sellerId, locale }: { sellerId: string; locale: any }) {
         body: JSON.stringify(payload),
       });
 
-      const text = await res.text();
+      const data = await res.json();
 
       if (!res.ok) {
-        console.error("Server error:", text);
-        throw new Error(text || "Unknown error");
+        console.error("Server error:", data);
+        throw new Error(data.message || "Unknown error");
       }
 
-      setSubmitSuccess(locale("storeAddedSuccess")); 
+      const newStoreId = data.storeId;
+
+      setSubmitSuccess(locale("storeAddedSuccess"));
       setFormData({ Name: "", Description: "" });
       setTimeout(() => {
-        router.push(`/${currentLocale}/seller-profile/stores/${sellerId}`);
+        router.push(`/${currentLocale}/seller-profile/stores/${newStoreId}`);
       }, 2000);
     } catch (err: any) {
       console.error("Submit error:", err);
-      setSubmitError(locale("storeAddFailed") + ": " + err.message); 
+      setSubmitError(locale("storeAddFailed") + ": " + err.message);
     } finally {
       setIsSubmitting(false);
     }
@@ -114,6 +116,7 @@ function AddStoreForm({ sellerId, locale }: { sellerId: string; locale: any }) {
             />
             {submitError && <p className="error-text">{submitError}</p>}
             {submitSuccess && <p className="success-text">{submitSuccess}</p>}
+            <br></br>
             <div>
               <SubmitButton isLoading={isSubmitting} color="white" />
             </div>
