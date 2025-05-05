@@ -199,5 +199,13 @@
   "Search": {
     "resultsFor": "Search results for",
     "noResults": "No products found"
+  },
+  "SecurityPage": {
+    "title": "LOGIN & SECURITY",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "loading": "Loading...",
+    "edit": "Edit"
   }
 }

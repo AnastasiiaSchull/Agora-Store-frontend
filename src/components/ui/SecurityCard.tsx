@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 interface SecurityCardProps {
     title: string;
@@ -10,6 +11,7 @@ interface SecurityCardProps {
 
 export function SecurityCard({ title, description, href }: SecurityCardProps) {
     const router = useRouter();
+    const locale = useTranslations("SecurityPage");
 
     const handleEditClick = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -22,7 +24,7 @@ export function SecurityCard({ title, description, href }: SecurityCardProps) {
                 <h3>{title}</h3>
                 <p>{description}</p>
             </div>
-            <button className="edit-button" onClick={handleEditClick}>Edit</button>
+            <button className="edit-button" onClick={handleEditClick}>{locale("edit")}</button>
         </div>
     );
 }

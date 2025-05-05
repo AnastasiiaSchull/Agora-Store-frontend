@@ -115,15 +115,15 @@
     "ORDERS": "ORDERS",
     "Name": "Nom",
     "totalReviews": "Total d'Avis",
-    "NEW ORDERS" : "NOUVELLES COMMANDES",
+    "NEW ORDERS": "NOUVELLES COMMANDES",
     "averageRating": "Note moyenne",
     "storeNotFound": "Magasin Non Trouvé",
     "Top10Products": "10 produits les plus populaires de la semaine",
     "order": "Command",
-    "newOrders" : "Nouvelles commandes",
-    "allOrders" : "Toutes commandes",
-    "newReturns" : "Nouveaux retours",
-    "allReturns" : "Toutes retours",
+    "newOrders": "Nouvelles commandes",
+    "allOrders": "Toutes commandes",
+    "newReturns": "Nouveaux retours",
+    "allReturns": "Toutes retours",
     "product": "Produit",
     "storeName": "Nom du magasin",
     "storeDescription": "Description du magasin",
@@ -194,6 +194,14 @@
   "Search": {
     "resultsFor": "Résultats pour :",
     "noResults": "Aucun résultat trouvé"
+  },
+  "SecurityPage": {
+    "title": "CONNEXION & SÉCURITÉ",
+    "name": "Prénom",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "loading": "Chargement...",
+    "edit": "Modifier"
   }
- 
+
 }

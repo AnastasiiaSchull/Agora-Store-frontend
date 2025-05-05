@@ -3,14 +3,17 @@
 import { useEffect, useState } from "react";
 import { SecurityCard } from "@/components/ui/SecurityCard";
 import "@/styles/security.css";
+import { useTranslations } from "next-intl";
 
 interface UserData {
     name: string;
+    surname: string;
     email: string;
 }
 
 export default function Security() {
     const [userData, setUserData] = useState<UserData | null>(null);
+    const locale = useTranslations("SecurityPage");
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -45,23 +48,23 @@ export default function Security() {
         fetchUserData();
     }, []);
 
-    if (!userData) return <p>Loading...</p>;
+    if (!userData) return <p>{locale("loading")}</p>;
 
     return (
         <div className="security-grid">
-            <h1 className="security-title">LOGIN & SECURITY</h1>
+            <h1 className="security-title">{locale("title")}</h1>
             <SecurityCard
-                title="Name"
-                description={userData.name}
+                title={locale("name")}
+                description={`${userData.name} ${userData.surname}`}
                 href="/name"
             />
             <SecurityCard
-                title="Email"
+                title={locale("email")}
                 description={userData.email}
                 href="/email"
             />
             <SecurityCard
-                title="Password"
+                title={locale("password")}
                 description="*******"
                 href="/password"
             />
