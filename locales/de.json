@@ -100,7 +100,7 @@
     "dashboard": "Armaturenbrett",
     "DASHBOARD": "ARMATURENBRETT",
     "mystores": "Meine geschäfte",
-    "addStore": "+ Geschäft hinzufügen",
+    "addStore": "Geschäft hinzufügen",
     "review": "Bewertungen",
     "Weekly sales": "Wöchentliche Angebote",
     "Sale by category": "Verkauf nach Kategorie",
@@ -124,8 +124,12 @@
     "allOrders" : "Alle Bestellungen",
     "newReturns" : "Neue Rücksendungen",
     "allReturns" : "Alle Rücksendungen",
-    "product": "Produkt"
-
+    "product": "Produkt",
+    "storeName": "Geschäftsname",
+    "storeDescription": "Geschäftsbeschreibung",
+    "basicInfo": "Grundinformationen",
+    "storeAddedSuccess": "Geschäft erfolgreich hinzugefügt!",
+    "storeAddFailed": "Fehler beim Hinzufügen des Geschäfts"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

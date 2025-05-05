@@ -22,7 +22,23 @@ export async function GetOrders(id: number): Promise<OrderItem[]> {
     try {
 
         const response = await fetch(`http://localhost:5193/api/order/get-orders-by-store/${id}`);
-        console.log("inside get orders");
+        if (!response.ok) {
+            throw new Error("Failed to fetch");
+        }
+        const data = await response.json();
+        return data;
+
+    } catch (error) {
+        console.error("Error fetching stores:", error);
+        return [];
+    }
+}
+
+export async function GetFiltredOrders(id: number, field: string, value: string): Promise<OrderItem[]> {
+    try {
+
+        const response = await fetch(`http://localhost:5193/api/order/get-filtered-orders-by-store/id=${id}&filterField=${field}&filterValue=${value}`);
+
         if (!response.ok) {
             throw new Error("Failed to fetch");
         }

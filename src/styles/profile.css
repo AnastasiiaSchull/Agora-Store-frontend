@@ -1,6 +1,7 @@
 * {
     box-sizing: border-box;
 }
+
 .main-div {
     display: flex;
     width: 100%;
@@ -11,12 +12,14 @@
 
 h1 {
     font-size: 40px;
-    margin: 50px 64px 0px 64px;
+    margin: 50px 64px 0px 40px;
 }
 
 .left-section {
     flex: 0 0 330px;
     background: #181818;
+    min-width: 330px;
+    max-width: 330px;
 }
 
 .right-section {
@@ -202,10 +205,136 @@ h1 {
   .custom-table tbody tr:hover {
     background-color: #f9f9f9;
   }
-  
-  
 
 
+.legend-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .legend-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    width: 45%;
+  }
+  
+  /* Стиль для каждого элемента в списке легенды */
+  .legend-item {
+    display: flex;
+    align-items: center;
+  }
+  
+  .legend-color-box {
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    flex-shrink: 0; /* Убедимся, что элементы не будут сжиматься */
+  }
+  
+  .legend-label {
+    font-size: 8px;
+  }
+
+.filtration-button{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 5px;
+    font-weight: 600;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.filtration-export-block{
+    display: flex;
+    margin-top: 45px;
+    margin-left: 40px;
+    gap: 30px
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+
+}
+
+.filtration-panel {
+    position: fixed;
+    top: 28%;
+    left: 45%;
+    transform: translateX(-50%);
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    width: 640px;
+    height: 143px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+}
+
+.close-button {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+    height: 100%;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+
+}
+
+.fields {
+    display: flex;
+    flex: 1;
+    height: 100%;
+    padding: 0 90px 0 42px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+
+
+}
+
+.field-label {
+    font-size: 16px;
+    color: gray;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.field-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-weight: 500;
+    font-size: 20px;
+    text-align: center;
+    outline: none;
+    border-bottom: 2px solid #969696;
+    transition: border-color 0.2s ease;
+}
+
+.field-input.active {
+    border-bottom: 2px solid #FFBF00;
+}
 @media (min-width: 1600px) {
     h1 {
         margin: 60px 80px 0px 55px;
@@ -255,36 +384,14 @@ h1 {
     .table-container{
         width: 1240px;
     }
+    .filtration-panel{
+        top: 27%;
+        left: 39.5%;
+    }
 }
-
-/* Контейнер для легенды */
-.legend-container {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  
-  /* Стиль для списка (первый и второй блок легенды) */
-  .legend-list {
-    list-style: none;
-    padding: 0;
-    margin-top: 10px;
-    width: 45%;
-  }
-  
-  /* Стиль для каждого элемента в списке легенды */
-  .legend-item {
-    display: flex;
-    align-items: center;
-  }
-  
-  .legend-color-box {
-    width: 12px;
-    height: 12px;
-    margin-right: 6px;
-    flex-shrink: 0; /* Убедимся, что элементы не будут сжиматься */
-  }
-  
-  .legend-label {
-    font-size: 8px;
-  }
+@media (min-width: 1900px) {
+    .filtration-panel{
+        top: 25%;
+        left: 36%;
+    }
+}

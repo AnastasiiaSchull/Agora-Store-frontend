@@ -105,7 +105,7 @@
     "dashboard": "Панель",
     "DASHBOARD": "ПАНЕЛЬ",
     "mystores": "Мої магазини",
-    "addStore": "+ Додати магазин",
+    "addStore": "Додати магазин",
     "review": "Відгуки",
     "noReviews": "Немає відгуків",
     "Weekly sales": "Тижневі продажі",
@@ -129,7 +129,12 @@
     "allOrders" : "Всі замовлення",
     "newReturns" : "Нові повернення",
     "allReturns" : "Всі повернення",
-    "product": "Продукт"
+    "product": "Продукт",
+    "storeName": "Назва магазину",
+    "storeDescription": "Опис магазину",
+    "basicInfo": "Основна інформація",
+    "storeAddedSuccess": "Магазин успішно додано!",
+    "storeAddFailed": "Не вдалося додати магазин"
 
   },
   "RegisterUser": {
