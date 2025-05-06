@@ -7,4 +7,9 @@
       padding: 20px 25px;
     }
   }
-  
+
+  @media (min-width: 1280px) and (max-width: 1340px){
+    .pageWrapper {
+      padding: 20px 30px; 
+    }
+  }
