@@ -115,21 +115,24 @@
     "ORDERS": "ORDERS",
     "Name": "Nom",
     "totalReviews": "Total d'Avis",
-    "NEW ORDERS" : "NOUVELLES COMMANDES",
+    "NEW ORDERS": "NOUVELLES COMMANDES",
     "averageRating": "Note moyenne",
     "storeNotFound": "Magasin Non Trouvé",
     "Top10Products": "10 produits les plus populaires de la semaine",
     "order": "Command",
-    "newOrders" : "Nouvelles commandes",
-    "allOrders" : "Toutes commandes",
-    "newReturns" : "Nouveaux retours",
-    "allReturns" : "Toutes retours",
+    "newOrders": "Nouvelles commandes",
+    "allOrders": "Toutes commandes",
+    "newReturns": "Nouveaux retours",
+    "allReturns": "Toutes retours",
     "product": "Produit",
     "storeName": "Nom du magasin",
     "storeDescription": "Description du magasin",
     "basicInfo": "Informations de base",
     "storeAddedSuccess": "Magasin ajouté avec succès!",
-    "storeAddFailed": "Échec de l'ajout du magasin"
+    "storeAddFailed": "Échec de l'ajout du magasin",
+    "noStatisticsAvailable": "Aucune donnée de vente disponible pour le moment",
+    "noTopProductsData": "Aucune donnée sur les meilleurs produits disponible pour le moment",
+    "noMonthlyRevenueData": "Aucune donnée sur le chiffre d'affaires mensuel disponible pour le moment"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
@@ -194,6 +197,14 @@
   "Search": {
     "resultsFor": "Résultats pour :",
     "noResults": "Aucun résultat trouvé"
+  },
+  "SecurityPage": {
+    "title": "CONNEXION & SÉCURITÉ",
+    "name": "Prénom",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "loading": "Chargement...",
+    "edit": "Modifier"
   }
- 
+
 }

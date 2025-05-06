@@ -120,16 +120,19 @@
     "storeNotFound": "Geschäft Nicht Gefunden",
     "Top10Products": "Top 10 der beliebtesten Produkte der Woche",
     "order": "Bestellung",
-    "newOrders" : "Neue Bestellungen",
-    "allOrders" : "Alle Bestellungen",
-    "newReturns" : "Neue Rücksendungen",
-    "allReturns" : "Alle Rücksendungen",
+    "newOrders": "Neue Bestellungen",
+    "allOrders": "Alle Bestellungen",
+    "newReturns": "Neue Rücksendungen",
+    "allReturns": "Alle Rücksendungen",
     "product": "Produkt",
     "storeName": "Geschäftsname",
     "storeDescription": "Geschäftsbeschreibung",
     "basicInfo": "Grundinformationen",
     "storeAddedSuccess": "Geschäft erfolgreich hinzugefügt!",
-    "storeAddFailed": "Fehler beim Hinzufügen des Geschäfts"
+    "storeAddFailed": "Fehler beim Hinzufügen des Geschäfts",
+    "noStatisticsAvailable": "Noch keine Verkaufsdaten verfügbar",
+    "noTopProductsData": "Noch keine Daten zu Top-Produkten verfügbar",
+    "noMonthlyRevenueData": "Noch keine monatlichen Umsatzzahlen verfügbar"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
@@ -194,6 +197,14 @@
   "Search": {
     "resultsFor": "Ergebnisse für:",
     "noResults": "Keine Ergebnisse gefunden"
+  },
+  "SecurityPage": {
+    "title": "LOGIN & SICHERHEIT",
+    "name": "Vorname",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "loading": "Laden...",
+    "edit": "Bearbeiten"
   }
 
 }

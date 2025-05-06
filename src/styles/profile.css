@@ -100,6 +100,19 @@ h1 {
 
 }
 
+.child-of-charts-epmty {
+    display: flex;
+    width: 470px;
+    height: 135px;
+    aspect-ratio: 2 / 1;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.25);
+    position: relative;
+    justify-content: center; 
+    align-items: center; 
+    font-weight: bold;
+    text-align: center;  
+}
+
 /* .block-chart {
     display: flex;
     width: 970px;
@@ -118,6 +131,20 @@ h1 {
     box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.25);
     background-color: #fff;
     position: relative;
+  }
+  .block-chart-empty {
+    display: flex;
+    flex-direction: column;
+    width: 970px;
+    height: 135px; 
+    margin: 30px 150px 0px 65px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.25);
+    background-color: #fff;
+    position: relative;
+    justify-content: center; 
+    align-items: center; 
+    font-weight: bold;
+    text-align: center;  
   }
 
 .child-of-block-chart {

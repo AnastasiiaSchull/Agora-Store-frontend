@@ -170,7 +170,10 @@
     "storeDescription" : "Store Description",
     "basicInfo": "Basic Information",
     "storeAddedSuccess": "✅ Store successfully added!",
-    "storeAddFailed": "❌ Failed to add store"
+    "storeAddFailed": "❌ Failed to add store",
+    "noStatisticsAvailable": "No sales data available yet",
+    "noTopProductsData": "No top products data available yet",
+    "noMonthlyRevenueData": "No monthly revenue data available yet"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -199,5 +202,13 @@
   "Search": {
     "resultsFor": "Search results for",
     "noResults": "No products found"
+  },
+  "SecurityPage": {
+    "title": "LOGIN & SECURITY",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "loading": "Loading...",
+    "edit": "Edit"
   }
 }
