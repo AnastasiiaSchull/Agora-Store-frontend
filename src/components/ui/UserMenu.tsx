@@ -45,7 +45,7 @@ export default function UserMenu() {
   const profileLink = userInfo
     ? (userInfo.role === "Seller" || userInfo.role === "Admin")
       ? `/${locale}/seller-profile`
-      : `/${locale}/profile/${userInfo.userId}`
+      : `/${locale}/account`
     : `/${locale}/login`;
 
     const handleLogout = async () => {
