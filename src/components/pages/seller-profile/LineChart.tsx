@@ -21,7 +21,7 @@ interface MonthlyRevenueProps {
 const CustomLineChart: React.FC<MonthlyRevenueProps> = ({ data }) => {
   const locale = useTranslations("AdminBusiness");
   return (
-    <div >
+    <div className='block-chart'>
       <label className="label">{locale("Monthly revenue")}</label>
       <div className="child-of-block-chart">
         <ResponsiveContainer width="100%" height="100%">
