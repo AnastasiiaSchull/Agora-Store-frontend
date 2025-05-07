@@ -235,5 +235,35 @@
   "Search": {
     "resultsFor": "Search results for",
     "noResults": "No products found"
+  },
+  
+  "AccountDashboard": {
+  "title": "YOUR ACCOUNT",
+  "YourOrders": {
+    "title": "Your Orders",
+    "description": "Track, return, cancel an order, download invoice or buy again"
+  },
+  "LoginSecurity": {
+    "title": "Login & Security",
+    "description": "Edit login, name, and mobile number"
+  },
+  "YourAddresses": {
+    "title": "Your Addresses",
+    "description": "Edit, remove or set default address"
+  },
+  "GiftCards": {
+    "title": "Gift Cards",
+    "description": "View balance or redeem a card, and purchase a new gift card"
+  },
+  "CustomerService": {
+    "title": "Customer Service",
+    "description": "Browse self service options, help articles or contact us"
+  },
+  "YourLists": {
+    "title": "Your Lists",
+    "description": "View, modify, and share your lists, or create new ones"
   }
+}
+
+
 }

@@ -230,6 +230,34 @@
   "Search": {
     "resultsFor": "Ergebnisse für:",
     "noResults": "Keine Ergebnisse gefunden"
+  },
+  "AccountDashboard": {
+  "title": "IHR KONTO",
+  "YourOrders": {
+    "title": "Ihre Bestellungen",
+    "description": "Bestellung verfolgen, zurückgeben, stornieren, Rechnung herunterladen oder erneut kaufen"
+  },
+  "LoginSecurity": {
+    "title": "Login & Sicherheit",
+    "description": "Login, Name und Telefonnummer bearbeiten"
+  },
+  "YourAddresses": {
+    "title": "Ihre Adressen",
+    "description": "Adresse bearbeiten, entfernen oder als Standard festlegen"
+  },
+  "GiftCards": {
+    "title": "Geschenkkarten",
+    "description": "Guthaben anzeigen, Karte einlösen oder eine neue kaufen"
+  },
+  "CustomerService": {
+    "title": "Kundendienst",
+    "description": "Selbsthilfeoptionen, Hilfeartikel durchsuchen oder Kontakt aufnehmen"
+  },
+  "YourLists": {
+    "title": "Ihre Listen",
+    "description": "Listen anzeigen, bearbeiten, teilen oder neue erstellen"
   }
+}
+
 
 }
