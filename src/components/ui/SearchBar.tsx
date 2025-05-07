@@ -7,7 +7,7 @@ import { useRouter, usePathname } from "next/navigation";
 import "@/styles/main.css";
 import { fetchCategories } from "@/services/categories";
 import VoiceSearchButton from "@/components/ui/VoiceSearchButton";
-
+import { Search } from "lucide-react";
 
 export function SearchBar() {
   const t = useTranslations("Navbar");
@@ -62,9 +62,25 @@ export function SearchBar() {
            />
 
       {/* иконка поиска */}
-      <Image src="/icons/search.svg" alt="Search" className="search-icon" width={25} height={30}   onClick={handleSearch}
+
+    <div className="search-button" onClick={handleSearch}>
+      <Image
+        src="/icons/search.svg"
+        alt="Search"
+        width={32}
+        height={27}
         style={{ cursor: "pointer" }}
       />
+    </div>
+
+    {/* <button className="search-button"
+            onClick={handleSearch}
+            type="button"
+            title="Search"
+          >
+            <Search size={20} />
+    </button> */}
+
       <VoiceSearchButton setQuery={setQuery} />
     </div>
   );
