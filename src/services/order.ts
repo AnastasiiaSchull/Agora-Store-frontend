@@ -50,3 +50,17 @@ export async function GetFiltredOrders(id: number, field: string, value: string)
         return [];
     }
 }
+
+export async function GetOrderDetails(id: number): Promise<OrderItemFull> {
+
+        const response = await fetch(`http://localhost:5193/api/order/get-order-details/${id}`);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch");
+        }
+        const data = await response.json();
+
+        return data;
+
+
+}

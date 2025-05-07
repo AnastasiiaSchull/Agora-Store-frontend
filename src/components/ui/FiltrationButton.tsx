@@ -2,6 +2,7 @@
 
 import { Roboto_Condensed } from 'next/font/google';
 import {Download, Funnel} from "lucide-react";
+import {useTranslations} from "next-intl";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '600'] });
 type FiltrationButtonProps = {
@@ -9,6 +10,7 @@ type FiltrationButtonProps = {
 };
 
 function FiltrationButton({ onClick }: FiltrationButtonProps) {
+    const locale = useTranslations("AdminBusiness");
     return(
         <button
             onClick={onClick} className={ `${robotoCondensed.className} filtration-button`}>
@@ -17,7 +19,7 @@ function FiltrationButton({ onClick }: FiltrationButtonProps) {
                 <Funnel size={22} style={{ marginLeft: 2 }} />
 
             </>
-            FILTERS
+            {locale("FILTERS")}
         </button>
     );
 }

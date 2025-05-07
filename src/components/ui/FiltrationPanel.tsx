@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import FiltrationButton from "@/components/ui/FiltrationButton";
 import "@/styles/profile.css";
+import {useTranslations} from "next-intl";
 
 interface Props {
     onFilterChange: (field: string, value: string) => void;
@@ -13,6 +14,7 @@ export default function FiltrationPanel({ onFilterChange }: Props) {
     const [inputValue, setInputValue] = useState("");
     const [isOpen, setIsOpen] = useState(false);
     const [activeField, setActiveField] = useState<"select" | "input" | null>(null);
+    const locale = useTranslations("AdminBusiness");
 
     // обновляет родительский компонент при изменении фильтра
     useEffect(() => {
@@ -34,7 +36,7 @@ export default function FiltrationPanel({ onFilterChange }: Props) {
 
                         <form className="fields">
                             <div className="field">
-                                <div className="field-label">SELECT</div>
+                                <div className="field-label">{locale("COLUMN")}</div>
                                 <select
                                     value={selectedOption}
                                     onChange={(e) => setSelectedOption(e.target.value)}
@@ -42,15 +44,15 @@ export default function FiltrationPanel({ onFilterChange }: Props) {
                                     onBlur={() => setActiveField(null)}
                                     className={`field-input ${activeField === "select" ? "active" : ""}`}
                                 >
-                                    <option value="name">Name</option>
-                                    <option value="status">Status</option>
-                                    <option value="date">Date</option>
+                                    <option value="name">{locale("Name")}</option>
+                                    <option value="status">{locale("Status")}</option>
+                                    <option value="date">{locale("Date")}</option>
 
                                 </select>
                             </div>
 
                             <div className="field">
-                                <div className="field-label">INPUT</div>
+                                <div className="field-label">{locale("VALUE")}</div>
                                 <input
                                     value={inputValue}
                                     onChange={(e) => setInputValue(e.target.value)}

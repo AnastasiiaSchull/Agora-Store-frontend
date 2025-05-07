@@ -35,6 +35,7 @@ interface Review {
   }  
 
 interface OrderItem {
+    id: number;
     date: string;
     quantity: number;
     priceAtMoment: number;
@@ -43,4 +44,67 @@ interface OrderItem {
         name: string;
     };
 
+}
+interface OrderItemFull {
+    id: number;
+    date: string;
+    quantity: number;
+    priceAtMoment: number;
+    status: string;
+    productDTO: Product;
+    orderDTO: Order;
+    shippingDTO: Shipping;
+
+}
+interface Product {
+    id: number;
+    name: string;
+    description: string;
+    price: number;
+    stockQuantity: number;
+    rating: number;
+    imagesPath: string;
+    isAvailable: boolean;
+    imagePath: string;
+}
+interface Order {
+    id: number;
+    totalPrice: number;
+    customerDTO: Customer;
+}
+interface Customer {
+    id: number;
+    userDTO: User;
+
+}
+interface User {
+    id: number;
+    name: string;
+    surname: string;
+    email: string;
+    phoneNumber: string;
+}
+interface Shipping {
+    id: number;
+    status: string;
+    trackingNumber: string;
+    deliveryOptionsDTO: DeliveryOptions;
+    addressDTO: Address;
+}
+interface DeliveryOptions{
+    id: number;
+    type: string;
+    price: number;
+    estimatedDays: string;
+
+}
+interface Address {
+    id: number;
+    building: string;
+    street: string;
+    appartement: string;
+    postalCode: string;
+    city: string;
+    countryName: string;
+    userDTO: User;
 }

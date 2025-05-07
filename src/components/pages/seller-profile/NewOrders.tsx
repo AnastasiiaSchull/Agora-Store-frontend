@@ -24,6 +24,7 @@ async function NewOrders({ id, page, pageSize }: Props) {
     const paginatedOrders = allOrders.slice((page - 1) * pageSize, page * pageSize);
 
     const transformedOrders = paginatedOrders.map((item) => ({
+        id: item.id,
         date: item.date,
         quantity: item.quantity,
         priceAtMoment: item.priceAtMoment,

@@ -4,6 +4,7 @@ import { useCallback } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import {Pagination} from "./pagination"
 import {PaginationPrevious, PaginationNext,} from "./paginationLink"
+import {useTranslations} from "next-intl";
 
 export interface PaginationWithLinksProps {
     pageSizeSelectOptions?: {
@@ -35,6 +36,7 @@ export function PaginationWithLinks({
         newSearchParams.set(key, String(newPage))
         return `${pathname}?${newSearchParams.toString()}`
     }, [searchParams, pathname])
+    const locale = useTranslations("AdminBusiness");
 
     const navToPageSize = useCallback((newPageSize: number) => {
         const key = pageSizeSelectOptions?.pageSizeSearchParam || "pageSize"
@@ -45,12 +47,13 @@ export function PaginationWithLinks({
     }, [searchParams, pathname])
 
     return (
+
         <div>
 
             <Pagination style={{fontSize: "20px"}}>
                 <div  className="flex items-center justify-center gap-4">
                      <span className="text-base font-semibold tracking-wide">
-                        {page} <span className="mx-1 text-muted-foreground">OF</span> {totalPageCount}
+                        {page} <span className="mx-1 text-muted-foreground">{locale("OF")}</span> {totalPageCount}
                     </span>
                     <PaginationPrevious
                         href={buildLink(Math.max(page - 1, 1))}
