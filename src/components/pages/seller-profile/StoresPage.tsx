@@ -111,11 +111,11 @@ export default async function StoresPage({ storeId }: Props) {
           )}
         </div>
 
-        <div className="block-chart-empty">
+        <div>
           {transformedMonthlyRevenueStatistics.length > 0 ? (
             <CustomLineChart data={transformedMonthlyRevenueStatistics} />
           ) : (
-            <p>{locale("noMonthlyRevenueData")}</p>
+            <div className='block-chart-empty'><p>{locale("noMonthlyRevenueData")}</p></div>
           )}
         </div>
       </div>

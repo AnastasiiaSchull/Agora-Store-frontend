@@ -101,7 +101,7 @@ if (!sellerId) {
             <CustomPieChart data={transformedSalesByCategoryStatistics} />
             
           </div>
-          <div className="block-chart">
+          <div>
             <CustomLineChart data={transformedMonthlyRevenueStatistics}/>
           </div>
           <ShopTable data={transformedinfoAbtStoresStatistics}/>
