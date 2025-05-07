@@ -48,7 +48,7 @@ function SellerProfile({ sellerId }: SellerProfileProps) {
           id: store.id,
           href: `/${currentLocale}/seller-profile/stores/${store.id}`
         })),
-        { name: locale("addStore"), id: "addstore", href: `/${currentLocale}/seller-profile/stores/add` },
+        { name: "+" + locale("addStore"), id: "addstore", href: `/${currentLocale}/seller-profile/add-store?sellerId=${sellerId}` },
       ],
     },
     { name: locale("review"), id: "review", href: `/${currentLocale}/seller-profile/reviews` },

@@ -15,6 +15,7 @@
     "You have to sign up first!": "Ви повинні спочатку зареєструватися!",
     "customer": "ПОКУПЕЦЬ",
     "seller": "ПРОДАВЕЦЬ",
+    "NEW ORDERS": "НОВІ ЗАМОВЛЕННЯ",
     "SendLink": "ВІДПРАВИТИ ПОСИЛАННЯ"
   },
   "Navbar": {
@@ -104,7 +105,7 @@
     "dashboard": "Панель",
     "DASHBOARD": "ПАНЕЛЬ",
     "mystores": "Мої магазини",
-    "addStore": "+ Додати магазин",
+    "addStore": "Додати магазин",
     "review": "Відгуки",
     "noReviews": "Немає відгуків",
     "Weekly sales": "Тижневі продажі",
@@ -124,11 +125,6 @@
     "storeNotFound": "Магазин не знайдено",
     "Top10Products": "10 найпопулярніших товарів за тиждень",
     "order": "Замовлення",
-    "newOrders" : "Нові замовлення",
-    "allOrders" : "Всі замовлення",
-    "newReturns" : "Нові повернення",
-    "allReturns" : "Всі повернення",
-    "product": "Продукт",
     "NEW ORDERS": "НОВІ ЗАМОВЛЕННЯ",
     "Status": "Статус",
     "Date": "Дата",
@@ -162,9 +158,20 @@
     "Order Status": "Статус",
     "Unit price": "Ціна",
     "Proceeds": "Виручка",
-    "Confirm shipment": "Підтвердьте відправку"
-
-
+    "Confirm shipment": "Підтвердьте відправку",
+    "newOrders": "Нові замовлення",
+    "allOrders": "Всі замовлення",
+    "newReturns": "Нові повернення",
+    "allReturns": "Всі повернення",
+    "product": "Продукт",
+    "storeName": "Назва магазину",
+    "storeDescription": "Опис магазину",
+    "basicInfo": "Основна інформація",
+    "storeAddedSuccess": "Магазин успішно додано!",
+    "storeAddFailed": "Не вдалося додати магазин",
+    "noStatisticsAvailable": "Поки немає даних про продажі",
+    "noTopProductsData": "Поки немає даних про топ-продукти",
+    "noMonthlyRevenueData": "Поки немає даних про щомісячну виручку"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

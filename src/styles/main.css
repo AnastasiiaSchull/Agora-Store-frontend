@@ -6,13 +6,14 @@
     padding: 0;
     box-sizing: border-box;
   }
+ 
   
   body {
     font-family: 'Roboto Condensed', sans-serif; 
     background-color: white;
     color: black; 
   }
-  
+
  /* Navbar */
 .navbar {
     display: flex;
@@ -35,7 +36,11 @@
   gap: 25px; /*одинаковое расстояние между всеми элементами */
   width: 100%;
   justify-content: space-between;
+
 } 
+
+
+
 
 /* нижний ряд */
 .navbar-bottom {
@@ -332,6 +337,62 @@
   }
 } 
 
+@media (min-width: 1280px) and (max-width: 1340px) {
+  .navbar-top-group {
+    gap: 20px;
+  }
+  .navbar-icons {
+    gap: 20px;
+  }
+  .nav-menu {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .navbar-returns {
+    font-size: 13px;
+  }
+  .search-dropdown select { 
+    font-size: 13px;
+  }
+  .search-bar {
+    max-width: 600px;
+    min-height: 30px;
+    width: 100%;
+  }
+  .search-input {
+    font-size: 13px;
+  }
+  .navbar-lang select {
+    font-size: 13px;
+  } 
+  .navbar-location-text,
+  .navbar-location-country {
+    font-size: 12px;
+  }
+} 
+
+@media (max-width: 1380px) {
+  .navbar-top-group {
+    gap: 15px;
+  }
+
+  .search-bar {
+    max-width: 450px;
+    flex: 1 1 450px;
+  }
+
+  .nav-menu {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .navbar-icons {
+    gap: 15px;
+  }
+}
+
+
+
 /* Баннер */
 .hero {
   width: 100%;
@@ -593,3 +654,17 @@
   .search-dropdown select {
    appearance: none;
 }
+
+/*
+* {
+  outline: 1px solid rgba(255, 0, 0, 0.3); чтобы увидеть размеры 
+}
+
+.container,
+.pageWrapper,
+.navbar-top-group,
+.hero {
+  max-width: 100vw;
+  overflow-x: hidden;
+}*/
+

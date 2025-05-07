@@ -141,7 +141,7 @@
     "dashboard": "Dashboard",
     "DASHBOARD": "DASHBOARD",
     "mystores": "My stores",
-    "addStore": "+ Add store",
+    "addStore": "Add store",
     "review": "Reviews",
     "Weekly sales": "Weekly sales",
     "Sale by category": "Sale by categorys",
@@ -165,7 +165,6 @@
     "allOrders" : "All Orders",
     "newReturns" : "New Returns",
     "allReturns" : "All Returns",
-    "product": "Product",
     "Status": "Status",
     "Date": "Date",
     "VALUE": "VALUE",
@@ -198,9 +197,16 @@
     "Order Status": "Order Status",
     "Unit price": "Unit price",
     "Proceeds": "Proceeds",
-    "Confirm shipment": "Confirm shipment"
-
-
+    "Confirm shipment": "Confirm shipment",
+    "product": "Product",
+    "storeName": "Store Name",
+    "storeDescription" : "Store Description",
+    "basicInfo": "Basic Information",
+    "storeAddedSuccess": "✅ Store successfully added!",
+    "storeAddFailed": "❌ Failed to add store",
+    "noStatisticsAvailable": "No sales data available yet",
+    "noTopProductsData": "No top products data available yet",
+    "noMonthlyRevenueData": "No monthly revenue data available yet"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

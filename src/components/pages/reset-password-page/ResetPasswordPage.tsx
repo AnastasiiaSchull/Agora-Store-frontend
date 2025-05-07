@@ -87,7 +87,7 @@ function ResetPasswordPage() {
                             />
 
                             {error && <p className="error-text">{error}</p>}
-                            {message && <p className="success-text">{message}</p>}
+                            {message && <p className="success-text" style={{ marginLeft: "45px" }}>{message}</p>}
 
                             <div className="btn-container">
                                 <SubmitButton />
