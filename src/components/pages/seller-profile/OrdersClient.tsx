@@ -46,6 +46,7 @@ export default function OrdersClient({orders, page, pageSize, id, totalCount}: P
     };
 
     const transformedOrders = orders.map((item) => ({
+        id: item.id,
         date: item.date,
         quantity: item.quantity,
         priceAtMoment: item.priceAtMoment,
@@ -71,6 +72,7 @@ export default function OrdersClient({orders, page, pageSize, id, totalCount}: P
                             totalCount={totalCount}
                         />
                     </div>
+
                     <div className="filtration-export-block">
                         <FiltrationPanel onFilterChange={handleFilterChange}/>
                         <ExportOrdersPart

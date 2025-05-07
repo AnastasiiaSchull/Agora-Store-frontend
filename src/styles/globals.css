@@ -341,7 +341,7 @@ body{
 }
 
 .pagination-select{
-  margin-left: 1015px;
+  margin-left: 1000px;
 
 }
 .pagination{
@@ -350,10 +350,10 @@ body{
   margin-right: 100px;
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1601px) {
 
   .pagination-select{
-    margin-left: 1240px;
+    margin-left: 1230px;
   }
   .pagination{
     margin-right: 0;
@@ -362,7 +362,7 @@ body{
 @media (min-width: 1900px) {
 
   .pagination-select{
-    margin-left: 1390px;
+    margin-left: 1375px;
   }
   .pagination{
     margin-left: 240px;
