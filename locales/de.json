@@ -165,7 +165,8 @@
     "storeAddFailed": "Fehler beim Hinzufügen des Geschäfts",
     "noStatisticsAvailable": "Noch keine Verkaufsdaten verfügbar",
     "noTopProductsData": "Noch keine Daten zu Top-Produkten verfügbar",
-    "noMonthlyRevenueData": "Noch keine monatlichen Umsatzzahlen verfügbar"
+    "noMonthlyRevenueData": "Noch keine monatlichen Umsatzzahlen verfügbar",
+    "Customer": "Kunde"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

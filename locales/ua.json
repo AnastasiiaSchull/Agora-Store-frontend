@@ -171,7 +171,8 @@
     "storeAddFailed": "Не вдалося додати магазин",
     "noStatisticsAvailable": "Поки немає даних про продажі",
     "noTopProductsData": "Поки немає даних про топ-продукти",
-    "noMonthlyRevenueData": "Поки немає даних про щомісячну виручку"
+    "noMonthlyRevenueData": "Поки немає даних про щомісячну виручку",
+    "Customer": "Покупец"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

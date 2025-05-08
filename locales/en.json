@@ -206,7 +206,8 @@
     "storeAddFailed": "❌ Failed to add store",
     "noStatisticsAvailable": "No sales data available yet",
     "noTopProductsData": "No top products data available yet",
-    "noMonthlyRevenueData": "No monthly revenue data available yet"
+    "noMonthlyRevenueData": "No monthly revenue data available yet",
+    "Customer": "Customer"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
