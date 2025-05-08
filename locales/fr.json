@@ -165,7 +165,8 @@
     "storeAddFailed": "Échec de l'ajout du magasin",
     "noStatisticsAvailable": "Aucune donnée de vente disponible pour le moment",
     "noTopProductsData": "Aucune donnée sur les meilleurs produits disponible pour le moment",
-    "noMonthlyRevenueData": "Aucune donnée sur le chiffre d'affaires mensuel disponible pour le moment"
+    "noMonthlyRevenueData": "Aucune donnée sur le chiffre d'affaires mensuel disponible pour le moment",
+    "Customer": "Client"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
@@ -230,6 +231,34 @@
   "Search": {
     "resultsFor": "Résultats pour :",
     "noResults": "Aucun résultat trouvé"
+  },
+  "AccountDashboard": {
+  "title": "VOTRE COMPTE",
+  "YourOrders": {
+    "title": "Vos commandes",
+    "description": "Suivre, retourner, annuler une commande, télécharger une facture ou commander à nouveau"
+  },
+  "LoginSecurity": {
+    "title": "Connexion et sécurité",
+    "description": "Modifier la connexion, le nom et le numéro de téléphone"
+  },
+  "YourAddresses": {
+    "title": "Vos adresses",
+    "description": "Modifier, supprimer ou définir une adresse par défaut"
+  },
+  "GiftCards": {
+    "title": "Cartes cadeaux",
+    "description": "Voir le solde, utiliser une carte ou en acheter une nouvelle"
+  },
+  "CustomerService": {
+    "title": "Service client",
+    "description": "Parcourir les options d'auto-assistance, les articles d'aide ou nous contacter"
+  },
+  "YourLists": {
+    "title": "Vos listes",
+    "description": "Voir, modifier, partager vos listes ou en créer de nouvelles"
   }
+}
+
  
 }

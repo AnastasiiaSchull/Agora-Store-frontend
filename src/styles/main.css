@@ -271,6 +271,26 @@
   }
 }
 
+.search-button {
+  background-color: white;
+  border: 1px solid transparent;
+  padding:6px  0 ;  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* .search-button:hover {
+  border-color: #f5c242;
+} */
+
+.search-button:active {
+  background-color: #f5c242; 
+}
+
+
 @media (min-width: 1460px) and (max-width: 1600px){
   .navbar-top-group {
     gap: 15px;
@@ -377,7 +397,7 @@
   }
 
   .search-bar {
-    max-width: 450px;
+    max-width: 460px;
     flex: 1 1 450px;
   }
 
