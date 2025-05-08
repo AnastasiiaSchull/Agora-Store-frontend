@@ -72,7 +72,7 @@ if (!sellerId) {
       <div className="main-div">
       <div className="left-section"><SellerProfile sellerId={sellerId} /></div>
         <div className="right-section">
-          <h1 className={`${robotoCondensed.className}`}>{locale("DASHBOARD")}</h1>
+          <h1 className={`${robotoCondensed.className}`} style={{paddingLeft: "65px"}}>{locale("DASHBOARD")}</h1>
 
           <div className="upper-info">
             <div className="child-of-upper-info">

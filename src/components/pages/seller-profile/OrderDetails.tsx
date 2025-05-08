@@ -6,7 +6,8 @@ import "@/styles/profile.css";
 import "@/styles/order.css";
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 import {GetOrderDetails} from "@/services/order";
-import Image from "next/image";
+import ShippmentForm from "./ShippentForm"
+import ShipmentForm from "@/components/pages/seller-profile/ShippentForm";
 
 interface Props {
     orderId: number;
@@ -45,7 +46,7 @@ export default async function OrderDetails({orderId, storeId}: Props) {
                 <StoreProfile storeId={storeId}/>
             </div>
             <div className="right-section">
-                <h1 style={{marginLeft: "40px"}} className={`${robotoCondensed.className}`}>{locale("ORDER DETAILS")}</h1>
+                <h1 className={`${robotoCondensed.className}`}>{locale("ORDER DETAILS")}</h1>
                 <div style={{margin: "40px 0 0 40px", fontSize: "20px"}}><strong>{locale("Purchase Date")}: </strong>{data?.date}</div>
 
                 <div className="relative-block">
@@ -105,14 +106,7 @@ export default async function OrderDetails({orderId, storeId}: Props) {
                 </div>
                 <div className="relative-block">
                     <h3 className="header" style={{margin: "24px 0 10px 30px"}}>{locale("Confirm shipment")}</h3>
-                    <form style={{display: "flex", padding: "27px 30px 40px 30px", gap: "25px"}}>
-                        <div><strong>Ship Date: </strong><input type="date"/></div>
-                        <select >
-                            <option>DHL</option>
-                        </select>
-                        <input type="text" placeholder="Tracking number" className={"input-text"}/>
-                        <input type="submit" value="Buy Shipment" className={"submit-btn"}/>
-                    </form>
+                    <ShipmentForm orderItemId={orderId} shippingDTO={shipping}/>
                 </div>
             </div>
 
