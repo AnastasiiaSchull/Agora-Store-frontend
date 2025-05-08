@@ -54,6 +54,11 @@ export default function OrdersClient({orders, page, pageSize, id, totalCount}: P
         productName: item.productDTO.name,
     }));
 
+    const filterOptions = [
+        { value: "name", label: locale("Name") },
+        { value: "status", label: locale("Status") },
+        { value: "date", label: locale("Date") },
+      ];
 
     return (
         <>
@@ -74,7 +79,7 @@ export default function OrdersClient({orders, page, pageSize, id, totalCount}: P
                     </div>
 
                     <div className="filtration-export-block">
-                        <FiltrationPanel onFilterChange={handleFilterChange}/>
+                        <FiltrationPanel onFilterChange={handleFilterChange} options={filterOptions} />
                         <ExportOrdersPart
                             data={orders}
                             fileName="orders.xlsx"

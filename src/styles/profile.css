@@ -279,8 +279,8 @@ h1 {
 
 .filtration-export-block{
     display: flex;
-    margin-top: 45px;
-    margin-left: 40px;
+    padding-top: 45px;
+    padding-left: 40px;
     gap: 30px
 }
 
@@ -291,7 +291,7 @@ h1 {
     right: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.1);
-
+    z-index: 1000;
 }
 
 .filtration-panel {
@@ -306,7 +306,7 @@ h1 {
     width: 640px;
     height: 143px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-
+    z-index: 1001;
 }
 
 .close-button {
@@ -321,7 +321,7 @@ h1 {
     align-items: center;
     justify-content: center;
     margin-top: 15px;
-
+    z-index: 1002;
 }
 
 .fields {

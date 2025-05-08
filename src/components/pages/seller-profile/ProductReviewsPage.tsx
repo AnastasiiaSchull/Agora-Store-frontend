@@ -7,16 +7,10 @@ import "@/styles/review-seller-product.css";
 import "@/styles/profile.css"
 import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
 import { fetchProductReviews } from '@/services/fetch-product-reviews';
+import { fetchFilteredProductReviews } from '@/services/fetch-product-reviews';
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
 import ProductReviewsClientPart from './ProductReviewsClientPart';
-
-
-type Props = {
-  storeId: number;
-  page: number;
-  pageSize: number;
-};
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -30,11 +24,29 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
-export default async function ProductReviewsPage({ storeId, page, pageSize }: Props) {
+export default async function ProductReviewsPage({ searchParams, params, }: {
+  params: { id: string };
+  searchParams?: {
+    page?: string;
+    pageSize?: string;
+    filterField?: string;
+    filterValue?: string;
+  };
+}) {
+  const page = parseInt(searchParams?.page || "1");
+  const pageSize = parseInt(searchParams?.pageSize || "10");
+  const filterField = searchParams?.filterField || "";
+  const filterValue = (searchParams?.filterValue || "").toLowerCase();
   const locale = await getTranslations('AdminBusiness');
+  let reviews: ProductReview[] = [];
 
-  const reviews = await fetchProductReviews(storeId);
-
+  if (filterValue == "") {
+    reviews = await fetchProductReviews(parseInt(params.id));
+  }
+  if (filterValue != "") {
+    reviews = await fetchFilteredProductReviews(parseInt(params.id), filterField,
+      filterValue);
+  }
   const totalCount = reviews.length;
   const paginatedReviews = reviews.slice((page - 1) * pageSize, page * pageSize);
 
@@ -53,7 +65,7 @@ export default async function ProductReviewsPage({ storeId, page, pageSize }: Pr
     <div>
       <div className="main-div">
         <div className="left-section">
-          <StoreProfile storeId={storeId} />
+          <StoreProfile storeId={parseInt(params.id)} />
         </div>
         <div className="right-section">
           <div className={`${robotoCondensed.className} page-title`}>{locale("review")}</div >

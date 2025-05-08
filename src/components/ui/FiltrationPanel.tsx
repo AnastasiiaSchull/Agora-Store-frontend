@@ -3,13 +3,19 @@
 import { useState, useEffect } from "react";
 import FiltrationButton from "@/components/ui/FiltrationButton";
 import "@/styles/profile.css";
-import {useTranslations} from "next-intl";
+import { useTranslations } from "next-intl";
 
-interface Props {
+interface FilterOption {
+    value: string;
+    label: string;
+  }
+  
+  interface Props {
     onFilterChange: (field: string, value: string) => void;
-}
+    options: FilterOption[];
+  }
 
-export default function FiltrationPanel({ onFilterChange }: Props) {
+  export default function FiltrationPanel({ onFilterChange, options }: Props) {
     const [selectedOption, setSelectedOption] = useState("name");
     const [inputValue, setInputValue] = useState("");
     const [isOpen, setIsOpen] = useState(false);
@@ -44,10 +50,11 @@ export default function FiltrationPanel({ onFilterChange }: Props) {
                                     onBlur={() => setActiveField(null)}
                                     className={`field-input ${activeField === "select" ? "active" : ""}`}
                                 >
-                                    <option value="name">{locale("Name")}</option>
-                                    <option value="status">{locale("Status")}</option>
-                                    <option value="date">{locale("Date")}</option>
-
+                                    {options.map((opt) => (
+                                        <option key={opt.value} value={opt.value}>
+                                            {opt.label}
+                                        </option>
+                                    ))}
                                 </select>
                             </div>
 
