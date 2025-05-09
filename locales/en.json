@@ -264,7 +264,24 @@
     "title": "Your Lists",
     "description": "View, modify, and share your lists, or create new ones"
   }
-}
+},
+  "YourAddresses": {
+    "title": "Your Addresses",
+    "addAddress": "Add Address",
+    "default": "Default",
+    "edit": "Edit",
+    "viewAllAddresses": "View all addresses",
+    "remove": "Remove",
+    "name": "Name",
+    "street": "Street Address",
+    "city": "City",
+    "postal": "Postal Code",
+    "country": "Country",
+    "phone": "Phone Number",
+    "related": "RELATED",
+    "oneClickSettings": "One-Click Settings",
+    "changeOpenOrder": "Change address on an open order"
+  }
 
 
 }
