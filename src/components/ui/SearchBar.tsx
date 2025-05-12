@@ -8,6 +8,7 @@ import "@/styles/main.css";
 import { fetchCategories } from "@/services/categories";
 import VoiceSearchButton from "@/components/ui/VoiceSearchButton";
 import { Search } from "lucide-react";
+import FindByImage from "@/components/ui/FindByImage";
 
 export function SearchBar() {
   const t = useTranslations("Navbar");
@@ -82,6 +83,8 @@ export function SearchBar() {
     </button> */}
 
       <VoiceSearchButton setQuery={setQuery} />
+      <FindByImage/>
+
     </div>
   );
 }
