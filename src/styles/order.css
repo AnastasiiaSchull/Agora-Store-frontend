@@ -11,7 +11,7 @@
     margin-bottom: 15px;
 }
 
-.order-item {
+.item {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -19,11 +19,11 @@
     border-bottom: 1px solid #969696;
 }
 
-.order-item:last-child {
+.item:last-child {
     border-bottom: none;
 }
 
-.order-date {
+.first-item-row {
     width: 81px;
     font-size: 16px;
     color: #444;
@@ -32,13 +32,13 @@
     gap: 2px;
 }
 
-.order-details {
+.item-details {
 
     width: 247px;
     font-size: 14px;
 }
 
-.order-details a {
+.item-details a {
     color: #1a0dab;
     font-weight: 500;
     text-decoration: underline;
@@ -56,7 +56,7 @@
     line-height: 1.4;
 }
 
-.order-status {
+.item-status {
     width: 101px;
     height: 30px;
     padding: 6px 12px;
@@ -67,7 +67,7 @@
     font-size: 16px;
 }
 
-.order-actions {
+.item-actions {
     width: 20%;
     display: flex;
     flex-direction: column;
@@ -78,7 +78,7 @@
 }
 
 
-.order-actions button {
+.item-actions button {
     background-color: black;
     color: white;
     border: none;
@@ -91,10 +91,10 @@
 
 }
 
-.order-actions button:hover {
+.item-actions button:hover {
     opacity: 0.9;
 }
-.order-header {
+.item-header {
     display: flex;
     font-weight: 600;
     color: #000000;
@@ -103,10 +103,10 @@
 
 
 }
-.order-header > div:nth-child(1) { width: 21%; }
-.order-header > div:nth-child(2) { width: 36%; }
-.order-header > div:nth-child(3) { width: 32%;}
-.order-header > div:nth-child(4) { width: 0; }
+.item-header > div:nth-child(1) { width: 21%; }
+.item-header > div:nth-child(2) { width: 36%; }
+.item-header > div:nth-child(3) { width: 32%;}
+.item-header > div:nth-child(4) { width: 0; }
 
 
 
@@ -114,9 +114,9 @@
     .item-list-container {
         width: 1300px;
     }
-    .order-header > div:nth-child(1) { width: 22%; }
-    .order-header > div:nth-child(2) { width: 35%; }
-    .order-header > div:nth-child(3) { width: 34%;}
+    .item-header > div:nth-child(1) { width: 22%; }
+    .item-header > div:nth-child(2) { width: 35%; }
+    .item-header > div:nth-child(3) { width: 34%;}
 
 }
 
@@ -124,9 +124,9 @@
     .item-list-container {
         width: 1450px;
     }
-    .order-header > div:nth-child(1) { width: 22.5%; }
-    .order-header > div:nth-child(2) { width: 34%; }
-    .order-header > div:nth-child(3) { width: 35.5%;}
+    .item-header > div:nth-child(1) { width: 22.5%; }
+    .item-header > div:nth-child(2) { width: 34%; }
+    .item-header > div:nth-child(3) { width: 35.5%;}
 
 }
 

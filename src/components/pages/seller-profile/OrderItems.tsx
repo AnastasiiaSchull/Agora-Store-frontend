@@ -39,7 +39,7 @@ const OrderItems: React.FC<OrderItemProps> = ({ data }) => {
     return (
         <div className="item-list-container">
 
-            <div className="order-header">
+            <div className="item-header">
                 <div><strong>{locale("Date")}</strong></div>
                 <div><strong>{locale("product")}</strong></div>
                 <div><strong>{locale("Status")}</strong></div>
@@ -47,12 +47,12 @@ const OrderItems: React.FC<OrderItemProps> = ({ data }) => {
             </div>
 
             {data.map((item, index) => (
-                <div className="order-item" key={index}>
-                    <div className="order-date">
+                <div className="item" key={index}>
+                    <div className="first-item-row">
                         <span>{item.date}</span>
                     </div>
 
-                    <div className="order-details">
+                    <div className="item-details">
                         <a href="#">{item.productName}</a>
                         <div className="qty-subtotal">
                             {locale("Quantity")}: {item.quantity}
@@ -61,9 +61,9 @@ const OrderItems: React.FC<OrderItemProps> = ({ data }) => {
                         </div>
                     </div>
 
-                    <div className="order-status" style={{ backgroundColor: getStatusBackColor(item.status), color: getStatusColor(item.status), borderColor: getStatusColor(item.status) }}>{locale(item.status)}</div>
+                    <div className="item-status" style={{ backgroundColor: getStatusBackColor(item.status), color: getStatusColor(item.status), borderColor: getStatusColor(item.status) }}>{locale(item.status)}</div>
 
-                    <Link href={`${pathname}/${item.id}`} className={"order-actions"}>
+                    <Link href={`${pathname}/${item.id}`} className={"item-actions"}>
                         <button>{locale("Details")}</button>
                     </Link>
                 </div>

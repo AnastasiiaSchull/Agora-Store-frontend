@@ -166,7 +166,10 @@
     "noStatisticsAvailable": "Noch keine Verkaufsdaten verfügbar",
     "noTopProductsData": "Noch keine Daten zu Top-Produkten verfügbar",
     "noMonthlyRevenueData": "Noch keine monatlichen Umsatzzahlen verfügbar",
-    "Customer": "Kunde"
+    "Customer": "Kunde",
+    "PRODUCTS": "PRODUKTE",
+    "Available": "Verfügbar",
+    "Not Available": "Nicht verfügbar"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

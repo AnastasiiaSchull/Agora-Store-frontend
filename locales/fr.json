@@ -166,7 +166,10 @@
     "noStatisticsAvailable": "Aucune donnée de vente disponible pour le moment",
     "noTopProductsData": "Aucune donnée sur les meilleurs produits disponible pour le moment",
     "noMonthlyRevenueData": "Aucune donnée sur le chiffre d'affaires mensuel disponible pour le moment",
-    "Customer": "Client"
+    "Customer": "Client",
+    "PRODUCTS": "PRODUITS",
+    "Available": "Disponible",
+    "Not Available": "Pas disponible"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

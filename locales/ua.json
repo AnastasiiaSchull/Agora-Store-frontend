@@ -172,7 +172,10 @@
     "noStatisticsAvailable": "Поки немає даних про продажі",
     "noTopProductsData": "Поки немає даних про топ-продукти",
     "noMonthlyRevenueData": "Поки немає даних про щомісячну виручку",
-    "Customer": "Покупец"
+    "Customer": "Покупец",
+    "PRODUCTS": "ПРОДУКТИ",
+    "Available": "Доступно",
+    "Not Available": "Недоступно"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

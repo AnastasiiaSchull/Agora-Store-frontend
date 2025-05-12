@@ -93,7 +93,7 @@ export default async function OrderDetails({orderId, storeId}: Props) {
                             <a  style={{ color: "blue" }}>{product.name}</a>
                             <div>{locale("Quantity")}: {data.quantity}</div>
                         </div>
-                        <div className="order-status" style={{ backgroundColor: getStatusBackColor(data.status), color: getStatusColor(data.status), borderColor: getStatusColor(data.status) }}>
+                        <div className="item-status" style={{ backgroundColor: getStatusBackColor(data.status), color: getStatusColor(data.status), borderColor: getStatusColor(data.status) }}>
                             {data?.status}
                         </div>
                         <div style={{alignItems: "center"}}>${product?.price}</div>

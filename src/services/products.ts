@@ -16,4 +16,20 @@ export async function searchProductsByName(name: string) {
     if (!response.ok) throw new Error("Не удалось получить все товары");
     return await response.json();
   };
-  
+
+export async function GetProductsBySeller(id: number): Promise<Product[]> {
+    try {
+
+        const response = await fetch(`http://localhost:5193/api/products/get-all-by-seller/${id}`);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch");
+        }
+        const data = await response.json();
+        return data;
+
+    } catch (error) {
+        console.error("Error fetching stores:", error);
+        return [];
+    }
+}
