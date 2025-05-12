@@ -3,6 +3,7 @@ export type UserInfo = {
     surname: string;
     email: string;
     role: string;
+    phoneNumber: string;
   };
   
   export async function fetchUserProfile(userId: string): Promise<UserInfo> {

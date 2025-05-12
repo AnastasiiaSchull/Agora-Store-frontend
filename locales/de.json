@@ -258,7 +258,24 @@
     "title": "Ihre Listen",
     "description": "Listen anzeigen, bearbeiten, teilen oder neue erstellen"
   }
-}
+},
+"YourAddresses": {
+    "title": "Ihre Adressen",
+    "addAddress": "Adresse hinzufügen",
+    "default": "Standard",
+    "edit": "Bearbeiten",
+    "remove": "Entfernen",
+    "viewAllAddresses": "Alle Adressen anzeigen",
+    "name": "Name",
+    "street": "Straße",
+    "city": "Stadt",
+    "postal": "Postleitzahl",
+    "country": "Land",
+    "phone": "Telefonnummer",
+    "related": "VERWANDT",
+    "oneClickSettings": "Einstellungen mit einem Klick",
+    "changeOpenOrder": "Adresse bei einer laufenden Bestellung ändern"
+  }
 
 
 }

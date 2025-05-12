@@ -1,10 +1,11 @@
 import { AccountCard } from "@/components/ui/AccountCard";
 import { Package,LockKeyhole, House ,MapPinHouse, Gift, Headphones, Mail } from "lucide-react";
 import "@/styles/account-dashboard.css";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale} from "next-intl";
 
 export default function AccountDashboard() {
   const t = useTranslations("AccountDashboard");
+  const locale = useLocale();
 
   return (
     <>
@@ -26,7 +27,7 @@ export default function AccountDashboard() {
           icon={<MapPinHouse size={95} />}
           title={t("YourAddresses.title")}
           description={t("YourAddresses.description")}
-          href="/addresses"
+          href={`/${locale}/account/addresses`} 
         />
         <AccountCard
           icon={<Gift size={95} />}
