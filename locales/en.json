@@ -153,7 +153,7 @@
     "Total orders": "Total orders",
     "Total revenue": "Total revenue",
     "Rating": "Rating",
-    "Shops":  "Shops",
+    "Shops": "Shops",
     "Orders": "Orders",
     "ORDERS": "ORDERS",
     "Name": "Name",
@@ -161,15 +161,15 @@
     "storeNotFound": "Store Not Found",
     "Top10Products": "Top 10 Most Popular Products of the Week",
     "order": "Order",
-    "newOrders" : "New Orders",
-    "allOrders" : "All Orders",
-    "newReturns" : "New Returns",
-    "allReturns" : "All Returns",
+    "newOrders": "New Orders",
+    "allOrders": "All Orders",
+    "newReturns": "New Returns",
+    "allReturns": "All Returns",
     "Status": "Status",
     "Date": "Date",
     "VALUE": "VALUE",
     "COLUMN": "COLUMN",
-    "FILTERS" : "FILTERS",
+    "FILTERS": "FILTERS",
     "OF": "OF",
     "ROWS": "ROWS",
     "Actions": "Actions",
@@ -200,7 +200,7 @@
     "Confirm shipment": "Confirm shipment",
     "product": "Product",
     "storeName": "Store Name",
-    "storeDescription" : "Store Description",
+    "storeDescription": "Store Description",
     "basicInfo": "Basic Information",
     "storeAddedSuccess": "✅ Store successfully added!",
     "storeAddFailed": "❌ Failed to add store",
@@ -240,34 +240,34 @@
     "resultsFor": "Search results for",
     "noResults": "No products found"
   },
-  
+
   "AccountDashboard": {
-  "title": "YOUR ACCOUNT",
-  "YourOrders": {
-    "title": "Your Orders",
-    "description": "Track, return, cancel an order, download invoice or buy again"
+    "title": "YOUR ACCOUNT",
+    "YourOrders": {
+      "title": "Your Orders",
+      "description": "Track, return, cancel an order, download invoice or buy again"
+    },
+    "LoginSecurity": {
+      "title": "Login & Security",
+      "description": "Edit login, name, and mobile number"
+    },
+    "YourAddresses": {
+      "title": "Your Addresses",
+      "description": "Edit, remove or set default address"
+    },
+    "GiftCards": {
+      "title": "Gift Cards",
+      "description": "View balance or redeem a card, and purchase a new gift card"
+    },
+    "CustomerService": {
+      "title": "Customer Service",
+      "description": "Browse self service options, help articles or contact us"
+    },
+    "YourLists": {
+      "title": "Your Lists",
+      "description": "View, modify, and share your lists, or create new ones"
+    }
   },
-  "LoginSecurity": {
-    "title": "Login & Security",
-    "description": "Edit login, name, and mobile number"
-  },
-  "YourAddresses": {
-    "title": "Your Addresses",
-    "description": "Edit, remove or set default address"
-  },
-  "GiftCards": {
-    "title": "Gift Cards",
-    "description": "View balance or redeem a card, and purchase a new gift card"
-  },
-  "CustomerService": {
-    "title": "Customer Service",
-    "description": "Browse self service options, help articles or contact us"
-  },
-  "YourLists": {
-    "title": "Your Lists",
-    "description": "View, modify, and share your lists, or create new ones"
-  }
-},
   "YourAddresses": {
     "title": "Your Addresses",
     "addAddress": "Add Address",
@@ -284,6 +284,14 @@
     "related": "RELATED",
     "oneClickSettings": "One-Click Settings",
     "changeOpenOrder": "Change address on an open order"
+  },
+  "SecurityPage": {
+    "title": "LOGIN & SECURITY",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "loading": "Loading...",
+    "edit": "Edit"
   }
 
 

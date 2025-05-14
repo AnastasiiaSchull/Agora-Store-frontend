@@ -124,7 +124,7 @@
     "Date": "Datum",
     "VALUE": "WERT",
     "COLUMN": "SPALTE",
-    "FILTERS" : "FILTER",
+    "FILTERS": "FILTER",
     "OF": "VON",
     "ROWS": "REIHEN",
     "Actions": "Aktionen",
@@ -236,33 +236,33 @@
     "noResults": "Keine Ergebnisse gefunden"
   },
   "AccountDashboard": {
-  "title": "IHR KONTO",
-  "YourOrders": {
-    "title": "Ihre Bestellungen",
-    "description": "Bestellung verfolgen, zurückgeben, stornieren, Rechnung herunterladen oder erneut kaufen"
-  },
-  "LoginSecurity": {
-    "title": "Login & Sicherheit",
-    "description": "Login, Name und Telefonnummer bearbeiten"
+    "title": "IHR KONTO",
+    "YourOrders": {
+      "title": "Ihre Bestellungen",
+      "description": "Bestellung verfolgen, zurückgeben, stornieren, Rechnung herunterladen oder erneut kaufen"
+    },
+    "LoginSecurity": {
+      "title": "Login & Sicherheit",
+      "description": "Login, Name und Telefonnummer bearbeiten"
+    },
+    "YourAddresses": {
+      "title": "Ihre Adressen",
+      "description": "Adresse bearbeiten, entfernen oder als Standard festlegen"
+    },
+    "GiftCards": {
+      "title": "Geschenkkarten",
+      "description": "Guthaben anzeigen, Karte einlösen oder eine neue kaufen"
+    },
+    "CustomerService": {
+      "title": "Kundendienst",
+      "description": "Selbsthilfeoptionen, Hilfeartikel durchsuchen oder Kontakt aufnehmen"
+    },
+    "YourLists": {
+      "title": "Ihre Listen",
+      "description": "Listen anzeigen, bearbeiten, teilen oder neue erstellen"
+    }
   },
   "YourAddresses": {
-    "title": "Ihre Adressen",
-    "description": "Adresse bearbeiten, entfernen oder als Standard festlegen"
-  },
-  "GiftCards": {
-    "title": "Geschenkkarten",
-    "description": "Guthaben anzeigen, Karte einlösen oder eine neue kaufen"
-  },
-  "CustomerService": {
-    "title": "Kundendienst",
-    "description": "Selbsthilfeoptionen, Hilfeartikel durchsuchen oder Kontakt aufnehmen"
-  },
-  "YourLists": {
-    "title": "Ihre Listen",
-    "description": "Listen anzeigen, bearbeiten, teilen oder neue erstellen"
-  }
-},
-"YourAddresses": {
     "title": "Ihre Adressen",
     "addAddress": "Adresse hinzufügen",
     "default": "Standard",
@@ -278,6 +278,14 @@
     "related": "VERWANDT",
     "oneClickSettings": "Einstellungen mit einem Klick",
     "changeOpenOrder": "Adresse bei einer laufenden Bestellung ändern"
+  },
+  "SecurityPage": {
+    "title": "LOGIN & SICHERHEIT",
+    "name": "Vorname",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "loading": "Laden...",
+    "edit": "Bearbeiten"
   }
 
 
