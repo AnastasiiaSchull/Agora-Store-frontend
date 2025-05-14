@@ -292,7 +292,15 @@
     "password": "Пароль",
     "loading": "Завантаження...",
     "edit": "Редагувати"
+  },
+  "ProductFilters": {
+  "results": "Результати",
+  "price": "Ціна",
+  "brands": "Бренди",
+  "customerReviews": "Відгуки клієнтів"
+  },
+  "Pagination": {
+    "previous": "Попередня",
+    "next": "Наступна"
   }
-
-
 }

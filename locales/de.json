@@ -286,7 +286,15 @@
     "password": "Passwort",
     "loading": "Laden...",
     "edit": "Bearbeiten"
+  },
+  "ProductFilters": {
+  "results": "Ergebnisse",
+  "price": "Preis",
+  "brands": "Marken",
+  "customerReviews": "Kundenrezensionen"
+  },
+  "Pagination": {
+    "previous": "Zurück",
+    "next": "Weiter"
   }
-
-
 }

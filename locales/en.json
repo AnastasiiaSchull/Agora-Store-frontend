@@ -292,7 +292,16 @@
     "password": "Password",
     "loading": "Loading...",
     "edit": "Edit"
+  },
+  "ProductFilters": {
+    "results": "Results",
+    "price": "Price",
+    "brands": "Brands",
+    "customerReviews": "Customer Reviews"
+  },
+  "Pagination": {
+    "previous": "Previous",
+    "next": "Next"
   }
-
-
 }
+
