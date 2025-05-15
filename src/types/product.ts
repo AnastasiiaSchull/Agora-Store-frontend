@@ -5,7 +5,7 @@ export interface Product {
     price: number;
     stockQuantity: number;
     rating: number;
-    imagesPath?: string;
+    imagePath?: string;
     isAvailable: boolean;
     subcategory?: {
       name: string;

@@ -33,3 +33,13 @@ export async function GetProductsBySeller(id: number): Promise<Product[]> {
         return [];
     }
 }
+
+export async function fetchBrands() {
+  const response = await fetch("http://localhost:5193/api/brands");
+
+  if (!response.ok) {
+    throw new Error(`Error fetching brands: ${response.status}`);
+  }
+
+  return await response.json();
+}
