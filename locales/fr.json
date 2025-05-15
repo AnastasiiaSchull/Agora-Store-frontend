@@ -279,6 +279,24 @@
     "oneClickSettings": "Paramètres en un clic",
     "changeOpenOrder": "Changer l'adresse pour une commande en cours"
   },
+  "YourOrders": {
+    "YOUR ORDERS": "VOS COMMANDES",
+    "orders placed in": "commandes passées en",
+    "No orders found": "Aucune commande trouvée",
+    "orderPlaced": "COMMANDE PASSÉE",
+    "total": "TOTAL",
+    "dispatchTo": "EXPÉDIER À",
+    "order": "COMMANDE",
+    "viewOrderDetails": "Voir les détails de la commande",
+    "invoice": "Facture",
+    "buyItAgain": "Acheter à nouveau",
+    "trackPackage": "Suivre le colis",
+    "getProductSupport": "Obtenir de l'aide pour le produit",
+    "viewOrEditOrder": "Voir ou modifier la commande",
+    "askProductQuestion": "Poser une question sur le produit",
+    "writeProductReview": "Écrire un avis sur le produit",
+    "leaveSellerFeedback": "Laisser un commentaire sur le vendeur"
+  },
   "SecurityPage": {
     "title": "CONNEXION & SÉCURITÉ",
     "name": "Prénom",
