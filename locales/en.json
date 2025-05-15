@@ -285,6 +285,24 @@
     "oneClickSettings": "One-Click Settings",
     "changeOpenOrder": "Change address on an open order"
   },
+  "YourOrders": {
+    "YOUR ORDERS": "YOUR ORDERS",
+    "orders placed in": "orders placed in",
+    "No orders found": "No orders found",
+    "orderPlaced": "ORDER PLACED",
+    "total": "TOTAL",
+    "dispatchTo": "DISPATCH TO",
+    "order": "ORDER",
+    "viewOrderDetails": "View order details",
+    "invoice": "Invoice",
+    "buyItAgain": "Buy It Again",
+    "trackPackage": "Track package",
+    "getProductSupport": "Get product support",
+    "viewOrEditOrder": "View or edit order",
+    "askProductQuestion": "Ask Product Question",
+    "writeProductReview": "Write a Product Review",
+    "leaveSellerFeedback": "Leave Seller Feedback"
+  },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",
     "name": "Name",

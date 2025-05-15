@@ -6,7 +6,7 @@ import "@/styles/your-orders.css";
 
 
 export default async function YourOrders() {
-  //const locale = await getTranslations('');
+  const locale = await getTranslations('YourOrders');
   const cookieStore = await cookies();
   let id: string = cookieStore.get('id')?.value ?? "";
 
@@ -15,15 +15,15 @@ export default async function YourOrders() {
   return (
     <div>
       <hr />
-      <div className="page-title">YOUR ORDERS</div >
-      <div className="filtration-div ">{orders.length} orders plased in </div >
+      <div className="page-title">{locale("YOUR ORDERS")}</div >
+      <div className="filtration-div ">{orders.length} {locale("orders placed in")} </div >
       <div className="orders-container">
         {orders.length > 0 ? (
           orders.map((order, index) => (
             <YourOrderItem key={index} order={order} />
           ))
         ) : (
-          <p>No orders found.</p>
+          <p>{locale("No orders found")}.</p>
         )}
       </div>
     </div>
