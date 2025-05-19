@@ -74,7 +74,7 @@ export function SearchBar() {
         type="button"
         title="Search"
       >
-        <Search size={28} strokeWidth={2} />
+        <Search size={23} strokeWidth={2} />
       </button>
 
       <VoiceSearchButton setQuery={setQuery} />

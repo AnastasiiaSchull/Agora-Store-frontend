@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useEffect } from "react";
 import type { Product } from "@/types/product";
 import ProductFiltersSidebar from "@/components/pages/products/ProductFiltersSidebar";
 import Navbar from "@/components/ui/Navbar";
@@ -22,18 +23,15 @@ export default function SearchResultsClient({
   categoryName,
   products,
 }: SearchResultsUIProps) {
+
+  useEffect(() => {
+  if (typeof window !== "undefined" && categoryName) {
+    localStorage.setItem("lastSearchQuery", categoryName);
+  }
+}, [categoryName]);
+
   return (
-    // <div style={{ padding: "20px" }}>
-    //   <h1>{resultsForText}: "{categoryName}"</h1>
-    //   {products.length === 0 && <p>{noResultsText}</p>}
-    //   <ul>
-    //     {products.map((product) => (
-    //       <li key={product.id}>
-    //         <strong>{product.name}</strong> — {product.price}$
-    //       </li>
-    //     ))}
-    //   </ul>
-    // </div>
+  
      <div>     
           <Navbar />
             <div className="catalog-layout">

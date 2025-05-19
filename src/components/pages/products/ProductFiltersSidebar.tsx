@@ -23,16 +23,6 @@ const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
     <aside className="product-filters-sidebar">
       {/* price */}
       
-      {/* <div className="filter-section">
-        <h3 className="filter-section-title">{t("price")}</h3>
-        <div className="price-inputs">
-          <input type="number" className="price-input" defaultValue={3} />
-          <span>–</span>
-          <input type="text" className="price-input" defaultValue="910+" />
-          <button className="price-ok-button">Ok</button>
-        </div>
-      </div> */}
-
       <PriceFilter />
 
       {/* brands */}

@@ -112,9 +112,9 @@ const handleClick = async () => {
   return (
     <div style={{ display: "flex", alignItems: "center", marginLeft: "10px" }}>
       {isRecording ? (
-        <Mic color="#dc2626" size={28} style={{ cursor: "pointer" }} onClick={handleClick} />
+        <Mic color="#dc2626" size={23} style={{ cursor: "pointer" }} onClick={handleClick} />
       ) : (
-        <MicOff color="#555" size={28} style={{ cursor: "pointer" }} onClick={handleClick} />
+        <MicOff color="#555" size={23} style={{ cursor: "pointer" }} onClick={handleClick} />
       )}
     </div>
   );

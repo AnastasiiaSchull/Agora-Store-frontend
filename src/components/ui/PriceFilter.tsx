@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
+import { useTranslations } from "next-intl";
 
 export default function PriceFilter() {
   const [range, setRange] = useState<[number, number]>([3, 910]);
-
+  const t = useTranslations("ProductFilters");
   const handleChange = (value: number | number[]) => {
     if (Array.isArray(value)) {
       setRange([value[0], value[1]]);
@@ -15,22 +16,16 @@ export default function PriceFilter() {
 
   return (
     <div className="filter-section">
-      <h3 className="filter-section-title">Price</h3>
+      <h3 className="filter-section-title">{t("price")}</h3>
         <div className="price-row">
-            <p className="price-range-text">
-              {range[0]} € – {range[1]} € and more
-            </p>
+           <div className="price-inputs">
+              <input type="text" value={range[0]} readOnly />
+              <span>–</span>
+              <input type="text" value={range[1] + "+"} readOnly />
+            </div>
+
             <button
-                className="price-ok-button"
-                style={{
-                    marginTop: "12px",
-                    backgroundColor: "black",
-                    color: "white",
-                    padding: "6px 12px",
-                    border: "none",
-                    fontSize: "14px",
-                    cursor: "pointer",
-                }}
+                className="price-ok-button"              
                 >
                 Ok
             </button>
