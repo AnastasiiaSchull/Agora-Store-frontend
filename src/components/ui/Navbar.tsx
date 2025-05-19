@@ -17,9 +17,9 @@ export default function Navbar() {
       <div className="navbar-top-group">
       {/* логотип */}
       <Link href="/" className="navbar-logo">
-        <Image src="/logo.png" alt="Agora Logo" width={72} height={57}  />
+        <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30}  />
       </Link>
-
+      
       {/*страна */}
       <div className="navbar-location">
         <Image src="/icons/location.svg" alt="Location" width={20} height={20} />

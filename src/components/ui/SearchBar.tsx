@@ -21,7 +21,9 @@ export function SearchBar() {
   
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
- 
+ const [isClicked, setIsClicked] = useState(false);
+
+
   useEffect(() => {
     fetchCategories()
       .then(setCategories)
@@ -29,6 +31,9 @@ export function SearchBar() {
   }, []);
 
   const handleSearch = () => {
+     setIsClicked(true);
+     setTimeout(() => setIsClicked(false), 150); 
+
     const value = query.actual.trim();
     if (value) {
       router.push(`/${currentLocale}/products/search?query=${encodeURIComponent(value)}`);
@@ -62,25 +67,15 @@ export function SearchBar() {
              }}
            />
 
-      {/* иконка поиска */}
-
-    <div className="search-button" onClick={handleSearch}>
-      <Image
-        src="/icons/search.svg"
-        alt="Search"
-        width={32}
-        height={27}
-        style={{ cursor: "pointer" }}
-      />
-    </div>
-
-    {/* <button className="search-button"
-            onClick={handleSearch}
-            type="button"
-            title="Search"
-          >
-            <Search size={20} />
-    </button> */}
+      {/* иконка поиска */}   
+      <button
+        className={`search-button ${isClicked ? "clicked" : ""}`}
+        onClick={handleSearch}
+        type="button"
+        title="Search"
+      >
+        <Search size={28} strokeWidth={2} />
+      </button>
 
       <VoiceSearchButton setQuery={setQuery} />
       <FindByImage/>
