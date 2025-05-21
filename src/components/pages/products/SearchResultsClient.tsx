@@ -2,11 +2,13 @@
 
 import React from "react";
 import { useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import type { Product } from "@/types/product";
 import ProductFiltersSidebar from "@/components/pages/products/ProductFiltersSidebar";
 import Navbar from "@/components/ui/Navbar";
 import {Footer} from "@/components/ui/Footer";
 import ProductGrid from "@/components/pages/products/ProductGrid";
+import {PaginationWithLinks} from "@/components/ui/pagination";
 import "@/styles/product-grid.css";
 import "@/styles/product-filters-sidebar.css";
 
@@ -24,6 +26,15 @@ export default function SearchResultsClient({
   products,
 }: SearchResultsUIProps) {
 
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const page = parseInt(searchParams.get("page") || "1");
+  const pageSize = 8;
+
+  const paginatedProducts = products.slice((page - 1) * pageSize, page * pageSize);
+
+
   useEffect(() => {
   if (typeof window !== "undefined" && categoryName) {
     localStorage.setItem("lastSearchQuery", categoryName);
@@ -37,9 +48,24 @@ export default function SearchResultsClient({
             <div className="catalog-layout">
               <ProductFiltersSidebar />
                 <div className="catalog-content">
-                <ProductGrid products={products} />
-                </div>
-            </div>
+                  {paginatedProducts.length > 0 ? (
+            <>
+                <ProductGrid products={paginatedProducts} />
+                 <div className="pagination">
+                <PaginationWithLinks
+                  page={page}
+                  pageSize={pageSize}
+                  totalCount={products.length}
+                  pageSearchParam="page"
+                  pageSizeSelectOptions={undefined}
+               />
+              </div>
+            </>
+          ) : (
+            <p>{noResultsText}</p>
+          )}
+        </div>
+      </div>
           <Footer />
     </div>
   );
