@@ -107,7 +107,6 @@
     "investorRelations": "Investor Relations",
     "devices": "Agora Devices",
     "science": "Agora Science",
-
     "makeMoneyWithUs": "MAKE MONEY WITH US",
     "sellProducts": "Sell products on Agora",
     "sellBusiness": "Sell on Agora Business",
@@ -117,13 +116,11 @@
     "selfPublish": "Self-Publish with Us",
     "hostHub": "Host an Agora Hub",
     "seeMoreMoney": "See More Make Money with Us",
-
     "paymentProducts": "AGORA PAYMENT PRODUCTS",
     "businessCard": "Agora Business Card",
     "shopPoints": "Shop with Points",
     "reloadBalance": "Reload Your Balance",
     "currencyConverter": "Agora Currency Converter",
-
     "letUsHelpYou": "LET US HELP YOU",
     "covid": "Agora and COVID-19",
     "account": "Your Account",
@@ -132,7 +129,6 @@
     "returns": "Returns & Replacements",
     "manageDevices": "Manage Your Content and Devices",
     "help": "Help",
-
     "deliverTo": "Deliver to",
     "country": "Country",
     "languageCode": "EN"
@@ -210,7 +206,25 @@
     "Customer": "Customer",
     "PRODUCTS": "PRODUCTS",
     "Available": "Available",
-    "Not Available": "Not Available"
+    "Not Available": "Not Available",
+    "allProducts": "All Products",
+    "addProduct": "Add Product",    
+    "productInformation": "Product Information",
+    "productName": "Product Name",
+    "productDescription": "Product Description",
+    "brand": "Brand",
+    "category": "Category",
+    "subcategory": "Subcategory",
+    "priceInformation": "Price Information",
+    "addPrice": "Add Price",
+    "stock": "Stock",
+    "stockQuantity": "Stock Quantity",
+    "submit": "Submit",
+    "uploadImages": "Upload Images",
+    "clickToUpload": "Click To Upload",
+    "supports": "Supports: JPEG, PNG",
+    "productAddedSuccess": "✅ Product successfully added!",
+    "productAddFailed": "❌ Failed to add product"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -240,7 +254,6 @@
     "resultsFor": "Search results for",
     "noResults": "No products found"
   },
-
   "AccountDashboard": {
     "title": "YOUR ACCOUNT",
     "YourOrders": {
@@ -322,4 +335,3 @@
     "next": "Next"
   }
 }
-
