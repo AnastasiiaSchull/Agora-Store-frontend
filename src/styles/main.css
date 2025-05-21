@@ -223,7 +223,7 @@
   font-weight: 500;
   color: black;
   cursor: pointer;
-  min-width: 40px;
+  width:fit-content; 
 }
 
 .search-category {
@@ -284,12 +284,9 @@
   color: rgb(73, 73, 73);
 }
 
-
 .search-button:active {
   color: #f5c242; 
 }
-
-
 
 @media (min-width: 1460px) and (max-width: 1600px){
   .navbar-top-group {
@@ -410,8 +407,6 @@
     gap: 15px;
   }
 }
-
-
 
 /* Баннер */
 .hero {

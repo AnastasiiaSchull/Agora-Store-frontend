@@ -40,14 +40,29 @@ export function SearchBar() {
     }
   };
   
+  const [selectedCategoryName, setSelectedCategoryName] = useState("all");
+  const handleCategoryChange = (name: string) => {
+  setSelectedCategoryName(name);
+  if (name !== "all") {
+    router.push(`/${currentLocale}/products/search?query=${encodeURIComponent(name)}`);
+  } else {
+   
+  }
+};
   return (
     <div className="search-bar">
     {/* выпадающий список категорий */}
     <div className="search-dropdown">
-      <select className="search-category">
+      <select
+         className="search-category"
+         value={selectedCategoryName}
+         onChange={(e) => handleCategoryChange(e.target.value)}
+         style={{ width: `${selectedCategoryName.length + 3}ch` }} // ширина адаптируется под слово
+        >
         <option value="all">{t("all")}</option>
+       
         {categories.map((cat) => (
-          <option key={cat.id} value={cat.id}>
+          <option key={cat.id} value={cat.name}>
             {cat.name}
           </option>
         ))}

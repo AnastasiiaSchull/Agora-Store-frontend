@@ -15,11 +15,11 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="product-image">
         {product.imagePath ? (
           <Image
-            src={product.imagePath} 
+            src={product.imagePath}         
             alt={product.name}
             width={225}
             height={225}
-            style={{ objectFit: "contain" }}
+            style={{ objectFit: "contain" }}          
           />
         ) : (
           <div className="image-placeholder">No Image</div>

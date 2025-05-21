@@ -5,11 +5,10 @@ import Fuse from "fuse.js";
 import { categoryMap } from "@/utils/category-map";
 
 export default async function SearchServer({ searchParams }: { searchParams: { query?: string } }) {
-  const query = searchParams.query ?? "";
-  const mappedQuery = categoryMap[query] ?? query;
-
   const t = await getTranslations("Search");
   const tCategories = await getTranslations("Categories");
+  const query = searchParams.query ?? "";
+  const mappedQuery = categoryMap[query] ?? query;
 
   const resultsForText = t("resultsFor");
   const noResultsText = t("noResults");
