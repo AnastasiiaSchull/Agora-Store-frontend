@@ -4,7 +4,13 @@ import SearchResultsClient from "@/components/pages/products/SearchResultsClient
 import Fuse from "fuse.js";
 import { categoryMap } from "@/utils/category-map";
 
-export default async function SearchServer({ searchParams }: { searchParams: { query?: string } }) {
+export default async function SearchServer({ searchParams }: { searchParams: {
+    query?: string;
+    minPrice?: string;
+    maxPrice?: string;
+    minRating?: string;
+  };
+ }) {
   const t = await getTranslations("Search");
   const tCategories = await getTranslations("Categories");
   const query = searchParams.query ?? "";
@@ -14,6 +20,10 @@ export default async function SearchServer({ searchParams }: { searchParams: { q
   const noResultsText = t("noResults");
   const categoryName = tCategories.has(mappedQuery) ? tCategories(mappedQuery) : mappedQuery;
  
+  const minPrice = parseFloat(searchParams.minPrice || "0");
+  const maxPrice = parseFloat(searchParams.maxPrice || "100000");
+  const minRating = Number(searchParams.minRating || 0);
+
   // сначала обычный поиск
   let products = await searchProductsByName(mappedQuery);
   // если ничего не найдено —fuse.js
@@ -42,12 +52,20 @@ export default async function SearchServer({ searchParams }: { searchParams: { q
     products = fuseResults.map((r) => r.item);
   }
   
+ //  фильтрация по цене и рейтингу
+  const filteredProducts = products.filter(
+    (p: { price: number; rating: number }) =>
+       p.price >= minPrice &&
+       p.price <= maxPrice &&
+       p.rating >= minRating
+  );
+
   return (
     <SearchResultsClient
       resultsForText={resultsForText}
       noResultsText={noResultsText}
       categoryName={categoryName}
-      products={products}
+      products={filteredProducts}
     />
   );
 }

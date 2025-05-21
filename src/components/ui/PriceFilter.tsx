@@ -4,14 +4,26 @@ import { useState } from "react";
 import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
 import { useTranslations } from "next-intl";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function PriceFilter() {
   const [range, setRange] = useState<[number, number]>([3, 910]);
   const t = useTranslations("ProductFilters");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const handleChange = (value: number | number[]) => {
     if (Array.isArray(value)) {
       setRange([value[0], value[1]]);
     }
+  };
+
+   const applyPriceFilter = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("minPrice", range[0].toString());
+    params.set("maxPrice", range[1].toString());
+    params.set("page", "1"); // сбросить на первую страницу
+    router.push(`?${params.toString()}`);
   };
 
   return (
@@ -25,7 +37,8 @@ export default function PriceFilter() {
             </div>
 
             <button
-                className="price-ok-button"              
+                className="price-ok-button" 
+                onClick={applyPriceFilter}             
                 >
                 Ok
             </button>

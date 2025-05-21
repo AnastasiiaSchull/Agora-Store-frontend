@@ -4,21 +4,31 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { fetchBrands } from "@/services/products";
 import  PriceFilter  from "@/components/ui/PriceFilter";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function ProductFiltersSidebar() {
   const t = useTranslations("ProductFilters");
   const [brands, setBrands] = useState<{ id: number; name: string }[]>([]);
   const [showAll, setShowAll] = useState(false);
-
+  const [minRating, setMinRating] = useState(4.0);
   const COUNT = 6;
-
+  const router = useRouter();
+  const searchParams = useSearchParams();
   useEffect(() => {
     fetchBrands()
       .then(setBrands)
       .catch((err) => console.error("Error loading brands:", err));
   }, []);
 
+  const handleRatingFilter = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("minRating", minRating.toString());
+    params.set("page", "1");
+    router.push(`?${params.toString()}`);
+  };
+
 const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
+
   return (
     <aside className="product-filters-sidebar">
       {/* price */}
@@ -55,10 +65,39 @@ const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
         )}
       </div>
       {/* customerReviews */}
-      <div className="filter-section">
+      {/* <div className="filter-section">
         <h3 className="filter-section-title">{t("customerReviews")}</h3>
         <p>⭐ 4.2</p>
+      </div> */}
+ 
+ {/* Rating filter */}
+      <div className="filter-section">
+        <h3 className="filter-section-title">{t("customerReviews")}</h3>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <span>⭐</span>
+          <input
+            type="number"
+            min="0"
+            max="5"
+            step="0.1"
+            value={minRating}
+            onChange={(e) => setMinRating(parseFloat(e.target.value))}
+            style={{
+              width: "50px",
+              padding: "4px",
+              border: "1px solid #ccc", 
+              fontSize: "14px"            
+            }}
+          />
+          <button
+            onClick={handleRatingFilter}
+            className="price-ok-button" 
+          >
+            Ok
+          </button>
+        </div>
       </div>
+
     </aside>
   );
 }
