@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import { fetchUserProfile, UserInfo } from "@/services/user"; 
 import "@/styles/your-addresses.css";
+import Link from "next/link";
 
 interface Address {
   id: number;
@@ -61,10 +62,10 @@ export default function YourAddresses() {
       <h1 className="account-title">{t("title")}</h1>
 
       <div className="addresses-grid">
-        <div className="add-address">
-          <Plus size={48} strokeWidth={1.5} />
-          <h3>{t("addAddress")}</h3>
-        </div>
+         <Link href="/en/account/addresses/add" className="add-address">
+            <Plus size={48} strokeWidth={1.5} />
+            <h3>{t("addAddress")}</h3>
+         </Link>
 
         {loading ? (
           <p>loading...</p>

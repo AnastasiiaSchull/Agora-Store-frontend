@@ -21,7 +21,7 @@ export default function AccountDashboard() {
           icon={<LockKeyhole size={95} />}
           title={t("LoginSecurity.title")}
           description={t("LoginSecurity.description")}
-          href="/security"
+          href={`/${locale}/account/security`} 
         />
         <AccountCard
           icon={<MapPinHouse size={95} />}
