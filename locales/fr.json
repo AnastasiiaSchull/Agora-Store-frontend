@@ -169,7 +169,26 @@
     "Customer": "Client",
     "PRODUCTS": "PRODUITS",
     "Available": "Disponible",
-    "Not Available": "Pas disponible"
+    "Not Available": "Pas disponible",
+    "allProducts": "Tous les produits",
+    "addProduct": "Ajouter un produit",
+    "productInformation": "Informations sur le produit",
+    "productName": "Nom du produit",
+    "productDescription": "Description du produit",
+    "brand": "Marque",
+    "category": "Catégorie",
+    "subcategory": "Sous-catégorie",
+    "priceInformation": "Informations sur le prix",
+    "addPrice": "Ajouter un prix",
+    "stock": "Stock",
+    "stockQuantity": "Quantité en stock",
+    "submit": "Soumettre",
+    "uploadImages": "Télécharger des images",
+    "clickToUpload": "Cliquez pour télécharger",
+    "supports": "Pris en charge : JPEG, PNG",
+    "productAddedSuccess": "✅ Produit ajouté avec succès !",
+    "productAddFailed": "❌ Échec de l’ajout du produit",
+    "dragAndDrop": "ou faites glisser et déposez"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
@@ -306,13 +325,13 @@
     "edit": "Modifier"
   },
   "ProductFilters": {
-  "results": "Résultats",
-  "price": "Prix",
-  "brands": "Marques",
-  "customerReviews": "Avis des clients"
-},
-"Pagination": {
-  "previous": "Précédent",
-  "next": "Suivant"
-}
+    "results": "Résultats",
+    "price": "Prix",
+    "brands": "Marques",
+    "customerReviews": "Avis des clients"
+  },
+  "Pagination": {
+    "previous": "Précédent",
+    "next": "Suivant"
+  }
 }

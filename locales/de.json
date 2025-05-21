@@ -169,7 +169,26 @@
     "Customer": "Kunde",
     "PRODUCTS": "PRODUKTE",
     "Available": "Verfügbar",
-    "Not Available": "Nicht verfügbar"
+    "Not Available": "Nicht verfügbar",
+    "allProducts": "Alle Produkte",
+    "addProduct": "Produkt hinzufügen",
+    "productInformation": "Produktinformationen",
+    "productName": "Produktname",
+    "productDescription": "Produktbeschreibung",
+    "brand": "Marke",
+    "category": "Kategorie",
+    "subcategory": "Unterkategorie",
+    "priceInformation": "Preisinformationen",
+    "addPrice": "Preis hinzufügen",
+    "stock": "Lagerbestand",
+    "stockQuantity": "Lagermenge",
+    "submit": "Absenden",
+    "uploadImages": "Bilder hochladen",
+    "clickToUpload": "Klicken zum Hochladen",
+    "supports": "Unterstützt: JPEG, PNG",
+    "productAddedSuccess": "✅ Produkt erfolgreich hinzugefügt!",
+    "productAddFailed": "❌ Fehler beim Hinzufügen des Produkts",
+    "dragAndDrop": "oder per Drag & Drop"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
@@ -306,10 +325,10 @@
     "edit": "Bearbeiten"
   },
   "ProductFilters": {
-  "results": "Ergebnisse",
-  "price": "Preis",
-  "brands": "Marken",
-  "customerReviews": "Kundenrezensionen"
+    "results": "Ergebnisse",
+    "price": "Preis",
+    "brands": "Marken",
+    "customerReviews": "Kundenrezensionen"
   },
   "Pagination": {
     "previous": "Zurück",

@@ -345,9 +345,14 @@ body{
 
 }
 .pagination{
+  /*display: flex;
+  justify-content: center;
+  margin-right: 100px;*/
   display: flex;
   justify-content: center;
-  margin-right: 100px;
+  align-items: center;
+  width: 100%; /* важно для центровки */  
+  align-self: center; /* если внутри flex-контейнера по колонке */  
 }
 
 @media (min-width: 1601px) {

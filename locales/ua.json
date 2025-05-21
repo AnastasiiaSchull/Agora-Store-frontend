@@ -71,7 +71,6 @@
     "investorRelations": "Взаємовідносини з інвесторами",
     "devices": "Пристрої Agora",
     "science": "Наука Agora",
-
     "makeMoneyWithUs": "ЗАРОБЛЯЙТЕ З НАМИ",
     "sellProducts": "Продавати товари на Agora",
     "sellBusiness": "Продавати на Agora Business",
@@ -81,13 +80,11 @@
     "selfPublish": "Самостійна публікація з нами",
     "hostHub": "Хостіть Agora Hub",
     "seeMoreMoney": "Більше можливостей заробити",
-
     "paymentProducts": "ПЛАТІЖНІ ПРОДУКТИ AGORA",
     "businessCard": "Бізнес-картка Agora",
     "shopPoints": "Купувати за бали",
     "reloadBalance": "Поповнити баланс",
     "currencyConverter": "Конвертер валют Agora",
-
     "letUsHelpYou": "МИ ГОТОВІ ДОПОМОГТИ",
     "covid": "Agora та COVID-19",
     "account": "Ваш акаунт",
@@ -96,7 +93,6 @@
     "returns": "Повернення та відшкодування",
     "manageDevices": "Керування вмістом та пристроями",
     "help": "Допомога",
-
     "deliverTo": "Доставка в",
     "country": "Країна",
     "languageCode": "UA"
@@ -175,7 +171,26 @@
     "Customer": "Покупец",
     "PRODUCTS": "ПРОДУКТИ",
     "Available": "Доступно",
-    "Not Available": "Недоступно"
+    "Not Available": "Недоступно",
+    "allProducts": "Усі продукти",
+    "addProduct": "Додати продукт",
+    "productInformation": "Інформація про продукт",
+    "productName": "Назва продукту",
+    "productDescription": "Опис продукту",
+    "brand": "Бренд",
+    "category": "Категорія",
+    "subcategory": "Підкатегорія",
+    "priceInformation": "Інформація про ціну",
+    "addPrice": "Додати ціну",
+    "stock": "Склад",
+    "stockQuantity": "Кількість на складі",
+    "submit": "Надіслати",
+    "uploadImages": "Завантажити зображення",
+    "clickToUpload": "Натисніть, щоб завантажити",
+    "supports": "Підтримується: JPEG, PNG",
+    "productAddedSuccess": "✅ Продукт успішно додано!",
+    "productAddFailed": "❌ Не вдалося додати продукт",
+    "dragAndDrop": "або перетягніть і відпустіть"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",
@@ -312,10 +327,10 @@
     "edit": "Редагувати"
   },
   "ProductFilters": {
-  "results": "Результати",
-  "price": "Ціна",
-  "brands": "Бренди",
-  "customerReviews": "Відгуки клієнтів"
+    "results": "Результати",
+    "price": "Ціна",
+    "brands": "Бренди",
+    "customerReviews": "Відгуки клієнтів"
   },
   "Pagination": {
     "previous": "Попередня",
