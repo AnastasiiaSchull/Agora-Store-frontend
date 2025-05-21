@@ -76,6 +76,8 @@ const handleClick = async () => {
       const { blob } = await newRecorder.stop();
       setIsRecording(false);
 
+      console.log("Размер :", blob.size); 
+
       const formData = new FormData();
       formData.append("audio", blob, "voice.wav");
       formData.append("locale", currentLocale);
@@ -85,6 +87,11 @@ const handleClick = async () => {
         body: formData,
       });
 
+        if (!res.ok) {
+          const errorText = await res.text();
+          console.error("Ошибка распознавания:", errorText);
+          return;
+        }
       const data = await res.json();
       console.log("Распознанный текст:", data.text);
       console.log("перевод:", data.translatedText);
@@ -93,15 +100,9 @@ const handleClick = async () => {
         const original = data.text.trim().replace(/\.$/, "");
         const translated = data.translatedText.trim().replace(/\.$/, "");
               setQuery({ display: original, actual: translated });
+              
       }
 
-      // if (data.translatedText) {
-      //   const cleaned = data.translatedText.trim().replace(/\.$/, "");
-      //   setQuery(cleaned);
-      //   if (cleaned === "") {
-      //     setIsRecording(false);
-      //   }
-      // }
     }, 3000);
   } catch (err) {
     console.error("Ошибка записи:", err);
@@ -112,9 +113,9 @@ const handleClick = async () => {
   return (
     <div style={{ display: "flex", alignItems: "center", marginLeft: "10px" }}>
       {isRecording ? (
-        <Mic color="#dc2626" size={28} style={{ cursor: "pointer" }} onClick={handleClick} />
+        <Mic color="#dc2626" size={23} style={{ cursor: "pointer" }} onClick={handleClick} />
       ) : (
-        <MicOff color="#555" size={28} style={{ cursor: "pointer" }} onClick={handleClick} />
+        <MicOff color="#555" size={23} style={{ cursor: "pointer" }} onClick={handleClick} />
       )}
     </div>
   );

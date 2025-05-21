@@ -279,6 +279,24 @@
     "oneClickSettings": "Einstellungen mit einem Klick",
     "changeOpenOrder": "Adresse bei einer laufenden Bestellung ändern"
   },
+  "YourOrders": {
+    "YOUR ORDERS": "IHRE BESTELLUNGEN",
+    "orders placed in": "Bestellungen aufgegeben im",
+    "No orders found": "Keine Bestellungen gefunden",
+    "orderPlaced": "BESTELLUNG AUFGEGEBEN",
+    "total": "GESAMT",
+    "dispatchTo": "VERSAND AN",
+    "order": "BESTELLUNG",
+    "viewOrderDetails": "Bestelldetails anzeigen",
+    "invoice": "Rechnung",
+    "buyItAgain": "Nochmals kaufen",
+    "trackPackage": "Paket verfolgen",
+    "getProductSupport": "Produktunterstützung erhalten",
+    "viewOrEditOrder": "Bestellung anzeigen oder bearbeiten",
+    "askProductQuestion": "Produktfrage stellen",
+    "writeProductReview": "Produktbewertung schreiben",
+    "leaveSellerFeedback": "Verkäuferfeedback hinterlassen"
+  },
   "SecurityPage": {
     "title": "LOGIN & SICHERHEIT",
     "name": "Vorname",
@@ -286,7 +304,15 @@
     "password": "Passwort",
     "loading": "Laden...",
     "edit": "Bearbeiten"
+  },
+  "ProductFilters": {
+  "results": "Ergebnisse",
+  "price": "Preis",
+  "brands": "Marken",
+  "customerReviews": "Kundenrezensionen"
+  },
+  "Pagination": {
+    "previous": "Zurück",
+    "next": "Weiter"
   }
-
-
 }

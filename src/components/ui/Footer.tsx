@@ -71,7 +71,7 @@ export function Footer() {
     </div>
     <div className="separator"></div>
     <div className="footer-bottom">
-  <img src="/logo.png" alt="Agora Logo" className="footer-logo" />
+  <img src="/icons/agora.svg" alt="Agora Logo" className="footer-logo" />
 
   <div className="footer-bottom-right">
     

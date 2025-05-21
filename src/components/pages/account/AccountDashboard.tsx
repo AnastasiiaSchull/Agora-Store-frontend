@@ -15,7 +15,7 @@ export default function AccountDashboard() {
           icon={<Package size={95} />}
           title={t("YourOrders.title")}
           description={t("YourOrders.description")}
-          href="/orders"
+          href={`/${locale}/account/orders`} 
         />
         <AccountCard
           icon={<LockKeyhole size={95} />}

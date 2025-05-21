@@ -21,11 +21,26 @@ export default function LanguageSwitcher() {
 
   const currentLang = languages.find((lang) => lang.code === currentLocale) || languages[0];
 
-  const changeLanguage = (code: string) => {
-    router.push(`/${code}${pathname.replace(/^\/[a-z]{2}/, "")}`);
-    setIsOpen(false);
-  };
+  // const changeLanguage = (code: string) => {
+  //   router.push(`/${code}${pathname.replace(/^\/[a-z]{2}/, "")}`);
+  //   setIsOpen(false);
+  // };
 
+  const changeLanguage = (code: string) => {
+    let targetPath = `/${code}${pathname.replace(/^\/[a-z]{2}/, "")}`;
+
+    if (typeof window !== "undefined") {
+      const lastQuery = localStorage.getItem("lastSearchQuery");
+      const isSearchPage = pathname.includes("/products/search");
+
+      if (isSearchPage && lastQuery) {
+        targetPath += `?query=${encodeURIComponent(lastQuery)}`;
+      }
+    }
+
+  router.push(targetPath);
+  setIsOpen(false);
+};
   return (
     <div className="navbar-lang">
     <div className="language-select-custom" onClick={() => setIsOpen(!isOpen)}>

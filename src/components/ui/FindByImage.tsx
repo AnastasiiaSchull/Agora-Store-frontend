@@ -8,8 +8,8 @@ export default function FindByImage(){
 
     };
     return (
-        <div style={{ display: "flex", alignItems: "center", marginLeft: "20px" }}>
-            <ScanSearch color="#555" size={28} style={{ cursor: "pointer" }} onClick={handleClick}/>
+        <div style={{ display: "flex", alignItems: "center", marginLeft: "14px",  marginRight: "4px" }}>
+            <ScanSearch color="#555" size={23} style={{ cursor: "pointer" }} onClick={handleClick}/>
         </div>
 
 

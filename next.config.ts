@@ -6,7 +6,16 @@ const nextConfig: NextConfig = {
     experimental: {
         authInterrupts: true,
     },
-
+ images: {
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '5193',
+        pathname: '/**',
+      },
+    ],
+  },
 };
 
 

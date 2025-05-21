@@ -285,6 +285,24 @@
     "oneClickSettings": "Налаштування в один клік",
     "changeOpenOrder": "Змінити адресу в замовленні"
   },
+  "YourOrders": {
+    "YOUR ORDERS": "ВАШІ ЗАМОВЛЕННЯ",
+    "orders placed in": "замовлень розміщено ",
+    "No orders found": "Замовлень не знайдено",
+    "orderPlaced": "ЗАМОВЛЕННЯ СТВОРЕНО",
+    "total": "ЗАГАЛОМ",
+    "dispatchTo": "ДОСТАВИТИ ДО",
+    "order": "ЗАМОВЛЕННЯ",
+    "viewOrderDetails": "Переглянути деталі замовлення",
+    "invoice": "Рахунок-фактура",
+    "buyItAgain": "Купити знову",
+    "trackPackage": "Відстежити посилку",
+    "getProductSupport": "Отримати підтримку щодо товару",
+    "viewOrEditOrder": "Переглянути або змінити замовлення",
+    "askProductQuestion": "Поставити питання про товар",
+    "writeProductReview": "Написати відгук про товар",
+    "leaveSellerFeedback": "Залишити відгук про продавця"
+  },
   "SecurityPage": {
     "title": "ВХІД & БЕЗПЕКА",
     "name": "Ім'я",
@@ -292,7 +310,15 @@
     "password": "Пароль",
     "loading": "Завантаження...",
     "edit": "Редагувати"
+  },
+  "ProductFilters": {
+  "results": "Результати",
+  "price": "Ціна",
+  "brands": "Бренди",
+  "customerReviews": "Відгуки клієнтів"
+  },
+  "Pagination": {
+    "previous": "Попередня",
+    "next": "Наступна"
   }
-
-
 }

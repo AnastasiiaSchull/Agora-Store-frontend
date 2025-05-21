@@ -200,6 +200,7 @@
   padding-left: 5px;
   padding-right: 5px;
   max-width: 700px; 
+  max-height: 60px;
   width: 100%; /* подстраивается под родительский контейнер */
   min-height: 40px; 
   color:#C0C0C0;
@@ -222,7 +223,7 @@
   font-weight: 500;
   color: black;
   cursor: pointer;
-  min-width: 40px;
+  width:fit-content; 
 }
 
 .search-category {
@@ -272,7 +273,7 @@
 }
 
 .search-button {
-  background-color: white;
+  background-color: transparent;
   border: 1px solid transparent;
   padding:6px  0 ;  
   display: flex;
@@ -280,16 +281,12 @@
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
+  color: rgb(73, 73, 73);
 }
-
-/* .search-button:hover {
-  border-color: #f5c242;
-} */
 
 .search-button:active {
-  background-color: #f5c242; 
+  color: #f5c242; 
 }
-
 
 @media (min-width: 1460px) and (max-width: 1600px){
   .navbar-top-group {
@@ -410,8 +407,6 @@
     gap: 15px;
   }
 }
-
-
 
 /* Баннер */
 .hero {
@@ -600,8 +595,8 @@
   }
   
   .footer-logo {
-    width: 62px;
-    height: auto;
+    width: 120px;
+    height: 30px;;
   }
 
   .footer-bottom-right {

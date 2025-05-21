@@ -21,7 +21,9 @@ export function SearchBar() {
   
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
- 
+ const [isClicked, setIsClicked] = useState(false);
+
+
   useEffect(() => {
     fetchCategories()
       .then(setCategories)
@@ -29,20 +31,38 @@ export function SearchBar() {
   }, []);
 
   const handleSearch = () => {
+     setIsClicked(true);
+     setTimeout(() => setIsClicked(false), 150); 
+
     const value = query.actual.trim();
     if (value) {
       router.push(`/${currentLocale}/products/search?query=${encodeURIComponent(value)}`);
     }
   };
   
+  const [selectedCategoryName, setSelectedCategoryName] = useState("all");
+  const handleCategoryChange = (name: string) => {
+  setSelectedCategoryName(name);
+  if (name !== "all") {
+    router.push(`/${currentLocale}/products/search?query=${encodeURIComponent(name)}`);
+  } else {
+   
+  }
+};
   return (
     <div className="search-bar">
     {/* выпадающий список категорий */}
     <div className="search-dropdown">
-      <select className="search-category">
+      <select
+         className="search-category"
+         value={selectedCategoryName}
+         onChange={(e) => handleCategoryChange(e.target.value)}
+         style={{ width: `${selectedCategoryName.length + 3}ch` }} // ширина адаптируется под слово
+        >
         <option value="all">{t("all")}</option>
+       
         {categories.map((cat) => (
-          <option key={cat.id} value={cat.id}>
+          <option key={cat.id} value={cat.name}>
             {cat.name}
           </option>
         ))}
@@ -62,25 +82,15 @@ export function SearchBar() {
              }}
            />
 
-      {/* иконка поиска */}
-
-    <div className="search-button" onClick={handleSearch}>
-      <Image
-        src="/icons/search.svg"
-        alt="Search"
-        width={32}
-        height={27}
-        style={{ cursor: "pointer" }}
-      />
-    </div>
-
-    {/* <button className="search-button"
-            onClick={handleSearch}
-            type="button"
-            title="Search"
-          >
-            <Search size={20} />
-    </button> */}
+      {/* иконка поиска */}   
+      <button
+        className={`search-button ${isClicked ? "clicked" : ""}`}
+        onClick={handleSearch}
+        type="button"
+        title="Search"
+      >
+        <Search size={23} strokeWidth={2} />
+      </button>
 
       <VoiceSearchButton setQuery={setQuery} />
       <FindByImage/>

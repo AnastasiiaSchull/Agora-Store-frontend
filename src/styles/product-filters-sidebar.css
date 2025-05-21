@@ -1,0 +1,68 @@
+.product-filters-sidebar {
+  width: 100%;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.filter-section-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.brand-item {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  margin-bottom: 6px;
+}
+.brand-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.see-more-btn {
+  background: none;
+  border: none;
+  color: #1a4dd8;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 6px;
+}
+
+.price-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 5px;
+}
+
+.price-ok-button {
+  background-color: black;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-inputs input {
+  width: 50px;
+  padding: 4px;
+  border: 1px solid #ccc; 
+  text-align: center;
+  font-size: 14px;
+  background-color: white;
+  color: black;
+}
