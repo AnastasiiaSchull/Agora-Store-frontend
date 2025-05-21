@@ -187,7 +187,8 @@
     "clickToUpload": "Cliquez pour télécharger",
     "supports": "Pris en charge : JPEG, PNG",
     "productAddedSuccess": "✅ Produit ajouté avec succès !",
-    "productAddFailed": "❌ Échec de l’ajout du produit"
+    "productAddFailed": "❌ Échec de l’ajout du produit",
+    "dragAndDrop": "ou faites glisser et déposez"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

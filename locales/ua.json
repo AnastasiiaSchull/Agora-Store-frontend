@@ -189,7 +189,8 @@
     "clickToUpload": "Натисніть, щоб завантажити",
     "supports": "Підтримується: JPEG, PNG",
     "productAddedSuccess": "✅ Продукт успішно додано!",
-    "productAddFailed": "❌ Не вдалося додати продукт"
+    "productAddFailed": "❌ Не вдалося додати продукт",
+    "dragAndDrop": "або перетягніть і відпустіть"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

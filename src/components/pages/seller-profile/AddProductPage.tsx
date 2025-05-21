@@ -4,7 +4,7 @@ import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter, usePathname  } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import "@/styles/profile.css";
 import "@/styles/menu-profile.css";
 import "@/styles/add-product.css";
@@ -17,11 +17,13 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
   const locale = useTranslations("AdminBusiness");
   const router = useRouter();
   const pathname = usePathname();
-    const currentLocale = pathname.split("/")[1];
+  const currentLocale = pathname.split("/")[1];
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [brands, setBrands] = useState<{ id: number; name: string }[]>([]);
   const [categories, setCategories] = useState<{ id: number; name: string }[]>([]);
   const [subcategories, setSubcategories] = useState<{ id: number; name: string }[]>([]);
+
   const [formData, setFormData] = useState({
     productName: "",
     description: "",
@@ -29,13 +31,15 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
     categoryId: "",
     subcategoryId: "",
     price: "",
-    stockQuantity: ""
+    stockQuantity: "",
+    files: [] as File[]
   });
 
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [submitError, setSubmitError] = useState("");
   const [submitSuccess, setSubmitSuccess] = useState("");
+  const [isDragOver, setIsDragOver] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -60,7 +64,6 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
     setImagePreviews(previews);
 
     return () => {
-      // Очистка старых ссылок
       previews.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [selectedFiles]);
@@ -78,21 +81,47 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
     if (files) {
       const selected = Array.from(files);
       setSelectedFiles(selected);
-
-      setFormData((prev) => ({
+      setFormData(prev => ({
         ...prev,
-        files: selected,
+        files: selected
       }));
     }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
+
+    const droppedFiles = Array.from(e.dataTransfer.files).filter(file =>
+      file.type.startsWith("image/")
+    );
+    const updatedFiles = [...selectedFiles, ...droppedFiles];
+    setSelectedFiles(updatedFiles);
+    setFormData(prev => ({
+      ...prev,
+      files: updatedFiles
+    }));
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
   };
 
   const removeImage = (indexToRemove: number) => {
     const updatedFiles = selectedFiles.filter((_, i) => i !== indexToRemove);
     setSelectedFiles(updatedFiles);
-
-    setFormData((prev) => ({
+    setFormData(prev => ({
       ...prev,
-      files: updatedFiles,
+      files: updatedFiles
     }));
   };
 
@@ -117,10 +146,6 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
         submissionData.append("Images", file);
       });
 
-      for (const [key, value] of submissionData.entries()) {
-        console.log(key, value);
-      }
-
       const response = await fetch("http://localhost:5193/api/products", {
         method: "POST",
         body: submissionData
@@ -140,7 +165,8 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
         categoryId: "",
         subcategoryId: "",
         price: "",
-        stockQuantity: ""
+        stockQuantity: "",
+        files: []
       });
       setSelectedFiles([]);
       setImagePreviews([]);
@@ -167,25 +193,31 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
             <div className="form-columns">
               {/* Left Column */}
               <div className="left-column">
-                <div className="input-images">
-                  {imagePreviews.length === 0 ? (
-                    <label htmlFor="files" className="upload-label">
-                      <span style={{ color: '#0000EE' }}>{locale("clickToUpload")}</span>
-                      <br />
-                      <small>{locale("supports")}</small>
-                      <input
-                        type="file"
-                        id="files"
-                        name="files"
-                        multiple
-                        accept="image/png, image/jpeg"
-                        style={{ display: "none" }}
-                        onChange={handleFileChange}
-                      />
-                    </label>
-                  ) : (
-                    <div className="image-preview-container">
-                      {imagePreviews.map((src, index) => (
+                <div
+                  className={`dropzone ${isDragOver ? "drag-over" : ""}`}
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                >
+                  <div className={`image-preview-container ${imagePreviews.length > 0 ? "has-images" : ""}`}>
+                    {imagePreviews.length === 0 ? (
+                      <label htmlFor="files" className="upload-label">
+                        <span style={{ color: '#0000EE' }}>{locale("clickToUpload")}</span>
+                        <span style={{ color: '#000' }}>&nbsp;{locale("dragAndDrop")}</span>
+                        <br />
+                        <small>{locale("supports")}</small>
+                        <input
+                          type="file"
+                          id="files"
+                          name="files"
+                          multiple
+                          accept="image/png, image/jpeg"
+                          style={{ display: "none" }}
+                          onChange={handleFileChange}
+                        />
+                      </label>
+                    ) : (
+                      imagePreviews.map((src, index) => (
                         <div key={index} className="preview-wrapper">
                           <img src={src} alt={`preview-${index}`} className="image-preview" />
                           <button
@@ -196,9 +228,9 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
                             ×
                           </button>
                         </div>
-                      ))}
-                    </div>
-                  )}
+                      ))
+                    )}
+                  </div>
                 </div>
 
                 <div className="block-title">{locale("productInformation")}</div>
@@ -265,7 +297,7 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
                 />
                 {submitError && <p className="error-text">{submitError}</p>}
                 {submitSuccess && <p className="success-text">{submitSuccess}</p>}
-                <br/>
+                <br />
                 <div>
                   <SubmitButton isLoading={isSubmitting} color="white" />
                 </div>

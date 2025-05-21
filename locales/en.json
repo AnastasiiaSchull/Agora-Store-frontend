@@ -224,7 +224,8 @@
     "clickToUpload": "Click To Upload",
     "supports": "Supports: JPEG, PNG",
     "productAddedSuccess": "✅ Product successfully added!",
-    "productAddFailed": "❌ Failed to add product"
+    "productAddFailed": "❌ Failed to add product",
+    "dragAndDrop": "or drag and drop"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

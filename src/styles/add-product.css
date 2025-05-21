@@ -14,7 +14,7 @@
   text-align: left;
 }
 
-.input-images {
+/*.input-images {
   width: 500px;    
   height: 200px;
   border: 2px dashed #ccc;
@@ -23,7 +23,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-}
+}*/
 
 .block-title {
   font-size: 20px;
@@ -85,12 +85,19 @@ select {
 
 .image-preview-container {
   display: flex;
+  flex-direction: row; /* добавлено явно */
+  flex-wrap: nowrap;   /* запретить перенос строк */
   gap: 10px;
-  flex-wrap: wrap;
   padding: 10px;
-  width: 100%;
-  justify-content: center;
-  overflow-y: auto;
+  justify-content: flex-start;
+  align-items: center;
+  overflow-x: auto; /* добавить горизонтальный скролл, если не влезает */
+  width: 500px;
+  height: 200px;
+  transition: width 0.3s ease;
+}
+
+.image-preview-container.has-images {
   height: 120px;
 }
 
@@ -132,4 +139,17 @@ select {
   color: green;
   font-size: 16px;
   margin-top: 5px;
+}
+
+.dropzone {
+  border: 2px dashed #ccc;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.dropzone.drag-over {
+  background-color: #f0f8ff;
+  border-color: #3399ff;
 }

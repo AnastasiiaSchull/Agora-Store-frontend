@@ -187,7 +187,8 @@
     "clickToUpload": "Klicken zum Hochladen",
     "supports": "Unterstützt: JPEG, PNG",
     "productAddedSuccess": "✅ Produkt erfolgreich hinzugefügt!",
-    "productAddFailed": "❌ Fehler beim Hinzufügen des Produkts"
+    "productAddFailed": "❌ Fehler beim Hinzufügen des Produkts",
+    "dragAndDrop": "oder per Drag & Drop"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
