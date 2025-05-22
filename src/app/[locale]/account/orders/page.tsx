@@ -4,7 +4,11 @@ import PageWrapper from "@/components/ui/PageWrapper";
 import YourOrders from "@/components/pages/account/YourOrders";
 
 type Props = {
-  searchParams: { months?: string };
+  searchParams: {
+    months?: string;
+    page?: string;
+    pageSize?: string;
+  };
 };
 
 export default function YourOrdersPage({ searchParams }: Props) {
