@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { fetchUserProfile, UserInfo } from "@/services/user"; 
 import "@/styles/your-addresses.css";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface Address {
   id: number;
@@ -18,6 +19,7 @@ interface Address {
 
 export default function YourAddresses() {
   const t = useTranslations("YourAddresses");
+  const router = useRouter();
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -55,7 +57,11 @@ export default function YourAddresses() {
   };
 
   fetchData();
-}, []);
+ }, []);
+
+    const handleEditClick = (id: number) => {
+        router.push(`/en/account/addresses/update/${id}`);
+    };
 
   return (
     <>
@@ -94,7 +100,12 @@ export default function YourAddresses() {
         <strong>{t("phone")}:</strong> {userInfo?.phoneNumber || "-"}
         </p>
         <div className="address-actions">
-        <button className="edit-btn">{t("edit")}</button>
+        <button
+          className="edit-btn"
+          onClick={() => handleEditClick(addr.id)}
+        >
+          {t("edit")}
+        </button>
         <button className="remove-btn">{t("remove")}</button>
         </div>
     </div>
