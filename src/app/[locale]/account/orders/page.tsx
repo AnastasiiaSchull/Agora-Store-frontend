@@ -3,14 +3,16 @@ import { Footer } from "@/components/ui/Footer";
 import PageWrapper from "@/components/ui/PageWrapper";
 import YourOrders from "@/components/pages/account/YourOrders";
 
-export default function AdressPage() {
+type Props = {
+  searchParams: { months?: string };
+};
+
+export default function YourOrdersPage({ searchParams }: Props) {
   return (
-    <>
-     <PageWrapper>
-      <Navbar />     
-      <YourOrders />      
+    <PageWrapper>
+      <Navbar />
+      <YourOrders searchParams={searchParams} />
       <Footer />
-     </PageWrapper>
-    </>
+    </PageWrapper>
   );
 }

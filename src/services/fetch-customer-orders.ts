@@ -1,11 +1,15 @@
-import decryptData from "@/services/session"
+import decryptData from "@/services/session";
 
-export async function fetchYourOrders(id: string): Promise<CustomerOrder[]> {
+export async function fetchYourOrders(id: string, months?: number): Promise<CustomerOrder[]> {
   try {
-
     const responsedId = await decryptData(id);
 
-    const response = await fetch(`http://localhost:5193/api/order/get-orders-by-customer/${responsedId}`, {      
+    const url = new URL(`http://localhost:5193/api/order/get-orders-by-customer/${responsedId}`);
+    if (months) {
+      url.searchParams.append("months", months.toString());
+    }
+
+    const response = await fetch(url.toString(), {
       cache: 'no-store',
     });
 
@@ -15,9 +19,10 @@ export async function fetchYourOrders(id: string): Promise<CustomerOrder[]> {
 
     const data = await response.json();
     console.log(data);
-    return data;    
+    return data;
   } catch (error) {
     console.error("Error fetching orders:", error);
     return [];
   }
 }
+
