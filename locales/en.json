@@ -315,7 +315,11 @@
     "viewOrEditOrder": "View or edit order",
     "askProductQuestion": "Ask Product Question",
     "writeProductReview": "Write a Product Review",
-    "leaveSellerFeedback": "Leave Seller Feedback"
+    "leaveSellerFeedback": "Leave Seller Feedback",
+    "allTime": "All time",
+    "last3Months": "Last 3 months",
+    "last6Months": "Last 6 months",
+    "last12Months": "Last 12 months"
   },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",
