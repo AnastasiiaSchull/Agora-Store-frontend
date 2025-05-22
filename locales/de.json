@@ -314,7 +314,11 @@
     "viewOrEditOrder": "Bestellung anzeigen oder bearbeiten",
     "askProductQuestion": "Produktfrage stellen",
     "writeProductReview": "Produktbewertung schreiben",
-    "leaveSellerFeedback": "Verkäuferfeedback hinterlassen"
+    "leaveSellerFeedback": "Verkäuferfeedback hinterlassen",
+    "allTime": "Gesamter Zeitraum",
+    "last3Months": "Letzte 3 Monate",
+    "last6Months": "Letzte 6 Monate",
+    "last12Months": "Letzte 12 Monate"
   },
   "SecurityPage": {
     "title": "LOGIN & SICHERHEIT",
