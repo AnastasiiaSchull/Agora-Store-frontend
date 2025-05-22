@@ -40,7 +40,7 @@ export default function OrderFilter({ currentValue }: Props) {
         <option value="6">{locale("last6Months")}</option>
         <option value="12">{locale("last12Months")}</option>
       </select>
-
+      {/*React успевает отобразить "промежуточное" состояние (isPending).*/}
       {isPending && <Spinner fullScreen />}
     </div>
   );
