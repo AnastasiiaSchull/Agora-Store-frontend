@@ -63,6 +63,28 @@ export default function YourAddresses() {
         router.push(`/en/account/addresses/update/${id}`);
     };
 
+    const handleDeleteClick = async (id: number) => {
+        const confirmDelete = window.confirm("Are you sure you want to delete this address?");
+        if (!confirmDelete) return;
+
+        try {
+            const res = await fetch(`http://localhost:5193/api/addresses/${id}`, {
+                method: "DELETE",
+                credentials: "include",
+            });
+
+            if (res.ok) {
+                alert("Address deleted successfully.");
+                setAddresses(prev => prev.filter(addr => addr.id !== id));
+            } else {
+                alert("Failed to delete address.");
+            }
+        } catch (error) {
+            console.error("Error deleting address:", error);
+            alert("Something went wrong. Try again.");
+        }
+    };
+
   return (
     <>
       <h1 className="account-title">{t("title")}</h1>
@@ -106,7 +128,9 @@ export default function YourAddresses() {
         >
           {t("edit")}
         </button>
-        <button className="remove-btn">{t("remove")}</button>
+        <button className="remove-btn" onClick={() => handleDeleteClick(addr.id)}>
+          {t("remove")}
+        </button>
         </div>
     </div>
     ))
