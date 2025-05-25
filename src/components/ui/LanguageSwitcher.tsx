@@ -6,10 +6,10 @@ import Image from "next/image";
 import "@/styles/main.css";
 
 const languages = [
-    { code: "en", label: "EN", flag: "/icons/flags/gb.svg" },
-    { code: "fr", label: "FR", flag: "/icons/flags/fr.svg" },
-    { code: "de", label: "DE", flag: "/icons/flags/de.svg" },
-    { code: "ua", label: "UA", flag: "/icons/flags/ua.svg" },
+  { code: "en", label: "EN", flag: "/icons/flags/gb.svg" },
+  { code: "fr", label: "FR", flag: "/icons/flags/fr.svg" },
+  { code: "de", label: "DE", flag: "/icons/flags/de.svg" },
+  { code: "ua", label: "UA", flag: "/icons/flags/ua.svg" },
 ];
 
 export default function LanguageSwitcher() {
@@ -26,7 +26,7 @@ export default function LanguageSwitcher() {
   //   setIsOpen(false);
   // };
 
-  const changeLanguage = (code: string) => {
+  /*const changeLanguage = (code: string) => {
     let targetPath = `/${code}${pathname.replace(/^\/[a-z]{2}/, "")}`;
 
     if (typeof window !== "undefined") {
@@ -40,30 +40,40 @@ export default function LanguageSwitcher() {
 
   router.push(targetPath);
   setIsOpen(false);
-};
+};*/
+  // чтобы не терялись параметры при переключении языка, если таковые передаются
+  const changeLanguage = (code: string) => {
+    const pathWithoutLocale = pathname.replace(/^\/[a-z]{2}/, "");
+    const search = typeof window !== "undefined" ? window.location.search : "";
+    const targetPath = `/${code}${pathWithoutLocale}${search}`;
+
+    router.push(targetPath);
+    setIsOpen(false);
+  };
+
   return (
     <div className="navbar-lang">
-    <div className="language-select-custom" onClick={() => setIsOpen(!isOpen)}>
-      <Image src={currentLang.flag} alt={currentLang.label}  className="flag-icon" width={24} height={16} />
-      <span>{currentLang.label}</span>
-    </div>
-  
-    {isOpen && (
-      <div className="language-options">
-        {languages.map((lang) => (
-          <div
-          key={lang.code}
-          className="language-option"
-          onClick={() => changeLanguage(lang.code)}
-        >
-          <Image src={lang.flag} alt={lang.label}  className="flag-icon"  width={24} height={16} />
-          <span>{lang.label}</span>
+      <div className="language-select-custom" onClick={() => setIsOpen(!isOpen)}>
+        <Image src={currentLang.flag} alt={currentLang.label} className="flag-icon" width={24} height={16} />
+        <span>{currentLang.label}</span>
+      </div>
+
+      {isOpen && (
+        <div className="language-options">
+          {languages.map((lang) => (
+            <div
+              key={lang.code}
+              className="language-option"
+              onClick={() => changeLanguage(lang.code)}
+            >
+              <Image src={lang.flag} alt={lang.label} className="flag-icon" width={24} height={16} />
+              <span>{lang.label}</span>
+            </div>
+          ))}
         </div>
-      ))}
+      )}
     </div>
-  )}
-</div>
-);
+  );
 }
 
 
