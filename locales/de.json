@@ -318,7 +318,12 @@
     "allTime": "Gesamter Zeitraum",
     "last3Months": "Letzte 3 Monate",
     "last6Months": "Letzte 6 Monate",
-    "last12Months": "Letzte 12 Monate"
+    "last12Months": "Letzte 12 Monate",
+    "HowWasTheItem": "Wie war der Artikel?",
+    "writeReview": "Eine Bewertung schreiben",
+    "reviewSubmitted": "✅ Bewertung erfolgreich übermittelt!",
+    "reviewSubmitError": "❌ Fehler beim Absenden der Bewertung",
+    "fillAllFields": "Bitte füllen Sie alle Felder aus."
   },
   "SecurityPage": {
     "title": "LOGIN & SICHERHEIT",

@@ -320,7 +320,12 @@
     "allTime": "За весь час",
     "last3Months": "Останні 3 місяці",
     "last6Months": "Останні 6 місяців",
-    "last12Months": "Останні 12 місяців"
+    "last12Months": "Останні 12 місяців",
+    "HowWasTheItem": "Яким був товар?",
+    "writeReview": "Написати відгук",
+    "reviewSubmitted": "✅ Відгук успішно надіслано!",
+    "reviewSubmitError": "❌ Помилка під час надсилання відгуку",
+    "fillAllFields": "Будь ласка, заповніть усі поля."
   },
   "SecurityPage": {
     "title": "ВХІД & БЕЗПЕКА",

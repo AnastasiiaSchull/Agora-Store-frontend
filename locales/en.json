@@ -208,7 +208,7 @@
     "Available": "Available",
     "Not Available": "Not Available",
     "allProducts": "All Products",
-    "addProduct": "Add Product",    
+    "addProduct": "Add Product",
     "productInformation": "Product Information",
     "productName": "Product Name",
     "productDescription": "Product Description",
@@ -319,7 +319,12 @@
     "allTime": "All time",
     "last3Months": "Last 3 months",
     "last6Months": "Last 6 months",
-    "last12Months": "Last 12 months"
+    "last12Months": "Last 12 months",
+    "HowWasTheItem": "How was the item?",
+    "writeReview": "Write a review",
+    "reviewSubmitted": "✅ Review submitted successfully!",
+    "reviewSubmitError": "❌ Error submitting review",
+    "fillAllFields": "Please fill in all fields."
   },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",
