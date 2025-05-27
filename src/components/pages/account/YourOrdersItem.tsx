@@ -3,7 +3,8 @@
 import "@/styles/your-orders.css";
 import { useState, useEffect, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter } from "next/navigation";
 
 const getStatusColor = (status: string) =>
   status === "Delivered" || status === "Completed" ? "#000000" : "#FFB000";
@@ -15,11 +16,13 @@ const getDisplayStatus = (status: string) =>
       ? "Arriving"
       : status;
 
-export default function YourOrderItem({ order }: { order: any }) {
+export default function YourOrderItem({ order, id }: { order: any, id: string }) {
   const locale = useTranslations("YourOrders");
+  const localeURL = useLocale();
   const [showTooltip, setShowTooltip] = useState(false);
   const tooltipRef = useRef<HTMLSpanElement>(null);
-
+  const router = useRouter();
+  
   // Закрытие при клике вне или через 3 секунды
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
@@ -119,7 +122,16 @@ export default function YourOrderItem({ order }: { order: any }) {
               }
             </button>
             <button className="secondary-action">{locale("askProductQuestion")}</button>
-            <button className="secondary-action">{locale("writeProductReview")}</button>
+            <button
+              className="secondary-action"
+              onClick={() =>
+                router.push(
+                  `/${localeURL}/account/review-product?userId=${id}&productId=${order.productId}&productImage=${encodeURIComponent(order.productImage)}&productName=${encodeURIComponent(order.productName)}&productDescription=${encodeURIComponent(order.productDescription)}`
+                )
+              }
+            >
+              {locale("writeProductReview")}
+            </button>
             <button className="secondary-action">{locale("leaveSellerFeedback")}</button>
           </div>
         </div>

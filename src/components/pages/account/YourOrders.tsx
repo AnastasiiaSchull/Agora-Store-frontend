@@ -6,7 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
 import "@/styles/your-orders.css";
-
+import decryptData from "@/services/session";
 
 type Props = {
   searchParams: {
@@ -25,6 +25,7 @@ export default async function YourOrders({ searchParams }: Props) {
   const months = searchParams.months ? parseInt(searchParams.months) : undefined;
 
   const orders = await fetchYourOrders(id, months);
+  const userId = (await decryptData(id)) ?? "";
 
   const page = parseInt(searchParams?.page || "1");
   const pageSize = parseInt(searchParams?.pageSize || "10");
@@ -36,7 +37,7 @@ export default async function YourOrders({ searchParams }: Props) {
   return (
     <div>
       <hr />
-      <div className="page-title">{locale("YOUR ORDERS")}</div>
+      <div className="page-title pading-order">{locale("YOUR ORDERS")}</div>
       <div className={"pagination-select"}>
                   <PaginationClientSelect
                     page={page}
@@ -52,7 +53,7 @@ export default async function YourOrders({ searchParams }: Props) {
       <div className="orders-container">
         {paginatedOrders.length > 0 ? (
           paginatedOrders.map((order, index) => (
-            <YourOrderItem key={index} order={order} />
+            <YourOrderItem key={index} order={order} id={userId}/>
           ))
         ) : (
           <p>{locale("No orders found")}.</p>
