@@ -7,6 +7,7 @@ import "@/styles/menu-profile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { fetchStores, Store } from '@/services/fetch-stores';
+import Image from "next/image";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
@@ -66,7 +67,10 @@ function SellerProfile({ sellerId }: SellerProfileProps) {
 
   return (
     <div className="sidebar">
-      <div className={`${robotoCondensed.className} logo`}>LOGO</div>
+      {/*<div className={`${robotoCondensed.className} logo`}>LOGO</div>*/}
+      <Link href="/" className="logo">
+        <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30}  />
+      </Link>
       {menuItems.map((item) => {
       const isCurrentSubMenuOpen = openSubMenu === item.id || isSubMenuActive(item.subItems);
       return (

@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { fetchUserProfile, UserInfo } from "@/services/user"; 
 import "@/styles/your-addresses.css";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface Address {
   id: number;
@@ -18,6 +19,7 @@ interface Address {
 
 export default function YourAddresses() {
   const t = useTranslations("YourAddresses");
+  const router = useRouter();
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -55,7 +57,33 @@ export default function YourAddresses() {
   };
 
   fetchData();
-}, []);
+ }, []);
+
+    const handleEditClick = (id: number) => {
+        router.push(`/en/account/addresses/update/${id}`);
+    };
+
+    const handleDeleteClick = async (id: number) => {
+        const confirmDelete = window.confirm("Are you sure you want to delete this address?");
+        if (!confirmDelete) return;
+
+        try {
+            const res = await fetch(`http://localhost:5193/api/addresses/${id}`, {
+                method: "DELETE",
+                credentials: "include",
+            });
+
+            if (res.ok) {
+                alert("Address deleted successfully.");
+                setAddresses(prev => prev.filter(addr => addr.id !== id));
+            } else {
+                alert("Failed to delete address.");
+            }
+        } catch (error) {
+            console.error("Error deleting address:", error);
+            alert("Something went wrong. Try again.");
+        }
+    };
 
   return (
     <>
@@ -94,8 +122,15 @@ export default function YourAddresses() {
         <strong>{t("phone")}:</strong> {userInfo?.phoneNumber || "-"}
         </p>
         <div className="address-actions">
-        <button className="edit-btn">{t("edit")}</button>
-        <button className="remove-btn">{t("remove")}</button>
+        <button
+          className="edit-btn"
+          onClick={() => handleEditClick(addr.id)}
+        >
+          {t("edit")}
+        </button>
+        <button className="remove-btn" onClick={() => handleDeleteClick(addr.id)}>
+          {t("remove")}
+        </button>
         </div>
     </div>
     ))

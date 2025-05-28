@@ -4,6 +4,7 @@ interface CustomerOrder {
   userSurname: string;  
   userAddress: Address;
   orderNumber: number;
+  productId: number;
   productName: string;
   productDescription: string;
   productImage: string;

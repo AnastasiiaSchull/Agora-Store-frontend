@@ -314,7 +314,16 @@
     "viewOrEditOrder": "Voir ou modifier la commande",
     "askProductQuestion": "Poser une question sur le produit",
     "writeProductReview": "Écrire un avis sur le produit",
-    "leaveSellerFeedback": "Laisser un commentaire sur le vendeur"
+    "leaveSellerFeedback": "Laisser un commentaire sur le vendeur",
+    "allTime": "Depuis le début",
+    "last3Months": "3 derniers mois",
+    "last6Months": "6 derniers mois",
+    "last12Months": "12 derniers mois",
+    "HowWasTheItem": "Comment était l'article ?",
+    "writeReview": "Écrire un avis",
+    "reviewSubmitted": "✅ Avis soumis avec succès !",
+    "reviewSubmitError": "❌ Erreur lors de la soumission de l'avis",
+    "fillAllFields": "Veuillez remplir tous les champs."
   },
   "SecurityPage": {
     "title": "CONNEXION & SÉCURITÉ",
