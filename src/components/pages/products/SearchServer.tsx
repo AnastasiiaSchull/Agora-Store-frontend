@@ -9,6 +9,7 @@ export default async function SearchServer({ searchParams }: { searchParams: {
     minPrice?: string;
     maxPrice?: string;
     minRating?: string;
+    brands?: string | string[]; 
   };
  }) {
   const t = await getTranslations("Search");
@@ -23,6 +24,19 @@ export default async function SearchServer({ searchParams }: { searchParams: {
   const minPrice = parseFloat(searchParams.minPrice || "0");
   const maxPrice = parseFloat(searchParams.maxPrice || "100000");
   const minRating = Number(searchParams.minRating || 0);
+
+
+// фильтрация брендов
+const rawBrands = Array.isArray(searchParams.brands)
+  ? searchParams.brands
+  : searchParams.brands
+  ? [searchParams.brands]
+  : [];
+
+const brandIds = rawBrands
+  .map((id) => parseInt(id))
+  .filter((id) => !isNaN(id));
+
 
   // сначала обычный поиск
   let products = await searchProductsByName(mappedQuery);
@@ -52,13 +66,19 @@ export default async function SearchServer({ searchParams }: { searchParams: {
     products = fuseResults.map((r) => r.item);
   }
   
- //  фильтрация по цене и рейтингу
+  console.log("selected brand IDs:", brandIds);
+  console.log("product brand IDs:", products.map((p) => p.brand?.id));
+
+ //  фильтрация по цене, рейтингу и брендам
   const filteredProducts = products.filter(
     (p: { price: number; rating: number }) =>
        p.price >= minPrice &&
        p.price <= maxPrice &&
        p.rating >= minRating
-  );
+   )
+    .filter((p: { brand?: { id: number | string } }) =>
+  brandIds.length === 0 || (p.brand && brandIds.includes(Number(p.brand.id)))
+);
 
   return (
     <SearchResultsClient

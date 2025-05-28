@@ -15,6 +15,13 @@ export default function ProductFiltersSidebar() {
   const COUNT = 6;
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+
+useEffect(() => {
+  const selected = searchParams.getAll("brands");
+  setSelectedBrands(selected);
+}, [searchParams]);
+
 
 useEffect(() => {
     const loadBrands = async () => {
@@ -50,6 +57,25 @@ useEffect(() => {
     router.push(`?${params.toString()}`);
   };
 
+ 
+const toggleBrand = (brandId: number) => {
+  const params = new URLSearchParams(searchParams.toString());
+  const current = params.getAll("brands"); // поддержка множественного выбора
+  if (current.includes(brandId.toString())) {
+    
+    params.delete("brands");
+    current.filter(id => id !== brandId.toString()).forEach(id => params.append("brands", id));
+  } else {
+    
+    current.push(brandId.toString());
+    params.delete("brands");
+    current.forEach(id => params.append("brands", id));
+  }
+  params.set("page", "1");
+  router.push(`?${params.toString()}`);
+};
+
+
 const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
 
   return (
@@ -64,7 +90,9 @@ const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
         <ul className="brand-list">
           {visibleBrands.map((brand) => (
             <li key={brand.id} className="brand-item">
-      <input type="checkbox" id={`brand-${brand.id}`} />
+            <input type="checkbox" id={`brand-${brand.id}`} 
+            checked={selectedBrands.includes(brand.id.toString())}
+             onChange={() => toggleBrand(brand.id)}/>
       <label htmlFor={`brand-${brand.id}`}>{brand.name}</label>
     </li>
           ))}

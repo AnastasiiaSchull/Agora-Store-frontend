@@ -14,6 +14,7 @@ export interface Product {
       name: string;
     };
     brand?: {
+      id: number;
       name: string;
     };
     store?: {
