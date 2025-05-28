@@ -13,3 +13,9 @@ export type Category = {
     return data.sort((a, b) => a.name.localeCompare(b.name));
   }
   
+
+  export async function fetchSubcategories() {
+  const response = await fetch("http://localhost:5193/api/subcategories");
+  if (!response.ok) throw new Error("ошибка при получении подкатегории");
+  return await response.json();
+}

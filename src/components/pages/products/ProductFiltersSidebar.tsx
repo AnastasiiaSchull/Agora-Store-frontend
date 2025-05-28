@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { fetchBrands } from "@/services/products";
+import { fetchBrandsBySubcategory } from "@/services/products";
+import {fetchSubcategories}from "@/services/categories";
 import  PriceFilter  from "@/components/ui/PriceFilter";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -14,11 +15,33 @@ export default function ProductFiltersSidebar() {
   const COUNT = 6;
   const router = useRouter();
   const searchParams = useSearchParams();
-  useEffect(() => {
-    fetchBrands()
-      .then(setBrands)
-      .catch((err) => console.error("Error loading brands:", err));
-  }, []);
+
+useEffect(() => {
+    const loadBrands = async () => {
+      try {
+        const subcategories = await fetchSubcategories();
+        const query = searchParams.get("query")?.toLowerCase() ?? "";
+
+        // includes вместо точного сравнения
+        const matchedSub = subcategories.find((s: any) =>
+          s.name?.toLowerCase().includes(query)
+        );
+
+        if (matchedSub) {
+          const brands = await fetchBrandsBySubcategory(matchedSub.id);
+          setBrands(brands);
+        } else {
+          setBrands([]);
+        }
+      } catch (err) {
+        console.error("Error loading brands:", err);
+        setBrands([]);
+      }
+    };
+
+    loadBrands();
+  }, [searchParams]);
+
 
   const handleRatingFilter = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -64,11 +87,6 @@ const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
           </button>
         )}
       </div>
-      {/* customerReviews */}
-      {/* <div className="filter-section">
-        <h3 className="filter-section-title">{t("customerReviews")}</h3>
-        <p>⭐ 4.2</p>
-      </div> */}
  
  {/* Rating filter */}
       <div className="filter-section">
