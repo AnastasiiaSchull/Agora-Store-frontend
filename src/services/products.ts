@@ -44,6 +44,11 @@ export async function fetchBrands() {
   return await response.json();
 }
 
+export async function fetchBrandsBySubcategory(subcategoryId: number) {
+  const response = await fetch(`http://localhost:5193/api/brands/by-subcategory?subcategoryId=${subcategoryId}`);
+  if (!response.ok) throw new Error("Error fetching brands");
+  return await response.json();
+}
 export async function GetProduct(id: string): Promise<Product> {
     const response = await fetch(`http://localhost:5193/api/products/details/${id}`);
 
