@@ -71,9 +71,15 @@ const Products: React.FC<ProductProps> = ({ data }) => {
 
                     <div className="item-status" style={{ backgroundColor: getStatusBackColor(item.isAvailable), color: getStatusColor(item.isAvailable), borderColor: getStatusColor(item.isAvailable) }}>{locale(`${setStatus(item.isAvailable)}`)}</div>
 
-                    <Link href={`${pathname}/${item.id}`} className={"item-actions"}>
-                        <button>{locale("Details")}</button>
-                    </Link>
+                    <div className={"item-actions"}>
+                        <Link href={`${pathname}/edit/${item.id}`} >
+                            <button>{locale("Edit")}</button>
+                        </Link>
+
+                     
+
+                    </div>
+
                     {/*make there two buttons for update and delete*/}
                 </div>
             ))}

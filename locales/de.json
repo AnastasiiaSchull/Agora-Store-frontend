@@ -188,7 +188,9 @@
     "supports": "Unterstützt: JPEG, PNG",
     "productAddedSuccess": "✅ Produkt erfolgreich hinzugefügt!",
     "productAddFailed": "❌ Fehler beim Hinzufügen des Produkts",
-    "dragAndDrop": "oder per Drag & Drop"
+    "dragAndDrop": "oder per Drag & Drop",
+    "Edit": "Bearbeiten",
+    "Delete": "Löschen"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

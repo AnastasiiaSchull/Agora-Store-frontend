@@ -1,4 +1,3 @@
-
 import OrderItems from "@/components/pages/seller-profile/OrderItems";
 
 export async function GetNewOrders(id: number): Promise<OrderItem[]> {
@@ -53,14 +52,14 @@ export async function GetFiltredOrders(id: number, field: string, value: string)
 
 export async function GetOrderDetails(id: number): Promise<OrderItemFull> {
 
-        const response = await fetch(`http://localhost:5193/api/order/get-order-details/${id}`);
+    const response = await fetch(`http://localhost:5193/api/order/get-order-details/${id}`);
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch");
-        }
-        const data = await response.json();
+    if (!response.ok) {
+        throw new Error("Failed to fetch");
+    }
+    const data = await response.json();
 
-        return data;
+    return data;
 
 
 }

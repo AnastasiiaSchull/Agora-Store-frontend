@@ -188,7 +188,9 @@
     "supports": "Pris en charge : JPEG, PNG",
     "productAddedSuccess": "✅ Produit ajouté avec succès !",
     "productAddFailed": "❌ Échec de l’ajout du produit",
-    "dragAndDrop": "ou faites glisser et déposez"
+    "dragAndDrop": "ou faites glisser et déposez",
+    "Edit": "Modifier",
+    "Delete" : "Supprimer"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
