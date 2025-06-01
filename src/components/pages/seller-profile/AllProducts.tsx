@@ -7,8 +7,6 @@ import AllProductsClient from "@/components/pages/seller-profile/AllProductsClie
 
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 
-
-
 async function AllProducts({searchParams, params,}: {
     params: { id: string };
     searchParams?: {

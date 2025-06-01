@@ -1,0 +1,330 @@
+"use client"
+
+import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
+import SubmitButton from "@/components/ui/SubmitButton";
+import {useTranslations} from "next-intl";
+import {useEffect, useState} from "react";
+import "@/styles/profile.css";
+import "@/styles/menu-profile.css";
+import "@/styles/add-product.css";
+import {router} from "next/client";
+import {usePathname} from "next/navigation";
+
+interface Props {
+    params: {
+        productId: string;
+        id: string;
+    };
+    product: Product;
+    files: File[];
+}
+function  UpdateProduct({ params, product, files }: Props) {
+
+    const locale = useTranslations("AdminBusiness");
+    const pathname = usePathname();
+    const currentLocale = pathname.split("/")[1];
+    const [imagePreviews, setImagePreviews] = useState<string[]>([]);
+    const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+    const [brands, setBrands] = useState<{ id: number; name: string }[]>([]);
+    const [categories, setCategories] = useState<{ id: number; name: string }[]>([]);
+    const [subcategories, setSubcategories] = useState<{ id: number; name: string }[]>([]);
+    const [submitError, setSubmitError] = useState("");
+    const [submitSuccess, setSubmitSuccess] = useState("");
+    const [isDragOver, setIsDragOver] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const price = product.price.toString().replace(".", ",");
+    const [formData, setFormData] = useState({
+        id: product.id,
+        productName: product.name,
+        description: product.description,
+        brandId: product.brandId,
+        categoryId: product.categoryId,
+        subcategoryId: product.subcategoryId,
+        price: price,
+        stockQuantity: product.stockQuantity,
+        imagesPath: product.imagesPath,
+        files: [] as File[],
+    });
+
+
+    useEffect(() => {
+        console.log(selectedFiles);
+        const previews = selectedFiles.map((file) => URL.createObjectURL(file));
+        setImagePreviews(previews);
+
+        return () => {
+            previews.forEach((url) => URL.revokeObjectURL(url));
+        };
+    }, [selectedFiles]);
+
+    useEffect(() => {
+        setImagePreviews(product?.imagesUrls);
+        setSelectedFiles(files);
+        const fetchData = async () => {
+            try {
+                const [brandsRes, categoriesRes, subcategoriesRes] = await Promise.all([
+                    fetch("http://localhost:5193/api/brands"),
+                    fetch("http://localhost:5193/api/categories"),
+                    fetch("http://localhost:5193/api/subcategories")
+                ]);
+                setBrands(await brandsRes.json());
+                setCategories(await categoriesRes.json());
+                setSubcategories(await subcategoriesRes.json());
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        };
+        fetchData();
+
+
+    }, []);
+
+    const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragOver(false);
+
+        const droppedFiles = Array.from(e.dataTransfer.files).filter(file =>
+            file.type.startsWith("image/")
+        );
+        const updatedFiles = [...selectedFiles, ...droppedFiles];
+        setSelectedFiles(updatedFiles);
+        setFormData(prev => ({
+            ...prev,
+            files: updatedFiles
+        }));
+    };
+
+    const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragOver(true);
+    };
+
+    const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragOver(false);
+    };
+
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const files = e.target.files;
+        if (files) {
+            const selected = Array.from(files);
+            setSelectedFiles(selected);
+            setFormData(prev => ({
+                ...prev,
+                files: selected
+            }));
+        }
+    };
+
+    const removeImage = (indexToRemove: number) => {
+
+        console.log("selected " + selectedFiles);
+        const updatedFiles = selectedFiles.filter((_, i) => i !== indexToRemove);
+        console.log("updated " + updatedFiles);
+        setSelectedFiles(updatedFiles);
+        setFormData(prev => ({
+            ...prev,
+            files: updatedFiles
+        }));
+    };
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setSubmitError("");
+        setSubmitSuccess("");
+        setIsSubmitting(true);
+
+        try {
+            const form = new FormData();
+            form.append("id", formData.id.toString());
+            form.append("name", formData.productName);
+            form.append("description", formData.description);
+            form.append("brandId", formData.brandId.toString());
+            form.append("categoryId", formData.categoryId.toString());
+            form.append("subcategoryId", formData.subcategoryId.toString());
+            form.append("price", formData.price.toString());
+            form.append("stockQuantity", formData.stockQuantity.toString());
+            form.append("imagesPath", formData.imagesPath);
+
+            selectedFiles.forEach((file, index) => {
+                form.append("images", file);
+            });
+
+            const response = await fetch(`http://localhost:5193/api/products/update/${product.id}`, {
+                method: "PUT",
+                body: form,
+            });
+
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                console.error("Server response:", errorText);
+                throw new Error("Failed to submit product");
+            }
+
+            setSubmitSuccess(locale("productAddedSuccess"));
+            // setFormData({
+            //     id: 0,
+            //     productName: "",
+            //     description: "",
+            //     brandId: 0,
+            //     categoryId: 0,
+            //     subcategoryId: 0,
+            //     price: 0,
+            //     // stockQuantity: "",
+            //     files: []
+            // });
+            // setSelectedFiles([]);
+            // setImagePreviews([]);
+            setTimeout(() => {
+                router.push(`/${currentLocale}/seller-profile/stores/${params.id}/products`);
+            }, 2000);
+        } catch (error: any) {
+            console.error("Error submitting form:", error);
+            setSubmitError(locale("storeAddFailed") + ": " + error.message);
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    return(
+        <div>
+            <div className="main-div">
+                <div className="left-section">
+                    <StoreProfile storeId={Number(params.id)} />
+                </div>
+                <div className="right-section">
+                    <div className="page-title-addstore">{locale("addProduct")}</div>
+                    <form className="add-product-form" onSubmit={handleSubmit}>
+                        <div className="form-columns">
+                            {/* Left Column */}
+                            <div className="left-column">
+                                <div
+                                    className={`dropzone ${isDragOver ? "drag-over" : ""}`}
+                                    onDragOver={handleDragOver}
+                                    onDragLeave={handleDragLeave}
+                                    onDrop={handleDrop}
+                                >
+                                <div className={`image-preview-container ${imagePreviews?.length > 0 ? "has-images" : ""}`}>
+                                    {imagePreviews?.length === 0 ? (
+                                        <label htmlFor="files" className="upload-label">
+                                            <span style={{ color: '#0000EE' }}>{locale("clickToUpload")}</span>
+                                            <span style={{ color: '#000' }}>&nbsp;{locale("dragAndDrop")}</span>
+                                            <br />
+                                            <small>{locale("supports")}</small>
+                                            <input
+                                                type="file"
+                                                id="files"
+                                                name="files"
+                                                multiple
+                                                accept="image/png, image/jpeg"
+                                                style={{ display: "none" }}
+                                                onChange={handleFileChange}
+                                            />
+                                        </label>
+                                    ) : (
+                                        imagePreviews?.map((src, index) => (
+                                            <div key={index} className="preview-wrapper">
+                                                <img src={src} alt={`preview-${index}`} className="image-preview" />
+                                                <button
+                                                    type="button"
+                                                    className="delete-button"
+                                                    onClick={() => removeImage(index)}
+                                                >
+                                                    ×
+                                                </button>
+                                            </div>
+                                        ))
+                                    )}
+                                </div>
+                                </div>
+
+                                <div className="block-title">{locale("productInformation")}</div>
+                                <input
+                                    type="text"
+                                    placeholder={locale("productName")}
+                                    name="productName"
+                                    value={formData.productName}
+                                    required
+                                    onChange={handleChange}
+                                />
+
+                                <textarea
+                                    name="description"
+                                    placeholder={locale("productDescription")}
+                                    value={formData.description}
+                                    onChange={handleChange}
+                                    rows={6}
+                                    required
+                                />
+
+                                <select name="brandId" value={formData.brandId} required onChange={handleChange}>
+                                    <option value="">{locale("brand")}</option>
+                                    {brands.map((brand) => (
+                                        <option key={brand.id} value={brand.id}>{brand.name}</option>
+                                    ))}
+                                </select>
+
+                                <select name="categoryId" value={formData.categoryId} required onChange={handleChange}>
+                                    <option value="">{locale("category")}</option>
+                                    {categories.map((category) => (
+                                        <option key={category.id} value={category.id}>{category.name}</option>
+                                    ))}
+                                </select>
+
+                                <select name="subcategoryId" value={formData.subcategoryId} required onChange={handleChange}>
+                                    <option value="">{locale("subcategory")}</option>
+                                    {subcategories.map((subcategory) => (
+                                        <option key={subcategory.id} value={subcategory.id}>{subcategory.name}</option>
+                                    ))}
+                                </select>
+                            </div>
+
+                            {/* Right Column */}
+                            <div className="right-column">
+                                <div className="block-title">{locale("priceInformation")}</div>
+                                <input
+                                    type="text"
+                                    placeholder={locale("addPrice")}
+                                    name="price"
+                                    value={formData.price}
+                                    required
+                                    onChange={handleChange}
+                                />
+
+                                <div className="block-title">{locale("stock")}</div>
+                                <input
+                                    type="text"
+                                    placeholder={locale("stockQuantity")}
+                                    name="stockQuantity"
+                                    value={formData.stockQuantity}
+                                    required
+                                    onChange={handleChange}
+                                />
+                                {submitError && <p className="error-text">{submitError}</p>}
+                                {submitSuccess && <p className="success-text">{submitSuccess}</p>}
+                                <br />
+                                <div>
+                                    <SubmitButton isLoading={isSubmitting} color="white" />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+}
+export default UpdateProduct;

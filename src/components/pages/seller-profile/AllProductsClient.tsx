@@ -84,7 +84,7 @@ export default function AllProductsClient({products, page, pageSize, id, totalCo
                     />
                 </div>
 
-                <ProductItems data={transformedProducts}/>
+                <ProductItems data={transformedProducts} storeId={id}/>
 
                 <div className="pagination">
                     <PaginationWithLinks

@@ -60,12 +60,17 @@ interface Product {
     id: number;
     name: string;
     description: string;
-    price: number;
+    price: any;
     stockQuantity: number;
-    rating: number;
+    rating: number ;
     imagesPath: string;
     isAvailable: boolean;
     imagePath: string;
+    brandId: number;
+    categoryId: number;
+    subcategoryId: number;
+    imagesUrls: string[];
+    images: File[];
 }
 interface Order {
     id: number;

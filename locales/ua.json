@@ -190,7 +190,9 @@
     "supports": "Підтримується: JPEG, PNG",
     "productAddedSuccess": "✅ Продукт успішно додано!",
     "productAddFailed": "❌ Не вдалося додати продукт",
-    "dragAndDrop": "або перетягніть і відпустіть"
+    "dragAndDrop": "або перетягніть і відпустіть",
+    "Edit": "Редагувати",
+    "Delete": "Видалити"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

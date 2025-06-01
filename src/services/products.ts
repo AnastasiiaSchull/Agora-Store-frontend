@@ -49,3 +49,23 @@ export async function fetchBrandsBySubcategory(subcategoryId: number) {
   if (!response.ok) throw new Error("Error fetching brands");
   return await response.json();
 }
+export async function GetProduct(id: string): Promise<Product> {
+    const response = await fetch(`http://localhost:5193/api/products/details/${id}`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch");
+    }
+    const data = await response.json();
+
+    return data;
+}
+
+export async function createFile(url: string){
+    let response = await fetch(url);
+    let data = await response.blob();
+    let metadata = {
+        type: 'image/jpeg'
+    };
+    let file = new File([data], "test.jpg", metadata);
+    return file;
+}

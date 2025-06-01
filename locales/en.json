@@ -225,7 +225,9 @@
     "supports": "Supports: JPEG, PNG",
     "productAddedSuccess": "✅ Product successfully added!",
     "productAddFailed": "❌ Failed to add product",
-    "dragAndDrop": "or drag and drop"
+    "dragAndDrop": "or drag and drop",
+    "Edit": "Edit",
+    "Delete": "Delete"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
