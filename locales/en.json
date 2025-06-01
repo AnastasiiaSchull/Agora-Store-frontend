@@ -343,5 +343,8 @@
   "Pagination": {
     "previous": "Previous",
     "next": "Next"
+  },
+  "notFound": {
+    "title": "Page Not Found"
   }
 }
