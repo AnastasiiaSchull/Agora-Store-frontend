@@ -351,5 +351,15 @@
   },
   "Unauthorized":{
     "title": "Zugriff verweigert"
+  },
+  "ProductDetails": {
+    "addToBasket": "IN DEN WARENKORB",
+    "buyNow": "JETZT KAUFEN",
+    "visitStore": "Zum Shop",
+    "delivery": "LIEFERUNG",
+    "standard": "STANDARD",
+    "or": "Or AM SELBEN TAG",
+    "aboutThisItem": "ZU DIESEM ARTIKEL",
+    "similarProducts": "ÄHNLICHE PRODUKTE"
   }
-  }
+}

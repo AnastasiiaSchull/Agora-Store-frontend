@@ -353,5 +353,16 @@
   },
   "Unauthorized":{
    "title": "Доступ заборонено"
+  },
+  "ProductDetails": {
+    "addToBasket": "ДОДАТИ ДО КОШИКА",
+    "buyNow": "КУПИТИ ЗАРАЗ",
+    "visitStore": "Перейти до Магазину",
+    "delivery": "ДОСТАВКА",
+    "standard": "СТАНДАРТНА",
+    "or": "Або ТОГО Ж ДНЯ",
+    "aboutThisItem": "ПРО ЦЕЙ ТОВАР",
+    "similarProducts": "СХОЖI ТОВАРИ"
   }
+
 }

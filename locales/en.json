@@ -352,5 +352,16 @@
   },
   "Unauthorized":{
    "title": "Access Denied"
-}
+  },
+  "ProductDetails": {
+    "addToBasket": "ADD TO BASKET",
+    "buyNow": "BUY NOW",
+    "visitStore": "Visit the Store",
+    "delivery": "DELIVERY",
+    "standard": "STANDARD",
+    "or": "Or SAMEDAY",
+    "aboutThisItem": "ABOUT THIS ITEM",
+    "similarProducts": "SIMILAR PRODUCTS"
+  }
+
 }
