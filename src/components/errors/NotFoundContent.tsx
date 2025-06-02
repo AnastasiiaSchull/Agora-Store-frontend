@@ -6,7 +6,7 @@ export default function NotFoundContent() {
   let t: (key: string) => string;
 
   try {
-    t = useTranslations('notFound');
+    t = useTranslations('NotFound');
   } catch (err) {
     // fallback, если нет контекста перевода
     t = (key) => {

@@ -346,7 +346,11 @@
     "previous": "Précédent",
     "next": "Suivant"
   },
-  "notFound": {
+ "NotFound": {
     "title": "Page non trouvée"
+  },
+  "Unauthorized":{
+    "title": "Accès refusé"
   }
+  
 }

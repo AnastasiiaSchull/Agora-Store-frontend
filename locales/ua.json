@@ -348,7 +348,10 @@
     "previous": "Попередня",
     "next": "Наступна"
   },
-  "notFound": {
+  "NotFound": {
     "title": "Сторінку не знайдено"
+  },
+  "Unauthorized":{
+   "title": "Доступ заборонено"
   }
 }

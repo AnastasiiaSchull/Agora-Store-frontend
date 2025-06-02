@@ -347,7 +347,10 @@
     "previous": "Previous",
     "next": "Next"
   },
-  "notFound": {
+  "NotFound": {
     "title": "Page Not Found"
-  }
+  },
+  "Unauthorized":{
+   "title": "Access Denied"
+}
 }
