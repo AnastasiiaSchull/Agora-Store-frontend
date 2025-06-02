@@ -166,6 +166,7 @@
     "noStatisticsAvailable": "Noch keine Verkaufsdaten verfügbar",
     "noTopProductsData": "Noch keine Daten zu Top-Produkten verfügbar",
     "noMonthlyRevenueData": "Noch keine monatlichen Umsatzzahlen verfügbar",
+    "noSalesByCategoryData": "Keine Verkaufsdaten nach Kategorie verfügbar",
     "Customer": "Kunde",
     "PRODUCTS": "PRODUKTE",
     "Available": "Verfügbar",
