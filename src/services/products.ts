@@ -44,11 +44,19 @@ export async function fetchBrands() {
   return await response.json();
 }
 
-export async function fetchBrandsBySubcategory(subcategoryId: number) {
-  const response = await fetch(`http://localhost:5193/api/brands/by-subcategory?subcategoryId=${subcategoryId}`);
+
+export async function fetchBrandsBySubcategoryOrCategory(subcategoryId?: number, categoryId?: number) {
+  const params = new URLSearchParams();
+  if (subcategoryId !== undefined) params.append("subcategoryId", subcategoryId.toString());
+  if (categoryId !== undefined) params.append("categoryId", categoryId.toString());
+
+  const response = await fetch(`http://localhost:5193/api/brands/by-subcategory-or-category?${params.toString()}`);
+
   if (!response.ok) throw new Error("Error fetching brands");
   return await response.json();
 }
+
+
 export async function GetProduct(id: string): Promise<Product> {
     const response = await fetch(`http://localhost:5193/api/products/details/${id}`);
 

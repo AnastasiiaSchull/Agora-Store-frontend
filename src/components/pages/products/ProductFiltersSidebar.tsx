@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { fetchBrandsBySubcategory } from "@/services/products";
-import {fetchSubcategories}from "@/services/categories";
+import { fetchBrandsBySubcategoryOrCategory } from "@/services/products";
 import  PriceFilter  from "@/components/ui/PriceFilter";
 import { useRouter, useSearchParams } from "next/navigation";
+import { fetchCategories, fetchSubcategories } from "@/services/categories";
 
 export default function ProductFiltersSidebar() {
   const t = useTranslations("ProductFilters");
@@ -24,30 +24,59 @@ useEffect(() => {
 
 
 useEffect(() => {
-    const loadBrands = async () => {
-      try {
-        const subcategories = await fetchSubcategories();
-        const query = searchParams.get("query")?.toLowerCase() ?? "";
+  const loadBrands = async () => {
+    try {
+      const [subcategories, categories] = await Promise.all([
+        fetchSubcategories(),
+        fetchCategories(),
+      ]);
 
-        // includes вместо точного сравнения
-        const matchedSub = subcategories.find((s: any) =>
-          s.name?.toLowerCase().includes(query)
-        );
+      const query = (searchParams.get("query") ?? "").toLowerCase().trim();
 
-        if (matchedSub) {
-          const brands = await fetchBrandsBySubcategory(matchedSub.id);
-          setBrands(brands);
-        } else {
-          setBrands([]);
-        }
-      } catch (err) {
-        console.error("Error loading brands:", err);
+      // сначала точное совпадение с подкатегорией
+      const matchedSub = subcategories.find((s: any) =>
+        s.name?.toLowerCase().trim() === query
+      );
+
+      // потом точное совпадение с категорией
+      const matchedCat = categories.find((c: any) =>
+        c.name?.toLowerCase().trim() === query
+      );
+
+      // если точных нет , ищем частичное 
+      const fallbackSub = subcategories.find((s: any) =>
+        s.name?.toLowerCase().includes(query)
+      );
+
+      const fallbackCat = categories.find((c: any) =>
+        c.name?.toLowerCase().includes(query)
+      );
+
+      if (matchedSub) {
+        const brands = await fetchBrandsBySubcategoryOrCategory(matchedSub.id, undefined);
+        setBrands(brands);
+      } else if (matchedCat) {
+        const brands = await fetchBrandsBySubcategoryOrCategory(undefined, matchedCat.id);
+        setBrands(brands);
+      } else if (fallbackSub) {
+        const brands = await fetchBrandsBySubcategoryOrCategory(fallbackSub.id, undefined);
+        setBrands(brands);
+      } else if (fallbackCat) {
+        const brands = await fetchBrandsBySubcategoryOrCategory(undefined, fallbackCat.id);
+        setBrands(brands);
+      } else {
         setBrands([]);
       }
-    };
 
-    loadBrands();
-  }, [searchParams]);
+    } catch (err) {
+      console.error("Error loading brands:", err);
+      setBrands([]);
+    }
+  };
+
+  loadBrands();
+}, [searchParams]);
+
 
 
   const handleRatingFilter = () => {

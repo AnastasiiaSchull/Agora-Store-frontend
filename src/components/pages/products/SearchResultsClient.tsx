@@ -50,16 +50,19 @@ export default function SearchResultsClient({
                 <div className="catalog-content">
                   {paginatedProducts.length > 0 ? (
             <>
-                <ProductGrid products={paginatedProducts} />
-                 <div className="pagination">
-                <PaginationWithLinks
-                  page={page}
-                  pageSize={pageSize}
-                  totalCount={products.length}
-                  pageSearchParam="page"
-                  pageSizeSelectOptions={undefined}
-               />
+              <ProductGrid products={paginatedProducts} />              
+              <div style={{ width: "100%", textAlign: "center", marginTop: "20px" }}>
+                <div style={{ display: "inline-block" }}>
+                  <PaginationWithLinks
+                    page={page}
+                    pageSize={pageSize}
+                    totalCount={products.length}
+                    pageSearchParam="page"
+                    pageSizeSelectOptions={undefined}
+                  />
+                </div>
               </div>
+
             </>
           ) : (
             <p>{noResultsText}</p>
