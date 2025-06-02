@@ -41,7 +41,7 @@ h1 {
     grid-auto-flow: column;
     grid-template-columns: repeat(4, 220px); /* 4 равные колонки */
     gap: 30px;
-    padding: 40px 150px 40px 65px;
+    padding: 40px 150px 0px 65px;
 }
 
 
