@@ -1,3 +1,4 @@
+'use client'
 import Image from "next/image";
 import Link from "next/link";
 import { SearchBar } from "../ui/SearchBar";
@@ -5,10 +6,13 @@ import { NavMenu } from "../ui/NavMenu";
 import { useTranslations } from "next-intl";
 import "@/styles/main.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
-import UserMenu from "@/components/ui/UserMenu"; 
+import UserMenu from "@/components/ui/UserMenu";
+import {useEffect, useState} from "react";
+
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
+
 
   return (
     <header className="navbar">
@@ -30,7 +34,7 @@ export default function Navbar() {
       </div>
 
       {/* поиск */}
-      <SearchBar />
+      <SearchBar/>
 
       {/* локализация, заказы, профиль, корзина */}
       <div className="navbar-icons">

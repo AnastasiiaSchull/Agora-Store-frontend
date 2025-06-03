@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, {useState} from "react";
 import { useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import type { Product } from "@/types/product";
@@ -26,13 +26,30 @@ export default function SearchResultsClient({
   products,
 }: SearchResultsUIProps) {
 
+  const [productsState, setProductsState] = useState<Product[]>(products);
   const searchParams = useSearchParams();
   const router = useRouter();
-
   const page = parseInt(searchParams.get("page") || "1");
   const pageSize = 8;
+  const isImageSearchActive = searchParams.get("imageSearch") === "true";
+  const paginatedProducts = productsState.slice((page - 1) * pageSize, page * pageSize);
+  const totalCount = productsState.length;
 
-  const paginatedProducts = products.slice((page - 1) * pageSize, page * pageSize);
+  useEffect(() => {
+    if (isImageSearchActive) {
+      const storedProducts = sessionStorage.getItem("imageSearchResults");
+      if (storedProducts) {
+        setProductsState(JSON.parse(storedProducts));
+      } else {
+        setProductsState([]);
+        console.warn("Image search results not found in sessionStorage, defaulting to empty.");
+      }
+    } else {
+      setProductsState(products);
+      sessionStorage.removeItem("imageSearchResults");
+    }
+  }, [searchParams, products, isImageSearchActive]);
+
 
 
   useEffect(() => {
@@ -44,7 +61,7 @@ export default function SearchResultsClient({
   return (
   
      <div>     
-          <Navbar />
+          <Navbar/>
             <div className="catalog-layout">
               <ProductFiltersSidebar />
                 <div className="catalog-content">
@@ -56,7 +73,7 @@ export default function SearchResultsClient({
                   <PaginationWithLinks
                     page={page}
                     pageSize={pageSize}
-                    totalCount={products.length}
+                    totalCount={totalCount}
                     pageSearchParam="page"
                     pageSizeSelectOptions={undefined}
                   />
