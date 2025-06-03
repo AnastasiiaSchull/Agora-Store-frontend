@@ -166,6 +166,7 @@
     "noStatisticsAvailable": "Noch keine Verkaufsdaten verfügbar",
     "noTopProductsData": "Noch keine Daten zu Top-Produkten verfügbar",
     "noMonthlyRevenueData": "Noch keine monatlichen Umsatzzahlen verfügbar",
+    "noSalesByCategoryData": "Keine Verkaufsdaten nach Kategorie verfügbar",
     "Customer": "Kunde",
     "PRODUCTS": "PRODUKTE",
     "Available": "Verfügbar",
@@ -345,7 +346,20 @@
     "previous": "Zurück",
     "next": "Weiter"
   },
-   "notFound": {
-  "title": "Seite nicht gefunden"
-}
+  "NotFound": {
+    "title": "Seite nicht gefunden"
+  },
+  "Unauthorized":{
+    "title": "Zugriff verweigert"
+  },
+  "ProductDetails": {
+    "addToBasket": "IN DEN WARENKORB",
+    "buyNow": "JETZT KAUFEN",
+    "visitStore": "Zum Shop",
+    "delivery": "LIEFERUNG",
+    "standard": "STANDARD",
+    "or": "Or AM SELBEN TAG",
+    "aboutThisItem": "ZU DIESEM ARTIKEL",
+    "similarProducts": "ÄHNLICHE PRODUKTE"
+  }
 }

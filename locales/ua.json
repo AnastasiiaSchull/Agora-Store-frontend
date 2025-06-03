@@ -168,6 +168,7 @@
     "noStatisticsAvailable": "Поки немає даних про продажі",
     "noTopProductsData": "Поки немає даних про топ-продукти",
     "noMonthlyRevenueData": "Поки немає даних про щомісячну виручку",
+    "noSalesByCategoryData": "Немає даних про продажі за категоріями",
     "Customer": "Покупец",
     "PRODUCTS": "ПРОДУКТИ",
     "Available": "Доступно",
@@ -347,7 +348,21 @@
     "previous": "Попередня",
     "next": "Наступна"
   },
-  "notFound": {
+  "NotFound": {
     "title": "Сторінку не знайдено"
+  },
+  "Unauthorized":{
+   "title": "Доступ заборонено"
+  },
+  "ProductDetails": {
+    "addToBasket": "ДОДАТИ ДО КОШИКА",
+    "buyNow": "КУПИТИ ЗАРАЗ",
+    "visitStore": "Перейти до Магазину",
+    "delivery": "ДОСТАВКА",
+    "standard": "СТАНДАРТНА",
+    "or": "Або ТОГО Ж ДНЯ",
+    "aboutThisItem": "ПРО ЦЕЙ ТОВАР",
+    "similarProducts": "СХОЖI ТОВАРИ"
   }
+
 }
