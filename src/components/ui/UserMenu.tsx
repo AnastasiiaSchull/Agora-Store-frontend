@@ -50,6 +50,7 @@ export default function UserMenu() {
 
     const handleLogout = async () => {
       await logout();
+      localStorage.removeItem("userId");
       window.location.reload();
     };
 
