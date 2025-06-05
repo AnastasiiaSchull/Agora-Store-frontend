@@ -76,6 +76,10 @@
   list-style-type: disc;
 }
 
+.similar-products-section {
+  padding-top: 0px ;
+}
+
 .product-actions button {
   background-color: #000; 
   color: #fff;             

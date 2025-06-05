@@ -77,3 +77,9 @@ export async function createFile(url: string){
     let file = new File([data], "test.jpg", metadata);
     return file;
 }
+
+export async function getSimilarProducts(productId: number): Promise<Product[]> {
+  const res = await fetch(`http://localhost:5193/api/products/similar/${productId}`);
+  if (!res.ok) throw new Error("Error fetching similar products");
+  return await res.json();
+}

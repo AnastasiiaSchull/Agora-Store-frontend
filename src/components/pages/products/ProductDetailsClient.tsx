@@ -7,11 +7,15 @@ import Link from "next/link";
 import { Footer } from "@/components/ui/Footer";
 import Navbar from "@/components/ui/Navbar";
 import ProductGallery from "@/components/ui/ProductGallery";
+import SimilarProductsGrid from "./SimilarProductsGrid";
 import "@/styles/product-details.css";
+
 export default function ProductDetailsClient({
   product,
+  similar
 }: {
   product: Product;
+  similar: Product[];
 }) {
   const t = useTranslations("ProductDetails");
   console.log("Store:", product.store);
@@ -75,6 +79,9 @@ export default function ProductDetailsClient({
       </div>
     </div>
 
+  <div className="similar-products-section">
+      <SimilarProductsGrid products={similar} />
+    </div>
   </div>
 
   <Footer />

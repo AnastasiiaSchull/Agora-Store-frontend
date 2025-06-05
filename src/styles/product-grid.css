@@ -89,6 +89,14 @@ a p{
   cursor: pointer;
 }
 
+.product-grid-similar{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+.similar-products{
+ font-size:30px;
+}
 
 @media (max-width: 1300px) {
   .product-grid {
