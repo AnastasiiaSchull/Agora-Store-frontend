@@ -1,16 +1,19 @@
 "use client"
 
 import Image from "next/image";
+import Link from "next/link";
+import { useLocale } from "next-intl";
 import { ShoppingCart, Star, StarOff } from "lucide-react";
 import type { Product } from "@/types/product";
 import "@/styles/product-grid.css";
 
-
 export function ProductCard({ product }: { product: Product }) {
    console.log("image path", product.imagePath);
    const rating = Math.round(product.rating); 
-
+   const locale = useLocale();
+   
   return (
+     <Link href={`/${locale}/products/${product.id}`}>
     <div className="product-card">
       <div className="product-image">
         {product.imagePath ? (
@@ -46,5 +49,6 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </div>
     </div>
+    </Link>
   );
 }
