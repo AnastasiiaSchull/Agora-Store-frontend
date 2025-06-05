@@ -327,7 +327,8 @@
     "writeReview": "Write a review",
     "reviewSubmitted": "✅ Review submitted successfully!",
     "reviewSubmitError": "❌ Error submitting review",
-    "fillAllFields": "Please fill in all fields."
+    "fillAllFields": "Please fill in all fields.",
+    "HowWouldYouRate": "How would you rate"
   },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",
