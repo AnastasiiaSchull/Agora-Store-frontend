@@ -25,6 +25,7 @@ export default async function YourOrders({ searchParams }: Props) {
   const months = searchParams.months ? parseInt(searchParams.months) : undefined;
 
   const orders = await fetchYourOrders(id, months);
+  console.log(orders);
   const userId = (await decryptData(id)) ?? "";
 
   const page = parseInt(searchParams?.page || "1");
