@@ -24,6 +24,9 @@ export default function DeliveryOptionsPage({ storeId }: Props) {
         async function fetchOptions() {
             try {
                 console.log("Fetching for storeId:", storeId);
+                if (isNaN(storeId)) {
+                    console.log("Invalid ID");
+                }
                 const response = await fetch(`http://localhost:5193/api/delivery-options/${storeId}`);
                 if (!response.ok) throw new Error("Failed to fetch delivery options");
 
