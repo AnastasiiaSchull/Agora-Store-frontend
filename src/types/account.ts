@@ -8,6 +8,8 @@ interface CustomerOrder {
   productName: string;
   productDescription: string;
   productImage: string;
+  sellerId: number;
+  storeName: string;
   status: string;
   priceAtMoment: number;
   quantity: number;  
