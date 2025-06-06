@@ -363,6 +363,18 @@
     "or": "Або ТОГО Ж ДНЯ",
     "aboutThisItem": "ПРО ЦЕЙ ТОВАР",
     "similarProducts": "СХОЖI ТОВАРИ"
+  },
+  "Basket": {
+    "Added to basket!": "Додано до кошика!",
+    "The product is already in basket": "Товар вже у кошику",
+    "Delete": "Видалити",
+    "Share": "Поділитися",
+    "The product is already out of basket": "Товар вже видалено з кошика",
+    "Deleted from basket!": "Видалено з кошика!",
+    "Copied!": "Скопійовано!",
+    "PROCEED TO CHECKOUT": "ПЕРЕЙТИ ДО ОФОРМЛЕННЯ",
+    "Subtotal:": "Проміжна сума:",
+    "SHOPPING BASKET": "КОШИК"
   }
 
 }

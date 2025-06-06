@@ -361,5 +361,18 @@
     "or": "Or AM SELBEN TAG",
     "aboutThisItem": "ZU DIESEM ARTIKEL",
     "similarProducts": "ÄHNLICHE PRODUKTE"
+  },
+  "Basket": {
+    "Added to basket!": "Zum Warenkorb hinzugefügt!",
+    "The product is already in basket": "Das Produkt befindet sich bereits im Warenkorb",
+    "Delete": "Löschen",
+    "Share": "Teilen",
+    "The product is already out of basket": "Das Produkt ist bereits aus dem Warenkorb entfernt",
+    "Deleted from basket!": "Aus dem Warenkorb entfernt!",
+    "Copied!": "Kopiert!",
+    "PROCEED TO CHECKOUT": "ZUR KASSE GEHEN",
+    "Subtotal:": "Zwischensumme:",
+    "SHOPPING BASKET": "WARENKORB"
+
   }
 }

@@ -1,0 +1,151 @@
+.padding-title {
+    padding: 0 0 0 183px;
+}
+
+.product-card {
+    position: relative;
+    display: flex;
+    /*flex-direction: column;*/
+    width: 1000px;
+    height: 200px;
+    background-color: #FFFFFF;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+    margin: 20px 0 20px 0;
+}
+
+.products-container {
+    display: inline-block;
+    padding: 0 230px 0 180px;
+    width: fit-content;
+}
+
+.subtotal-container {
+    position: relative;
+    display: flex;
+    /*flex-direction: column;*/
+    width: 1000px;
+    height: 80px;
+    background-color: #FFFFFF;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+    margin: 20px 0 20px 0;
+    text-align: center;
+}
+
+.main-div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.image {
+    margin: 40px 10px 40px 10px;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 90px 10px 90px 30px;
+}
+
+.product-info {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: 10px;
+    align-items: center;
+}
+
+.info-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.info-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-right: 30px;
+    min-width: 150px;
+}
+
+.name-of-product {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 400;
+    max-width: 480px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.price {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 38px;
+}
+
+.actions {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.btn {
+    background-color: #000;
+    color: white;
+    font-size: 16px;
+    font-weight: 400;
+    width: 115px;
+    height: 30px;
+}
+
+.quantity-counter {
+    display: flex;
+    align-items: center;
+    border: 2px solid #aaa;
+    padding: 5px 10px;
+    width: 85px;
+    height: 30px;
+    justify-content: space-between;
+    font-size: 16px;
+}
+
+.quantity-counter button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: gray;
+    cursor: pointer;
+}
+
+.quantity-counter .count {
+    font-weight: bold;
+}
+
+.submit-btn{
+    margin-left: auto;
+    width: 310px;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+@media (min-width: 1900px) {
+    .padding-title{
+        padding: 0 0 0 390px;
+    }
+    .products-container {
+        padding: 0 0 0 390px;
+    }
+}
+
+@media (min-width: 1740px) and (max-width: 1899px)  {
+    .padding-title{
+        padding: 0 0 0 310px;
+    }
+    .products-container {
+        padding: 0 0 0 310px;
+    }
+}

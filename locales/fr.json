@@ -361,6 +361,19 @@
     "or": "Ou LE JOUR MÊME",
     "aboutThisItem": "À PROPOS DE CET ARTICLE",
     "similarProducts": "PRODUITS SIMILAIRES"
+  },
+  "Basket": {
+    "Added to basket!": "Ajouté au panier !",
+    "The product is already in basket": "Le produit est déjà dans le panier",
+    "Delete": "Supprimer",
+    "Share": "Partager",
+    "The product is already out of basket": "Le produit est déjà retiré du panier",
+    "Deleted from basket!": "Supprimé du panier !",
+    "Copied!": "Copié !",
+    "PROCEED TO CHECKOUT": "PASSER À LA CAISSE",
+    "Subtotal:": "Sous-total :",
+    "SHOPPING BASKET": "PANIER"
+
   }
 }
 

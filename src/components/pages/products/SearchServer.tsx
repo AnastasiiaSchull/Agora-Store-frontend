@@ -71,10 +71,6 @@ export default async function SearchServer({searchParams}: {
 
             products = fuseResults.map((r) => r.item);
         }
-
-        console.log("selected brand IDs:", brandIds);
-        console.log("product brand IDs:", products.map((p) => p.brand?.id));
-
         //  фильтрация по цене, рейтингу и брендам
         products = products.filter(
             (p: { price: number; rating: number }) =>

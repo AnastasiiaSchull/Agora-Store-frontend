@@ -77,3 +77,25 @@ export async function createFile(url: string){
     let file = new File([data], "test.jpg", metadata);
     return file;
 }
+export async function GetProductsByIds(ids: number[]): Promise<Product[]> {
+    try {
+
+        const response = await fetch('http://localhost:5193/api/products/get-by-ids/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(ids)
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch");
+        }
+        const data = await response.json();
+        return data;
+
+    } catch (error) {
+        console.error("Error fetching stores:", error);
+        return [];
+    }
+}

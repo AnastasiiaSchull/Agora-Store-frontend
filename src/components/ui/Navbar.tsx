@@ -7,12 +7,13 @@ import { useTranslations } from "next-intl";
 import "@/styles/main.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import UserMenu from "@/components/ui/UserMenu";
-import {useEffect, useState} from "react";
+import {usePathname} from "next/navigation";
 
 
 export default function Navbar() {
-  const t = useTranslations("Navbar");
-
+    const t = useTranslations("Navbar");
+    const pathname = usePathname();
+    const currentLocale = pathname.split("/")[1];
 
   return (
     <header className="navbar">
@@ -41,7 +42,10 @@ export default function Navbar() {
       <LanguageSwitcher />
           <Link href="/" className="navbar-returns">{t("returnsOrders")}</Link>         
           <UserMenu />
-          <Image src="/icons/cart.svg" alt="Cart" width={30} height={30} />
+          <Link href={`/${currentLocale}/basket`}>
+              <Image src="/icons/cart.svg" alt="Cart" width={30} height={30} />
+          </Link>
+
       </div>
       </div>
       </div>
