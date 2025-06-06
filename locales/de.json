@@ -326,7 +326,8 @@
     "writeReview": "Eine Bewertung schreiben",
     "reviewSubmitted": "✅ Bewertung erfolgreich übermittelt!",
     "reviewSubmitError": "❌ Fehler beim Absenden der Bewertung",
-    "fillAllFields": "Bitte füllen Sie alle Felder aus."
+    "fillAllFields": "Bitte füllen Sie alle Felder aus.",
+    "HowWouldYouRate": "Wie würden Sie bewerten"
   },
   "SecurityPage": {
     "title": "LOGIN & SICHERHEIT",

@@ -132,7 +132,12 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
             >
               {locale("writeProductReview")}
             </button>
-            <button className="secondary-action">{locale("leaveSellerFeedback")}</button>
+            <button className="secondary-action"onClick={() =>
+                router.push(
+                  `/${localeURL}/account/review-seller?userId=${id}&storeName=${encodeURIComponent(order.storeName)}&sellerId=${encodeURIComponent(order.sellerId)}`
+                )
+              }
+            >{locale("leaveSellerFeedback")}</button>
           </div>
         </div>
       </div>

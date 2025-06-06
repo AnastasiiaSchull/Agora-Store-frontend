@@ -2,13 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
-import { Roboto_Condensed } from "next/font/google";
 import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
 import "@/styles/delivery-card.css";
 import DeliveryCard from "@/components/ui/DeliveryCard";
-
-const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
 type DeliveryOption = {
     type: string;
@@ -26,6 +23,10 @@ export default function DeliveryOptionsPage({ storeId }: Props) {
     useEffect(() => {
         async function fetchOptions() {
             try {
+                console.log("Fetching for storeId:", storeId);
+                if (isNaN(storeId)) {
+                    console.log("Invalid ID");
+                }
                 const response = await fetch(`http://localhost:5193/api/delivery-options/${storeId}`);
                 if (!response.ok) throw new Error("Failed to fetch delivery options");
 

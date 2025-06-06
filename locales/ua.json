@@ -328,7 +328,8 @@
     "writeReview": "Написати відгук",
     "reviewSubmitted": "✅ Відгук успішно надіслано!",
     "reviewSubmitError": "❌ Помилка під час надсилання відгуку",
-    "fillAllFields": "Будь ласка, заповніть усі поля."
+    "fillAllFields": "Будь ласка, заповніть усі поля.", 
+    "HowWouldYouRate": "Як би ви оцінили"
   },
   "SecurityPage": {
     "title": "ВХІД & БЕЗПЕКА",

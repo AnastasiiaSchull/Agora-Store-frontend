@@ -326,7 +326,8 @@
     "writeReview": "Écrire un avis",
     "reviewSubmitted": "✅ Avis soumis avec succès !",
     "reviewSubmitError": "❌ Erreur lors de la soumission de l'avis",
-    "fillAllFields": "Veuillez remplir tous les champs."
+    "fillAllFields": "Veuillez remplir tous les champs.",
+    "HowWouldYouRate": "Comment évalueriez-vous"
   },
   "SecurityPage": {
     "title": "CONNEXION & SÉCURITÉ",

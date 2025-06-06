@@ -1,8 +1,8 @@
 "use client"
 
 import Image from "next/image";
-import {ShoppingCart, Star} from "lucide-react";
-import type {Product} from "@/types/product";
+import { ShoppingCart, Star, StarOff } from "lucide-react";
+import type { Product } from "@/types/product";
 import "@/styles/product-grid.css";
 import Swal from "sweetalert2";
 import Cookies from 'js-cookie';
@@ -83,5 +83,3 @@ export function ProductCard({product}: { product: Product }) {
         </div>
     );
 }
-
-
