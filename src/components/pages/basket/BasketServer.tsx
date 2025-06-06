@@ -4,6 +4,7 @@ import { cookies as getCookies} from 'next/headers';
 import {GetProductsByIds} from '@/services/products'
 import ProductCards from "@/components/pages/basket/ProductCards";
 import {getTranslations}  from "next-intl/server";
+import type { Product } from "@/types/product";
 
 async function BasketServer(){
     const t =await getTranslations("Basket");
