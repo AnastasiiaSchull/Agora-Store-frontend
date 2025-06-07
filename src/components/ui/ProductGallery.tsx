@@ -24,7 +24,8 @@ export default function ProductGallery({ images }: { images: string[] }) {
         className="product-swiper"
         
       >
-        {images.map((img, index) => (
+        {Array.isArray(images) && images.length > 0 ? 
+        images.map((img, index) => (
           <SwiperSlide key={index}>
             <Image
               src={img}
@@ -34,7 +35,19 @@ export default function ProductGallery({ images }: { images: string[] }) {
               className="gallery-image"
             />
           </SwiperSlide>
-        ))}
+        ))
+ : 
+  Array.from({ length: 5 }).map((_, i) => (
+  <SwiperSlide  key={i}>
+    <Image
+      src="/default-product.png"
+      alt="Default product image"
+      width={90}
+      height={90}
+      className="gallery-image"
+    />
+  </SwiperSlide>
+))}
       </Swiper>
     </div>
   );

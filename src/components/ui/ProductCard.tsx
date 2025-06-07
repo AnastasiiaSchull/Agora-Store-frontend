@@ -53,17 +53,13 @@ export function ProductCard({ product }: { product: Product }) {
     <div className="product-card">
     <Link href={`/${locale}/products/${product.id}`}>     
         <div className="product-image">
-          {product.imagePath ? (
             <Image
-              src={product.imagePath}
+              src={product.imagePath || "/default-product.png"}
               alt={product.name}
               width={225}
               height={225}
               style={{ objectFit: "contain" }}
             />
-          ) : (
-            <div className="image-placeholder">No Image</div>
-          )}
         </div>
         <div className="product-info">
           <h3 className="product-title">{product.name}</h3>
