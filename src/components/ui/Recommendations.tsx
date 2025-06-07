@@ -2,7 +2,6 @@ import Image from "next/image";
 import "@/styles/main.css";
 import { useTranslations } from "next-intl";
 
-
 export function Recommendations() {
   const t = useTranslations("Recommendations");
 
@@ -35,27 +34,26 @@ export function Recommendations() {
 
   return (
     <section className="recommendations">
-      <h2 className="recommendations-title">
-        {t("title")}
-      </h2>
+      <h2 className="recommendations-title">{t("title")}</h2>
 
       <div className="recommendations-grid">
         {recommendedProducts.map((product, index) => (
           <div key={index} className="recommendation-card">
-            <Image  
-             className="recommendation-image"   
+            <Image
+              className="recommendation-image"
               src={product.image}
               alt={product.title}
               width={310}
-              height={310}    
-                 
+              height={310}
             />
 
-            <div >
+            <div>
               <p className="recommendation-title">{product.title}</p>
 
               <div className="recommendation-rating">
-                <span className="recommendation-rating-number">{product.rating}</span>
+                <span className="recommendation-rating-number">
+                  {product.rating}
+                </span>
                 <div className="recommendation-stars">
                   {[1, 2, 3, 4].map((star) => (
                     <Image

@@ -105,3 +105,27 @@ export async function getSimilarProducts(productId: number): Promise<Product[]> 
   if (!res.ok) throw new Error("Error fetching similar products");
   return await res.json();
 }
+
+
+
+import type { Product } from "@/types/product";
+
+export async function getRecommendedProducts(
+  queries: string[],
+  basketIds: number[]
+): Promise<Product[]> {
+  const response = await fetch("http://localhost:5193/api/products/recommendations", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ queries, basketIds }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch recommended products");
+  }
+
+  const data = await response.json();
+  return data;
+}

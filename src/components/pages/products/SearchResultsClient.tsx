@@ -51,12 +51,24 @@ export default function SearchResultsClient({
   }, [searchParams, products, isImageSearchActive]);
 
 
-
-  useEffect(() => {
+//   useEffect(() => {
+//   if (typeof window !== "undefined" && categoryName) {
+//     localStorage.setItem("lastSearchQuery", categoryName);
+//   }
+// }, [categoryName]);
+useEffect(() => {
   if (typeof window !== "undefined" && categoryName) {
-    localStorage.setItem("lastSearchQuery", categoryName);
+    saveSearchQuery(categoryName); //  список Query
   }
 }, [categoryName]);
+
+function saveSearchQuery(newQuery: string) {
+  const key = "recentSearches";
+  const existing: string[] = JSON.parse(localStorage.getItem(key) || "[]");
+  const updated = [newQuery, ...existing.filter(q => q !== newQuery)];
+  const limited = updated.slice(0, 3);
+  localStorage.setItem(key, JSON.stringify(limited));
+}
 
   return (
   
