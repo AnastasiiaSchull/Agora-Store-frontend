@@ -56,11 +56,7 @@
     "stationery": "FOURNITURES DE BUREAU"
   },
   "Recommendations": {
-    "title": "Recommandations basées sur vos vues",
-    "comforter": "Couette de luxe, douce et confortable 10-PIÈCES",
-    "blanket": "Couverture blanche Bedsure pour canapé - douce et confortable",
-    "book": "La Femme de Ménage",
-    "laptop": "Ordinateur portable LENOVO IdeaPad 1, écran 15,6\" FHD, Intel Celeron N4500"
+    "title": "Recommandations basées sur vos vues" 
   },
   "Footer": {
     "getToKnowUs": "FAITES CONNAISSANCE AVEC NOUS",

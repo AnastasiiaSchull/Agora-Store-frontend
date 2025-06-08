@@ -51,7 +51,7 @@ export function RecommendationCard({
       });
     } else {
       Swal.fire({
-        title: t("The products is already in basket"),
+        title: t("The product is already in basket"),
         icon: "info",
         confirmButtonText: "OK",
       });

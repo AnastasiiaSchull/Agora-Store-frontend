@@ -1,33 +1,52 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getRecommendedProducts } from "@/services/products";
+import { getRecommendedProducts, fetchAllProducts } from "@/services/products";
 import Cookies from "js-cookie";
 import "@/styles/main.css";
 import { RecommendationCard } from "@/components/ui/RecommendationCard";
 import type { Product } from "@/types/product";
-import { Recommendations } from "./Recommendations";
+import { useTranslations } from "next-intl";
 
 export default function DynamicRecommendations() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const t = useTranslations("Recommendations");
 
   useEffect(() => {
-    const queries = JSON.parse(localStorage.getItem("recentSearches") || "[]");
-    const basket = JSON.parse(Cookies.get("basket") || "[]");
+    const queries: string[] = JSON.parse(localStorage.getItem("recentSearches") || "[]");
+    const basket: number[] = JSON.parse(Cookies.get("basket") || "[]");
 
-    getRecommendedProducts(queries, basket)
-    .then(setProducts)
-    .catch((error: any) => {
-      console.error("Ошибка загрузки рекомендаций:", error);
-      setProducts([]);
-    });
-}, []);
+const fetchData = async () => {
+      try {
+        if (queries.length === 0 && basket.length === 0) {
+          // если нет данных, то показываем первые 8 товаров
+          const all = await fetchAllProducts();
+          setProducts(all.slice(0, 8));
+        } else {
+          const recommended = await getRecommendedProducts(queries, basket);
+          setProducts(recommended);
+        }
+      } catch (error) {
+        console.error("Ошибка загрузки рекомендаций:", error);
+        setProducts([]);
+      }
+       finally {
+        setLoading(false); //загрузка завершена
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <section className="recommendations">
-      <h2 className="recommendations-title">Recommended for you</h2>
-        {products.length === 0 ? (
-        <Recommendations /> 
+    <h2 className="recommendations-title">{t("title")}</h2>
+
+       {loading ? (
+        <p></p>  
+      ) : products.length === 0 ? (
+        <p>No recommendations</p> 
       ) : (
       <div className="recommendations-grid">
         {products.map((product) => (
