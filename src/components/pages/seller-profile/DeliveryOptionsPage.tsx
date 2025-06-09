@@ -6,6 +6,7 @@ import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
 import "@/styles/delivery-card.css";
 import DeliveryCard from "@/components/ui/DeliveryCard";
+import { useTranslations } from "next-intl";
 
 type DeliveryOption = {
     type: string;
@@ -19,6 +20,7 @@ type Props = {
 
 export default function DeliveryOptionsPage({ storeId }: Props) {
     const [deliveryOptions, setDeliveryOptions] = useState<DeliveryOption[]>([]);
+    const t = useTranslations("DeliveryOptions");
 
     useEffect(() => {
         async function fetchOptions() {
@@ -48,7 +50,7 @@ export default function DeliveryOptionsPage({ storeId }: Props) {
 
             <div className="right-section">
                 <div className="delivery-grid">
-                    <h1 className="delivery-title">DELIVERY OPTIONS</h1>
+                    <h1 className="delivery-title">{t("title")}</h1>
                     {deliveryOptions.length > 0 ? (
                         deliveryOptions.map((option, index) => (
                             <DeliveryCard
@@ -59,7 +61,7 @@ export default function DeliveryOptionsPage({ storeId }: Props) {
                             />
                         ))
                     ) : (
-                        <p>No delivery options available.</p>
+                        <p>{t("deliveryAvailable")}</p>
                     )}
                 </div>
             </div>

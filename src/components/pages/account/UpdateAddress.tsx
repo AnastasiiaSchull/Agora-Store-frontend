@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import "@/styles/add-address.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useParams, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 type UpdateAddressPageProps = {
     addressId: number;
@@ -23,6 +24,7 @@ export default function UpdateAddress({ addressId }: UpdateAddressPageProps) {
         building: "",
         appartement: ""
     });
+    const t = useTranslations("AddAddress");
 
     useEffect(() => {
         const storedUserId = localStorage.getItem("userId");
@@ -96,16 +98,16 @@ export default function UpdateAddress({ addressId }: UpdateAddressPageProps) {
             }
         } catch (error) {
             console.error("Error updating address:", error);
-            alert("Something went wrong. Try again.");
+            alert(t("somethingWrong"));
         }
     };
 
     return (
         <form className="container" onSubmit={handleSubmit}>
-            <h1 style={{ marginTop: "200px", marginBottom: "15px" }}>ADDRESS UPDATE</h1>
+            <h1 style={{ marginTop: "200px", marginBottom: "15px" }}>{t("updateTitle")}</h1>
 
             <select name="countryId" value={formData.countryId} onChange={handleChange} required>
-                <option value="">Select country</option>
+                <option value="">{t("selectCountry")}</option>
                 {countries.map((country: any) => (
                     <option key={country.id} value={country.id}>
                         {country.name}
@@ -113,11 +115,11 @@ export default function UpdateAddress({ addressId }: UpdateAddressPageProps) {
                 ))}
             </select>
 
-            <input style={{ marginTop: "15px" }} type="text" placeholder="City" name="city" value={formData.city} onChange={handleChange} required />
-            <input style={{ marginTop: "15px" }} type="text" placeholder="Postal code" name="postalCode" value={formData.postalCode} onChange={handleChange} required />
-            <input style={{ marginTop: "15px" }} type="text" placeholder="Street" name="street" value={formData.street} onChange={handleChange} required />
-            <input style={{ marginTop: "15px" }} type="text" placeholder="Building" name="building" value={formData.building} onChange={handleChange} required />
-            <input style={{ marginTop: "15px" }} type="text" placeholder="Appartement" name="appartement" value={formData.appartement} onChange={handleChange} required />
+            <input style={{ marginTop: "15px" }} type="text" placeholder={t("city")} name="city" value={formData.city} onChange={handleChange} required />
+            <input style={{ marginTop: "15px" }} type="text" placeholder={t("postalCode")} name="postalCode" value={formData.postalCode} onChange={handleChange} required />
+            <input style={{ marginTop: "15px" }} type="text" placeholder={t("street")} name="street" value={formData.street} onChange={handleChange} required />
+            <input style={{ marginTop: "15px" }} type="text" placeholder={t("building")} name="building" value={formData.building} onChange={handleChange} required />
+            <input style={{ marginTop: "15px" }} type="text" placeholder={t("appartement")} name="appartement" value={formData.appartement} onChange={handleChange} required />
 
             <div className="btn-container">
                 <SubmitButton />
