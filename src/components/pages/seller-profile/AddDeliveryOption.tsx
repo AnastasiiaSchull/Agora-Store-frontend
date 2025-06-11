@@ -8,6 +8,7 @@ import "@/styles/add-delivery.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import Swal from "sweetalert2";
 
 type Props = {
     storeId: number;
@@ -47,14 +48,27 @@ export default function AddDeliveryOption({ storeId }: Props) {
             });
 
             if (res.ok) {
-                alert(t("deliverySuccess"));
+                await Swal.fire({
+                    icon: "success",
+                    title: t("deliverySuccess"),
+                    showConfirmButton: false,
+                    timer: 1500
+                });
                 router.push(`/en/seller-profile/stores/${storeId}/delivery-options`);
             } else {
-                alert(t("deliveryFail"));
+                await Swal.fire({
+                    icon: "error",
+                    title: t("deliveryFail"),
+                    text: t("checkInputs") || "",
+                });
             }
         } catch (error) {
             console.error(error);
-            alert(t("deliveryError"));
+            await Swal.fire({
+                icon: "error",
+                title: t("deliveryError"),
+                text: t("unexpectedError") || "",
+            });
         }
     };
 

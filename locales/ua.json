@@ -391,9 +391,11 @@
   "DeliveryOptions": {
     "title": "ВАРІАНТИ ДОСТАВКИ",
     "deliveryAvailable": "Немає варіантів доставки.",
-    "deliverySuccess": "Варіант доставки успішно додано",
+    "deliverySuccess": "Варіант доставки успішно додано!",
     "deliveryFail": "Не вдалося додати варіант доставки",
-    "deliveryError": "Сталася помилка",
+    "deliveryError": "Під час створення варіанта доставки сталася помилка",
+    "checkInputs": "Будь ласка, перевірте введені значення.",
+    "unexpectedError": "Неочікувана помилка. Спробуйте пізніше.",
     "deliveryTitle": "ДОДАТИ ВАРІАНТ ДОСТАВКИ",
     "deliveryPrice": "Ціна",
     "deliveryEstimated": "Орієнтовна кількість днів",

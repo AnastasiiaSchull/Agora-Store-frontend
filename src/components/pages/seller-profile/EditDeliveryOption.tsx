@@ -8,6 +8,7 @@ import "@/styles/add-delivery.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import Swal from "sweetalert2";
 
 type Props = {
     storeId: number;
@@ -34,15 +35,22 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
                 if (res.ok) {
                     const data = await res.json();
                     setType(data.type);
-                    console.log("Received data:", data);
                     setPrice(data.price.toString());
                     setEstimatedDays(data.estimatedDays.toString());
                 } else {
-                    alert(t("deliveryLoad"));
+                    await Swal.fire({
+                        icon: "error",
+                        title: t("deliveryLoad"),
+                        text: t("checkInputs") || "",
+                    });
                 }
             } catch (error) {
                 console.error(error);
-                alert(t("deliveryLoadError"));
+                await Swal.fire({
+                    icon: "error",
+                    title: t("deliveryLoadError"),
+                    text: t("unexpectedError") || "",
+                });
             }
         }
         fetchDeliveryOption();
@@ -69,16 +77,29 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
             });
 
             if (res.ok) {
-                alert(t("deliveryUpdated"));
+                await Swal.fire({
+                    icon: "success",
+                    title: t("deliveryUpdated"),
+                    showConfirmButton: false,
+                    timer: 1500
+                });
                 router.push(`/en/seller-profile/stores/${storeId}/delivery-options`);
             } else {
                 console.log(JSON.stringify(deliveryOption));
                 console.log("storeId:", storeId);
-                alert(t("deliveryUpdateFail"));
+                await Swal.fire({
+                    icon: "error",
+                    title: t("deliveryUpdateFail"),
+                    text: t("checkInputs") || "",
+                });
             }
         } catch (error) {
             console.error(error);
-            alert(t("deliveryError"));
+            await Swal.fire({
+                icon: "error",
+                title: t("deliveryError"),
+                text: t("unexpectedError") || "",
+            });
         }
     };
 

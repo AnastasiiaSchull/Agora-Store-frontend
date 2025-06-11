@@ -390,9 +390,11 @@
   "DeliveryOptions": {
     "title": "LIEFEROPTIONEN",
     "deliveryAvailable": "Keine Lieferoptionen verfügbar.",
-    "deliverySuccess": "Lieferoption erfolgreich hinzugefügt",
+    "deliverySuccess": "Lieferoption erfolgreich hinzugefügt!",
     "deliveryFail": "Lieferoption konnte nicht hinzugefügt werden",
-    "deliveryError": "Ein Fehler ist aufgetreten",
+    "deliveryError": "Beim Erstellen der Lieferoption ist ein Fehler aufgetreten",
+    "checkInputs": "Bitte überprüfen Sie Ihre Eingabewerte.",
+    "unexpectedError": "Unerwarteter Fehler. Versuchen Sie es später erneut.",
     "deliveryTitle": "LIEFEROPTION HINZUFÜGEN",
     "deliveryPrice": "Preis",
     "deliveryEstimated": "Geschätzte Tage",

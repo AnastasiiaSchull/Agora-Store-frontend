@@ -390,9 +390,11 @@
   "DeliveryOptions": {
     "title": "OPTIONS DE LIVRAISON",
     "deliveryAvailable": "Aucune option de livraison disponible.",
-    "deliverySuccess": "Option de livraison ajoutée avec succès",
+    "deliverySuccess": "Option de livraison ajoutée avec succès!",
     "deliveryFail": "Échec de l'ajout de l'option de livraison",
-    "deliveryError": "Une erreur s'est produite",
+    "deliveryError": "Une erreur s'est produite lors de la création de l'option de livraison",
+    "checkInputs": "Veuillez vérifier vos valeurs d'entrée.",
+    "unexpectedError": "Erreur inattendue. Veuillez réessayer ultérieurement.",
     "deliveryTitle": "AJOUTER UNE OPTION DE LIVRAISON",
     "deliveryPrice": "Prix",
     "deliveryEstimated": "Jours estimés",
