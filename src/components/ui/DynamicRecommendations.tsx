@@ -54,7 +54,7 @@ const fetchData = async () => {
             key={product.id}
             id={product.id}
             title={product.name || "Unnamed Product"}
-            image={product.imagePath}
+            image={product.imagePath ?? "/default-product.png"}
             rating={product.rating || 0}
             price={`$${product.price ?? "0.00"}`}
             />

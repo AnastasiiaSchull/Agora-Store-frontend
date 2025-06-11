@@ -7,8 +7,11 @@ import "@/styles/profile.css";
 import "@/styles/delivery-card.css";
 import DeliveryCard from "@/components/ui/DeliveryCard";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
+import Swal from "sweetalert2";
 
 type DeliveryOption = {
+    id: number;
     type: string;
     price: number;
     estimatedDays: number;
@@ -25,13 +28,8 @@ export default function DeliveryOptionsPage({ storeId }: Props) {
     useEffect(() => {
         async function fetchOptions() {
             try {
-                console.log("Fetching for storeId:", storeId);
-                if (isNaN(storeId)) {
-                    console.log("Invalid ID");
-                }
                 const response = await fetch(`http://localhost:5193/api/delivery-options/${storeId}`);
                 if (!response.ok) throw new Error("Failed to fetch delivery options");
-
                 const data: DeliveryOption[] = await response.json();
                 setDeliveryOptions(data);
             } catch (error) {
@@ -41,6 +39,31 @@ export default function DeliveryOptionsPage({ storeId }: Props) {
 
         fetchOptions();
     }, [storeId]);
+
+    const handleDelete = async (deliveryId: number) => {
+        const result = await Swal.fire({
+            title: "Are you sure?",
+            text: "This will delete the delivery option.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, delete it!",
+        });
+
+        if (result.isConfirmed) {
+            try {
+                const response = await fetch(`http://localhost:5193/api/delivery-options/${deliveryId}`, {
+                    method: "DELETE",
+                });
+                if (!response.ok) throw new Error("Failed to delete");
+
+                setDeliveryOptions((prev) => prev.filter(opt => opt.id !== deliveryId));
+
+                Swal.fire("Deleted!", "The delivery option has been deleted.", "success");
+            } catch (error) {
+                Swal.fire("Error", "Could not delete delivery option", "error");
+            }
+        }
+    };
 
     return (
         <div className="main-div">
@@ -52,17 +75,24 @@ export default function DeliveryOptionsPage({ storeId }: Props) {
                 <div className="delivery-grid">
                     <h1 className="delivery-title">{t("title")}</h1>
                     {deliveryOptions.length > 0 ? (
-                        deliveryOptions.map((option, index) => (
+                        deliveryOptions.map((option) => (
                             <DeliveryCard
-                                key={index}
+                                key={option.id}
                                 type={option.type}
                                 estimatedDays={option.estimatedDays}
                                 price={option.price}
+                                deliveryId={option.id}
+                                storeId={storeId}
+                                onDelete={() => handleDelete(option.id)}
                             />
                         ))
                     ) : (
                         <p>{t("deliveryAvailable")}</p>
                     )}
+
+                    <Link href={`/en/seller-profile/stores/${storeId}/delivery-options/add`}>
+                        <button className="add-delivery-button">ADD DELIVERY</button>
+                    </Link>
                 </div>
             </div>
         </div>
