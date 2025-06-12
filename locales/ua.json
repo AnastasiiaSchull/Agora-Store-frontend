@@ -324,7 +324,7 @@
     "writeReview": "Написати відгук",
     "reviewSubmitted": "✅ Відгук успішно надіслано!",
     "reviewSubmitError": "❌ Помилка під час надсилання відгуку",
-    "fillAllFields": "Будь ласка, заповніть усі поля.", 
+    "fillAllFields": "Будь ласка, заповніть усі поля.",
     "HowWouldYouRate": "Як би ви оцінили"
   },
   "SecurityPage": {
@@ -348,18 +348,22 @@
   "NotFound": {
     "title": "Сторінку не знайдено"
   },
-  "Unauthorized":{
-   "title": "Доступ заборонено"
+  "Unauthorized": {
+    "title": "Доступ заборонено"
   },
   "ProductDetails": {
     "addToBasket": "ДОДАТИ ДО КОШИКА",
     "buyNow": "КУПИТИ ЗАРАЗ",
     "visitStore": "Перейти до Магазину",
-    "delivery": "ДОСТАВКА",
-    "standard": "СТАНДАРТНА",
-    "or": "Або ТОГО Ж ДНЯ",
     "aboutThisItem": "ПРО ЦЕЙ ТОВАР",
-    "similarProducts": "СХОЖI ТОВАРИ"
+    "similarProducts": "СХОЖI ТОВАРИ",
+    "delivery": "ДОСТАВКА",
+    "or": "Або",
+    "deliveryType": {
+      "standard": "СТАНДАРТНА",
+      "express": "ЕКСПРЕС",
+      "sameday": "В ТОЙ ЖЕ ДЕНЬ"
+    }
   },
   "Basket": {
     "Added to basket!": "Додано до кошика!",
@@ -373,5 +377,4 @@
     "Subtotal:": "Проміжна сума:",
     "SHOPPING BASKET": "КОШИК"
   }
-
 }

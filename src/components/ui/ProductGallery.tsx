@@ -22,32 +22,34 @@ export default function ProductGallery({ images }: { images: string[] }) {
         pagination={{ clickable: true }}
         modules={[Navigation, Pagination]}
         className="product-swiper"
-        
       >
-        {Array.isArray(images) && images.length > 0 ? 
-        images.map((img, index) => (
-          <SwiperSlide key={index}>
-            <Image
-              src={img}
-              alt={`Product image ${index + 1}`}
-              width={90}
-              height={90}
-              className="gallery-image"
-            />
-          </SwiperSlide>
-        ))
- : 
-  Array.from({ length: 5 }).map((_, i) => (
-  <SwiperSlide  key={i}>
-    <Image
-      src="/default-product.png"
-      alt="Default product image"
-      width={90}
-      height={90}
-      className="gallery-image"
-    />
-  </SwiperSlide>
-))}
+        {Array.isArray(images) && images.length > 0
+          ? images.map((img, index) => (
+              <SwiperSlide key={index}>
+                <div className="slide-image-wrapper">
+                  <Image
+                    src={img}
+                    alt={`Product image ${index + 1}`}
+                    width={90}
+                    height={90}
+                    className="gallery-image"
+                  />
+                </div>
+              </SwiperSlide>
+            ))
+          : Array.from({ length: 5 }).map((_, i) => (
+              <SwiperSlide key={i}>
+                <div className="slide-image-wrapper">
+                  <Image
+                    src="/default-product.png"
+                    alt="Default product image"
+                    width={90}
+                    height={90}
+                    className="gallery-image"
+                  />
+                </div>
+              </SwiperSlide>
+            ))}
       </Swiper>
     </div>
   );

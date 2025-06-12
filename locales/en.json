@@ -93,7 +93,7 @@
     "stationery": "STATIONERY ESSENTIALS"
   },
   "Recommendations": {
-    "title": "Recommendations based on your views" 
+    "title": "Recommendations based on your views"
   },
   "Footer": {
     "getToKnowUs": "GET TO KNOW US",
@@ -347,18 +347,22 @@
   "NotFound": {
     "title": "Page Not Found"
   },
-  "Unauthorized":{
-   "title": "Access Denied"
+  "Unauthorized": {
+    "title": "Access Denied"
   },
   "ProductDetails": {
     "addToBasket": "ADD TO BASKET",
     "buyNow": "BUY NOW",
     "visitStore": "Visit the Store",
-    "delivery": "DELIVERY",
-    "standard": "STANDARD",
-    "or": "Or SAMEDAY",
     "aboutThisItem": "ABOUT THIS ITEM",
-    "similarProducts": "SIMILAR PRODUCTS"
+    "similarProducts": "SIMILAR PRODUCTS",
+    "delivery": "DELIVERY",
+    "or": "Or",
+    "deliveryType": {
+      "standard": "STANDARD",
+      "express": "EXPRESS",
+      "sameday": "SAME DAY"
+    }
   },
   "Basket": {
     "Added to basket!": "Added to basket!",

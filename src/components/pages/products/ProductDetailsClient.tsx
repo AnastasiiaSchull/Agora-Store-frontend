@@ -8,7 +8,18 @@ import { Footer } from "@/components/ui/Footer";
 import Navbar from "@/components/ui/Navbar";
 import ProductGallery from "@/components/ui/ProductGallery";
 import SimilarProductsGrid from "./SimilarProductsGrid";
+import { useEffect, useState } from "react";
+import Spinner from "@/components/ui/Spinner";
+import { Star } from "lucide-react";
+
 import "@/styles/product-details.css";
+
+type DeliveryOption = {
+  id: number;
+  type: string;
+  price: number;
+  estimatedDays: number;
+};
 
 export default function ProductDetailsClient({
   product,
@@ -18,7 +29,62 @@ export default function ProductDetailsClient({
   similar: Product[];
 }) {
   const t = useTranslations("ProductDetails");
+  const [deliveryOptions, setDeliveryOptions] = useState<DeliveryOption[]>([]);
+  const [isLoadingDelivery, setIsLoadingDelivery] = useState(true);
+
   console.log("Store:", product.store);
+  console.log("Seller:", product.sellerId);
+
+  useEffect(() => {
+    const fetchDeliveryOptions = async () => {
+      if (!product.sellerId) return;
+
+      setIsLoadingDelivery(true);
+
+      try {
+        const res = await fetch(
+          `http://localhost:5193/api/delivery-options/by-store-id/${product.store?.id}`
+        );
+
+        const data = await res.json();
+        setDeliveryOptions(data);
+      } catch (err) {
+        console.error("Failed to fetch delivery options", err);
+      } finally {
+        setIsLoadingDelivery(false); // завершение загрузки
+      }
+    };
+
+    fetchDeliveryOptions();
+  }, [product.store?.id]);
+
+  const groupedDeliveryOptions: { [key: string]: DeliveryOption | undefined } =
+    {
+      standard: undefined,
+      express: undefined,
+      sameday: undefined,
+    };
+
+  deliveryOptions.forEach((opt) => {
+    const key = opt.type.toLowerCase();
+    if (!groupedDeliveryOptions[key]) {
+      groupedDeliveryOptions[key] = opt;
+    }
+  });
+
+  function getEstimatedDate(days: number): string {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+
+    const weekday = date.toLocaleDateString("en-GB", { weekday: "long" });
+    const dayMonth = date.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "long",
+    });
+
+    return `${weekday}, ${dayMonth}`;
+  }
+
   return (
     <div>
       <Navbar />
@@ -50,9 +116,13 @@ export default function ProductDetailsClient({
                 {t("visitStore")}
               </Link>
             )}
-
-            <p className="rating">
-              {product.rating.toFixed(1)} ⭐ ({product.stockQuantity} reviews)
+            <p
+              className="rating"
+              style={{ display: "flex", alignItems: "center", gap: "4px" }}
+            >
+              <span>{product.rating.toFixed(1)}</span>
+              <Star size={20} strokeWidth={0} color="#FACC15" fill="#FACC15" />
+              <span>({product.reviewCount} reviews)</span>
             </p>
 
             <p className="price">${product.price.toFixed(2)}</p>
@@ -64,8 +134,39 @@ export default function ProductDetailsClient({
 
             <div className="product-delivery">
               <strong>{t("delivery")}</strong>
-              <p>{t("standard")} delivery: Monday, 27 June</p>
-              <p>{t("or")} delivery: Thursday, 29 May</p>
+
+              {isLoadingDelivery ? (
+                <div className="spinner-inline-left">
+                  <Spinner size="small" />
+                </div>
+              ) : (
+                <>
+                  {groupedDeliveryOptions.standard && (
+                    <p>
+                      {t("deliveryType.standard")}:{" "}
+                      {getEstimatedDate(
+                        groupedDeliveryOptions.standard.estimatedDays
+                      )}
+                    </p>
+                  )}
+                  {groupedDeliveryOptions.express && (
+                    <p>
+                      {t("deliveryType.express")}:{" "}
+                      {getEstimatedDate(
+                        groupedDeliveryOptions.express.estimatedDays
+                      )}
+                    </p>
+                  )}
+                  {groupedDeliveryOptions.sameday && (
+                    <p>
+                      {t("or")} {t("deliveryType.sameday")}:{" "}
+                      {getEstimatedDate(
+                        groupedDeliveryOptions.sameday.estimatedDays
+                      )}
+                    </p>
+                  )}
+                </>
+              )}
             </div>
 
             <div className="product-description">

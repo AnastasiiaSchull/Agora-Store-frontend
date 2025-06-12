@@ -56,7 +56,7 @@
     "stationery": "SCHREIBWAREN & ZUBEHÖR"
   },
   "Recommendations": {
-    "title": "Empfehlungen basierend auf Ihren Ansichten"    
+    "title": "Empfehlungen basierend auf Ihren Ansichten"
   },
   "Footer": {
     "getToKnowUs": "LERNEN SIE UNS KENNEN",
@@ -346,18 +346,22 @@
   "NotFound": {
     "title": "Seite nicht gefunden"
   },
-  "Unauthorized":{
+  "Unauthorized": {
     "title": "Zugriff verweigert"
   },
   "ProductDetails": {
     "addToBasket": "IN DEN WARENKORB",
     "buyNow": "JETZT KAUFEN",
     "visitStore": "Zum Shop",
-    "delivery": "LIEFERUNG",
-    "standard": "STANDARD",
-    "or": "Or AM SELBEN TAG",
     "aboutThisItem": "ZU DIESEM ARTIKEL",
-    "similarProducts": "ÄHNLICHE PRODUKTE"
+    "similarProducts": "ÄHNLICHE PRODUKTE",
+    "delivery": "LIEFERUNG",
+    "or": "Oder",
+    "deliveryType": {
+      "standard": "STANDARD",
+      "express": "EXPRESS",
+      "sameday": "GLEICHENTAGS"
+    }
   },
   "Basket": {
     "Added to basket!": "Zum Warenkorb hinzugefügt!",
@@ -370,6 +374,5 @@
     "PROCEED TO CHECKOUT": "ZUR KASSE GEHEN",
     "Subtotal:": "Zwischensumme:",
     "SHOPPING BASKET": "WARENKORB"
-
   }
 }
