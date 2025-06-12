@@ -187,7 +187,8 @@
     "productAddFailed": "❌ Fehler beim Hinzufügen des Produkts",
     "dragAndDrop": "oder per Drag & Drop",
     "Edit": "Bearbeiten",
-    "Delete": "Löschen"
+    "Delete": "Löschen",
+    "settings": "Einstellungen"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

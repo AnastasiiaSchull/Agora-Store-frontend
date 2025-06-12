@@ -224,7 +224,8 @@
     "productAddFailed": "❌ Failed to add product",
     "dragAndDrop": "or drag and drop",
     "Edit": "Edit",
-    "Delete": "Delete"
+    "Delete": "Delete",
+    "settings": "Settings"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

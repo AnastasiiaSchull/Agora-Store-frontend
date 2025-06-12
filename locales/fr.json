@@ -187,7 +187,8 @@
     "productAddFailed": "❌ Échec de l’ajout du produit",
     "dragAndDrop": "ou faites glisser et déposez",
     "Edit": "Modifier",
-    "Delete": "Supprimer"
+    "Delete": "Supprimer",
+    "settings": "Paramètres"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

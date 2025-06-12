@@ -53,6 +53,7 @@ function SellerProfile({ sellerId }: SellerProfileProps) {
       ],
     },
     { name: locale("review"), id: "review", href: `/${currentLocale}/seller-profile/reviews` },
+      { name: locale("settings"), id: "settings", href: `/${currentLocale}/seller-profile/seller-settings?sellerId=${sellerId}` },
   ];
 
   // Функция для определения, активен ли пункт меню
