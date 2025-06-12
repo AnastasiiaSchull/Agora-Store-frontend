@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { fetchBrandsBySubcategoryOrCategory } from "@/services/products";
-import  PriceFilter  from "@/components/ui/PriceFilter";
+import PriceFilter from "@/components/ui/PriceFilter";
 import { useRouter, useSearchParams } from "next/navigation";
 import { fetchCategories, fetchSubcategories } from "@/services/categories";
+import { Star } from "lucide-react";
 
 export default function ProductFiltersSidebar() {
   const t = useTranslations("ProductFilters");
@@ -17,67 +18,75 @@ export default function ProductFiltersSidebar() {
   const searchParams = useSearchParams();
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
 
-useEffect(() => {
-  const selected = searchParams.getAll("brands");
-  setSelectedBrands(selected);
-}, [searchParams]);
+  useEffect(() => {
+    const selected = searchParams.getAll("brands");
+    setSelectedBrands(selected);
+  }, [searchParams]);
 
+  useEffect(() => {
+    const loadBrands = async () => {
+      try {
+        const [subcategories, categories] = await Promise.all([
+          fetchSubcategories(),
+          fetchCategories(),
+        ]);
 
-useEffect(() => {
-  const loadBrands = async () => {
-    try {
-      const [subcategories, categories] = await Promise.all([
-        fetchSubcategories(),
-        fetchCategories(),
-      ]);
+        const query = (searchParams.get("query") ?? "").toLowerCase().trim();
 
-      const query = (searchParams.get("query") ?? "").toLowerCase().trim();
+        // сначала точное совпадение с подкатегорией
+        const matchedSub = subcategories.find(
+          (s: any) => s.name?.toLowerCase().trim() === query
+        );
 
-      // сначала точное совпадение с подкатегорией
-      const matchedSub = subcategories.find((s: any) =>
-        s.name?.toLowerCase().trim() === query
-      );
+        // потом точное совпадение с категорией
+        const matchedCat = categories.find(
+          (c: any) => c.name?.toLowerCase().trim() === query
+        );
 
-      // потом точное совпадение с категорией
-      const matchedCat = categories.find((c: any) =>
-        c.name?.toLowerCase().trim() === query
-      );
+        // если точных нет , ищем частичное
+        const fallbackSub = subcategories.find((s: any) =>
+          s.name?.toLowerCase().includes(query)
+        );
 
-      // если точных нет , ищем частичное 
-      const fallbackSub = subcategories.find((s: any) =>
-        s.name?.toLowerCase().includes(query)
-      );
+        const fallbackCat = categories.find((c: any) =>
+          c.name?.toLowerCase().includes(query)
+        );
 
-      const fallbackCat = categories.find((c: any) =>
-        c.name?.toLowerCase().includes(query)
-      );
-
-      if (matchedSub) {
-        const brands = await fetchBrandsBySubcategoryOrCategory(matchedSub.id, undefined);
-        setBrands(brands);
-      } else if (matchedCat) {
-        const brands = await fetchBrandsBySubcategoryOrCategory(undefined, matchedCat.id);
-        setBrands(brands);
-      } else if (fallbackSub) {
-        const brands = await fetchBrandsBySubcategoryOrCategory(fallbackSub.id, undefined);
-        setBrands(brands);
-      } else if (fallbackCat) {
-        const brands = await fetchBrandsBySubcategoryOrCategory(undefined, fallbackCat.id);
-        setBrands(brands);
-      } else {
+        if (matchedSub) {
+          const brands = await fetchBrandsBySubcategoryOrCategory(
+            matchedSub.id,
+            undefined
+          );
+          setBrands(brands);
+        } else if (matchedCat) {
+          const brands = await fetchBrandsBySubcategoryOrCategory(
+            undefined,
+            matchedCat.id
+          );
+          setBrands(brands);
+        } else if (fallbackSub) {
+          const brands = await fetchBrandsBySubcategoryOrCategory(
+            fallbackSub.id,
+            undefined
+          );
+          setBrands(brands);
+        } else if (fallbackCat) {
+          const brands = await fetchBrandsBySubcategoryOrCategory(
+            undefined,
+            fallbackCat.id
+          );
+          setBrands(brands);
+        } else {
+          setBrands([]);
+        }
+      } catch (err) {
+        console.error("Error loading brands:", err);
         setBrands([]);
       }
+    };
 
-    } catch (err) {
-      console.error("Error loading brands:", err);
-      setBrands([]);
-    }
-  };
-
-  loadBrands();
-}, [searchParams]);
-
-
+    loadBrands();
+  }, [searchParams]);
 
   const handleRatingFilter = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -86,44 +95,57 @@ useEffect(() => {
     router.push(`?${params.toString()}`);
   };
 
- 
-const toggleBrand = (brandId: number) => {
-  const params = new URLSearchParams(searchParams.toString());
-  const current = params.getAll("brands"); // поддержка множественного выбора
-  if (current.includes(brandId.toString())) {
-    
-    params.delete("brands");
-    current.filter(id => id !== brandId.toString()).forEach(id => params.append("brands", id));
-  } else {
-    
-    current.push(brandId.toString());
-    params.delete("brands");
-    current.forEach(id => params.append("brands", id));
-  }
-  params.set("page", "1");
-  router.push(`?${params.toString()}`);
-};
+  const toggleBrand = (brandId: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    const current = params.getAll("brands"); // поддержка множественного выбора
+    if (current.includes(brandId.toString())) {
+      params.delete("brands");
+      current
+        .filter((id) => id !== brandId.toString())
+        .forEach((id) => params.append("brands", id));
+    } else {
+      current.push(brandId.toString());
+      params.delete("brands");
+      current.forEach((id) => params.append("brands", id));
+    }
+    params.set("page", "1");
+    router.push(`?${params.toString()}`);
+  };
 
+  const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
 
-const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
+  const handleResetFilters = () => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    params.delete("brands");
+    params.delete("minRating");
+    params.delete("minPrice");
+    params.delete("maxPrice");
+    params.delete("page");
+
+    router.push(`?${params.toString()}`);
+  };
 
   return (
     <aside className="product-filters-sidebar">
       {/* price */}
-      
+
       <PriceFilter />
 
       {/* brands */}
-         <div className="filter-section">
+      <div className="filter-section">
         <h3 className="filter-section-title">{t("brands")}</h3>
         <ul className="brand-list">
           {visibleBrands.map((brand) => (
             <li key={brand.id} className="brand-item">
-            <input type="checkbox" id={`brand-${brand.id}`} 
-            checked={selectedBrands.includes(brand.id.toString())}
-             onChange={() => toggleBrand(brand.id)}/>
-      <label htmlFor={`brand-${brand.id}`}>{brand.name}</label>
-    </li>
+              <input
+                type="checkbox"
+                id={`brand-${brand.id}`}
+                checked={selectedBrands.includes(brand.id.toString())}
+                onChange={() => toggleBrand(brand.id)}
+              />
+              <label htmlFor={`brand-${brand.id}`}>{brand.name}</label>
+            </li>
           ))}
         </ul>
         {brands.length > COUNT && (
@@ -144,12 +166,12 @@ const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
           </button>
         )}
       </div>
- 
- {/* Rating filter */}
+
+      {/* Rating filter */}
       <div className="filter-section">
         <h3 className="filter-section-title">{t("customerReviews")}</h3>
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <span>⭐</span>
+          <span> <Star size={20} strokeWidth={0} color="#FACC15" fill="#FACC15" /></span>
           <input
             type="number"
             min="0"
@@ -160,19 +182,31 @@ const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
             style={{
               width: "50px",
               padding: "4px",
-              border: "1px solid #ccc", 
-              fontSize: "14px"            
+              border: "1px solid #ccc",
+              fontSize: "14px",
             }}
           />
-          <button
-            onClick={handleRatingFilter}
-            className="price-ok-button" 
-          >
+          <button onClick={handleRatingFilter} className="price-ok-button">
             Ok
           </button>
         </div>
       </div>
 
+      <div style={{ marginTop: "20px" }}>
+        <button
+          onClick={handleResetFilters}
+          style={{
+            padding: "6px 12px",
+            backgroundColor: "#f44336",
+            color: "white",
+            border: "none",
+            cursor: "pointer",
+            fontSize: "14px",
+          }}
+        >
+          Reset filters
+        </button>
+      </div>
     </aside>
   );
 }
