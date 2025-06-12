@@ -224,7 +224,8 @@
     "productAddFailed": "❌ Failed to add product",
     "dragAndDrop": "or drag and drop",
     "Edit": "Edit",
-    "Delete": "Delete"
+    "Delete": "Delete",
+    "settings": "Settings"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -296,7 +297,11 @@
     "phone": "Phone Number",
     "related": "RELATED",
     "oneClickSettings": "One-Click Settings",
-    "changeOpenOrder": "Change address on an open order"
+    "changeOpenOrder": "Change address on an open order",
+    "deleteConfirmation": "Are you sure you want to delete this address?",
+    "deleteSuccess": "Address deleted successfully.",
+    "deleteFail": "Failed to delete address.",
+    "deleteWrong": "Something went wrong. Try again."
   },
   "YourOrders": {
     "YOUR ORDERS": "YOUR ORDERS",
@@ -375,5 +380,33 @@
     "PROCEED TO CHECKOUT": "PROCEED TO CHECKOUT",
     "Subtotal:": "Subtotal:",
     "SHOPPING BASKET": "SHOPPING BASKET"
+  },
+  "AddAddress": {
+    "somethingWrong": "Something went wrong. Try again.",
+    "title": "ADD ADDRESS",
+    "selectCountry": "Select country",
+    "city": "City",
+    "postalCode": "Postal code",
+    "street": "Street",
+    "building": "Building",
+    "appartement": "Appartement",
+    "updateTitle": "ADDRESS UPDATE"
+  },
+  "DeliveryOptions": {
+    "title": "DELIVERY OPTIONS",
+    "deliveryAvailable": "No delivery options available.",
+    "deliverySuccess": "Delivery option added successfully!",
+    "deliveryFail": "Failed to add delivery option",
+    "deliveryError": "An error occurred while creating the delivery option",
+    "checkInputs": "Please check your input values.",
+    "unexpectedError": "Unexpected error. Try again later.",
+    "deliveryTitle": "ADD DELIVERY OPTION",
+    "deliveryPrice": "Price",
+    "deliveryEstimated": "Estimated Days",
+    "deliveryLoad": "Failed to load delivery option",
+    "deliveryLoadError": "An error occurred while loading delivery option",
+    "deliveryUpdated": "Delivery option updated successfully",
+    "deliveryUpdateFail": "Failed to update delivery option",
+    "deliveryUpdateTitle": "EDIT DELIVERY OPTION"
   }
 }

@@ -55,18 +55,18 @@ export default function DynamicRecommendations() {
       ) : products.length === 0 ? (
         <p>No recommendations</p>
       ) : (
-        <div className="recommendations-grid">
-          {products.map((product) => (
-            <RecommendationCard
-              key={product.id}
-              id={product.id}
-              title={product.name || "Unnamed Product"}
-              image={product.imagePath}
-              rating={product.rating || 0}
-              price={`$${product.price ?? "0.00"}`}
+      <div className="recommendations-grid">
+        {products.map((product) => (
+          <RecommendationCard
+            key={product.id}
+            id={product.id}
+            title={product.name || "Unnamed Product"}
+            image={product.imagePath ?? "/default-product.png"}
+            rating={product.rating || 0}
+            price={`$${product.price ?? "0.00"}`}
             />
-          ))}
-        </div>
+        ))}
+      </div>
       )}
     </section>
   );

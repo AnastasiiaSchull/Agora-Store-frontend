@@ -189,7 +189,8 @@
     "productAddFailed": "❌ Не вдалося додати продукт",
     "dragAndDrop": "або перетягніть і відпустіть",
     "Edit": "Редагувати",
-    "Delete": "Видалити"
+    "Delete": "Видалити",
+    "settings": "Налаштування"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",
@@ -297,7 +298,11 @@
     "phone": "Телефон",
     "related": "ПОВ'ЯЗАНІ НАЛАШТУВАННЯ",
     "oneClickSettings": "Налаштування в один клік",
-    "changeOpenOrder": "Змінити адресу в замовленні"
+    "changeOpenOrder": "Змінити адресу в замовленні",
+    "deleteConfirmation": "Ви впевнені, що хочете видалити цю адресу?",
+    "deleteSuccess": "Адресу успішно видалено.",
+    "deleteFail": "Не вдалося видалити адресу.",
+    "deleteWrong": "Щось пішло не так. Спробуйте ще раз."
   },
   "YourOrders": {
     "YOUR ORDERS": "ВАШІ ЗАМОВЛЕННЯ",
@@ -376,5 +381,33 @@
     "PROCEED TO CHECKOUT": "ПЕРЕЙТИ ДО ОФОРМЛЕННЯ",
     "Subtotal:": "Проміжна сума:",
     "SHOPPING BASKET": "КОШИК"
+  },
+  "AddAddress": {
+    "somethingWrong": "Щось пішло не так. Спробуйте ще раз.",
+    "title": "ДОДАТИ АДРЕСУ",
+    "selectCountry": "Виберіть країну",
+    "city": "Місто",
+    "postalCode": "Поштовий індекс",
+    "street": "Вулиця",
+    "building": "Будівля",
+    "appartement": "Квартира",
+    "updateTitle": "РЕДАГУВАТИ АДРЕСУ"
+  },
+  "DeliveryOptions": {
+    "title": "ВАРІАНТИ ДОСТАВКИ",
+    "deliveryAvailable": "Немає варіантів доставки.",
+    "deliverySuccess": "Варіант доставки успішно додано!",
+    "deliveryFail": "Не вдалося додати варіант доставки",
+    "deliveryError": "Під час створення варіанта доставки сталася помилка",
+    "checkInputs": "Будь ласка, перевірте введені значення.",
+    "unexpectedError": "Неочікувана помилка. Спробуйте пізніше.",
+    "deliveryTitle": "ДОДАТИ ВАРІАНТ ДОСТАВКИ",
+    "deliveryPrice": "Ціна",
+    "deliveryEstimated": "Орієнтовна кількість днів",
+    "deliveryLoad": "Не вдалося завантажити варіант доставки",
+    "deliveryLoadError": "Під час завантаження варіанта доставки сталася помилка",
+    "deliveryUpdated": "Варіант доставки успішно оновлено",
+    "deliveryUpdateFail": "Не вдалося оновити варіант доставки",
+    "deliveryUpdateTitle": "ОНОВИТИ ВАРІАНТ ДОСТАВКИ"
   }
 }

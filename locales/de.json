@@ -187,7 +187,8 @@
     "productAddFailed": "❌ Fehler beim Hinzufügen des Produkts",
     "dragAndDrop": "oder per Drag & Drop",
     "Edit": "Bearbeiten",
-    "Delete": "Löschen"
+    "Delete": "Löschen",
+    "settings": "Einstellungen"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
@@ -295,7 +296,11 @@
     "phone": "Telefonnummer",
     "related": "VERWANDT",
     "oneClickSettings": "Einstellungen mit einem Klick",
-    "changeOpenOrder": "Adresse bei einer laufenden Bestellung ändern"
+    "changeOpenOrder": "Adresse bei einer laufenden Bestellung ändern",
+    "deleteConfirmation": "Möchten Sie diese Adresse wirklich löschen?",
+    "deleteSuccess": "Adresse erfolgreich gelöscht.",
+    "deleteFail": "Adresse konnte nicht gelöscht werden.",
+    "deleteWrong": "Etwas ist schiefgelaufen. Versuche es erneut."
   },
   "YourOrders": {
     "YOUR ORDERS": "IHRE BESTELLUNGEN",
@@ -374,5 +379,34 @@
     "PROCEED TO CHECKOUT": "ZUR KASSE GEHEN",
     "Subtotal:": "Zwischensumme:",
     "SHOPPING BASKET": "WARENKORB"
+
+  },
+  "AddAddress": {
+    "somethingWrong": "Etwas ist schiefgelaufen. Versuche es erneut.",
+    "title": "ADRESSE HINZUFÜGEN",
+    "selectCountry": "Land auswählen",
+    "city": "Stadt",
+    "postalCode": "Postleitzahl",
+    "street": "Straße",
+    "building": "Gebäude",
+    "appartement": "Wohnung",
+    "updateTitle": "ADRESSAKTUALISIERUNG"
+  },
+  "DeliveryOptions": {
+    "title": "LIEFEROPTIONEN",
+    "deliveryAvailable": "Keine Lieferoptionen verfügbar.",
+    "deliverySuccess": "Lieferoption erfolgreich hinzugefügt!",
+    "deliveryFail": "Lieferoption konnte nicht hinzugefügt werden",
+    "deliveryError": "Beim Erstellen der Lieferoption ist ein Fehler aufgetreten",
+    "checkInputs": "Bitte überprüfen Sie Ihre Eingabewerte.",
+    "unexpectedError": "Unerwarteter Fehler. Versuchen Sie es später erneut.",
+    "deliveryTitle": "LIEFEROPTION HINZUFÜGEN",
+    "deliveryPrice": "Preis",
+    "deliveryEstimated": "Geschätzte Tage",
+    "deliveryLoad": "Lieferoption konnte nicht geladen werden",
+    "deliveryLoadError": "Beim Laden der Lieferoption ist ein Fehler aufgetreten",
+    "deliveryUpdated": "Lieferoption erfolgreich aktualisiert",
+    "deliveryUpdateFail": "Die Lieferoption konnte nicht aktualisiert werden.",
+    "deliveryUpdateTitle": "LIEFEROPTION BEARBEITEN"
   }
 }
