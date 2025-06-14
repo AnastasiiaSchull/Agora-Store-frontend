@@ -13,7 +13,7 @@ async function BasketServer(){
     const raw = basket?.value ?? "[]";
     let IDs: number[];
     IDs = JSON.parse(raw);
-    let products: Product[];
+    let products: ProductForBasket[];
     if(IDs.length > 0){
          products = await GetProductsByIds(IDs);
 

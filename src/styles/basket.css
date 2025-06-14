@@ -2,10 +2,10 @@
     padding: 0 0 0 183px;
 }
 
+
 .product-card {
     position: relative;
     display: flex;
-    /*flex-direction: column;*/
     width: 1000px;
     height: 200px;
     background-color: #FFFFFF;
@@ -38,7 +38,7 @@
 }
 
 .image {
-    margin: 40px 10px 40px 10px;
+    margin: 40px 10px 40px 40px;
 }
 
 input[type="checkbox"] {
@@ -68,6 +68,15 @@ input[type="checkbox"] {
     align-items: flex-end;
     margin-right: 30px;
     min-width: 150px;
+}
+.info-bottom {
+    padding: 10px 30px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    width: 100%;
+    box-sizing: border-box;
+    word-break: break-word;
 }
 
 .name-of-product {

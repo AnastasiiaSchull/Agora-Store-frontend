@@ -72,6 +72,7 @@ interface Product {
     imagesUrls: string[];
     images: File[];
 }
+
 interface Order {
     id: number;
     totalPrice: number;
@@ -93,17 +94,17 @@ interface Shipping {
     id: number;
     status: string;
     trackingNumber: string;
-    deliveryOptionsDTO: DeliveryOptions;
-    addressDTO: Address;
+    deliveryOptionsDTO: DeliveryOption;
+    addressDTO: AddressWithUser;
 }
-interface DeliveryOptions{
+interface DeliveryOption {
     id: number;
     type: string;
     price: number;
     estimatedDays: string;
 
 }
-interface Address {
+interface AddressWithUser {
     id: number;
     building: string;
     street: string;

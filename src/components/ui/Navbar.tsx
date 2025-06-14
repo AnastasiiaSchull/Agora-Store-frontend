@@ -42,9 +42,9 @@ export default function Navbar() {
       <LanguageSwitcher />
           <Link href="/" className="navbar-returns">{t("returnsOrders")}</Link>         
           <UserMenu />
-          <Link href={`/${currentLocale}/basket`}>
+          <a href={`/${currentLocale}/basket`}>
               <Image src="/icons/cart.svg" alt="Cart" width={30} height={30} />
-          </Link>
+          </a>
 
       </div>
       </div>
