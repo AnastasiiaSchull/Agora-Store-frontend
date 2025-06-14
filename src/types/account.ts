@@ -25,3 +25,14 @@ interface Address {
     city: string;
     countryName: string;   
 }
+interface ProductForBasket {
+    id: number;
+    name: string;
+    description: string;
+    price: any;
+    stockQuantity: number;
+    rating: number ;
+    isAvailable: boolean;
+    imagePath: string;
+    deliveryOptions: DeliveryOption[];
+}
