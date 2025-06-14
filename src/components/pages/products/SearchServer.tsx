@@ -1,4 +1,4 @@
-import {searchProductsByName, fetchAllProducts} from "@/services/products";
+import {searchProductsByName, fetchAllProducts, searchMultilangProducts} from "@/services/products";
 import {getTranslations} from "next-intl/server";
 import SearchResultsClient from "@/components/pages/products/SearchResultsClient";
 import Fuse from "fuse.js";
@@ -7,6 +7,7 @@ import {categoryMap} from "@/utils/category-map";
 export default async function SearchServer({searchParams}: {
     searchParams: {
         query?: string;
+        locale?: string;
         minPrice?: string;
         maxPrice?: string;
         minRating?: string;
@@ -17,6 +18,7 @@ export default async function SearchServer({searchParams}: {
     const t = await getTranslations("Search");
     const tCategories = await getTranslations("Categories");
     const query = searchParams.query ?? "";
+    const locale = searchParams.locale ?? "en";
     const mappedQuery = categoryMap[query] ?? query;
 
     const resultsForText = t("resultsFor");
@@ -44,8 +46,14 @@ export default async function SearchServer({searchParams}: {
             .filter((id) => !isNaN(id));
 
 
-        // сначала обычный поиск
+         // сначала пробуем мультиязычный поиск
+        products = await searchMultilangProducts(mappedQuery, locale);
+
+        // обычный поиск, если multilang ничего не дал
+        if (!products.length) {
         products = await searchProductsByName(mappedQuery);
+        }
+
         // если ничего не найдено —fuse.js
         if (!products.length) {
             const all = await fetchAllProducts();
