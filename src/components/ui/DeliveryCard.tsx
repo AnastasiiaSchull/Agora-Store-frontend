@@ -1,12 +1,16 @@
 import React from "react";
+import Link from "next/link";
 
 type Props = {
     type: string;
     estimatedDays: number;
     price: number;
+    deliveryId: number;
+    storeId: number;
+    onDelete?: () => void;
 };
 
-export default function DeliveryCard({ type, estimatedDays, price }: Props) {
+export default function DeliveryCard({ type, estimatedDays, price, deliveryId, storeId, onDelete }: Props) {
     return (
         <div className="delivery-card">
             <div>
@@ -16,7 +20,13 @@ export default function DeliveryCard({ type, estimatedDays, price }: Props) {
                 </p>
             </div>
             <div className="delivery-price">
-                <h2>{price.toFixed(2)}$</h2>
+                <h2 style={{ textAlign: "right" }}>{price.toFixed(2)}$</h2>
+                <div className="delivery-buttons">
+                    <Link style={{ textAlign: "right" }} href={`/en/seller-profile/stores/${storeId}/delivery-options/update/${deliveryId}`}>
+                        <button className="btn">Edit</button>
+                    </Link>
+                    <button style={{ textAlign: "right", marginRight: "-40px" }} className="btn" onClick={onDelete}>Delete</button>
+                </div>
             </div>
         </div>
     );

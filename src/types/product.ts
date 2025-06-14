@@ -8,6 +8,7 @@ export interface Product {
     imagePath?: string;
     imagesUrls?: string[];
     isAvailable: boolean;
+    reviewCount: number;
     subcategory?: {
       name: string;
     };
@@ -19,8 +20,10 @@ export interface Product {
       name: string;
     };
     store?: {
+      id: number;
       name: string;
     };
+    sellerId: number;
     discount?: {
       percentage: number;
     };

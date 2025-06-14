@@ -64,7 +64,7 @@ export default function YourAddresses() {
     };
 
     const handleDeleteClick = async (id: number) => {
-        const confirmDelete = window.confirm("Are you sure you want to delete this address?");
+        const confirmDelete = window.confirm(t("deleteConfirmation"));
         if (!confirmDelete) return;
 
         try {
@@ -74,14 +74,14 @@ export default function YourAddresses() {
             });
 
             if (res.ok) {
-                alert("Address deleted successfully.");
+                alert(t("deleteSuccess"));
                 setAddresses(prev => prev.filter(addr => addr.id !== id));
             } else {
-                alert("Failed to delete address.");
+                alert(t("deleteFail"));
             }
         } catch (error) {
             console.error("Error deleting address:", error);
-            alert("Something went wrong. Try again.");
+            alert(t("deleteWrong"));
         }
     };
 

@@ -7,6 +7,8 @@ import "@/styles/profile.css";
 import "@/styles/add-delivery.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import Swal from "sweetalert2";
 
 type Props = {
     storeId: number;
@@ -24,6 +26,7 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
     const [price, setPrice] = useState("");
     const [estimatedDays, setEstimatedDays] = useState("");
     const router = useRouter();
+    const t = useTranslations("DeliveryOptions");
 
     useEffect(() => {
         async function fetchDeliveryOption() {
@@ -32,15 +35,22 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
                 if (res.ok) {
                     const data = await res.json();
                     setType(data.type);
-                    console.log("Received data:", data);
                     setPrice(data.price.toString());
                     setEstimatedDays(data.estimatedDays.toString());
                 } else {
-                    alert("Failed to load delivery option");
+                    await Swal.fire({
+                        icon: "error",
+                        title: t("deliveryLoad"),
+                        text: t("checkInputs") || "",
+                    });
                 }
             } catch (error) {
                 console.error(error);
-                alert("Error occurred while loading delivery option");
+                await Swal.fire({
+                    icon: "error",
+                    title: t("deliveryLoadError"),
+                    text: t("unexpectedError") || "",
+                });
             }
         }
         fetchDeliveryOption();
@@ -67,16 +77,29 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
             });
 
             if (res.ok) {
-                alert("Delivery option updated successfully");
+                await Swal.fire({
+                    icon: "success",
+                    title: t("deliveryUpdated"),
+                    showConfirmButton: false,
+                    timer: 1500
+                });
                 router.push(`/en/seller-profile/stores/${storeId}/delivery-options`);
             } else {
                 console.log(JSON.stringify(deliveryOption));
                 console.log("storeId:", storeId);
-                alert("Failed to update delivery option");
+                await Swal.fire({
+                    icon: "error",
+                    title: t("deliveryUpdateFail"),
+                    text: t("checkInputs") || "",
+                });
             }
         } catch (error) {
             console.error(error);
-            alert("Error occurred");
+            await Swal.fire({
+                icon: "error",
+                title: t("deliveryError"),
+                text: t("unexpectedError") || "",
+            });
         }
     };
 
@@ -89,7 +112,7 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
             <div className="right-section">
                 <div className="delivery-grid">
                     <form className="container" onSubmit={handleSubmit}>
-                        <h2 className="delivery-title">EDIT DELIVERY OPTION</h2>
+                        <h2 className="delivery-title">{t("deliveryUpdateTitle")}</h2>
                         <select
                             style={{ marginTop: "15px" }}
                             value={type}
@@ -105,7 +128,7 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
                         <input
                             style={{ marginTop: "15px" }}
                             type="number"
-                            placeholder="Price"
+                            placeholder={t("deliveryPrice")}
                             value={price}
                             onChange={(e) => setPrice(e.target.value)}
                             step="0.01"
@@ -114,7 +137,7 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
                         <input
                             style={{ marginTop: "15px" }}
                             type="number"
-                            placeholder="Estimated Days"
+                            placeholder={t("deliveryEstimated")}
                             value={estimatedDays}
                             onChange={(e) => setEstimatedDays(e.target.value)}
                             required

@@ -12,6 +12,7 @@
 .product-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+
 .catalog-content {
   flex: 1;
   min-width: 0; 
@@ -45,13 +46,13 @@
   padding-top: 10px;
   padding-bottom: 10px;
 }
+
 .product-title {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: bold;
-  font-size: 16px; 
-  
+  font-size: 16px;  
 }
 
 a{
@@ -81,6 +82,7 @@ a p{
   justify-content: space-between !important;
   align-items: center;
 }
+
 .product-price {
   font-weight: 600;
 }
@@ -96,8 +98,9 @@ a p{
   grid-template-columns: repeat(5, 1fr);
   gap: 24px;
 }
+
 .similar-products{
- font-size:30px;
+ font-size:24px;
 }
 
 @media (max-width: 1300px) {
@@ -194,6 +197,7 @@ a p{
   margin-top:5px;
   padding-right: 15px;
 } 
+
 .recommendation-card:hover {
   transform: scale(1.02);
   transition: transform 0.2s ease-in-out;

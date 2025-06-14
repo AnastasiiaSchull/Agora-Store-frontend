@@ -56,7 +56,7 @@
     "stationery": "FOURNITURES DE BUREAU"
   },
   "Recommendations": {
-    "title": "Recommandations basées sur vos vues" 
+    "title": "Recommandations basées sur vos vues"
   },
   "Footer": {
     "getToKnowUs": "FAITES CONNAISSANCE AVEC NOUS",
@@ -187,7 +187,7 @@
     "productAddFailed": "❌ Échec de l’ajout du produit",
     "dragAndDrop": "ou faites glisser et déposez",
     "Edit": "Modifier",
-    "Delete" : "Supprimer"
+    "Delete": "Supprimer"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
@@ -295,7 +295,11 @@
     "phone": "Téléphone",
     "related": "LIÉ",
     "oneClickSettings": "Paramètres en un clic",
-    "changeOpenOrder": "Changer l'adresse pour une commande en cours"
+    "changeOpenOrder": "Changer l'adresse pour une commande en cours",
+    "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer cette adresse?",
+    "deleteSuccess": "Adresse supprimée avec succès.",
+    "deleteFail": "Échec de la suppression de l'adresse.",
+    "deleteWrong": "Une erreur s'est produite. Réessayez."
   },
   "YourOrders": {
     "YOUR ORDERS": "VOS COMMANDES",
@@ -343,21 +347,25 @@
     "previous": "Précédent",
     "next": "Suivant"
   },
- "NotFound": {
+  "NotFound": {
     "title": "Page non trouvée"
   },
-  "Unauthorized":{
+  "Unauthorized": {
     "title": "Accès refusé"
   },
   "ProductDetails": {
     "addToBasket": "AJOUTER AU PANIER",
     "buyNow": "ACHETER MAINTENANT",
     "visitStore": "Voir la Boutique",
-    "delivery": "LIVRAISON",
-    "standard": "STANDARD",
-    "or": "Ou LE JOUR MÊME",
     "aboutThisItem": "À PROPOS DE CET ARTICLE",
-    "similarProducts": "PRODUITS SIMILAIRES"
+    "similarProducts": "PRODUITS SIMILAIRES",
+    "delivery": "LIVRAISON",
+    "or": "Ou",
+    "deliveryType": {
+      "standard": "STANDARD",
+      "express": "EXPRESS",
+      "sameday": "LE JOUR MÊME"
+    }
   },
   "Basket": {
     "Added to basket!": "Ajouté au panier !",
@@ -371,6 +379,33 @@
     "Subtotal:": "Sous-total :",
     "SHOPPING BASKET": "PANIER"
 
+},
+  "AddAddress": {
+    "somethingWrong": "Une erreur s'est produite. Réessayez.",
+    "title": "AJOUTER UNE ADRESSE",
+    "selectCountry": "Sélectionnez un pays",
+    "city": "Ville",
+    "postalCode": "Code Postal",
+    "street": "Rue",
+    "building": "Bâtiment",
+    "appartement": "Appartement",
+    "updateTitle": "MISE À JOUR DE L'ADRESSE"
+  },
+  "DeliveryOptions": {
+    "title": "OPTIONS DE LIVRAISON",
+    "deliveryAvailable": "Aucune option de livraison disponible.",
+    "deliverySuccess": "Option de livraison ajoutée avec succès!",
+    "deliveryFail": "Échec de l'ajout de l'option de livraison",
+    "deliveryError": "Une erreur s'est produite lors de la création de l'option de livraison",
+    "checkInputs": "Veuillez vérifier vos valeurs d'entrée.",
+    "unexpectedError": "Erreur inattendue. Veuillez réessayer ultérieurement.",
+    "deliveryTitle": "AJOUTER UNE OPTION DE LIVRAISON",
+    "deliveryPrice": "Prix",
+    "deliveryEstimated": "Jours estimés",
+    "deliveryLoad": "Échec du chargement de l'option de livraison",
+    "deliveryLoadError": "Une erreur s'est produite lors du chargement de l'option de livraison",
+    "deliveryUpdated": "Option de livraison mise à jour avec succès",
+    "deliveryUpdateFail": "Échec de la mise à jour de l'option de livraison",
+    "deliveryUpdateTitle": "MODIFIER L'OPTION DE LIVRAISON"
   }
 }
-

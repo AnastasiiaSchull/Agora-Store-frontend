@@ -9,11 +9,17 @@ import Cookies from "js-cookie";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useLocale } from "next-intl";
+import { useRouter } from "next/navigation";
+import Spinner from "@/components/ui/Spinner";
+import { useState } from "react";
 
 export function ProductCard({ product }: { product: Product }) {
   const rating = Math.round(product.rating);
   const locale = useLocale();
   const t = useTranslations("Basket");
+  const [isNavigating, setIsNavigating] = useState(false);
+  const router = useRouter();
+
   const handleAddToBasket = (productId: number) => {
     const basketCookie = Cookies.get("basket");
     let basketList: number[] = [];
@@ -51,41 +57,63 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="product-card">
-    <Link href={`/${locale}/products/${product.id}`}>     
-        <div className="product-image">
-            <Image
-              src={product.imagePath || "/default-product.png"}
-              alt={product.name}
-              width={225}
-              height={225}
-              style={{ objectFit: "contain" }}
-            />
+      <div
+        className="product-image"
+        onClick={() => {
+          setIsNavigating(true);
+          router.push(`/${locale}/products/${product.id}`);
+        }}
+        style={{ cursor: "pointer" }}
+      >
+        {isNavigating ? (
+          <div style={{ paddingTop: "150px", paddingBottom: "50px" }}>
+            <Spinner size="small" />
+          </div>
+        ) : (
+          <Image
+            src={product.imagePath || "/default-product.png"}
+            alt={product.name}
+            width={225}
+            height={225}
+            style={{ objectFit: "contain" }}
+          />
+        )}
+      </div>
+      <div className="product-info">
+        <h3 className="product-title">{product.name}</h3>
+        <div className="product-rating">
+          <span>{product.rating.toFixed(1)}</span>
+          {[...Array(5)].map((_, i) =>
+            i < rating ? (
+              <Star
+                key={i}
+                size={18}
+                strokeWidth={1}
+                color="#FACC15"
+                fill="#FACC15"
+              />
+            ) : (
+              <Star
+                key={i}
+                strokeWidth={1}
+                fill="none"
+                size={18}
+                color="#d1d5db"
+              />
+            )
+          )}
         </div>
-        <div className="product-info">
-          <h3 className="product-title">{product.name}</h3>
-          <div className="product-rating">
-            <span>{product.rating.toFixed(1)}</span>
-            {[...Array(5)].map((_, i) =>
-              i < rating ? (
-                <Star key={i} size={16} color="#FACC15" fill="#FACC15" />
-              ) : (
-                <Star key={i} fill="none" size={16} color="#d1d5db" />
-              )
-            )}
-          </div>
-          </div>
-          </Link>
-          <div className="product-footer">
-            <p className="product-price">${product.price}</p>
-            <button
-              className="cart-button"
-              onClick={() => handleAddToBasket(product.id)}
-            >
-              <ShoppingCart size={20} />
-            </button>
-          </div>
-        </div>
-     
-   
+      </div>
+
+      <div className="product-footer">
+        <p className="product-price">${product.price}</p>
+        <button
+          className="cart-button"
+          onClick={() => handleAddToBasket(product.id)}
+        >
+          <ShoppingCart size={20} />
+        </button>
+      </div>
+    </div>
   );
 }
