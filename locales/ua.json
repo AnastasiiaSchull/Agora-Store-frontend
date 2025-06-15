@@ -409,5 +409,12 @@
     "deliveryUpdated": "Варіант доставки успішно оновлено",
     "deliveryUpdateFail": "Не вдалося оновити варіант доставки",
     "deliveryUpdateTitle": "ОНОВИТИ ВАРІАНТ ДОСТАВКИ"
+  },
+  "ShoppingList": {
+    "shoppingList": "Список покупок",
+    "yourLists": "Ваші списки",
+    "selectList": "Виберіть список",
+    "itemAdded": "Елемент додано",
+    "by": "Від"
   }
 }

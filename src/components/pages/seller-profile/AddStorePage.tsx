@@ -9,6 +9,7 @@ import "@/styles/add-store.css";
 import SellerProfile from "@/components/pages/seller-profile/SellerProfile";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useState } from "react";
+import Swal from "sweetalert2";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
@@ -34,8 +35,6 @@ function AddStoreForm({ sellerId, locale }: { sellerId: string; locale: any }) {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [submitSuccess, setSubmitSuccess] = useState("");
 
   const handleChange: React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement> = (e) => {
     const { name, value } = e.target;
@@ -47,8 +46,6 @@ function AddStoreForm({ sellerId, locale }: { sellerId: string; locale: any }) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitError("");
-    setSubmitSuccess("");
     setIsSubmitting(true);
 
     try {
@@ -73,14 +70,24 @@ function AddStoreForm({ sellerId, locale }: { sellerId: string; locale: any }) {
 
       const newStoreId = data.storeId;
 
-      setSubmitSuccess(locale("storeAddedSuccess"));
+      await Swal.fire({
+        title: locale("storeAddedSuccess"),
+        icon: "success",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+
       setFormData({ Name: "", Description: "" });
-      setTimeout(() => {
-        router.push(`/${currentLocale}/seller-profile/stores/${newStoreId}`);
-      }, 2000);
+
+      router.push(`/${currentLocale}/seller-profile/stores/${newStoreId}`);
     } catch (err: any) {
       console.error("Submit error:", err);
-      setSubmitError(locale("storeAddFailed") + ": " + err.message);
+      await Swal.fire({
+        title: locale("storeAddFailed"),
+        text: err.message,
+        icon: "error",
+        confirmButtonText: "OK",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -114,9 +121,7 @@ function AddStoreForm({ sellerId, locale }: { sellerId: string; locale: any }) {
               rows={8}
               required
             />
-            {submitError && <p className="error-text">{submitError}</p>}
-            {submitSuccess && <p className="success-text">{submitSuccess}</p>}
-            <br></br>
+            <br />
             <div>
               <SubmitButton isLoading={isSubmitting} color="white" />
             </div>

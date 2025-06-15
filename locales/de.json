@@ -379,7 +379,6 @@
     "PROCEED TO CHECKOUT": "ZUR KASSE GEHEN",
     "Subtotal:": "Zwischensumme:",
     "SHOPPING BASKET": "WARENKORB"
-
   },
   "AddAddress": {
     "somethingWrong": "Etwas ist schiefgelaufen. Versuche es erneut.",
@@ -408,5 +407,12 @@
     "deliveryUpdated": "Lieferoption erfolgreich aktualisiert",
     "deliveryUpdateFail": "Die Lieferoption konnte nicht aktualisiert werden.",
     "deliveryUpdateTitle": "LIEFEROPTION BEARBEITEN"
+  },
+  "ShoppingList": {
+    "shoppingList": "Einkaufsliste",
+    "yourLists": "Deine Listen",
+    "selectList": "Liste auswählen",
+    "itemAdded": "Artikel hinzugefügt",
+    "by": "Von"
   }
 }

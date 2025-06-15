@@ -378,8 +378,7 @@
     "PROCEED TO CHECKOUT": "PASSER À LA CAISSE",
     "Subtotal:": "Sous-total :",
     "SHOPPING BASKET": "PANIER"
-
-},
+  },
   "AddAddress": {
     "somethingWrong": "Une erreur s'est produite. Réessayez.",
     "title": "AJOUTER UNE ADRESSE",
@@ -407,5 +406,12 @@
     "deliveryUpdated": "Option de livraison mise à jour avec succès",
     "deliveryUpdateFail": "Échec de la mise à jour de l'option de livraison",
     "deliveryUpdateTitle": "MODIFIER L'OPTION DE LIVRAISON"
+  },
+  "ShoppingList": {
+    "shoppingList": "Liste de courses",
+    "yourLists": "Vos listes",
+    "selectList": "Sélectionner une liste",
+    "itemAdded": "Article ajouté",
+    "by": "Par"
   }
 }

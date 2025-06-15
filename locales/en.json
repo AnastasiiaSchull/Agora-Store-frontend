@@ -408,5 +408,12 @@
     "deliveryUpdated": "Delivery option updated successfully",
     "deliveryUpdateFail": "Failed to update delivery option",
     "deliveryUpdateTitle": "EDIT DELIVERY OPTION"
+  },
+  "ShoppingList": {
+    "shoppingList": "Shopping List",
+    "yourLists": "Your Lists",
+    "selectList": "Select list",
+    "itemAdded": "Item added",
+    "by": "By"
   }
 }
