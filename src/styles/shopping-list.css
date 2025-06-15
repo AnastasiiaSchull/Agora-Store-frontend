@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600&display=swap');
+
+
+.shopping-list-layout {
+  display: flex;
+  margin: 50px 150px 50px 150px;
+}
+
+.left-column {
+  width: 310px;
+}
+
+.right-column {
+  flex: 1;
+}
+
+.page-title {
+  font-size: 40px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: left;
+  font-family: 'Roboto Condensed', sans-serif;
+  padding-left: 150px;
+}
+
+.lists-title {
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: left;
+  font-family: 'Roboto Condensed', sans-serif;
+  margin-bottom: 30px;
+}
+
+.wishlist-menu {
+  list-style: none;
+  padding: 0;
+  margin-right: 20px;
+}
+
+.wishlist-item {
+  padding: 10px;
+  cursor: pointer;
+  height: 40px;
+}
+
+.wishlist-item.active {
+  background-color: #ffb000;
+  font-weight: bold;
+}
+
+/* Общий контейнер */
+.shopping-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Карточка товара */
+.product-card {
+  display: flex;
+  max-width: 969px;
+  height: auto;
+  background-color: #FFFFFF;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+  margin: 20px 0;
+  overflow: hidden;
+  padding: 45px 30px 45px 30px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Картинка */
+.product-image {
+  width: 201px;
+  height: 201px;
+  object-fit: contain;
+}
+
+/* Информация о товаре */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  gap: 5px;
+}
+
+.product-name {
+  font-size: 16px;  
+  color: #1a0dab;
+  text-decoration: none;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Ограничение на 3 строки */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-name.link:hover {
+  text-decoration: underline;
+}
+
+.product-seller {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000000
+}
+
+.product-date-added {
+  font-size: 14px;
+}
+
+
+
+.product-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Кнопки */
+.product-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn {
+  background-color: #000;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  width: 115px;
+  height: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+/* Выделение активного списка */
+.wishlist-item.active {
+  background-color: #ffb000;
+  font-weight: bold;
+  padding-left: 8px;
+}
