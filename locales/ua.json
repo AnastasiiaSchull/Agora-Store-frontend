@@ -328,7 +328,7 @@
     "writeReview": "Написати відгук",
     "reviewSubmitted": "✅ Відгук успішно надіслано!",
     "reviewSubmitError": "❌ Помилка під час надсилання відгуку",
-    "fillAllFields": "Будь ласка, заповніть усі поля.", 
+    "fillAllFields": "Будь ласка, заповніть усі поля.",
     "HowWouldYouRate": "Як би ви оцінили"
   },
   "SecurityPage": {
@@ -352,8 +352,8 @@
   "NotFound": {
     "title": "Сторінку не знайдено"
   },
-  "Unauthorized":{
-   "title": "Доступ заборонено"
+  "Unauthorized": {
+    "title": "Доступ заборонено"
   },
   "ProductDetails": {
     "addToBasket": "ДОДАТИ ДО КОШИКА",
@@ -376,6 +376,12 @@
     "PROCEED TO CHECKOUT": "ПЕРЕЙТИ ДО ОФОРМЛЕННЯ",
     "Subtotal:": "Проміжна сума:",
     "SHOPPING BASKET": "КОШИК"
+  },
+  "ShoppingList": {
+    "shoppingList": "Список покупок",
+    "yourLists": "Ваші списки",
+    "selectList": "Виберіть список",
+    "itemAdded": "Елемент додано",
+    "by": "Від"
   }
-
 }

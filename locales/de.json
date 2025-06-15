@@ -350,7 +350,7 @@
   "NotFound": {
     "title": "Seite nicht gefunden"
   },
-  "Unauthorized":{
+  "Unauthorized": {
     "title": "Zugriff verweigert"
   },
   "ProductDetails": {
@@ -374,6 +374,12 @@
     "PROCEED TO CHECKOUT": "ZUR KASSE GEHEN",
     "Subtotal:": "Zwischensumme:",
     "SHOPPING BASKET": "WARENKORB"
-
+  },
+  "ShoppingList": {
+    "shoppingList": "Einkaufsliste",
+    "yourLists": "Deine Listen",
+    "selectList": "Liste auswählen",
+    "itemAdded": "Artikel hinzugefügt",
+    "by": "Von"
   }
 }

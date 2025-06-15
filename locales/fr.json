@@ -191,7 +191,7 @@
     "productAddFailed": "❌ Échec de l’ajout du produit",
     "dragAndDrop": "ou faites glisser et déposez",
     "Edit": "Modifier",
-    "Delete" : "Supprimer"
+    "Delete": "Supprimer"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
@@ -347,10 +347,10 @@
     "previous": "Précédent",
     "next": "Suivant"
   },
- "NotFound": {
+  "NotFound": {
     "title": "Page non trouvée"
   },
-  "Unauthorized":{
+  "Unauthorized": {
     "title": "Accès refusé"
   },
   "ProductDetails": {
@@ -374,7 +374,12 @@
     "PROCEED TO CHECKOUT": "PASSER À LA CAISSE",
     "Subtotal:": "Sous-total :",
     "SHOPPING BASKET": "PANIER"
-
+  },
+  "ShoppingList": {
+    "shoppingList": "Liste de courses",
+    "yourLists": "Vos listes",
+    "selectList": "Sélectionner une liste",
+    "itemAdded": "Article ajouté",
+    "by": "Par"
   }
 }
-

@@ -351,8 +351,8 @@
   "NotFound": {
     "title": "Page Not Found"
   },
-  "Unauthorized":{
-   "title": "Access Denied"
+  "Unauthorized": {
+    "title": "Access Denied"
   },
   "ProductDetails": {
     "addToBasket": "ADD TO BASKET",
@@ -375,5 +375,12 @@
     "PROCEED TO CHECKOUT": "PROCEED TO CHECKOUT",
     "Subtotal:": "Subtotal:",
     "SHOPPING BASKET": "SHOPPING BASKET"
+  },
+  "ShoppingList": {
+    "shoppingList": "Shopping List",
+    "yourLists": "Your Lists",
+    "selectList": "Select list",
+    "itemAdded": "Item added",
+    "by": "By"
   }
 }
