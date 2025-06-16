@@ -4,11 +4,12 @@
 
 .shopping-list-layout {
   display: flex;
-  margin: 50px 150px 50px 150px;
+  margin: 0px 150px 50px 150px;
 }
 
 .left-column {
   width: 310px;
+  padding-top: 20px;
 }
 
 .right-column {
@@ -21,7 +22,7 @@
   text-transform: uppercase;
   text-align: left;
   font-family: 'Roboto Condensed', sans-serif;
-  padding-left: 150px;
+  padding-left: 150px;  
 }
 
 .lists-title {
@@ -30,7 +31,7 @@
   text-transform: uppercase;
   text-align: left;
   font-family: 'Roboto Condensed', sans-serif;
-  margin-bottom: 30px;
+  margin: 50px 0px 10px 150px; 
 }
 
 .wishlist-menu {

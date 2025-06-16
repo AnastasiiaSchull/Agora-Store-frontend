@@ -413,6 +413,17 @@
     "yourLists": "Deine Listen",
     "selectList": "Liste auswählen",
     "itemAdded": "Artikel hinzugefügt",
-    "by": "Von"
+    "by": "Von",
+    "addToBasket": "In den warenkorb",
+    "Are you sure": "Bist du sicher?",
+    "This item will be removed from your wishlist": "Dieser Artikel wird von deiner Wunschliste entfernt.",
+    "Yes, delete it": "Ja, löschen!",
+    "Cancel": "Abbrechen",
+    "Deleted": "Gelöscht!",
+    "The item has been removed": "Der Artikel wurde entfernt.",
+    "Error": "Fehler",
+    "Could not delete item": "Artikel konnte nicht gelöscht werden.",
+    "Link copied": "Link kopiert!",
+    "Could not copy the link": "Link konnte nicht kopiert werden."
   }
 }

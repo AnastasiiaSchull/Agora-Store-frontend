@@ -12,20 +12,19 @@ type Props = {
 
 export default function ShoppingListClient({ userId, wishlists }: Props) {
   const t = useTranslations("ShoppingList");
-  const [activeList, setActiveList] = useState<Wishlist | null>(null);
+  const [activeList, setActiveList] = useState<Wishlist>(wishlists[0]);
 
   const handleSelectList = (id: number) => {
-    const selected = wishlists.find((w) => w.id === id) || null;
-    setActiveList(selected);
+    const selected = wishlists.find((w) => w.id === id);
+    if (selected) setActiveList(selected);
   };
 
   return (
     <div className="main-div">
       <div className="page-title padding-title">{t("shoppingList")}</div>
-      <div className="shopping-list-layout">
+      <div className="lists-title">{t("yourLists")}</div>
+      <div className="shopping-list-layout">        
         <div className="left-column">
-          <div className="lists-title">{t("yourLists")}</div>
-
           <ul className="wishlist-menu">
             {wishlists.map((list) => (
               <li
@@ -40,17 +39,14 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
         </div>
 
         <div className="right-column">
-          {activeList ? (
-            <ShoppingListItem
-              products={activeList.products}
-              wishlist={activeList}
-            />
-          ) : (
-            <div>{t("selectList")}</div>
-          )}
+          <ShoppingListItem
+            products={activeList.products}
+            wishlist={activeList}
+          />
         </div>
       </div>
     </div>
   );
 }
+
 

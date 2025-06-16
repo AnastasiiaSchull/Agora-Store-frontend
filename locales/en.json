@@ -414,6 +414,17 @@
     "yourLists": "Your Lists",
     "selectList": "Select list",
     "itemAdded": "Item added",
-    "by": "By"
+    "by": "By",
+    "addToBasket": "Add to Basket",
+    "Are you sure": "Are you sure?",
+    "This item will be removed from your wishlist": "This item will be removed from your wishlist.",
+    "Yes, delete it": "Yes, delete it!",
+    "Cancel": "Cancel",
+    "Deleted": "Deleted!",
+    "The item has been removed": "The item has been removed.",
+    "Error": "Error",
+    "Could not delete item": "Could not delete item.",
+    "Link copied": "Link copied!",
+    "Could not copy the link": "Could not copy the link"
   }
 }

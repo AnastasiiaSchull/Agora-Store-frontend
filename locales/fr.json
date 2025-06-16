@@ -412,6 +412,17 @@
     "yourLists": "Vos listes",
     "selectList": "Sélectionner une liste",
     "itemAdded": "Article ajouté",
-    "by": "Par"
+    "by": "Par",
+    "addToBasket": "Ajouter au panier",
+    "Are you sure": "Êtes-vous sûr ?",
+    "This item will be removed from your wishlist": "Cet article sera supprimé de votre liste de souhaits.",
+    "Yes, delete it": "Oui, supprimez-le !",
+    "Cancel": "Annuler",
+    "Deleted": "Supprimé !",
+    "The item has been removed": "L'article a été supprimé.",
+    "Error": "Erreur",
+    "Could not delete item": "Impossible de supprimer l'article.",
+    "Link copied": "Lien copié !",
+    "Could not copy the link": "Impossible de copier le lien."
   }
 }

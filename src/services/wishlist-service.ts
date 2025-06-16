@@ -24,3 +24,22 @@ export async function fetchWishlists(userId: number): Promise<Wishlist[]> {
     return [];
   }
 }
+
+export async function deleteWishlistItem(wishlistId: number, productId: number): Promise<boolean> {
+  try {
+    const res = await fetch(`http://localhost:5193/api/Wishlist/${wishlistId}/remove-product/${productId}`, {
+      method: 'DELETE',
+    });
+
+    if (!res.ok) {
+      console.error(`Failed to delete product ${productId} from wishlist ${wishlistId}. Status: ${res.status}`);
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Error deleting wishlist item:", error);
+    return false;
+  }
+}
+
