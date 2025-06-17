@@ -9,14 +9,32 @@ import Image from "next/image";
 import { Roboto_Condensed } from "next/font/google";
 import "@/styles/seller-settings.css";
 import { useSearchParams } from "next/navigation";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
+
+type Address = {
+    country: string;
+    city: string;
+    street: string;
+    building: string;
+    postalcode: string;
+    appartement: string;
+};
+
+type Seller = {
+    email: string;
+    phone: string;
+    address: Address;
+    language: string;
+};
 
 export default function SellerSettingsPage() {
     const searchParams = useSearchParams();
     const sellerId = searchParams.get("sellerId");
     const t = useTranslations("AdminBusiness");
     const [stores, setStores] = useState<Store[]>([]);
+    const [user, setUser] = useState<Seller | null>(null);
     const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
     const pathname = usePathname();
     const router = useRouter();
@@ -32,7 +50,42 @@ export default function SellerSettingsPage() {
             const data = await fetchStores(sellerId);
             setStores(data);
         };
+
+        const loadSeller = async () => {
+            if (!sellerId) return;
+
+            try {
+                const [accountRes, addressRes] = await Promise.all([
+                    fetch(`http://localhost:5193/api/account/seller-info/${sellerId}`),
+                    fetch(`http://localhost:5193/api/addresses/seller-address/${sellerId}`)
+                ]);
+
+                if (!accountRes.ok) throw new Error("Failed to fetch seller account info");
+                if (!addressRes.ok) throw new Error("Failed to fetch seller address");
+
+                const accountData = await accountRes.json();
+                const addressData = await addressRes.json();
+
+                setUser({
+                    email: accountData.email,
+                    phone: accountData.phone,
+                    address: {
+                        country: addressData.country?.toString() ?? "N/A",
+                        city: addressData.city,
+                        street: addressData.street,
+                        building: addressData.building,
+                        postalcode: addressData.postalСode,
+                        appartement: addressData.appartement,
+                    },
+                    language: "English",
+                });
+            } catch (error) {
+                console.error("Error loading seller data:", error);
+            }
+        };
+
         loadStores();
+        loadSeller();
     }, [sellerId]);
 
     const menuItems = [
@@ -60,18 +113,6 @@ export default function SellerSettingsPage() {
     const isActive = (href: string) => pathname === href;
     const isSubMenuActive = (subItems?: { href: string }[]) =>
         subItems?.some((subItem) => isActive(subItem.href));
-
-    const user = {
-        email: "Yourname@gmail.com",
-        phone: "+0000000000",
-        address: {
-            country: "United Kingdom",
-            city: "London",
-            street: "Baker Street",
-            building: "221B",
-        },
-        language: "English",
-    };
 
     return (
         <div className="page-container">
@@ -120,44 +161,49 @@ export default function SellerSettingsPage() {
             <div className="content">
                 <h1>SETTINGS</h1>
 
-                <div className="settings-grid">
-                    <div className="settings-card">
-                        <div className="settings-card-header">
-                            <h3>Email</h3>
-                            <button className="edit-button">Edit</button>
+                {user ? (
+                    <div className="settings-grid">
+                        <div className="settings-card">
+                            <div className="settings-card-header">
+                                <h3>Email</h3>
+                                <button className="edit-button">Edit</button>
+                            </div>
+                            <p>{user.email}</p>
                         </div>
-                        <p>{user.email}</p>
-                    </div>
 
-                    <div className="settings-card">
-                        <div className="settings-card-header">
-                            <h3>Phone number</h3>
-                            <button className="edit-button">Edit</button>
+                        <div className="settings-card">
+                            <div className="settings-card-header">
+                                <h3>Phone number</h3>
+                                <button className="edit-button">Edit</button>
+                            </div>
+                            <p>{user.phone}</p>
                         </div>
-                        <p>{user.phone}</p>
-                    </div>
 
-                    <div className="settings-card">
-                        <div className="settings-card-header">
-                            <h3>Address</h3>
-                            <button className="edit-button" style={{ marginTop: "75px" }}>Edit</button>
+                        <div className="settings-card">
+                            <div className="settings-card-header">
+                                <h3>Address</h3>
+                                <button className="edit-button" style={{ marginTop: "100px" }}>Edit</button>
+                            </div>
+                            <div className="settings-card-body">
+                                <p><strong>Country:</strong> {user.address.country}</p>
+                                <p><strong>City:</strong> {user.address.city}</p>
+                                <p><strong>Street Address:</strong> {user.address.street}</p>
+                                <p><strong>Building:</strong> {user.address.building}</p>
+                                <p><strong>Appartement:</strong> {user.address.appartement}</p>
+                                <p><strong>Postal Code:</strong> {user.address.postalcode}</p>
+                            </div>
                         </div>
-                        <div className="settings-card-body">
-                            <p><strong>Country:</strong> {user.address.country}</p>
-                            <p><strong>City:</strong> {user.address.city}</p>
-                            <p><strong>Street Address:</strong> {user.address.street}</p>
-                            <p><strong>Building:</strong> {user.address.building}</p>
-                        </div>
-                    </div>
 
-                    <div className="settings-card">
-                        <div className="settings-card-header">
-                            <h3>Language</h3>
-                            <button className="edit-button">Edit</button>
+                        <div className="settings-card">
+                            <div className="settings-card-header">
+                                <h3>Language</h3>
+                            </div>
+                            <LanguageSwitcher />
                         </div>
-                        <p>{user.language}</p>
                     </div>
-                </div>
+                ) : (
+                    <p>Loading...</p>
+                )}
             </div>
         </div>
     );
