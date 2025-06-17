@@ -366,7 +366,12 @@
       "standard": "STANDARD",
       "express": "EXPRESS",
       "sameday": "GLEICHENTAGS"
-    }
+    },
+    "addToList": "ZUR LISTE HINZUFÜGEN",
+    "has been added to your wishlist": "wurde zur Einkaufsliste hinzugefügt",
+    "Error": "Fehler",
+    "Product added": "Produkt hinzugefügt",
+    "Failed to add product to wishlist": "Produkt konnte nicht zur Einkaufsliste hinzugefügt werden"
   },
   "Basket": {
     "Added to basket!": "Zum Warenkorb hinzugefügt!",

@@ -367,7 +367,12 @@
       "standard": "STANDARD",
       "express": "EXPRESS",
       "sameday": "SAME DAY"
-    }
+    },
+    "addToList": "ADD TO LIST",
+    "has been added to your wishlist": "has been added to your shopping list",
+    "Error": "Error",
+    "Product added": "Product added",
+    "Failed to add product to wishlist": "Failed to add product to shopping list"
   },
   "Basket": {
     "Added to basket!": "Added to basket!",

@@ -368,7 +368,12 @@
       "standard": "СТАНДАРТНА",
       "express": "ЕКСПРЕС",
       "sameday": "В ТОЙ ЖЕ ДЕНЬ"
-    }
+    },
+    "addToList": "ДОДАТИ ДО СПИСКУ",
+    "has been added to your wishlist": "додано до списку покупок",
+    "Error": "Помилка",
+    "Product added": "Товар додано",
+    "Failed to add product to wishlist": "Не вдалося додати товар до списку покупок"
   },
   "Basket": {
     "Added to basket!": "Додано до кошика!",
