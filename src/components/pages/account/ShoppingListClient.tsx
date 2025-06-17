@@ -4,6 +4,7 @@ import "@/styles/shopping-list.css";
 import { useState } from "react";
 import ShoppingListItem from "@/components/pages/account/ShoppingListItem";
 import { useTranslations } from "next-intl";
+import { Wishlist } from "@/types/wishlist";
 
 type Props = {
   userId: number;

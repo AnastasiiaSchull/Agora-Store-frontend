@@ -11,8 +11,11 @@ import SimilarProductsGrid from "./SimilarProductsGrid";
 import { useEffect, useState } from "react";
 import Spinner from "@/components/ui/Spinner";
 import { Star } from "lucide-react";
-
+import Swal from "sweetalert2";
+import { addProductToWishlist } from "@/services/wishlist-service";
 import "@/styles/product-details.css";
+import CustomWishlistSelect from "./CustomWishlistSelect";
+import { Wishlist } from "@/types/wishlist";
 
 type DeliveryOption = {
   id: number;
@@ -24,13 +27,16 @@ type DeliveryOption = {
 export default function ProductDetailsClient({
   product,
   similar,
+  wishlists,
 }: {
   product: Product;
   similar: Product[];
+  wishlists: Wishlist[];
 }) {
   const t = useTranslations("ProductDetails");
   const [deliveryOptions, setDeliveryOptions] = useState<DeliveryOption[]>([]);
   const [isLoadingDelivery, setIsLoadingDelivery] = useState(true);
+  const [selectedWishlistId, setSelectedWishlistId] = useState<number | null>(null);
 
   console.log("Store:", product.store);
   console.log("Seller:", product.sellerId);
@@ -59,11 +65,11 @@ export default function ProductDetailsClient({
   }, [product.store?.id]);
 
   const groupedDeliveryOptions: { [key: string]: DeliveryOption | undefined } =
-    {
-      standard: undefined,
-      express: undefined,
-      sameday: undefined,
-    };
+  {
+    standard: undefined,
+    express: undefined,
+    sameday: undefined,
+  };
 
   deliveryOptions.forEach((opt) => {
     const key = opt.type.toLowerCase();
@@ -84,6 +90,27 @@ export default function ProductDetailsClient({
 
     return `${weekday}, ${dayMonth}`;
   }
+
+  const handleWishlistSelect = async (wishlistId: number) => {
+    setSelectedWishlistId(wishlistId);
+    const success = await addProductToWishlist(wishlistId, product.id);
+    if (success) {
+      await Swal.fire({
+        title: t("Product added"),
+        text: `${product.name} ${t("has been added to your wishlist")}`,
+        icon: "success",
+        confirmButtonText: "OK",
+      });
+    } else {
+      await Swal.fire({
+        title: t("Error"),
+        text: t("Failed to add product to wishlist"),
+        icon: "error",
+        confirmButtonText: "OK",
+      });
+    }
+  };
+
 
   return (
     <div>
@@ -131,6 +158,13 @@ export default function ProductDetailsClient({
               <button>{t("addToBasket")}</button>
               <button>{t("buyNow")}</button>
             </div>
+
+            {wishlists.length > 0 && (
+              <CustomWishlistSelect
+                wishlists={wishlists}
+                onSelect={handleWishlistSelect}
+              />
+            )}
 
             <div className="product-delivery">
               <strong>{t("delivery")}</strong>

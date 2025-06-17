@@ -1,10 +1,10 @@
-interface ProductWishlist {
+export interface ProductWishlist {
   productId: number;
   dateAdded: string; 
   product?: Product;
 }
 
-interface Wishlist {
+export interface Wishlist {
   id: number;
   name: string;
   dateAdded?: string; 

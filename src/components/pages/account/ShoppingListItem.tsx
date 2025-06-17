@@ -1,6 +1,7 @@
 import React from "react";
 import "@/styles/shopping-list.css";
 import { Product } from "@/types/product";
+import { Wishlist } from "@/types/wishlist";
 import { useTranslations } from "next-intl";
 import StarRating from "@/components/ui/StarRating";
 import Swal from "sweetalert2";
