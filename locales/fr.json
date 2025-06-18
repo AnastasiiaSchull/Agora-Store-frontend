@@ -188,7 +188,20 @@
     "dragAndDrop": "ou faites glisser et déposez",
     "Edit": "Modifier",
     "Delete": "Supprimer",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "settings2": "PARAMÈTRES",
+    "save": "Sauvegarder",
+    "email": "E-mail",
+    "phone": "Numéro de téléphone",
+    "address": "Adresse",
+    "country": "Pays",
+    "city": "Ville",
+    "streetAddress": "Adresse de la rue",
+    "building": "Bâtiment",
+    "appartement": "Appartement",
+    "postalCode": "Code Postal",
+    "language": "Langue",
+    "loading": "Chargement..."
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

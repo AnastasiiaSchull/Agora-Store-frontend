@@ -188,7 +188,20 @@
     "dragAndDrop": "oder per Drag & Drop",
     "Edit": "Bearbeiten",
     "Delete": "Löschen",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "settings2": "EINSTELLUNGEN",
+    "save": "Speichern",
+    "email": "E-Mail",
+    "phone": "Telefonnummer",
+    "address": "Adresse",
+    "country": "Land",
+    "city": "Stadt",
+    "streetAddress": "Straßenadresse",
+    "building": "Gebäude",
+    "appartement": "Wohnung",
+    "postalCode": "Postleitzahl",
+    "language": "Sprache",
+    "loading": "Laden..."
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

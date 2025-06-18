@@ -225,7 +225,20 @@
     "dragAndDrop": "or drag and drop",
     "Edit": "Edit",
     "Delete": "Delete",
-    "settings": "Settings"
+    "settings": "Settings",
+    "settings2": "SETTINGS",
+    "save": "Save",
+    "email": "Email",
+    "phone": "Phone number",
+    "address": "Address",
+    "country": "Country",
+    "city": "City",
+    "streetAddress": "Street Address",
+    "building": "Building",
+    "appartement": "Appartement",
+    "postalCode": "Postal Code",
+    "language": "Language",
+    "loading": "Loading..."
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
