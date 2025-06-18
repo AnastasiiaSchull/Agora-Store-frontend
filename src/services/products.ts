@@ -169,3 +169,11 @@ export async function getRecommendedProducts(
   const data = await response.json();
   return data;
 }
+
+export async function searchMultilangProducts(query: string, locale: string) {
+  const params = new URLSearchParams({ query, locale });
+  const res = await fetch(`http://localhost:5193/api/products/search-multilang?${params.toString()}`);
+
+  if (!res.ok) throw new Error("Multilang search failed");
+  return await res.json();
+}

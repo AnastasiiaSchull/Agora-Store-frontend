@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Recorder from "recorder-js";
-import { useRouter, usePathname } from "next/navigation";
 import { Mic, MicOff } from "lucide-react";
 import { useLocale } from "next-intl";
+import { recognizeSpeechFromAudio } from "@/services/multilang-search";
 
 type Props = {
   setQuery: (q: { display: string; actual: string }) => void; //пропс от SearchBar
@@ -12,9 +12,6 @@ type Props = {
 };
 
   export default function VoiceSearchButton({ setQuery }: Props) {
-  const router = useRouter();
-  const pathname = usePathname();
-  //const currentLocale = pathname.split("/")[1];
   const currentLocale = useLocale();
 
   const [recorder, setRecorder] = useState<Recorder | null>(null);
@@ -73,37 +70,33 @@ const handleClick = async () => {
     setIsRecording(true);
 
     setTimeout(async () => {
-      const { blob } = await newRecorder.stop();
-      setIsRecording(false);
+  try {
+    const { blob } = await newRecorder.stop();
+    setIsRecording(false);
 
-      console.log("Размер :", blob.size); 
+    console.log("Размер :", blob.size);
 
-      const formData = new FormData();
-      formData.append("audio", blob, "voice.wav");
-      formData.append("locale", currentLocale);
+    const formData = new FormData();
+    formData.append("audio", blob, "voice.wav");
+    formData.append("locale", currentLocale);
 
-      const res = await fetch("http://localhost:5193/api/audio/upload", {
-        method: "POST",
-        body: formData,
-      });
+    const data = await recognizeSpeechFromAudio(formData);
 
-        if (!res.ok) {
-          const errorText = await res.text();
-          console.error("Ошибка распознавания:", errorText);
-          return;
-        }
-      const data = await res.json();
-      console.log("Распознанный текст:", data.text);
-      console.log("перевод:", data.translatedText);
+    console.log("Распознанный текст:", data.text);
+    console.log("перевод:", data.translatedText);
 
-      if (data.translatedText && data.text) {
-        const original = data.text.trim().replace(/\.$/, "");
-        const translated = data.translatedText.trim().replace(/\.$/, "");
-              setQuery({ display: original, actual: translated });
-              
-      }
+    if (data.translatedText && data.text) {
+      const original = data.text.trim().replace(/\.$/, "");
+      const translated = data.translatedText.trim().replace(/\.$/, "");
+      setQuery({ display: original, actual: translated });
+    }
+  } catch (error: any) {
+    console.warn("Речь не распознана:", error.message);
+    alert("Speech could not be recognized. Please try again.");
+    setIsRecording(false);
+  }
+}, 3000);
 
-    }, 3000);
   } catch (err) {
     console.error("Ошибка записи:", err);
     setIsRecording(false);

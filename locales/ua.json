@@ -368,7 +368,12 @@
       "standard": "СТАНДАРТНА",
       "express": "ЕКСПРЕС",
       "sameday": "В ТОЙ ЖЕ ДЕНЬ"
-    }
+    },
+    "addToList": "ДОДАТИ ДО СПИСКУ",
+    "has been added to your wishlist": "додано до списку покупок",
+    "Error": "Помилка",
+    "Product added": "Товар додано",
+    "Failed to add product to wishlist": "Не вдалося додати товар до списку покупок"
   },
   "Basket": {
     "Added to basket!": "Додано до кошика!",
@@ -424,5 +429,23 @@
     "deliveryUpdated": "Варіант доставки успішно оновлено",
     "deliveryUpdateFail": "Не вдалося оновити варіант доставки",
     "deliveryUpdateTitle": "ОНОВИТИ ВАРІАНТ ДОСТАВКИ"
+  },
+  "ShoppingList": {
+    "shoppingList": "Список покупок",
+    "yourLists": "Ваші списки",
+    "selectList": "Виберіть список",
+    "itemAdded": "Елемент додано",
+    "by": "Від",
+    "addToBasket": "Додати до кошика",
+    "Are you sure": "Ви впевнені?",
+    "This item will be removed from your wishlist": "Цей елемент буде видалено зі списку бажань.",
+    "Yes, delete it": "Так, видалити!",
+    "Cancel": "Скасувати",
+    "Deleted": "Видалено!",
+    "The item has been removed": "Елемент було видалено.",
+    "Error": "Помилка",
+    "Could not delete item": "Не вдалося видалити елемент.",
+    "Link copied": "Посилання скопійовано!",
+    "Could not copy the link": "Не вдалося скопіювати посилання."
   }
 }
