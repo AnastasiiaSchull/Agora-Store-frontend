@@ -381,6 +381,22 @@
     "Subtotal:": "Subtotal:",
     "SHOPPING BASKET": "SHOPPING BASKET"
   },
+  "Checkout": {
+    "CONTINUE": "CONTINUE",
+    "CHECKOUT": "CHECKOUT",
+    "DELIVERY ADDRESSES": "DELIVERY ADDRESSES",
+    "Item": "Item",
+    "Postage & Packing": "Postage & Packing",
+    "Order Total": "Order Total",
+    "Chosen delivery option": "Chosen delivery option",
+    "Estimated Days": "Estimated Days",
+    "DELIVERY ADDRESS": "DELIVERY ADDRESS",
+    "REVIEW ITEMS AND DELIVERY": "REVIEW ITEMS AND DELIVERY",
+    "PAY": "PAY",
+    "Sold by": "Sold by",
+    "Quantity": "Quantity"
+
+  },
   "AddAddress": {
     "somethingWrong": "Something went wrong. Try again.",
     "title": "ADD ADDRESS",

@@ -1,40 +1,35 @@
-interface ChartData {
+import {Address} from "@/types/account";
+
+export interface ChartData {
     dayOfWeek: string;
     quantityOfSales: number;
 }
-interface InfoAbtStoresData {
+export interface InfoAbtStoresData {
     storeName: string;
     totalOrders: number;
     totalRevenue: number;
 }
-interface MonthyRevenue {
+export interface MonthyRevenue {
     date: string;
     thisMonth: number;
     lastMonth: number;
 }
-interface SalesByCategory {
+export interface SalesByCategory {
     categoryName: string;
     quantityOfSales: number;
 }
 
 
-interface TotalStatisticsGeneral {
-    totalProducts: number;
-    totalOrderItems:number;
-    totalRevenue: string;
-    totalCustomers: number;
-    rating: number;
-}
 
-interface Review {
+export interface Review {
     userName: string;
     userSurname: string;
     date: string;
     comment: string;
     rating: string;
-  }  
+  }
 
-interface OrderItem {
+export interface OrderItem {
     id: number;
     date: string;
     quantity: number;
@@ -45,18 +40,18 @@ interface OrderItem {
     };
 
 }
-interface OrderItemFull {
+export interface OrderItemFull {
     id: number;
     date: string;
     quantity: number;
     priceAtMoment: number;
     status: string;
-    productDTO: Product;
+    productDTO: ProductForSeller;
     orderDTO: Order;
     shippingDTO: Shipping;
 
 }
-interface Product {
+export interface ProductForSeller {
     id: number;
     name: string;
     description: string;
@@ -73,44 +68,53 @@ interface Product {
     images: File[];
 }
 
-interface Order {
+export interface Order {
     id: number;
     totalPrice: number;
     customerDTO: Customer;
 }
-interface Customer {
+export interface Customer {
     id: number;
     userDTO: User;
 
 }
-interface User {
+export interface User {
     id: number;
     name: string;
     surname: string;
     email: string;
     phoneNumber: string;
 }
-interface Shipping {
+export interface Shipping {
     id: number;
     status: string;
     trackingNumber: string;
     deliveryOptionsDTO: DeliveryOption;
-    addressDTO: AddressWithUser;
+    addressDTO: Address;
 }
-interface DeliveryOption {
+export interface DeliveryOption {
     id: number;
     type: string;
     price: number;
     estimatedDays: string;
 
 }
-interface AddressWithUser {
-    id: number;
-    building: string;
-    street: string;
-    appartement: string;
-    postalCode: string;
-    city: string;
-    countryName: string;
-    userDTO: User;
+// interface AddressWithUser {
+//     id: number;
+//     building: string;
+//     street: string;
+//     appartement: string;
+//     postalCode: string;
+//     city: string;
+//     countryName: string;
+//     userDTO: User;
+// }
+
+export interface TotalStatisticsGeneral {
+    totalProducts: number;
+    totalOrderItems:number;
+    totalRevenue: string;
+    totalCustomers: number;
+    rating: number;
+
 }

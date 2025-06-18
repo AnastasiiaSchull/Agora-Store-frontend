@@ -1,16 +1,16 @@
 import PageWrapper from "@/components/ui/PageWrapper";
 import Navbar from "@/components/ui/Navbar";
 import {Footer} from "@/components/ui/Footer";
-import CheckoutServer from "@/components/pages/checkout/CheckoutServer";
+import CheckoutAddressServer from "@/components/pages/checkout/CheckoutAddressServer";
 
-async function CheckoutPage() {
+async function CheckoutAddressPage() {
     return (
         <PageWrapper>
             <Navbar/>
-            <CheckoutServer></CheckoutServer>
+            <CheckoutAddressServer></CheckoutAddressServer>
             <Footer/>
         </PageWrapper>
     );
 }
 
-export default CheckoutPage;
+export default CheckoutAddressPage;

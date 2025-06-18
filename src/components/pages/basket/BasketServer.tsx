@@ -5,6 +5,7 @@ import {GetProductsByIds} from '@/services/products'
 import ProductCards from "@/components/pages/basket/ProductCards";
 import {getTranslations}  from "next-intl/server";
 import type { Product } from "@/types/product";
+import { ProductForBasket } from "@/types/account";
 
 async function BasketServer(){
     const t =await getTranslations("Basket");

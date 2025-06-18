@@ -378,8 +378,22 @@
     "PROCEED TO CHECKOUT": "PASSER À LA CAISSE",
     "Subtotal:": "Sous-total :",
     "SHOPPING BASKET": "PANIER"
-
-},
+  },
+  "Checkout": {
+    "CONTINUE": "CONTINUER",
+    "CHECKOUT": "PASSER À LA CAISSE",
+    "DELIVERY ADDRESSES": "ADRESSES DE LIVRAISON",
+    "Item": "Article",
+    "Postage & Packing": "Frais de port et d'emballage",
+    "Order Total": "Total de la commande",
+    "Chosen delivery option": "Option de livraison choisie",
+    "Estimated Days": "Jours estimés",
+    "DELIVERY ADDRESS": "ADRESSE DE LIVRAISON",
+    "REVIEW ITEMS AND DELIVERY": "VÉRIFIER LES ARTICLES ET LA LIVRAISON",
+    "PAY": "PAYER",
+    "Sold by": "Vendu par",
+    "Quantity": "Quantité"
+  },
   "AddAddress": {
     "somethingWrong": "Une erreur s'est produite. Réessayez.",
     "title": "AJOUTER UNE ADRESSE",

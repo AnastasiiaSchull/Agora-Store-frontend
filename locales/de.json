@@ -381,6 +381,21 @@
     "SHOPPING BASKET": "WARENKORB"
 
   },
+  "Checkout": {
+    "CONTINUE": "WEITER",
+    "CHECKOUT": "ZUR KASSE",
+    "DELIVERY ADDRESSES": "LIEFERADRESSEN",
+    "Item": "Artikel",
+    "Postage & Packing": "Versand & Verpackung",
+    "Order Total": "Gesamtsumme",
+    "Chosen delivery option": "Gewählte Versandart",
+    "Estimated Days": "Voraussichtliche Tage",
+    "DELIVERY ADDRESS": "LIEFERADRESSE",
+    "REVIEW ITEMS AND DELIVERY": "ARTIKEL UND LIEFERUNG PRÜFEN",
+    "PAY": "BEZAHLEN",
+    "Sold by": "Verkauft von",
+    "Quantity": "Menge"
+  },
   "AddAddress": {
     "somethingWrong": "Etwas ist schiefgelaufen. Versuche es erneut.",
     "title": "ADRESSE HINZUFÜGEN",

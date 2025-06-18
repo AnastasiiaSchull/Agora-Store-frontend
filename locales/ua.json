@@ -382,6 +382,21 @@
     "Subtotal:": "Проміжна сума:",
     "SHOPPING BASKET": "КОШИК"
   },
+  "Checkout": {
+    "CONTINUE": "ПРОДОВЖИТИ",
+    "CHECKOUT": "ОФОРМЛЕННЯ ЗАМОВЛЕННЯ",
+    "DELIVERY ADDRESSES": "АДРЕСИ ДОСТАВКИ",
+    "Item": "Товар",
+    "Postage & Packing": "Доставка і пакування",
+    "Order Total": "Загальна сума замовлення",
+    "Chosen delivery option": "Обраний спосіб доставки",
+    "Estimated Days": "Орієнтовна кількість днів",
+    "DELIVERY ADDRESS": "АДРЕСА ДОСТАВКИ",
+    "REVIEW ITEMS AND DELIVERY": "ПЕРЕВІРКА ТОВАРІВ І ДОСТАВКИ",
+    "PAY": "ОПЛАТИТИ",
+    "Sold by": "Продавець",
+    "Quantity": "Кількість"
+  },
   "AddAddress": {
     "somethingWrong": "Щось пішло не так. Спробуйте ще раз.",
     "title": "ДОДАТИ АДРЕСУ",

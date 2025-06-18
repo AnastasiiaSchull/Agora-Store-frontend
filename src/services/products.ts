@@ -1,3 +1,7 @@
+import {ProductForSeller} from "@/types/seller-profile";
+import type { Product } from "@/types/product";
+import {Cart, ProductForBasket, ProductForCheckout} from "@/types/account";
+
 export async function searchProductsByName(name: string) {
     const response = await fetch(`http://localhost:5193/api/products/search?name=${name}`);
   
@@ -17,7 +21,7 @@ export async function searchProductsByName(name: string) {
     return await response.json();
   };
 
-export async function GetProductsBySeller(id: number): Promise<Product[]> {
+export async function GetProductsBySeller(id: number): Promise<ProductForSeller[]> {
     try {
 
         const response = await fetch(`http://localhost:5193/api/products/get-all-by-seller/${id}`);
@@ -68,6 +72,18 @@ export async function GetProduct(id: string): Promise<Product> {
     return data;
 }
 
+
+export async function GetProductForSeller(id: string): Promise<ProductForSeller> {
+    const response = await fetch(`http://localhost:5193/api/products/details/${id}`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch");
+    }
+    const data = await response.json();
+
+    return data;
+}
+
 export async function createFile(url: string){
     let response = await fetch(url);
     let data = await response.blob();
@@ -79,7 +95,7 @@ export async function createFile(url: string){
 }
 export async function GetProductsByIds(ids: number[]): Promise<ProductForBasket[]> {
     try {
-
+        console.log("IDS", ids);
         const response = await fetch('http://localhost:5193/api/products/get-by-ids/', {
             method: 'POST',
             headers: {
@@ -89,7 +105,30 @@ export async function GetProductsByIds(ids: number[]): Promise<ProductForBasket[
         });
 
         if (!response.ok) {
-            throw new Error("Failed to fetch");
+            throw new Error(response.statusText);
+        }
+        const data = await response.json();
+        console.log(data);
+        return data;
+
+    } catch (error) {
+        console.error("Error fetching stores:", error);
+        return [];
+    }
+}
+
+export async function GetProductsByIdsForCheckout(cart: Cart[]): Promise<ProductForCheckout[]> {
+    try {
+        const response = await fetch('http://localhost:5193/api/products/get-by-ids-for-checkout/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(cart)
+        });
+
+        if (!response.ok) {
+            throw new Error(response.statusText);
         }
         const data = await response.json();
         console.log(data);
@@ -109,7 +148,7 @@ export async function getSimilarProducts(productId: number): Promise<Product[]> 
 
 
 
-import type { Product } from "@/types/product";
+
 
 export async function getRecommendedProducts(
   queries: string[],

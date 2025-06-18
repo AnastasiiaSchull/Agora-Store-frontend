@@ -1,4 +1,6 @@
-interface CustomerOrder {
+import {DeliveryOption} from "@/types/seller-profile";
+
+export interface CustomerOrder {
   id: number;  
   userName: string;
   userSurname: string;  
@@ -16,7 +18,7 @@ interface CustomerOrder {
   date: string;  
 }
 
-interface Address {
+export interface Address {
     id: number;
     building: string;
     street: string;
@@ -25,7 +27,7 @@ interface Address {
     city: string;
     countryName: string;   
 }
-interface ProductForBasket {
+export interface ProductForBasket {
     id: number;
     name: string;
     description: string;
@@ -35,4 +37,21 @@ interface ProductForBasket {
     isAvailable: boolean;
     imagePath: string;
     deliveryOptions: DeliveryOption[];
+}
+export interface ProductForCheckout {
+    id: number;
+    name: string;
+    price: any;
+    quantity: number;
+    isAvailable: boolean;
+    imagePath: string;
+    deliveryOption: DeliveryOption;
+    storeName: string;
+}
+
+export interface Cart  {
+    productId: number;
+    deliveryOptionId: number;
+    quantity: number;
+    deliveryPrice: number;
 }
