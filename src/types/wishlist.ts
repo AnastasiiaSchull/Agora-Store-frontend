@@ -1,3 +1,5 @@
+import {Product} from "@/types/product";
+
 export interface ProductWishlist {
   productId: number;
   dateAdded: string; 

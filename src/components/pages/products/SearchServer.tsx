@@ -13,7 +13,7 @@ type SearchParams = {
     brands?: string | string[];
     imageSearch?: string;
 }
-export default async function SearchServer(props: {searchParams: SearchParams}) {
+export default async function SearchServer(props: { searchParams: SearchParams }) {
     const t = await getTranslations("Search");
     const tCategories = await getTranslations("Categories");
     const query = props.searchParams.query ?? "";
@@ -45,56 +45,57 @@ export default async function SearchServer(props: {searchParams: SearchParams}) 
             .filter((id) => !isNaN(id));
 
 
-         // сначала пробуем мультиязычный поиск
+        // сначала пробуем мультиязычный поиск
         products = await searchMultilangProducts(mappedQuery, locale);
 
         // обычный поиск, если multilang ничего не дал
         if (!products.length) {
-        products = await searchProductsByName(mappedQuery);
-        // если ничего не найдено —fuse.js
-        if (!products.length) {
-            const all = await fetchAllProducts();
-            const fuse = new Fuse(all, {
-                keys: ["name", "brand.name", "subcategory.name", "category.name"],
-                includeScore: true,
-                threshold: 0.5,
-                distance: 500,
-                ignoreLocation: true,
-                ignoreFieldNorm: true,
-            });
+            products = await searchProductsByName(mappedQuery);
+            // если ничего не найдено —fuse.js
+            if (!products.length) {
+                const all = await fetchAllProducts();
+                const fuse = new Fuse(all, {
+                    keys: ["name", "brand.name", "subcategory.name", "category.name"],
+                    includeScore: true,
+                    threshold: 0.5,
+                    distance: 500,
+                    ignoreLocation: true,
+                    ignoreFieldNorm: true,
+                });
 
-            // пробуем как есть
-            let fuseResults = fuse.search(mappedQuery);
+                // пробуем как есть
+                let fuseResults = fuse.search(mappedQuery);
 
-            // если не найдено —  версия без пробелов
-            if (!fuseResults.length && mappedQuery.includes(" ")) {
-                const queryWithoutSpaces = mappedQuery.replace(/\s+/g, "");
-                fuseResults = fuse.search(queryWithoutSpaces);
+                // если не найдено —  версия без пробелов
+                if (!fuseResults.length && mappedQuery.includes(" ")) {
+                    const queryWithoutSpaces = mappedQuery.replace(/\s+/g, "");
+                    fuseResults = fuse.search(queryWithoutSpaces);
+                }
+                console.log("search for:", mappedQuery);
+                console.log("res:", fuseResults);
+
+                products = fuseResults.map((r) => r.item);
             }
-            console.log("search for:", mappedQuery);
-            console.log("res:", fuseResults);
-
-            products = fuseResults.map((r) => r.item);
+            //  фильтрация по цене, рейтингу и брендам
+            products = products.filter(
+                (p: { price: number; rating: number }) =>
+                    p.price >= minPrice &&
+                    p.price <= maxPrice &&
+                    p.rating >= minRating
+            )
+                .filter((p: { brand?: { id: number | string } }) =>
+                    brandIds.length === 0 || (p.brand && brandIds.includes(Number(p.brand.id)))
+                );
         }
-        //  фильтрация по цене, рейтингу и брендам
-        products = products.filter(
-            (p: { price: number; rating: number }) =>
-                p.price >= minPrice &&
-                p.price <= maxPrice &&
-                p.rating >= minRating
-        )
-            .filter((p: { brand?: { id: number | string } }) =>
-                brandIds.length === 0 || (p.brand && brandIds.includes(Number(p.brand.id)))
-            );
+
+
+        return (
+            <SearchResultsClient
+                resultsForText={resultsForText}
+                noResultsText={noResultsText}
+                categoryName={categoryName}
+                products={products}
+            />
+        );
     }
-
-
-    return (
-        <SearchResultsClient
-            resultsForText={resultsForText}
-            noResultsText={noResultsText}
-            categoryName={categoryName}
-            products={products}
-        />
-    );
-}
+};
