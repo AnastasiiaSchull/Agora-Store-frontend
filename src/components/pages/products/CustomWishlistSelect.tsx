@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-
-type Wishlist = {
-  id: number;
-  name: string;
-  products: { imagePath: string; name: string }[];
-};
+import type { Wishlist } from "@/types/wishlist";
 
 export default function CustomWishlistSelect({
   wishlists,
@@ -48,20 +43,29 @@ export default function CustomWishlistSelect({
 
       {open && (
         <ul className="select-dropdown">
-          {wishlists.map((wishlist) => (
-            <li
-              key={wishlist.id}
-              className="select-option"
-              onClick={() => handleSelect(wishlist.id)}
-            >
-              <img
-                src={wishlist.products[0]?.imagePath || "/default-product.png"}
-                alt={wishlist.products[0]?.name || "Product image"}
-                className="wishlist-option-image"
-              />
-              <span>{wishlist.name}</span>
-            </li>
-          ))}
+          {wishlists.map((wishlist) => {
+            // ищем первый продукт с imagePath
+            const firstWithImage = wishlist.products.find(p => p.imagePath);
+
+            return (
+              <li
+                key={wishlist.id}
+                className="select-option"
+                onClick={() => handleSelect(wishlist.id)}
+              >
+                {firstWithImage ? (
+                  <img
+                    src={firstWithImage.imagePath!}
+                    alt={firstWithImage.name ?? "Product image"}
+                    className="wishlist-option-image"
+                  />
+                ) : (
+                  <div className="wishlist-option-placeholder" />
+                )}
+                <span>{wishlist.name}</span>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

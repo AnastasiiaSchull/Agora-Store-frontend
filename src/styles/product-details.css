@@ -162,3 +162,10 @@
   object-fit: cover;  
   margin-right: 10px;
 }
+
+.wishlist-option-placeholder {
+  width: 32px;
+  height: 32px;
+  background-color: #f0f0f0; 
+  margin-right: 10px; 
+}
