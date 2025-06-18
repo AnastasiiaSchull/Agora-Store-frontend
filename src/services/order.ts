@@ -1,4 +1,5 @@
 import OrderItems from "@/components/pages/seller-profile/OrderItems";
+import {OrderItem, OrderItemFull} from "@/types/seller-profile";
 
 export async function GetNewOrders(id: number): Promise<OrderItem[]> {
     try {

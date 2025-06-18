@@ -1,10 +1,15 @@
-import {GetProduct, createFile} from "@/services/products";
+import {GetProduct, createFile, GetProductForSeller} from "@/services/products";
 import UpdateProduct from "@/components/pages/seller-profile/UpdateProduct";
+type Props = {
+    id: string,
+    productId: string
+}
 
-const EditProductPage = async ({ params }: { params: { id: string, productId: string } }) => {
-    const product = await GetProduct(params.productId);
+const EditProductPage = async (props : { params: Promise<Props> }) => {
+    const params = await props.params;
+    const product = await GetProductForSeller(params.productId);
     let files: File[] = [];
-    if(product.imagesUrls !== null) {
+     if(product.imagesUrls !== undefined) {
         for (const url of product.imagesUrls) {
             const file = await createFile(url);
             files.push(file);

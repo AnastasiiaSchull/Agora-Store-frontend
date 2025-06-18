@@ -4,39 +4,38 @@ import SearchResultsClient from "@/components/pages/products/SearchResultsClient
 import Fuse from "fuse.js";
 import {categoryMap} from "@/utils/category-map";
 
-export default async function SearchServer({searchParams}: {
-    searchParams: {
-        query?: string;
-        minPrice?: string;
-        maxPrice?: string;
-        minRating?: string;
-        brands?: string | string[];
-        imageSearch?: string;
-    };
-}) {
+type SearchParams = {
+    query?: string;
+    minPrice?: string;
+    maxPrice?: string;
+    minRating?: string;
+    brands?: string | string[];
+    imageSearch?: string;
+}
+export default async function SearchServer(props: {searchParams: SearchParams}) {
     const t = await getTranslations("Search");
     const tCategories = await getTranslations("Categories");
-    const query = searchParams.query ?? "";
+    const query = props.searchParams.query ?? "";
     const mappedQuery = categoryMap[query] ?? query;
 
     const resultsForText = t("resultsFor");
     const noResultsText = t("noResults");
     const categoryName = tCategories.has(mappedQuery) ? tCategories(mappedQuery) : mappedQuery;
 
-    const minPrice = parseFloat(searchParams.minPrice || "0");
-    const maxPrice = parseFloat(searchParams.maxPrice || "100000");
-    const minRating = Number(searchParams.minRating || 0);
+    const minPrice = parseFloat(props.searchParams.minPrice || "0");
+    const maxPrice = parseFloat(props.searchParams.maxPrice || "100000");
+    const minRating = Number(props.searchParams.minRating || 0);
 
     let products: any[] = [];
-    const isImageSearch = searchParams.imageSearch === "true";
+    const isImageSearch = props.searchParams.imageSearch === "true";
     //Если в адрессной строке нету isImageSearch, то выполняется обычный поиск.
     //Если в адресной строке есть isImageSearch, то копмпонент SearchResultClient достанет объекты поиска из sessionStorage
     if (!isImageSearch) {
         // фильтрация брендов
-        const rawBrands = Array.isArray(searchParams.brands)
-            ? searchParams.brands
-            : searchParams.brands
-                ? [searchParams.brands]
+        const rawBrands = Array.isArray(props.searchParams.brands)
+            ? props.searchParams.brands
+            : props.searchParams.brands
+                ? [props.searchParams.brands]
                 : [];
 
         const brandIds = rawBrands

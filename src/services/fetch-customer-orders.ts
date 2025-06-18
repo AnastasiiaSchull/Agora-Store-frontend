@@ -1,4 +1,6 @@
 import decryptData from "@/services/session";
+import {CustomerOrder} from "@/types/account";
+
 
 export async function fetchYourOrders(id: string, months?: number): Promise<CustomerOrder[]> {
   try {

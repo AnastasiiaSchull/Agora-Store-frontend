@@ -11,7 +11,7 @@ import { useTranslations } from "next-intl";
 import Swal from "sweetalert2";
 
 type Props = {
-    storeId: number;
+    id: number;
 };
 
 const deliveryTypes = [
@@ -20,7 +20,9 @@ const deliveryTypes = [
     { label: "Same Day", value: "SameDay" }
 ];
 
-export default function AddDeliveryOption({ storeId }: Props) {
+export default function AddDeliveryOption( props: { params: Props } ) {
+    const storeId = props.params.id;
+
     const [type, setType] = useState("Standard");
     const [price, setPrice] = useState("");
     const [estimatedDays, setEstimatedDays] = useState("");

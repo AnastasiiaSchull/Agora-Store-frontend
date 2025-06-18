@@ -1,4 +1,5 @@
 import decryptData from "@/services/session"
+import {Review} from "@/types/seller-profile";
 
 export async function fetchReviews(sellerId: string): Promise<Review[]> {
   try {

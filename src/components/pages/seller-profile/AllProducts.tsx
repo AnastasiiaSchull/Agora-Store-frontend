@@ -4,10 +4,11 @@ import "@/styles/globals.css";
 import "@/styles/profile.css";
 import {GetFiltredOrders} from "@/services/order";
 import AllProductsClient from "@/components/pages/seller-profile/AllProductsClient";
-
+import {ProductForSeller} from "@/types/seller-profile";
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 
-async function AllProducts({searchParams, params,}: {
+
+type AllProductsProps = {
     params: { id: string };
     searchParams?: {
         page?: string;
@@ -15,28 +16,29 @@ async function AllProducts({searchParams, params,}: {
         filterField?: string;
         filterValue?: string;
     };
-}) {
+};
 
-     const page = parseInt(searchParams?.page || "1");
-     const pageSize = parseInt(searchParams?.pageSize || "10");
-     const filterField = searchParams?.filterField || "";
-     const filterValue = (searchParams?.filterValue || "").toLowerCase();
-     let data: Product[] = [];
-     if(filterValue == ""){
-         data = await GetProductsBySeller(parseInt(params.id));
-     }
+async function AllProducts({ params, searchParams }: AllProductsProps) {
 
-     // if(filterValue != ""){
-     //     data = await GetFiltredProducts(
-     //         parseInt(params.id),
-     //         filterField,
-     //         filterValue)
-     // }
-     const paginatedProducts = data.slice((page - 1) * pageSize, page * pageSize);
+    const page = parseInt(searchParams?.page || "1");
+    const pageSize = parseInt(searchParams?.pageSize || "10");
+    const filterField = searchParams?.filterField || "";
+    const filterValue = (searchParams?.filterValue || "").toLowerCase();
+    let data: ProductForSeller[] = [];
+    if (filterValue == "") {
+        data = await GetProductsBySeller(parseInt(params.id));
+    }
+
+    // if(filterValue != ""){
+    //     data = await GetFiltredProducts(
+    //         parseInt(params.id),
+    //         filterField,
+    //         filterValue)
+    // }
+    const paginatedProducts = data.slice((page - 1) * pageSize, page * pageSize);
 
 
-
-     return (
+    return (
         <AllProductsClient
             id={parseInt(params.id)}
             page={page}
@@ -46,4 +48,5 @@ async function AllProducts({searchParams, params,}: {
         />
     );
 }
+
 export default AllProducts;

@@ -6,6 +6,7 @@ import Cookies from "js-cookie";
 import Swal from "sweetalert2";
 import {useTranslations} from "next-intl";
 import {usePathname, useRouter} from "next/navigation";
+import {ProductForBasket} from "@/types/account";
 
 interface Props {
     products: ProductForBasket[];
@@ -85,15 +86,7 @@ function ProductCards({products}: Props) {
 
     }, [quantities, selectedProducts, productList]);
 
-    useEffect(() => {
-        selectedProducts?.forEach((productId, iProduct) => {
-            selectedProductsDeliveryOption.forEach((item, index) => {
 
-
-            })
-        });
-
-    }, [selectedProducts]);
 
     useEffect(() => {
         const newSelectedProductsDeliveryOption = selectedProductsDeliveryOption.filter(
@@ -214,23 +207,6 @@ function ProductCards({products}: Props) {
                 return newArray;
             }
         });
-        // const rawTotal = sessionStorage.getItem("total");
-        //
-        // if (rawTotal) {
-        //     let totalFromSession = JSON.parse(rawTotal);
-        //     console.log("NOT NULL");
-        //     totalFromSession.deliveriesPrice += numberPrice;
-        //     sessionStorage.setItem("total", JSON.stringify(totalFromSession));
-        // } else {
-        //     console.log("BUT NULL");
-        //     let total = {
-        //         deliveriesPrice: numberPrice,
-        //         total: subtotal,
-        //         itemsPrice: subtotal - numberPrice
-        //     };
-        //     sessionStorage.setItem("total", JSON.stringify(total));
-        // }
-        //
 
 
         // Убедиться, что товар выбран
@@ -244,56 +220,22 @@ function ProductCards({products}: Props) {
         }
     };
 
-    // const handleSelectedProducts = (productId: number) => {
-    //     setSelectedProducts(prev => {
-    //         const current = prev || [];
-    //         if (current.includes(productId)) {
-    //             return current.filter(id => id !== productId);
-    //         } else {
-    //             return [...current, productId];
-    //         }
-    //     });
-    //
-    // }
-    // const handleCheckout = () => {
-    //     const hasMissingDelivery = selectedProducts.some(productId => {
-    //         return !selectedProductsDeliveryOption.some(item => item.productId === productId);
-    //     });
-    //
-    //     if (hasMissingDelivery) {
-    //         Swal.fire({
-    //             title: `Add delivery options to all selected products`,
-    //             icon: "info",
-    //             confirmButtonText: "OK",
-    //         });
-    //         return;
-    //     }
-    //     sessionStorage.setItem("checkoutProducts", JSON.stringify(selectedProductsDeliveryOption));
-    //     router.push(`/${currentLocale}/checkout`);
-    //
-    // };
-
 
     const handleSelectedProducts = (productId: number, price: number) => {
         setSelectedProducts(prev => {
             const current = prev || [];
 
-            // ✅ Ищем по productId, так как теперь каждый элемент — объект
             const isSelected = current.some(item => item.productId === productId);
 
             if (isSelected) {
-                // ✅ Удаляем объект по productId
                 return current.filter(item => item.productId !== productId);
             } else {
-                // ✅ Добавляем объект с productId и price
                 return [...current, { productId, price }];
             }
         });
     };
 
-// ✅ Обновлённый handleCheckout
     const handleCheckout = () => {
-        // ✅ Проверка теперь по item.productId, потому что selectedProducts — массив объектов
         const hasMissingDelivery = selectedProducts.some(product =>
             !selectedProductsDeliveryOption.some(option => option.productId === product.productId)
         );
@@ -308,7 +250,7 @@ function ProductCards({products}: Props) {
         }
 
         sessionStorage.setItem("checkoutProducts", JSON.stringify(selectedProductsDeliveryOption));
-        router.push(`/${currentLocale}/checkout`);
+        router.push(`/${currentLocale}/checkout/address`);
     };
 
 

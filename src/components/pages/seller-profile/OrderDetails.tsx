@@ -6,7 +6,6 @@ import "@/styles/profile.css";
 import "@/styles/order.css";
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 import {GetOrderDetails} from "@/services/order";
-import ShippmentForm from "./ShippentForm"
 import ShipmentForm from "@/components/pages/seller-profile/ShippentForm";
 
 interface Props {
@@ -56,11 +55,11 @@ export default async function OrderDetails({orderId, storeId}: Props) {
 
                         <div className="ship-to-column">
                             <p><span className="label-for-ship-to-column">{locale("Name")}:</span> {user?.name} {user?.surname}</p>
-                            <p><span className="label-for-ship-to-column">{locale("Address")}:</span> {address?.city} {address?.postalCode} {address?.street} {address?.building} / {address?.appartement} </p>
+                            <p><span className="label-for-ship-to-column">{locale("Address")}:</span> {address.city} {address?.postalCode} {address?.street} {address?.building} / {address?.appartement} </p>
                         </div>
                         <div className="ship-to-column">
                             <p><span className="label-for-ship-to-column">{locale("Delivery type")}: </span>{shipping?.deliveryOptionsDTO.type}</p>
-                            <p><span className="label-for-ship-to-column">{locale("Country")}:</span> {address?.countryName}</p>
+                            <p><span className="label-for-ship-to-column">{locale("Country")}:</span> {address.countryName}</p>
 
                         </div>
                         <div className="ship-to-column">

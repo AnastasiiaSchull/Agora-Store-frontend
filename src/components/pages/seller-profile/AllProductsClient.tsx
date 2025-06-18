@@ -12,13 +12,14 @@ import PaginationClientSelect from "@/components/ui/pagination/paginationClientS
 import FiltrationPanel from "@/components/ui/FiltrationPanel";
 import ExportOrdersPart from "@/components/pages/seller-profile/ExportOrdersPart";
 import {PaginationWithLinks} from "@/components/ui/pagination";
+import {ProductForSeller} from "@/types/seller-profile";
 
 
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 
 
 interface Props {
-    products: Product[];
+    products: ProductForSeller[];
     page: number;
     pageSize: number;
     id: number;
