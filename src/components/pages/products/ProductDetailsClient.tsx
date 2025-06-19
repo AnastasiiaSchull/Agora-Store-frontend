@@ -40,6 +40,9 @@ export default function ProductDetailsClient({
   const [selectedWishlistId, setSelectedWishlistId] = useState<number | null>(
     null
   );
+  const [selectedImage, setSelectedImage] = useState<string>(
+  product.imagePath || product.imagesUrls?.[0] || "/default-product.png"
+);
 
   console.log("Store:", product.store);
   console.log("Seller:", product.sellerId);
@@ -123,7 +126,8 @@ export default function ProductDetailsClient({
           <div className="product-left">
             <div className="product-main-image">
               <Image
-                src={product.imagePath || "/default-product.png"}
+                src={selectedImage}
+                // src={product.imagePath || "/default-product.png"}
                 alt={product.name ?? "Product"}
                 width={500}
                 height={500}
@@ -131,7 +135,10 @@ export default function ProductDetailsClient({
               />
             </div>
 
-            <ProductGallery images={product.imagesUrls || []} />
+            <ProductGallery
+              images={product.imagesUrls || []}
+              onSelectImage={setSelectedImage}
+            />
           </div>
 
           <div className="product-info">

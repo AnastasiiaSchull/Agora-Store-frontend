@@ -8,7 +8,13 @@ import "swiper/css/pagination";
 import Image from "next/image";
 import "@/styles/product-gallery.css";
 
-export default function ProductGallery({ images }: { images: string[] }) {
+export default function ProductGallery({
+  images,
+  onSelectImage,
+}: {
+  images: string[];
+  onSelectImage: (img: string) => void;
+}) {
   return (
     <div className="product-gallery">
       <Swiper
@@ -33,6 +39,8 @@ export default function ProductGallery({ images }: { images: string[] }) {
                     width={90}
                     height={90}
                     className="gallery-image"
+                    onClick={() => onSelectImage(img)}
+                    style={{ cursor: "pointer" }}
                   />
                 </div>
               </SwiperSlide>
