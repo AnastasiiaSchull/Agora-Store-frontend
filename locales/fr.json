@@ -355,7 +355,8 @@
     "results": "Résultats",
     "price": "Prix",
     "brands": "Marques",
-    "customerReviews": "Avis des clients"
+    "customerReviews": "Avis des clients",
+    "ResetFilters": "Réinitialiser les filtres"
   },
   "Pagination": {
     "previous": "Précédent",
@@ -466,7 +467,8 @@
   "yourQuestion": "Votre question",
   "submitSuccess": "Votre message a été envoyé avec succès !",
   "submitError": "Échec de l'envoi de votre message. Veuillez réessayer plus tard."
-},"StorePage": {
-  "ourProducts": "NOS PRODUITS"
-}
+  },
+  "StorePage": {
+    "ourProducts": "NOS PRODUITS"
+  }
 }

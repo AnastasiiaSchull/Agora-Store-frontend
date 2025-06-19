@@ -355,7 +355,8 @@
     "results": "Ergebnisse",
     "price": "Preis",
     "brands": "Marken",
-    "customerReviews": "Kundenrezensionen"
+    "customerReviews": "Kundenrezensionen",
+    "ResetFilters": "Filter zurücksetzen"
   },
   "Pagination": {
     "previous": "Zurück",

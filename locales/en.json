@@ -356,7 +356,8 @@
     "results": "Results",
     "price": "Price",
     "brands": "Brands",
-    "customerReviews": "Customer Reviews"
+    "customerReviews": "Customer Reviews",
+    "ResetFilters": "Reset Filters"
   },
   "Pagination": {
     "previous": "Previous",

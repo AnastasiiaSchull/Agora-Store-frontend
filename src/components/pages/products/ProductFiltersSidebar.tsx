@@ -6,7 +6,7 @@ import { fetchBrandsBySubcategoryOrCategory } from "@/services/products";
 import PriceFilter from "@/components/ui/PriceFilter";
 import { useRouter, useSearchParams } from "next/navigation";
 import { fetchCategories, fetchSubcategories } from "@/services/categories";
-import { Star } from "lucide-react";
+import { Star, FunnelX } from "lucide-react";
 
 export default function ProductFiltersSidebar() {
   const t = useTranslations("ProductFilters");
@@ -17,6 +17,8 @@ export default function ProductFiltersSidebar() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [resetClicked, setResetClicked] = useState(false);
+  const [resetTriggered, setResetTriggered] = useState(false);
 
   useEffect(() => {
     const selected = searchParams.getAll("brands");
@@ -93,6 +95,7 @@ export default function ProductFiltersSidebar() {
     params.set("minRating", minRating.toString());
     params.set("page", "1");
     router.push(`?${params.toString()}`);
+    setResetClicked(false);
   };
 
   const toggleBrand = (brandId: number) => {
@@ -110,6 +113,7 @@ export default function ProductFiltersSidebar() {
     }
     params.set("page", "1");
     router.push(`?${params.toString()}`);
+    setResetClicked(false);
   };
 
   const visibleBrands = showAll ? brands : brands.slice(0, COUNT);
@@ -124,13 +128,25 @@ export default function ProductFiltersSidebar() {
     params.delete("page");
 
     router.push(`?${params.toString()}`);
+    setResetClicked(true);
+    setResetTriggered(true);
   };
+
+  useEffect(() => {
+    if (resetTriggered) {
+      setMinRating(4.0); 
+    }
+  }, [resetTriggered]);
 
   return (
     <aside className="product-filters-sidebar">
       {/* price */}
 
-      <PriceFilter />
+      <PriceFilter
+        setResetClicked={setResetClicked}
+        resetTriggered={resetTriggered}
+        setResetTriggered={setResetTriggered}
+      />
 
       {/* brands */}
       <div className="filter-section">
@@ -171,7 +187,10 @@ export default function ProductFiltersSidebar() {
       <div className="filter-section">
         <h3 className="filter-section-title">{t("customerReviews")}</h3>
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <span> <Star size={20} strokeWidth={0} color="#FACC15" fill="#FACC15" /></span>
+          <span>
+            {" "}
+            <Star size={20} strokeWidth={0} color="#FACC15" fill="#FACC15" />
+          </span>
           <input
             type="number"
             min="0"
@@ -191,20 +210,29 @@ export default function ProductFiltersSidebar() {
           </button>
         </div>
       </div>
-
       <div style={{ marginTop: "20px" }}>
         <button
           onClick={handleResetFilters}
           style={{
-            padding: "6px 12px",
-            backgroundColor: "#f44336",
-            color: "white",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            background: "transparent",
             border: "none",
-            cursor: "pointer",
             fontSize: "14px",
+            fontWeight: 600,
+            color: resetClicked ? "#c0c0c0" : "#000",
+            cursor: "pointer",
+            padding: "6px 10px",
+            fontFamily: "'Roboto Condensed', sans-serif",
           }}
         >
-          Reset filters
+          <FunnelX
+            size={20}
+            strokeWidth={2}
+            color={resetClicked ? "#c0c0c0" : "#000"}
+          />
+          {t("ResetFilters")}
         </button>
       </div>
     </aside>

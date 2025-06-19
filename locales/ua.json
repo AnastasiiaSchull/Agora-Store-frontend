@@ -357,7 +357,8 @@
     "results": "Результати",
     "price": "Ціна",
     "brands": "Бренди",
-    "customerReviews": "Відгуки клієнтів"
+    "customerReviews": "Відгуки клієнтів",
+     "ResetFilters": "Скинути фільтри"
   },
   "Pagination": {
     "previous": "Попередня",
