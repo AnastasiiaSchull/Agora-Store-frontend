@@ -445,5 +445,13 @@
     "Could not delete item": "Impossible de supprimer l'article.",
     "Link copied": "Lien copié !",
     "Could not copy the link": "Impossible de copier le lien"
-  }
+  },
+  "CustomerService": {
+  "How can we help you": "Comment pouvons-nous vous aider ?",
+  "yourName": "Votre prenom",
+  "Email": "E-mail",
+  "yourQuestion": "Votre question",
+  "submitSuccess": "Votre message a été envoyé avec succès !",
+  "submitError": "Échec de l'envoi de votre message. Veuillez réessayer plus tard."
+}
 }
