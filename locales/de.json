@@ -466,5 +466,8 @@
   "yourQuestion": "Ihre Frage",
   "submitSuccess": "Ihre Nachricht wurde erfolgreich gesendet!",
   "submitError": "Das Senden Ihrer Nachricht ist fehlgeschlagen. Bitte versuchen Sie es später erneut."
+},
+"StorePage": {
+  "ourProducts": "UNSERE PRODUKTE"
 }
 }

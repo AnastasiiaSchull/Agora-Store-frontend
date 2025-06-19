@@ -6,7 +6,8 @@ import type { Product } from "@/types/product";
 import Navbar from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { StoreHero } from "./StoreHero";
-
+import { useTranslations } from "next-intl";
+import Spinner from "@/components/ui/Spinner";
 
 type Props = {
   id: string; // storeId
@@ -17,6 +18,7 @@ export default function StoreGrid({ id }: Props) {
   const [storeName, setStoreName] = useState("");
   const [storeDescription, setStoreDescription] = useState("");
   const [loading, setLoading] = useState(true);
+  const t = useTranslations("StorePage");
 
   useEffect(() => {
     async function fetchStoreData() {
@@ -48,7 +50,7 @@ export default function StoreGrid({ id }: Props) {
     fetchStoreData();
   }, [id]);
 
-  if (loading) return <p>...</p>;
+  if (loading) return <Spinner fullScreen />;
 
   return (
     <div>
@@ -57,7 +59,7 @@ export default function StoreGrid({ id }: Props) {
     <div>
       <h1>{storeName.toUpperCase()}</h1>
       <p>{storeDescription}</p>
-      <h1>OUR PRODUCTS</h1>
+      <h1>{t("ourProducts")}</h1>
       <div className="product-grid-similar">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />

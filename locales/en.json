@@ -467,5 +467,8 @@
     "yourQuestion": "Your question",
     "submitSuccess": "Your message has been sent successfully!",
     "submitError": "Failed to send your message. Please try again later."
-  }
+  },
+  "StorePage": {
+  "ourProducts": "OUR PRODUCTS"
+}
 }

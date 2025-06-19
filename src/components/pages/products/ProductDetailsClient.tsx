@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Product } from "@/types/product";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { Footer } from "@/components/ui/Footer";
 import Navbar from "@/components/ui/Navbar";
@@ -34,9 +34,12 @@ export default function ProductDetailsClient({
   wishlists: Wishlist[];
 }) {
   const t = useTranslations("ProductDetails");
+  const locale = useLocale();
   const [deliveryOptions, setDeliveryOptions] = useState<DeliveryOption[]>([]);
   const [isLoadingDelivery, setIsLoadingDelivery] = useState(true);
-  const [selectedWishlistId, setSelectedWishlistId] = useState<number | null>(null);
+  const [selectedWishlistId, setSelectedWishlistId] = useState<number | null>(
+    null
+  );
 
   console.log("Store:", product.store);
   console.log("Seller:", product.sellerId);
@@ -65,11 +68,11 @@ export default function ProductDetailsClient({
   }, [product.store?.id]);
 
   const groupedDeliveryOptions: { [key: string]: DeliveryOption | undefined } =
-  {
-    standard: undefined,
-    express: undefined,
-    sameday: undefined,
-  };
+    {
+      standard: undefined,
+      express: undefined,
+      sameday: undefined,
+    };
 
   deliveryOptions.forEach((opt) => {
     const key = opt.type.toLowerCase();
@@ -111,7 +114,6 @@ export default function ProductDetailsClient({
     }
   };
 
-
   return (
     <div>
       <Navbar />
@@ -135,9 +137,9 @@ export default function ProductDetailsClient({
           <div className="product-info">
             <h1 className="title">{product.name}</h1>
 
-            {product.store?.name && (
+            {product.store?.id && (
               <Link
-                href={`/store/${product.store.name}`}
+                href={`/${locale}/store/${product.store.id}`}
                 className="visit-store-link"
               >
                 {t("visitStore")}
