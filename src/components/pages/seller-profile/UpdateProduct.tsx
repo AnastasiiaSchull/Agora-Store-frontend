@@ -9,13 +9,15 @@ import "@/styles/menu-profile.css";
 import "@/styles/add-product.css";
 import {router} from "next/client";
 import {usePathname} from "next/navigation";
+import {ProductForSeller} from "@/types/seller-profile";
+
 
 interface Props {
     params: {
         productId: string;
         id: string;
     };
-    product: Product;
+    product: ProductForSeller;
     files: File[];
 }
 function  UpdateProduct({ params, product, files }: Props) {
@@ -38,7 +40,7 @@ function  UpdateProduct({ params, product, files }: Props) {
         id: product.id,
         productName: product.name,
         description: product.description,
-        brandId: product.brandId,
+        brandId: product.id,
         categoryId: product.categoryId,
         subcategoryId: product.subcategoryId,
         price: price,

@@ -1,17 +1,17 @@
 import {useTranslations} from 'next-intl';
-import LoginPage from '@/components/pages/login/LoginPage';
+import Login from '@/components/pages/login/Login';
 import LayoutWrapper from '@/components/ui/LayoutWrapper';
 import "@/styles/auth.css"
 
-function Login() {
+function LoginPage() {
     const t = useTranslations('HomePage');
     return (
       <div>
         {/* <h1>{t('title')}</h1> */}
        <LayoutWrapper>
-        <LoginPage/>
+        <Login/>
         </LayoutWrapper>
       </div>
     );
 }
-export default Login;
+export default LoginPage;

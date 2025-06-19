@@ -7,7 +7,6 @@ import "@/styles/product-grid.css";
 import Swal from "sweetalert2";
 import Cookies from "js-cookie";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import Spinner from "@/components/ui/Spinner";
@@ -72,7 +71,7 @@ export function ProductCard({ product }: { product: Product }) {
         ) : (
           <Image
             src={product.imagePath || "/default-product.png"}
-            alt={product.name}
+            alt={product.name || "photo"}
             width={225}
             height={225}
             style={{ objectFit: "contain" }}

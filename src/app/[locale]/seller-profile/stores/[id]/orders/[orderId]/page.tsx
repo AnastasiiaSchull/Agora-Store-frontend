@@ -1,15 +1,15 @@
 import OrderDetails from "@/components/pages/seller-profile/OrderDetails";
 
 type Props = {
-    params: {
-        orderId: string;
-        id: string;
-    };
+    orderId: string;
+    id: string;
+
 };
 
-export default async function OrdersPage({ params }: Props) {
+export default async function OrdersPage(props: {params: Promise<Props>}) {
+    const params = await props.params;
     const storeId = Number(params.id);
     const orderId = Number(params.orderId);
 
-    return <OrderDetails orderId={orderId} storeId={storeId} />;
+    return <OrderDetails orderId={orderId} storeId={storeId}/>;
 }

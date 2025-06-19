@@ -10,6 +10,7 @@ import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
 import { GetInfoAbtStores, GetMonthyRevenueGeneral, GetSalesByCategoryGeneral, GetTotalStatisticsGeneral, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
+import {TotalStatisticsGeneral} from "@/types/seller-profile";
 
 async function Dashboard() {
   const locale = await getTranslations("AdminBusiness");

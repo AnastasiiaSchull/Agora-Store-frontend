@@ -1,6 +1,7 @@
 import OrdersClient from "@/components/pages/seller-profile/OrdersClient";
 import {GetFiltredOrders, GetOrders} from "@/services/order";
 import "@/styles/profile.css";
+import {OrderItem} from "@/types/seller-profile";
 
 export default async function Orders({searchParams, params,}: {
     params: { id: string };

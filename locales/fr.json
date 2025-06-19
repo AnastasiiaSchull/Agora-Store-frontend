@@ -187,7 +187,21 @@
     "productAddFailed": "❌ Échec de l’ajout du produit",
     "dragAndDrop": "ou faites glisser et déposez",
     "Edit": "Modifier",
-    "Delete": "Supprimer"
+    "Delete": "Supprimer",
+    "settings": "Paramètres",
+    "settings2": "PARAMÈTRES",
+    "save": "Sauvegarder",
+    "email": "E-mail",
+    "phone": "Numéro de téléphone",
+    "address": "Adresse",
+    "country": "Pays",
+    "city": "Ville",
+    "streetAddress": "Adresse de la rue",
+    "building": "Bâtiment",
+    "appartement": "Appartement",
+    "postalCode": "Code Postal",
+    "language": "Langue",
+    "loading": "Chargement..."
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
@@ -365,7 +379,12 @@
       "standard": "STANDARD",
       "express": "EXPRESS",
       "sameday": "LE JOUR MÊME"
-    }
+    },
+    "addToList": "AJOUTER À LA LISTE",
+    "has been added to your wishlist": "a été ajouté à votre liste de courses",
+    "Error": "Erreur",
+    "Product added": "Produit ajouté",
+    "Failed to add product to wishlist": "Échec de l'ajout du produit à la liste de courses"
   },
   "Basket": {
     "Added to basket!": "Ajouté au panier !",
@@ -378,8 +397,22 @@
     "PROCEED TO CHECKOUT": "PASSER À LA CAISSE",
     "Subtotal:": "Sous-total :",
     "SHOPPING BASKET": "PANIER"
-
-},
+  },
+  "Checkout": {
+    "CONTINUE": "CONTINUER",
+    "CHECKOUT": "PASSER À LA CAISSE",
+    "DELIVERY ADDRESSES": "ADRESSES DE LIVRAISON",
+    "Item": "Article",
+    "Postage & Packing": "Frais de port et d'emballage",
+    "Order Total": "Total de la commande",
+    "Chosen delivery option": "Option de livraison choisie",
+    "Estimated Days": "Jours estimés",
+    "DELIVERY ADDRESS": "ADRESSE DE LIVRAISON",
+    "REVIEW ITEMS AND DELIVERY": "VÉRIFIER LES ARTICLES ET LA LIVRAISON",
+    "PAY": "PAYER",
+    "Sold by": "Vendu par",
+    "Quantity": "Quantité"
+  },
   "AddAddress": {
     "somethingWrong": "Une erreur s'est produite. Réessayez.",
     "title": "AJOUTER UNE ADRESSE",
@@ -407,5 +440,23 @@
     "deliveryUpdated": "Option de livraison mise à jour avec succès",
     "deliveryUpdateFail": "Échec de la mise à jour de l'option de livraison",
     "deliveryUpdateTitle": "MODIFIER L'OPTION DE LIVRAISON"
+  },
+  "ShoppingList": {
+    "shoppingList": "Liste de courses",
+    "yourLists": "Vos listes",
+    "selectList": "Sélectionner une liste",
+    "itemAdded": "Article ajouté",
+    "by": "Par",
+    "addToBasket": "Ajouter au panier",
+    "Are you sure": "Êtes-vous sûr ?",
+    "This item will be removed from your wishlist": "Cet article sera supprimé de votre liste de souhaits.",
+    "Yes, delete it": "Oui, supprimez-le !",
+    "Cancel": "Annuler",
+    "Deleted": "Supprimé !",
+    "The item has been removed": "L'article a été supprimé.",
+    "Error": "Erreur",
+    "Could not delete item": "Impossible de supprimer l'article.",
+    "Link copied": "Lien copié !",
+    "Could not copy the link": "Impossible de copier le lien"
   }
 }

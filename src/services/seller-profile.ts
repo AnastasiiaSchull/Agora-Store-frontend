@@ -1,4 +1,5 @@
 import decryptData from "@/services/session"
+import {InfoAbtStoresData, SalesByCategory, TotalStatisticsGeneral} from "@/types/seller-profile";
 
 export async function GetWeeklyStatisticsGeneral(id: string): Promise<ChartData[]> {
   try {

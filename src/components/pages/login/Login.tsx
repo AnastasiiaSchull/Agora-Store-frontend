@@ -4,16 +4,16 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import "@/styles/auth.css";
 import SubmitButton from "@/components/ui/SubmitButton";
-import GoogleAuth from "@/components/pages/login/GoogleAuth";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter} from "next/navigation";
 import { login } from "@/services/auth";
 import PasswordInput from "@/components/ui/PasswordInput";
 import React, {useState } from "react";
+import GoogleAuth from "@/components/pages/login/GoogleAuth";
 
   
-function LoginPage() {
+function Login() {
   const locale = useTranslations("Auth");
   const searchParams = useSearchParams();
   const error = searchParams.get("error");
@@ -120,4 +120,4 @@ function LoginPage() {
     </div>
   );
 }
-export default LoginPage;
+export default Login;

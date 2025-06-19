@@ -1,12 +1,11 @@
 import DeliveryOptionsPage from "@/components/pages/seller-profile/DeliveryOptionsPage";
 
-type Props = {
-    params: {
-        id: string;
-    };
+type PageParams = {
+    id: string;
 };
 
-export default function Page({ params }: Props) {
-    const storeId = Number(params.id);
-    return <DeliveryOptionsPage storeId={storeId} />;
+export default async function Page(props: {params: Promise<PageParams> }) {
+    const resolvedParams = await props.params;
+    const numericId = Number(resolvedParams.id);
+    return <DeliveryOptionsPage params={{ storeId: numericId }} />;
 }

@@ -1,18 +1,16 @@
 import Orders from "@/components/pages/seller-profile/Orders";
 
-export default async function OrdersPage({
-                                             searchParams,
-                                             params,
-                                         }: {
-    params: { id: string };
-    searchParams?: {
+type OrdersPageProps = {
+    params: Promise<{ id: string }>;
+    searchParams?: Promise<{
         page?: string;
         pageSize?: string;
         filterField?: string;
         filterValue?: string;
-    };
-}) {
+    }>;
+};
+export default async function OrdersPage(props: OrdersPageProps) {
     return (
-        <Orders params={params} searchParams={searchParams} />
+        <Orders params={await props.params} searchParams={await props.searchParams} />
     );
 }

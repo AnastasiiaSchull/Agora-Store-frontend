@@ -190,7 +190,20 @@
     "dragAndDrop": "або перетягніть і відпустіть",
     "Edit": "Редагувати",
     "Delete": "Видалити",
-    "settings": "Налаштування"
+    "settings": "Налаштування",
+    "settings2": "НАЛАШТУВАННЯ",
+    "save": "Зберегти",
+    "email": "Електронна пошта",
+    "phone": "Номер телефону",
+    "address": "Адреса",
+    "country": "Країна",
+    "city": "Місто",
+    "streetAddress": "Адреса вулиці",
+    "building": "Будівля",
+    "appartement": "Квартира",
+    "postalCode": "Поштовий індекс",
+    "language": "Мова",
+    "loading": "Завантаження..."
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",
@@ -368,7 +381,12 @@
       "standard": "СТАНДАРТНА",
       "express": "ЕКСПРЕС",
       "sameday": "В ТОЙ ЖЕ ДЕНЬ"
-    }
+    },
+    "addToList": "ДОДАТИ ДО СПИСКУ",
+    "has been added to your wishlist": "додано до списку покупок",
+    "Error": "Помилка",
+    "Product added": "Товар додано",
+    "Failed to add product to wishlist": "Не вдалося додати товар до списку покупок"
   },
   "Basket": {
     "Added to basket!": "Додано до кошика!",
@@ -381,6 +399,21 @@
     "PROCEED TO CHECKOUT": "ПЕРЕЙТИ ДО ОФОРМЛЕННЯ",
     "Subtotal:": "Проміжна сума:",
     "SHOPPING BASKET": "КОШИК"
+  },
+  "Checkout": {
+    "CONTINUE": "ПРОДОВЖИТИ",
+    "CHECKOUT": "ОФОРМЛЕННЯ ЗАМОВЛЕННЯ",
+    "DELIVERY ADDRESSES": "АДРЕСИ ДОСТАВКИ",
+    "Item": "Товар",
+    "Postage & Packing": "Доставка і пакування",
+    "Order Total": "Загальна сума замовлення",
+    "Chosen delivery option": "Обраний спосіб доставки",
+    "Estimated Days": "Орієнтовна кількість днів",
+    "DELIVERY ADDRESS": "АДРЕСА ДОСТАВКИ",
+    "REVIEW ITEMS AND DELIVERY": "ПЕРЕВІРКА ТОВАРІВ І ДОСТАВКИ",
+    "PAY": "ОПЛАТИТИ",
+    "Sold by": "Продавець",
+    "Quantity": "Кількість"
   },
   "AddAddress": {
     "somethingWrong": "Щось пішло не так. Спробуйте ще раз.",
@@ -409,5 +442,23 @@
     "deliveryUpdated": "Варіант доставки успішно оновлено",
     "deliveryUpdateFail": "Не вдалося оновити варіант доставки",
     "deliveryUpdateTitle": "ОНОВИТИ ВАРІАНТ ДОСТАВКИ"
+  },
+  "ShoppingList": {
+    "shoppingList": "Список покупок",
+    "yourLists": "Ваші списки",
+    "selectList": "Виберіть список",
+    "itemAdded": "Елемент додано",
+    "by": "Від",
+    "addToBasket": "Додати до кошика",
+    "Are you sure": "Ви впевнені?",
+    "This item will be removed from your wishlist": "Цей елемент буде видалено зі списку бажань.",
+    "Yes, delete it": "Так, видалити!",
+    "Cancel": "Скасувати",
+    "Deleted": "Видалено!",
+    "The item has been removed": "Елемент було видалено.",
+    "Error": "Помилка",
+    "Could not delete item": "Не вдалося видалити елемент.",
+    "Link copied": "Посилання скопійовано!",
+    "Could not copy the link": "Не вдалося скопіювати посилання."
   }
 }

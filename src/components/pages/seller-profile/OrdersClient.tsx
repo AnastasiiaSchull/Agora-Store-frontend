@@ -11,6 +11,7 @@ import {useTranslations} from "next-intl";
 import "@/styles/globals.css";
 import "@/styles/profile.css";
 import { useRouter, useSearchParams } from "next/navigation";
+import {OrderItem} from "@/types/seller-profile";
 
 
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});

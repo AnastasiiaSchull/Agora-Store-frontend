@@ -225,7 +225,20 @@
     "dragAndDrop": "or drag and drop",
     "Edit": "Edit",
     "Delete": "Delete",
-    "settings": "Settings"
+    "settings": "Settings",
+    "settings2": "SETTINGS",
+    "save": "Save",
+    "email": "Email",
+    "phone": "Phone number",
+    "address": "Address",
+    "country": "Country",
+    "city": "City",
+    "streetAddress": "Street Address",
+    "building": "Building",
+    "appartement": "Appartement",
+    "postalCode": "Postal Code",
+    "language": "Language",
+    "loading": "Loading..."
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -367,7 +380,12 @@
       "standard": "STANDARD",
       "express": "EXPRESS",
       "sameday": "SAME DAY"
-    }
+    },
+    "addToList": "ADD TO LIST",
+    "has been added to your wishlist": "has been added to your shopping list",
+    "Error": "Error",
+    "Product added": "Product added",
+    "Failed to add product to wishlist": "Failed to add product to shopping list"
   },
   "Basket": {
     "Added to basket!": "Added to basket!",
@@ -380,6 +398,22 @@
     "PROCEED TO CHECKOUT": "PROCEED TO CHECKOUT",
     "Subtotal:": "Subtotal:",
     "SHOPPING BASKET": "SHOPPING BASKET"
+  },
+  "Checkout": {
+    "CONTINUE": "CONTINUE",
+    "CHECKOUT": "CHECKOUT",
+    "DELIVERY ADDRESSES": "DELIVERY ADDRESSES",
+    "Item": "Item",
+    "Postage & Packing": "Postage & Packing",
+    "Order Total": "Order Total",
+    "Chosen delivery option": "Chosen delivery option",
+    "Estimated Days": "Estimated Days",
+    "DELIVERY ADDRESS": "DELIVERY ADDRESS",
+    "REVIEW ITEMS AND DELIVERY": "REVIEW ITEMS AND DELIVERY",
+    "PAY": "PAY",
+    "Sold by": "Sold by",
+    "Quantity": "Quantity"
+
   },
   "AddAddress": {
     "somethingWrong": "Something went wrong. Try again.",
@@ -408,5 +442,23 @@
     "deliveryUpdated": "Delivery option updated successfully",
     "deliveryUpdateFail": "Failed to update delivery option",
     "deliveryUpdateTitle": "EDIT DELIVERY OPTION"
+  },
+  "ShoppingList": {
+    "shoppingList": "Shopping List",
+    "yourLists": "Your Lists",
+    "selectList": "Select list",
+    "itemAdded": "Item added",
+    "by": "By",
+    "addToBasket": "Add to Basket",
+    "Are you sure": "Are you sure?",
+    "This item will be removed from your wishlist": "This item will be removed from your wishlist.",
+    "Yes, delete it": "Yes, delete it!",
+    "Cancel": "Cancel",
+    "Deleted": "Deleted!",
+    "The item has been removed": "The item has been removed.",
+    "Error": "Error",
+    "Could not delete item": "Could not delete item.",
+    "Link copied": "Link copied!",
+    "Could not copy the link": "Could not copy the link"
   }
 }

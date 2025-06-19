@@ -45,7 +45,7 @@ export default function AccountDashboard() {
           icon={<Mail size={95} />}
           title={t("YourLists.title")}
           description={t("YourLists.description")}
-          href="/lists"
+          href={`/${locale}/account/shopping-list`}
         />
       </div>
     </>

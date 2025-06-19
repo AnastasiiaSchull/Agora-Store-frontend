@@ -1,17 +1,18 @@
 import EditDeliveryOption from "@/components/pages/seller-profile/EditDeliveryOption";
 
 type Props = {
-    params: {
-        id: string;
-        deliveryOptionId: string;
-    };
+
+    id: string;
+    deliveryOptionId: string;
+
 };
 
-export default function Page({ params }: Props) {
+export default async function Page(props: { params: Promise<Props> }) {
+    const params = await props.params;
     const storeId = Number(params.id);
     const deliveryOptionId = Number(params.deliveryOptionId);
 
     return (
-        <EditDeliveryOption storeId={storeId} deliveryOptionId={deliveryOptionId} />
+        <EditDeliveryOption storeId={storeId} deliveryOptionId={deliveryOptionId}/>
     );
 }

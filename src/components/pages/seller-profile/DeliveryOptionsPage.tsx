@@ -21,7 +21,9 @@ type Props = {
     storeId: number;
 };
 
-export default function DeliveryOptionsPage({ storeId }: Props) {
+export default function DeliveryOptionsPage( props: { params: Props } ) {
+    const storeId = props.params.storeId;
+
     const [deliveryOptions, setDeliveryOptions] = useState<DeliveryOption[]>([]);
     const t = useTranslations("DeliveryOptions");
 

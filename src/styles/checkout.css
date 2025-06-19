@@ -27,6 +27,14 @@
 
 }
 
+.btn {
+    background-color: #000;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    width: 300px;
+    height: 45px;
+}
 
 .payment-block {
     display: flex;
@@ -87,4 +95,44 @@ input[type="checkbox"] {
     display: flex;
     position: absolute;
     align-self: center;
+}
+.selected-items {
+    background-color: #ffffff;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 20px 0 20px 0;
+}
+
+.selected-item {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    margin: 20px;
+}
+
+.product-image {
+    flex-shrink: 0;
+    border-radius: 8px;
+}
+
+.product-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 600px;
+}
+
+.product-title {
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.choose-delivery {
+    font-weight: bold;
+    margin-top: 12px;
 }
