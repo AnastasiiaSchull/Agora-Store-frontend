@@ -411,13 +411,45 @@
 /* Баннер */
 .hero {
   width: 100%;
+  height: 400px;
+  max-height: 400px;
+  overflow: hidden;
+  position: relative; 
 }
-
-.hero-image {
+.hero .swiper {
+  height: 100%; 
+}
+.hero .swiper-slide {
+  height: 100%; 
+}
+.hero img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block; 
 }
+.swiper,
+.swiper-wrapper,
+.swiper-slide {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 10;
+  position: absolute !important;
+  background: none !important;       
+  border: none !important;           
+  box-shadow: none !important;      
+}
+
 
 .swiper-button-next::after,
 .swiper-button-prev::after {
