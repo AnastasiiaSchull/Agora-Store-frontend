@@ -413,7 +413,6 @@
     "PAY": "PAY",
     "Sold by": "Sold by",
     "Quantity": "Quantity"
-
   },
   "AddAddress": {
     "somethingWrong": "Something went wrong. Try again.",
@@ -460,5 +459,13 @@
     "Could not delete item": "Could not delete item.",
     "Link copied": "Link copied!",
     "Could not copy the link": "Could not copy the link"
+  },
+  "CustomerService": {
+    "How can we help you": "How can we help you?",
+    "yourName": "Your name",
+    "Email": "Email",
+    "yourQuestion": "Your question",
+    "submitSuccess": "Your message has been sent successfully!",
+    "submitError": "Failed to send your message. Please try again later."
   }
 }
