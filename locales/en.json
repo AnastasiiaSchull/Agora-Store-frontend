@@ -461,7 +461,15 @@
     "Error": "Error",
     "Could not delete item": "Could not delete item.",
     "Link copied": "Link copied!",
-    "Could not copy the link": "Could not copy the link"
+    "Could not copy the link": "Could not copy the link",
+    "createShoppingList": "Create Shopping List",
+    "createNewList": "Create New List",
+    "listName": "List name (required)",
+    "modalInfoText": "Use lists to save items for later. All lists are private unless you share them with others.",
+    "celebrationQuestion": "Celebrating an occasion?",
+    "createGiftList": "Create a Gift List",
+    "create": "Create",
+    "cancel": "Cancel"
   },
   "CustomerService": {
     "How can we help you": "How can we help you?",
@@ -472,6 +480,6 @@
     "submitError": "Failed to send your message. Please try again later."
   },
   "StorePage": {
-  "ourProducts": "OUR PRODUCTS"
-}
+    "ourProducts": "OUR PRODUCTS"
+  }
 }

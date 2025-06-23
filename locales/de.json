@@ -460,17 +460,25 @@
     "Error": "Fehler",
     "Could not delete item": "Artikel konnte nicht gelöscht werden.",
     "Link copied": "Link kopiert!",
-    "Could not copy the link": "Link konnte nicht kopiert werden."
+    "Could not copy the link": "Link konnte nicht kopiert werden.",
+    "createShoppingList": "Einkaufsliste erstellen",
+    "createNewList": "Neue Liste erstellen",
+    "listName": "Listenname (erforderlich)",
+    "modalInfoText": "Verwenden Sie Listen, um Artikel für später zu speichern. Alle Listen sind privat, es sei denn, Sie teilen sie.",
+    "celebrationQuestion": "Feiern Sie einen besonderen Anlass?",
+    "createGiftList": "Wunschliste erstellen",
+    "create": "Erstellen",
+    "cancel": "Abbrechen"
   },
   "CustomerService": {
-  "How can we help you": "Wie können wir Ihnen helfen?",
-  "yourName": "Ihr Name",
-  "Email": "E-Mail",
-  "yourQuestion": "Ihre Frage",
-  "submitSuccess": "Ihre Nachricht wurde erfolgreich gesendet!",
-  "submitError": "Das Senden Ihrer Nachricht ist fehlgeschlagen. Bitte versuchen Sie es später erneut."
-},
-"StorePage": {
-  "ourProducts": "UNSERE PRODUKTE"
-}
+    "How can we help you": "Wie können wir Ihnen helfen?",
+    "yourName": "Ihr Name",
+    "Email": "E-Mail",
+    "yourQuestion": "Ihre Frage",
+    "submitSuccess": "Ihre Nachricht wurde erfolgreich gesendet!",
+    "submitError": "Das Senden Ihrer Nachricht ist fehlgeschlagen. Bitte versuchen Sie es später erneut."
+  },
+  "StorePage": {
+    "ourProducts": "UNSERE PRODUKTE"
+  }
 }
