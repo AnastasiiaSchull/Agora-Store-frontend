@@ -28,10 +28,12 @@ export default function ProductDetailsClient({
   product,
   similar,
   wishlists,
+  customerId,
 }: {
   product: Product;
   similar: Product[];
   wishlists: Wishlist[];
+  customerId: number | null;
 }) {
   const t = useTranslations("ProductDetails");
   const locale = useLocale();
@@ -41,8 +43,8 @@ export default function ProductDetailsClient({
     null
   );
   const [selectedImage, setSelectedImage] = useState<string>(
-  product.imagePath || product.imagesUrls?.[0] || "/default-product.png"
-);
+    product.imagePath || product.imagesUrls?.[0] || "/default-product.png"
+  );
 
   console.log("Store:", product.store);
   console.log("Seller:", product.sellerId);
@@ -71,11 +73,11 @@ export default function ProductDetailsClient({
   }, [product.store?.id]);
 
   const groupedDeliveryOptions: { [key: string]: DeliveryOption | undefined } =
-    {
-      standard: undefined,
-      express: undefined,
-      sameday: undefined,
-    };
+  {
+    standard: undefined,
+    express: undefined,
+    sameday: undefined,
+  };
 
   deliveryOptions.forEach((opt) => {
     const key = opt.type.toLowerCase();
@@ -168,10 +170,11 @@ export default function ProductDetailsClient({
               <button>{t("buyNow")}</button>
             </div>
 
-            {wishlists.length > 0 && (
+            {customerId !== null && (
               <CustomWishlistSelect
                 wishlists={wishlists}
                 onSelect={handleWishlistSelect}
+                customerId={customerId}
               />
             )}
 

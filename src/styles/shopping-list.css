@@ -245,3 +245,7 @@ input[type="text"] {
 .info-text {
   font-size: 14px;
 }
+
+.empty-list-message{
+  margin: 0px;
+}

@@ -15,19 +15,23 @@ type Props = {
 
 export default function ShoppingListClient({ userId, wishlists }: Props) {
   const t = useTranslations("ShoppingList");
-  const [activeList, setActiveList] = useState<Wishlist>(wishlists[0]);
 
-  // modal window for create new list:
+  const [wishlistState, setWishlistState] = useState<Wishlist[]>(wishlists);
+  const [activeList, setActiveList] = useState<Wishlist | null>(wishlists[0] ?? null);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
-
   const [newListName, setNewListName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setNewListName("");
+  };
+
   const handleSelectList = (id: number) => {
-    const selected = wishlists.find((w) => w.id === id);
-    if (selected) setActiveList(selected);
+    const selected = wishlistState.find((w) => w.id === id);
+    setActiveList(selected ?? null);
   };
 
   const handleCreateList = async () => {
@@ -35,11 +39,15 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
 
     try {
       setIsLoading(true);
-      await createWishlist({
+
+      const newWishlist = await createWishlist({
         name: newListName,
         customer: { id: userId },
       });
-      window.location.reload();
+
+      setWishlistState((prev) => [...prev, newWishlist]);
+      setActiveList(newWishlist);
+      closeModal();
     } catch (error) {
       console.error(error);
       alert("Error creating wishlist");
@@ -55,7 +63,7 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
       <div className="shopping-list-layout">
         <div className="left-column">
           <ul className="wishlist-menu">
-            {wishlists.map((list) => (
+            {wishlistState.map((list) => (
               <li
                 key={list.id}
                 className={`wishlist-item ${activeList?.id === list.id ? "active" : ""}`}
@@ -71,12 +79,19 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
         </div>
 
         <div className="right-column">
-          <ShoppingListItem
-            products={activeList.products}
-            wishlist={activeList}
-          />
+          {activeList ? (
+            <ShoppingListItem
+              products={activeList.products}
+              wishlist={activeList}
+            />
+          ) : (
+            <div className="empty-list-message">
+              {t("noLists")}
+            </div>
+          )}
         </div>
       </div>
+
       {isModalOpen && (
         <div className="modal-overlay">
           <div className="modal">
@@ -92,16 +107,16 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
                 required
               />
             </label>
-            <p className="info-text">
-              {t("modalInfoText")}
-            </p>
+            <p className="info-text">{t("modalInfoText")}</p>
             <div className="modal-footer">
               <div className="footer-text">
                 <p>{t("celebrationQuestion")}</p>
                 <p><a href="#">{t("createGiftList")}</a></p>
               </div>
               <div className="modal-actions">
-                <button className="btn btn-secondary" onClick={closeModal}>{t("cancel")}</button>
+                <button className="btn btn-secondary" onClick={closeModal}>
+                  {t("cancel")}
+                </button>
                 <button className="btn btn-secondary" onClick={handleCreateList} disabled={isLoading}>
                   {isLoading ? <Spinner size="small" color="#fff" /> : t("create")}
                 </button>
@@ -113,5 +128,3 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
     </div>
   );
 }
-
-

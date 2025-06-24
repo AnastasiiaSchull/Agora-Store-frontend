@@ -468,7 +468,8 @@
     "celebrationQuestion": "Feiern Sie einen besonderen Anlass?",
     "createGiftList": "Wunschliste erstellen",
     "create": "Erstellen",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "noLists": "Du hast noch keine Listen. Erstelle jetzt eine!"
   },
   "CustomerService": {
     "How can we help you": "Wie können wir Ihnen helfen?",

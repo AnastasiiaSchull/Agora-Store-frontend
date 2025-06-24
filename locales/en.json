@@ -469,7 +469,8 @@
     "celebrationQuestion": "Celebrating an occasion?",
     "createGiftList": "Create a Gift List",
     "create": "Create",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "noLists": "You have no shopping lists yet. Create one to get started!"
   },
   "CustomerService": {
     "How can we help you": "How can we help you?",

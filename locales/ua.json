@@ -470,7 +470,8 @@
     "celebrationQuestion": "Святкуєте особливу подію?",
     "createGiftList": "Створити список подарунків",
     "create": "Створити",
-    "cancel": "Скасувати"
+    "cancel": "Скасувати",
+    "noLists": "У вас ще немає жодного списку. Створіть перший!"
   },
   "CustomerService": {
     "How can we help you": "Чим ми можемо вам допомогти?",
