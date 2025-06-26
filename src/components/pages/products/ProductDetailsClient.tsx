@@ -166,8 +166,8 @@ export default function ProductDetailsClient({
             <p className="price">${product.price.toFixed(2)}</p>
 
             <div className="product-actions">
-              <button>{t("addToBasket")}</button>
-              <button>{t("buyNow")}</button>
+              <button className="btn">{t("addToBasket")}</button>
+              <button className="btn">{t("buyNow")}</button>
             </div>
 
             {customerId !== null && (
@@ -213,10 +213,12 @@ export default function ProductDetailsClient({
                   )}
                 </>
               )}
+              <br></br>
+              <hr></hr>
             </div>
 
             <div className="product-description">
-              <h2>{t("aboutThisItem")}</h2>
+              <h2 className="about-title">{t("aboutThisItem")}</h2>
               <ul>
                 {product.description?.split("•").map((line, index) => (
                   <li key={index}>{line.trim()}</li>

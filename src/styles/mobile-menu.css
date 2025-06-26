@@ -1,4 +1,5 @@
-.mobile-menu-overlay {
+@media (max-width: 768px) {
+  .mobile-menu-overlay {
   position: fixed;
   top: 0;
   right: 0;
@@ -65,14 +66,6 @@
   text-align: left;
 }
 
-.mobile-search-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 0 10px;
-  margin-bottom: 10px;
-}
 .search-input-wrapper {
   display: flex;
   align-items: center;
@@ -99,3 +92,27 @@
   justify-content: flex-end;
 }
 
+.language-select-custom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.language-options {
+  top: 0;              
+  left: 100%;         
+  margin-left: -10px;  
+  transform: none;     
+  bottom: auto;        
+}
+
+.language-options {
+  bottom: 100%;     
+  top: auto;        
+  left: 0;
+  margin-bottom: 5px;
+}
+
+}
