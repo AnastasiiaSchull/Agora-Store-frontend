@@ -205,6 +205,13 @@
     "language": "Sprache",
     "loading": "Laden..."
   },
+  "AdminPanel": {
+    "dashboard": "Armaturenbrett",
+    "seller": "Verkäufer",
+    "category": "Kategorien",
+    "subcategory": "Unterkategorien",
+    "editCategory": "KATEGORIE BEARBEITEN"
+  },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
     "FirstName": "Vorname",

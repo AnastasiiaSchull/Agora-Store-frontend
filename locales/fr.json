@@ -205,6 +205,13 @@
     "language": "Langue",
     "loading": "Chargement..."
   },
+  "AdminPanel": {
+    "dashboard": "Tableau de bord",
+    "seller": "Vendeur",
+    "category": "Catégories",
+    "subcategory": "Sous-catégories",
+    "editCategory": "MODIFIER LA CATÉGORIE"
+  },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
     "FirstName": "Nom",

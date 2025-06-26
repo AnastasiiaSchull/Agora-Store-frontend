@@ -207,6 +207,13 @@
     "language": "Мова",
     "loading": "Завантаження..."
   },
+  "AdminPanel": {
+    "dashboard": "Панель",
+    "seller": "Продавець",
+    "category": "Категорії",
+    "subcategory": "Підкатегорії",
+    "editCategory": "РЕДАГУВАТИ КАТЕГОРІЮ"
+  },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",
     "FirstName": "Ім'я",
