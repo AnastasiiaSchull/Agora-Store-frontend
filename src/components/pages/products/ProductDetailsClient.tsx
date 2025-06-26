@@ -160,7 +160,9 @@ export default function ProductDetailsClient({
             >
               <span>{product.rating.toFixed(1)}</span>
               <Star size={20} strokeWidth={0} color="#FACC15" fill="#FACC15" />
-              <span>({product.reviewCount} reviews)</span>
+              <Link href={`/${locale}/products/${product.id}/reviews`}>
+                <span  style={{ color: "#0000EE" }}>({product.reviewCount} reviews)</span>
+              </Link>
             </p>
 
             <p className="price">${product.price.toFixed(2)}</p>

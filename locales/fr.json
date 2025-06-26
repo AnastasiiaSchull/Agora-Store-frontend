@@ -489,5 +489,9 @@
   },
   "StorePage": {
     "ourProducts": "NOS PRODUITS"
+  },
+  "Customer Review": {
+    "customerReviews": "Avis des clients",
+    "by": "Par"
   }
 }
