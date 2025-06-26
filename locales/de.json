@@ -341,7 +341,15 @@
     "reviewSubmitted": "✅ Bewertung erfolgreich übermittelt!",
     "reviewSubmitError": "❌ Fehler beim Absenden der Bewertung",
     "fillAllFields": "Bitte füllen Sie alle Felder aus.",
-    "HowWouldYouRate": "Wie würden Sie bewerten"
+    "HowWouldYouRate": "Wie würden Sie bewerten",
+    "ORDERED": "BESTELLT",
+    "DISPATCHED": "VERSENDET",
+    "OUT FOR DELIVERY": "IN ZUSTELLUNG",
+    "DELIVERED": "ZUGESTELLT",
+    "ARRIVING": "ANKOMMEN",
+    "See all orders": "Alle Bestellungen ansehen",
+    "DELIVERY ADDRESS": "LIEFERADRESSE",
+    "Phone number": "Telefonnummer"
   },
   "SecurityPage": {
     "title": "LOGIN & SICHERHEIT",

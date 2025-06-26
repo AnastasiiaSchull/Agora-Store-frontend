@@ -341,7 +341,15 @@
     "reviewSubmitted": "✅ Avis soumis avec succès !",
     "reviewSubmitError": "❌ Erreur lors de la soumission de l'avis",
     "fillAllFields": "Veuillez remplir tous les champs.",
-    "HowWouldYouRate": "Comment évalueriez-vous"
+    "HowWouldYouRate": "Comment évalueriez-vous",
+    "ORDERED": "COMMANDÉ",
+    "DISPATCHED": "EXPÉDIÉ",
+    "OUT FOR DELIVERY": "EN COURS DE LIVRAISON",
+    "DELIVERED": "LIVRÉ",
+    "ARRIVING": "ARRIVÉE",
+    "See all orders": "Voir toutes les commandes",
+    "DELIVERY ADDRESS": "ADRESSE DE LIVRAISON",
+    "Phone number": "Numéro de téléphone"
   },
   "SecurityPage": {
     "title": "CONNEXION & SÉCURITÉ",

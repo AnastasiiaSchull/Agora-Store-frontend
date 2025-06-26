@@ -342,7 +342,15 @@
     "reviewSubmitted": "✅ Review submitted successfully!",
     "reviewSubmitError": "❌ Error submitting review",
     "fillAllFields": "Please fill in all fields.",
-    "HowWouldYouRate": "How would you rate"
+    "HowWouldYouRate": "How would you rate",
+    "ORDERED": "ORDERED",
+    "DISPATCHED": "DISPATCHED",
+    "OUT FOR DELIVERY": "OUT FOR DELIVERY",
+    "DELIVERED": "DELIVERED",
+    "ARRIVING": "ARRIVING",
+    "See all orders": "See all orders",
+    "DELIVERY ADDRESS": "DELIVERY ADDRESS",
+    "Phone number": "Phone number"
   },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",

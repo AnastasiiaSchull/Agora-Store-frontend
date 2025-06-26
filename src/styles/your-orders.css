@@ -282,3 +282,106 @@ hr{
   font-size: 16px;
   margin-top: 5px;
 }
+
+
+.main-container {
+  display: flex;
+  padding: 0 300px 0 230px;
+  width: fit-content;
+  flex-direction: column;
+}
+
+.order-card-for-track {
+  position: relative;
+  display: flex;
+  width: 970px;
+  height: 180px;
+  background-color: #FFFFFF;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  margin: 20px 0 20px 0;
+}
+.address-card {
+  position: relative;
+  display: flex;
+  width: 970px;
+  height: 120px;
+  background-color: #FFFFFF;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  margin: 20px 0 20px 0;
+  font-size: 16px;
+  flex-direction: column;
+  padding: 20px 0 15px 27px;
+}
+.address-card p{
+  margin: 5px 0 5px 0;
+}
+
+.image {
+  margin: 30px 0 30px 30px;
+}
+.progress-bar-card{
+  position: relative;
+  display: flex;
+  width: 970px;
+  height: 180px;
+  background-color: #FFFFFF;
+  margin: 20px 0 20px 0;
+}
+.progress-container {
+  width: 100%;
+  margin: 0 25px 0 25px;
+}
+
+.progress-bar {
+  position: relative;
+  height: 3px;
+  background-color: #000000;
+  border-radius: 1px;
+}
+
+.progress-fill {
+  position: absolute;
+  height: 100%;
+  background-color: orange;
+  border-radius: 1px;
+  transition: width 0.5s ease-in-out;
+}
+
+.step {
+  position: absolute;
+  top: -8px;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background: black;
+  border-radius: 50%;
+  z-index: 2;
+  transition: background 0.3s ease;
+}
+
+.step.active {
+  background: orange;
+}
+
+.status-label {
+  position: absolute;
+  top: 28px;
+  white-space: nowrap;
+  font-size: 16px;
+  transform: translateX(-50%);
+  padding-left: 20px;
+  font-weight: 600;
+
+}
+@media (min-width: 1900px) {
+  .main-container{
+    padding: 0 300px 0 380px;
+  }
+}
+
+@media (min-width: 1740px) and (max-width: 1899px)  {
+  .main-container{
+    padding: 0 300px 0 330px;
+  }
+
+}
