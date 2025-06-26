@@ -89,53 +89,37 @@ export default function YourAddresses() {
     <>
       <h1 className="account-title">{t("title")}</h1>
 
-      <div className="addresses-grid">
-         <Link href="/en/account/addresses/add" className="add-address">
-            <Plus size={48} strokeWidth={1.5} />
-            <h3>{t("addAddress")}</h3>
-         </Link>
+          <div className="addresses-grid">
+              <div className="addresses-list">
+                  {loading ? (
+                      <p>loading...</p>
+                  ) : (
+                      addresses.map((addr, index) => (
+                          <div className="address-card" key={addr.id}>
+                              {index === 0 && <div className="default-label">{t("default")}</div>}
+                              <p><strong>{t("name")}:</strong> {userInfo?.name} {userInfo?.surname}</p>
+                              <p><strong>{t("street")}:</strong> {addr.street}</p>
+                              <p><strong>{t("city")}:</strong> {addr.city}</p>
+                              <p><strong>{t("postal")}:</strong> {addr.postalCode}</p>
+                              <p><strong>{t("country")}:</strong> {addr.country}</p>
+                              <p><strong>{t("phone")}:</strong> {userInfo?.phoneNumber || "-"}</p>
+                              <div className="address-actions">
+                                  <button className="edit-btn" onClick={() => handleEditClick(addr.id)}>{t("edit")}</button>
+                                  <button className="remove-btn" onClick={() => handleDeleteClick(addr.id)}>{t("remove")}</button>
+                              </div>
+                          </div>
+                      ))
+                  )}
+              </div>
 
-        {loading ? (
-          <p>loading...</p>
-        ) : (
-          addresses.map((addr, index) => (
-  <div className="address-card" key={addr.id}>
-    {index === 0 && (
-      <div className="default-label">{t("default")}</div>
-    )}
-        <p>
-        <strong>{t("name")}:</strong> {userInfo?.name} {userInfo?.surname}
-        </p>
-        <p>
-        <strong>{t("street")}:</strong> {addr.street}
-        </p>
-        <p>
-        <strong>{t("city")}:</strong> {addr.city}
-        </p>
-        <p>
-        <strong>{t("postal")}:</strong> {addr.postalCode}
-        </p>
-        <p>
-        <strong>{t("country")}:</strong> {addr.country}
-        </p>
-        <p>
-        <strong>{t("phone")}:</strong> {userInfo?.phoneNumber || "-"}
-        </p>
-        <div className="address-actions">
-        <button
-          className="edit-btn"
-          onClick={() => handleEditClick(addr.id)}
-        >
-          {t("edit")}
-        </button>
-        <button className="remove-btn" onClick={() => handleDeleteClick(addr.id)}>
-          {t("remove")}
-        </button>
-        </div>
-    </div>
-    ))
-)}
-</div>
+              <div className="add-address-wrapper">
+                  <Link href="/en/account/addresses/add" className="add-address">
+                      <Plus size={48} strokeWidth={1.5} />
+                      <h3>{t("addAddress")}</h3>
+                  </Link>
+              </div>
+          </div>
+
 
       <div className="address-related">
         <h3>{t("related")}</h3>
