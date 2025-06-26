@@ -8,6 +8,7 @@ import AddressComponent from "@/components/pages/checkout/Address";
 import ProductItemsToBuy from "@/components/pages/checkout/ProductItemsToBuy";
 import {Cart, ProductForBasket, ProductForCheckout} from "@/types/account";
 import {GetProductsByIds, GetProductsByIdsForCheckout} from "@/services/products";
+import SubmitButton from "@/components/pages/checkout/SubmitButton";
 
 interface Props {
     data: string;
@@ -19,7 +20,9 @@ async function CheckoutConfirmServer(props: { searchParams: Props }) {
     const t = await getTranslations("Checkout");
     const cookieStore = await cookies();
     const id = cookieStore.get('userId')?.value ?? "";
+    const customerId = cookieStore.get('id')?.value ?? "";
     const userId: number = Number((await decryptData(id)) ?? "");
+    const customerIdNumber: number = Number((await decryptData(customerId)) ?? "");
     const user = await fetchUserProfile(userId.toString());
     const raw = props.searchParams.data;
 
@@ -36,6 +39,15 @@ async function CheckoutConfirmServer(props: { searchParams: Props }) {
 
     let products: ProductForCheckout[];
     products = await GetProductsByIdsForCheckout(data);
+    let total = 0;
+    data.forEach((item) => {
+        total += item.deliveryPrice;
+    })
+    products.forEach((item) => {
+        total += item.price;
+    })
+
+    console.log("total", total);
     return (
         <div>
             <h1 className={"main-title"}>{t("CHECKOUT")}</h1>
@@ -49,7 +61,7 @@ async function CheckoutConfirmServer(props: { searchParams: Props }) {
 
                     <h1 className={"title"}>{t("REVIEW ITEMS AND DELIVERY")}</h1>
                     <ProductItemsToBuy products={products} />
-                    <button className={"btn"}>{t("PAY")}</button>
+                    <SubmitButton amount={total} cart={data} customerId={customerIdNumber}/>
                 </div>
 
                 <div className="checkout-right" style={{marginTop: "0"}}>

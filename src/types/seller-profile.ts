@@ -91,6 +91,7 @@ export interface Shipping {
     trackingNumber: string;
     deliveryOptionsDTO: DeliveryOption;
     addressDTO: Address;
+    arrivingDate: string;
 }
 export interface DeliveryOption {
     id: number;

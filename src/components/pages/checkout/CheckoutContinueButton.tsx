@@ -17,6 +17,7 @@ function CheckoutContinueButton() {
             router.push(`/${currentLocale}/checkout/confirm?data=data=${encodeURIComponent(data)}`);
     }
     return (
+
         <button className="btn" onClick={handleClick}>{t("CONTINUE")}</button>
 
     );

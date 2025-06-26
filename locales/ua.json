@@ -343,7 +343,15 @@
     "reviewSubmitted": "✅ Відгук успішно надіслано!",
     "reviewSubmitError": "❌ Помилка під час надсилання відгуку",
     "fillAllFields": "Будь ласка, заповніть усі поля.",
-    "HowWouldYouRate": "Як би ви оцінили"
+    "HowWouldYouRate": "Як би ви оцінили",
+    "ORDERED": "ЗАМОВЛЕНО",
+    "DISPATCHED": "ВІДПРАВЛЕНО",
+    "OUT FOR DELIVERY": "У ДОСТАВЦІ",
+    "DELIVERED": "ДОСТАВЛЕНО",
+    "ARRIVING": "ПРИБУВАЄ",
+    "See all orders": "Переглянути всі замовлення",
+    "DELIVERY ADDRESS": "АДРЕСА ДОСТАВКИ",
+    "Phone number": "Номер телефону"
   },
   "SecurityPage": {
     "title": "ВХІД & БЕЗПЕКА",
