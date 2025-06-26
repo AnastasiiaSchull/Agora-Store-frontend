@@ -483,5 +483,9 @@
   },
   "StorePage": {
     "ourProducts": "НАШІ ТОВАРИ"
+  },
+  "Customer Review": {
+    "customerReviews": "Відгуки клієнтів",
+    "by": "Від"
   }
 }

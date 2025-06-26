@@ -482,5 +482,9 @@
   },
   "StorePage": {
     "ourProducts": "OUR PRODUCTS"
+  },
+  "Customer Review":{
+    "customerReviews": "Customer Reviews",
+    "by": "By"
   }
 }

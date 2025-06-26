@@ -481,5 +481,9 @@
   },
   "StorePage": {
     "ourProducts": "UNSERE PRODUKTE"
+  },
+  "Customer Review": {
+    "customerReviews": "Kundenbewertungen",
+    "by": "Von"
   }
 }
