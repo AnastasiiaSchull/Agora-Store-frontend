@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import { SearchBar } from "../ui/SearchBar";
@@ -7,47 +7,57 @@ import { useTranslations } from "next-intl";
 import "@/styles/main.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import UserMenu from "@/components/ui/UserMenu";
-import {usePathname} from "next/navigation";
-
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
-    const t = useTranslations("Navbar");
-    const pathname = usePathname();
-    const currentLocale = pathname.split("/")[1];
+  const t = useTranslations("Navbar");
+  const pathname = usePathname();
+  const currentLocale = pathname.split("/")[1];
 
   return (
     <header className="navbar">
       {/* верхний ряд */}
       <div className="navbar-top">
-      <div className="navbar-top-group">
-      {/* логотип */}
-      <Link href="/" className="navbar-logo">
-        <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30}  />
-      </Link>
-      
-      {/*страна */}
-      <div className="navbar-location">
-        <Image src="/icons/location.svg" alt="Location" width={20} height={20} />
-        <div>
-          <div className="navbar-location-text">{t("deliverTo")}</div>
-          <div className="navbar-location-country">{t("country")}</div>
-        </div>
-      </div>
+        <div className="navbar-top-group">
+          {/* логотип */}
+          <Link href="/" className="navbar-logo">
+            <Image
+              src="/icons/agora.svg"
+              alt="Agora Logo"
+              width={120}
+              height={30}
+            />
+          </Link>
 
-      {/* поиск */}
-      <SearchBar/>
+          {/*страна */}
+          <div className="navbar-location">
+            <Image
+              src="/icons/location.svg"
+              alt="Location"
+              width={20}
+              height={20}
+            />
+            <div>
+              <div className="navbar-location-text">{t("deliverTo")}</div>
+              <div className="navbar-location-country">{t("country")}</div>
+            </div>
+          </div>
 
-      {/* локализация, заказы, профиль, корзина */}
-      <div className="navbar-icons">
-      <LanguageSwitcher />
-          <Link href="/" className="navbar-returns">{t("returnsOrders")}</Link>         
-          <UserMenu />
-          <a href={`/${currentLocale}/basket`}>
+          {/* поиск */}
+          <SearchBar />
+
+          {/* локализация, заказы, профиль, корзина */}
+          <div className="navbar-icons">
+            <LanguageSwitcher />
+            <Link href="/" className="navbar-returns">
+              {t("returnsOrders")}
+            </Link>
+            <UserMenu />
+            <a href={`/${currentLocale}/basket`}>
               <Image src="/icons/cart.svg" alt="Cart" width={30} height={30} />
-          </a>
-
-      </div>
-      </div>
+            </a>
+          </div>
+        </div>
       </div>
       {/* нижний ряд */}
       <div className="navbar-bottom">
@@ -58,7 +68,7 @@ export default function Navbar() {
         </div>
 
         {/* навигация */}
-      <NavMenu />
+        <NavMenu />
       </div>
     </header>
   );

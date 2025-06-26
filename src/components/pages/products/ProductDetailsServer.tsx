@@ -14,13 +14,16 @@ export default async function ProductDetailsServer({ id }: { id: string }) {
   const customerId = cookieStore.get("id")?.value;
 
   let wishlists: Wishlist[] = [];
+  let customerIdDecrypted: number | null = null; 
+
   if (customerId) {
     const decrypted = await decryptData(customerId);
-    const customerIdDecrypted =
+    const parsedId =
       typeof decrypted === "number" ? decrypted : parseInt(decrypted || "", 10);
 
-    if (!isNaN(customerIdDecrypted)) {
-      wishlists = await fetchWishlists(customerIdDecrypted);
+    if (!isNaN(parsedId)) {
+      customerIdDecrypted = parsedId;
+      wishlists = await fetchWishlists(parsedId);
     }
   }
 
@@ -31,7 +34,9 @@ export default async function ProductDetailsServer({ id }: { id: string }) {
       product={product}
       similar={similar}
       wishlists={wishlists}
+      customerId={customerIdDecrypted} 
     />
   );
 }
+
 

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Product } from "@/types/product";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { Footer } from "@/components/ui/Footer";
 import Navbar from "@/components/ui/Navbar";
@@ -28,15 +28,23 @@ export default function ProductDetailsClient({
   product,
   similar,
   wishlists,
+  customerId,
 }: {
   product: Product;
   similar: Product[];
   wishlists: Wishlist[];
+  customerId: number | null;
 }) {
   const t = useTranslations("ProductDetails");
+  const locale = useLocale();
   const [deliveryOptions, setDeliveryOptions] = useState<DeliveryOption[]>([]);
   const [isLoadingDelivery, setIsLoadingDelivery] = useState(true);
-  const [selectedWishlistId, setSelectedWishlistId] = useState<number | null>(null);
+  const [selectedWishlistId, setSelectedWishlistId] = useState<number | null>(
+    null
+  );
+  const [selectedImage, setSelectedImage] = useState<string>(
+    product.imagePath || product.imagesUrls?.[0] || "/default-product.png"
+  );
 
   console.log("Store:", product.store);
   console.log("Seller:", product.sellerId);
@@ -111,7 +119,6 @@ export default function ProductDetailsClient({
     }
   };
 
-
   return (
     <div>
       <Navbar />
@@ -121,7 +128,8 @@ export default function ProductDetailsClient({
           <div className="product-left">
             <div className="product-main-image">
               <Image
-                src={product.imagePath || "/default-product.png"}
+                src={selectedImage}
+                // src={product.imagePath || "/default-product.png"}
                 alt={product.name ?? "Product"}
                 width={500}
                 height={500}
@@ -129,15 +137,18 @@ export default function ProductDetailsClient({
               />
             </div>
 
-            <ProductGallery images={product.imagesUrls || []} />
+            <ProductGallery
+              images={product.imagesUrls || []}
+              onSelectImage={setSelectedImage}
+            />
           </div>
 
           <div className="product-info">
             <h1 className="title">{product.name}</h1>
 
-            {product.store?.name && (
+            {product.store?.id && (
               <Link
-                href={`/store/${product.store.name}`}
+                href={`/${locale}/store/${product.store.id}`}
                 className="visit-store-link"
               >
                 {t("visitStore")}
@@ -159,10 +170,11 @@ export default function ProductDetailsClient({
               <button>{t("buyNow")}</button>
             </div>
 
-            {wishlists.length > 0 && (
+            {customerId !== null && (
               <CustomWishlistSelect
                 wishlists={wishlists}
                 onSelect={handleWishlistSelect}
+                customerId={customerId}
               />
             )}
 

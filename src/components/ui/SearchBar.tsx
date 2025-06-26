@@ -47,7 +47,7 @@ export function SearchBar() {
 
     if (currentLocale !== "en") {
       try {
-        value = await translateQuery(value, currentLocale); 
+        value = await translateQuery(value, currentLocale);
       } catch (err) {
         console.error("Ошибка при переводе:", err);
       }
@@ -112,7 +112,10 @@ export function SearchBar() {
         <Search size={23} strokeWidth={2} />
       </button>
 
-      <VoiceSearchButton setQuery={setQuery} />
+      <div className="voice-search-btn">
+        <VoiceSearchButton setQuery={setQuery} />
+      </div>
+
       {isSearchPage ? <FindByImage /> : null}
     </div>
   );

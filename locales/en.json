@@ -58,6 +58,8 @@
     "deliverTo": "Deliver to",
     "country": "Country",
     "all": "All",
+    "seeAll": "See All",
+    "basket": "Basket",
     "search": "Search",
     "language": "EN",
     "returnsOrders": "Returns & Orders",
@@ -364,7 +366,8 @@
     "results": "Results",
     "price": "Price",
     "brands": "Brands",
-    "customerReviews": "Customer Reviews"
+    "customerReviews": "Customer Reviews",
+    "ResetFilters": "Reset Filters"
   },
   "Pagination": {
     "previous": "Previous",
@@ -421,7 +424,6 @@
     "PAY": "PAY",
     "Sold by": "Sold by",
     "Quantity": "Quantity"
-
   },
   "AddAddress": {
     "somethingWrong": "Something went wrong. Try again.",
@@ -467,6 +469,26 @@
     "Error": "Error",
     "Could not delete item": "Could not delete item.",
     "Link copied": "Link copied!",
-    "Could not copy the link": "Could not copy the link"
+    "Could not copy the link": "Could not copy the link",
+    "createShoppingList": "Create Shopping List",
+    "createNewList": "Create New List",
+    "listName": "List name (required)",
+    "modalInfoText": "Use lists to save items for later. All lists are private unless you share them with others.",
+    "celebrationQuestion": "Celebrating an occasion?",
+    "createGiftList": "Create a Gift List",
+    "create": "Create",
+    "cancel": "Cancel",
+    "noLists": "You have no shopping lists yet. Create one to get started!"
+  },
+  "CustomerService": {
+    "How can we help you": "How can we help you?",
+    "yourName": "Your name",
+    "Email": "Email",
+    "yourQuestion": "Your question",
+    "submitSuccess": "Your message has been sent successfully!",
+    "submitError": "Failed to send your message. Please try again later."
+  },
+  "StorePage": {
+    "ourProducts": "OUR PRODUCTS"
   }
 }

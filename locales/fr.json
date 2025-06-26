@@ -21,6 +21,8 @@
     "deliverTo": "Livrer à",
     "country": "Pays",
     "all": "Tout",
+    "seeAll": "Tout voir",
+    "basket": "Panier",
     "search": "Rechercher",
     "language": "FR",
     "returnsOrders": "Retours & Commandes",
@@ -363,7 +365,8 @@
     "results": "Résultats",
     "price": "Prix",
     "brands": "Marques",
-    "customerReviews": "Avis des clients"
+    "customerReviews": "Avis des clients",
+    "ResetFilters": "Réinitialiser les filtres"
   },
   "Pagination": {
     "previous": "Précédent",
@@ -465,6 +468,26 @@
     "Error": "Erreur",
     "Could not delete item": "Impossible de supprimer l'article.",
     "Link copied": "Lien copié !",
-    "Could not copy the link": "Impossible de copier le lien"
+    "Could not copy the link": "Impossible de copier le lien",
+    "createShoppingList": "Créer une liste d’achats",
+    "createNewList": "Créer une nouvelle liste",
+    "listName": "Nom de la liste (obligatoire)",
+    "modalInfoText": "Utilisez les listes pour enregistrer des articles pour plus tard. Toutes les listes sont privées sauf si vous les partagez.",
+    "celebrationQuestion": "Vous célébrez une occasion ?",
+    "createGiftList": "Créer une liste de cadeaux",
+    "create": "Créer",
+    "cancel": "Annuler",
+    "noLists": "Vous n'avez encore aucune liste. Créez-en une pour commencer !"
+  },
+  "CustomerService": {
+    "How can we help you": "Comment pouvons-nous vous aider ?",
+    "yourName": "Votre prenom",
+    "Email": "E-mail",
+    "yourQuestion": "Votre question",
+    "submitSuccess": "Votre message a été envoyé avec succès !",
+    "submitError": "Échec de l'envoi de votre message. Veuillez réessayer plus tard."
+  },
+  "StorePage": {
+    "ourProducts": "NOS PRODUITS"
   }
 }

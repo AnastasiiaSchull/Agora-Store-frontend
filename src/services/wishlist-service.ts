@@ -63,3 +63,25 @@ export async function addProductToWishlist(wishlistId: number, productId: number
   }
 }
 
+export async function createWishlist(wishlist: Partial<Wishlist>): Promise<Wishlist> {
+  const body = {
+    name: wishlist.name,
+    customer: wishlist.customer,
+  };
+
+  const response = await fetch("http://localhost:5193/api/Wishlist/create", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Failed to create wishlist: ${errorText}`);
+  }
+
+  const createdWishlist = await response.json();
+  return createdWishlist;
+}
