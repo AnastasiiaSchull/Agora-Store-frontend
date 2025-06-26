@@ -3,36 +3,40 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     padding: 0;
 }
-  
-.main-div{
-    height: 100vh; 
+
+.main-div {
+    height: 100vh;
     display: flex;
     margin: 0;
     padding: 0;
 }
-.center-div{
-    display: flex; 
-    flex-direction: column; 
+
+.center-div {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center; 
+    text-align: center;
     width: 100%;
-    max-width: 300px; 
+    max-width: 300px;
     margin: auto;
 }
-.form-div{
+
+.form-div {
     margin-top: 20px;
     display: flex;
-    flex-direction: column; 
-    align-items: center; 
+    flex-direction: column;
+    align-items: center;
     gap: 15px;
 }
+
 .right-section {
-    flex: 1; 
+    flex: 1;
     background-color: white;
     display: flex;
     justify-content: center;
@@ -43,16 +47,18 @@ body {
     flex: 2;
     position: relative;
 }
-h1{
+
+h1 {
     font-size: 40px;
     margin-right: auto;
 }
-input{
+
+input {
     border: none;
     border-bottom: 1px solid #969696;
     width: 310px;
     height: 50px;
-    
+
 }
 
 input,
@@ -61,9 +67,10 @@ input::placeholder {
 
 }
 
-input:focus{
+input:focus {
     outline: none;
 }
+
 .remember-forgot {
     display: flex;
     justify-content: space-between;
@@ -76,35 +83,40 @@ input:focus{
     display: flex;
     align-items: center;
     gap: 5px;
-   
+
 }
 
 .forgot-password {
     color: #000;
     text-decoration: none;
     font-size: 14px;
-   
+
 }
 
 .forgot-password:hover {
     text-decoration: underline;
 }
-.checkbox{
+
+.checkbox {
     width: 20px;
     height: 20px;
 }
-label{
+
+label {
     font-size: 14px;
 }
-.btn-container{
+
+.btn-container {
     padding-top: 30px;
     padding-bottom: 30px;
 }
+
 .btn-container2 {
     padding-top: 10px;
     padding-bottom: 10px;
 }
-.submit-btn{
+
+.submit-btn {
     background-color: #000;
     color: white;
     font-size: 16px;
@@ -112,30 +124,33 @@ label{
     width: 310px;
     height: 50px;
 }
+
 .customer-btn {
     background-color: #000;
     color: white;
     font-size: 16px;
     font-weight: 600;
 }
+
 .seller-btn {
     background-color: #000;
     color: white;
     font-size: 16px;
     font-weight: 600;
 }
+
 .separator {
     display: flex;
     align-items: center;
     width: 100%;
-    max-width: 320px; 
-    
+    max-width: 320px;
+
 }
 
 .line {
     flex: 1;
     height: 1px;
-    background-color: #bbb; 
+    background-color: #bbb;
 }
 
 .or {
@@ -144,6 +159,7 @@ label{
     font-size: 16px;
     font-weight: bold;
 }
+
 .social-btn {
     display: flex;
     align-items: center;
@@ -157,6 +173,7 @@ label{
     cursor: pointer;
     transition: 0.3s;
 }
+
 .language-select-div {
     position: absolute;
     top: 70px;
@@ -166,19 +183,54 @@ label{
     font-weight: 500;
     background-color: transparent;
 }
+
 .language-select {
     background-color: transparent;
     border: none;
     font-size: 16px;
 }
-.error-div{
+
+.error-div {
     margin-right: auto;
     padding-top: 15px;
 }
+
 .spinner-wrapper {
     display: flex;
     width: 310px;
     justify-content: center;
     align-items: center;
     height: 45px; /* высота кнопки, чтобы не прыгало */
-  }
+}
+@media (max-width: 440px) {
+    .main-div {
+        justify-content: center;
+        padding: 0 9px 0 9px;
+        overflow-x: hidden;
+    }
+    input{
+        width: 290px;
+    }
+    h1{
+        margin-right: auto;
+        margin-left: 13px;
+        font-size: 25px;
+    }
+    .submit-btn{
+        width: 290px;
+    }
+    .left-section {
+        display: none;
+    }
+    .social-btn{
+        width: 290px;
+
+    }
+    .remember-forgot{
+        justify-content: center;
+        gap: 50px;
+    }
+    .btn-container2{
+        padding: 10px;
+    }
+}
