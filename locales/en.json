@@ -500,6 +500,7 @@
   },
   "Customer Review":{
     "customerReviews": "Customer Reviews",
-    "by": "By"
+    "by": "By",
+    "noReviewsYet": "No reviews yet."
   }
 }

@@ -61,6 +61,9 @@ export async function fetchProductReviewsByProductId(productId: number): Promise
     const res = await fetch(`http://localhost:5193/api/product-reviews/product/${productId}`, {
       cache: 'no-store',
     });
+    if (res.status === 404) {     
+      return [];
+    }
 
     if (!res.ok) {
       console.error(`Failed to fetch reviews. Status: ${res.status}`);

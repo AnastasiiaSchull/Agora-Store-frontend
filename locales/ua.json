@@ -501,6 +501,7 @@
   },
   "Customer Review": {
     "customerReviews": "Відгуки клієнтів",
-    "by": "Від"
+    "by": "Від",
+    "noReviewsYet": "Відгуків поки немає."
   }
 }
