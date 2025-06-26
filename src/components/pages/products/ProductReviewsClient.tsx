@@ -87,19 +87,23 @@ export default async function ProductRewiewsClient({
       </div>
 
       <div className="review-list">
-        {reviews.map((review, index) => (
-          <div key={index} className="reviewContainer">
-            <br />
-            <div className="reviewAuthor">
-              {review.userName} {review.userSurname}
+        {reviews.length === 0 ? (
+          <p>{t("noReviewsYet")}</p> 
+        ) : (
+          reviews.map((review, index) => (
+            <div key={index} className="reviewContainer">
+              <br />
+              <div className="reviewAuthor">
+                {review.userName} {review.userSurname}
+              </div>
+              <p>{review.comment}</p>
+              <div className="reviewDate">
+                <StarRating rating={Number(review.rating)} />
+                <span>{review.date}</span>
+              </div>
             </div>
-            <p>{review.comment}</p>
-            <div className="reviewDate">
-              <StarRating rating={Number(review.rating)} />
-              <span>{review.date}</span>
-            </div>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
   );
