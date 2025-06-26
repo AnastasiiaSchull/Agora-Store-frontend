@@ -499,6 +499,7 @@
   },
   "Customer Review": {
     "customerReviews": "Avis des clients",
-    "by": "Par"
+    "by": "Par",
+    "noReviewsYet": "Aucun avis pour le moment."
   }
 }

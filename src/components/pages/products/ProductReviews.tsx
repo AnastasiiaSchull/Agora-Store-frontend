@@ -9,7 +9,7 @@ export default async function ProductRewiewsPage({ id }: { id: string }) {
 
   const prodactId = Number(id);
 
-  const reviews = await fetchProductReviewsByProductId(prodactId);
+  const reviews = await fetchProductReviewsByProductId(prodactId) || [];
 
   return (
     <ProductReviewsClient
