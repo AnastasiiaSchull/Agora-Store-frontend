@@ -20,7 +20,7 @@ export default function Home() {
       {!isMobile && <Hero />}
       <Categories />
       <DynamicRecommendations />
-      {!isMobile && <Footer />}
+      <Footer />
     </div>
   );
 }
