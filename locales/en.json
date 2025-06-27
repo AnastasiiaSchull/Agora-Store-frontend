@@ -275,7 +275,8 @@
   },
   "Search": {
     "resultsFor": "Search results for",
-    "noResults": "No products found"
+    "noResults": "No products found",
+    "results": "RESULTS"
   },
   "AccountDashboard": {
     "title": "YOUR ACCOUNT",
@@ -504,3 +505,4 @@
     "noReviewsYet": "No reviews yet."
   }
 }
+

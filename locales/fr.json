@@ -274,7 +274,8 @@
   },
   "Search": {
     "resultsFor": "Résultats pour :",
-    "noResults": "Aucun résultat trouvé"
+    "noResults": "Aucun résultat trouvé",
+    "results": "RESULTATS"
   },
   "AccountDashboard": {
     "title": "VOTRE COMPTE",
