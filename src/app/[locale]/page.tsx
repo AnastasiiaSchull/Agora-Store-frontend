@@ -1,9 +1,8 @@
-import {useTranslations} from 'next-intl';
-import {Link} from '@/i18n/navigation';
+import { useTranslations } from "next-intl";
 import Home from "@/components/pages/home/Home";
-import PageWrapper from '@/components/ui/PageWrapper';
+import PageWrapper from "@/components/ui/PageWrapper";
 export default function HomePage() {
-  const t = useTranslations('HomePage');
+  const t = useTranslations("HomePage");
   return (
     <PageWrapper>
       <Home />

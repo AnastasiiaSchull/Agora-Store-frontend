@@ -1,27 +1,19 @@
-"use client"
+"use client";
+
 import "@/styles/main.css";
 import Navbar from "@/components/ui/Navbar";
+import NavbarMobile from "@/components/ui/NavbarMobile";
 import { Hero } from "@/components/pages/home/Hero";
 import { Categories } from "@/components/pages/home/Categories";
-import { Footer } from "@/components/ui/Footer";
 import DynamicRecommendations from "@/components/ui/DynamicRecommendations";
-import NavbarMobile from "@/components/ui/NavbarMobile";
-import { useEffect, useState } from "react";
+import { Footer } from "@/components/ui/Footer";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 export default function Home() {
-  const [isMobile, setIsMobile] = useState<null | boolean>(null);
+  const isMobile = useIsMobile(); // по умолчанию 768
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 450);
-    };
+  if (isMobile === null) return null;
 
-    handleResize(); 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  if (isMobile === null) return null; 
   return (
     <div>
       {isMobile ? <NavbarMobile /> : <Navbar />}
