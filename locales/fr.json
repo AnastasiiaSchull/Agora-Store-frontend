@@ -205,6 +205,13 @@
     "language": "Langue",
     "loading": "Chargement..."
   },
+  "AdminPanel": {
+    "dashboard": "Tableau de bord",
+    "seller": "Vendeur",
+    "category": "Catégories",
+    "subcategory": "Sous-catégories",
+    "editCategory": "MODIFIER LA CATÉGORIE"
+  },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",
     "FirstName": "Nom",
@@ -267,7 +274,8 @@
   },
   "Search": {
     "resultsFor": "Résultats pour :",
-    "noResults": "Aucun résultat trouvé"
+    "noResults": "Aucun résultat trouvé",
+    "results": "RESULTATS"
   },
   "AccountDashboard": {
     "title": "VOTRE COMPTE",
@@ -489,5 +497,10 @@
   },
   "StorePage": {
     "ourProducts": "NOS PRODUITS"
+  },
+  "Customer Review": {
+    "customerReviews": "Avis des clients",
+    "by": "Par",
+    "noReviewsYet": "Aucun avis pour le moment."
   }
 }

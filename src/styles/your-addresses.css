@@ -9,11 +9,12 @@
 }
 
 .addresses-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); 
-  column-gap: 20px;
-  row-gap: 40px;
-  margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 20px;
+    row-gap: 40px;
+    margin-top: 40px;
+    flex-direction: column;
 }
 
 .add-address {
@@ -126,4 +127,41 @@ a{
   height: 290px;
   padding: 20px;
   box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+    .addresses-grid {
+        flex-direction: column;
+    }
+
+    .add-address-wrapper {
+        order: -1;
+    }
+
+    .addresses-list {
+        order: 1;
+    }
+}
+
+@media (max-width: 767px) {
+    .addresses-grid {
+        flex-direction: column;
+    }
+
+    .addresses-list {
+        order: -1;
+    }
+
+    .add-address-wrapper {
+        order: 1;
+    }
+
+    .add-address {
+        height: 170px;
+        flex-direction: row;
+    }
+
+    .add-address h3 {
+        margin: 0;
+    }
 }

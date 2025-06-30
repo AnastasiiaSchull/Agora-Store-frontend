@@ -207,6 +207,13 @@
     "language": "Мова",
     "loading": "Завантаження..."
   },
+  "AdminPanel": {
+    "dashboard": "Панель",
+    "seller": "Продавець",
+    "category": "Категорії",
+    "subcategory": "Підкатегорії",
+    "editCategory": "РЕДАГУВАТИ КАТЕГОРІЮ"
+  },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",
     "FirstName": "Ім'я",
@@ -269,7 +276,8 @@
   },
   "Search": {
     "resultsFor": "Результати для:",
-    "noResults": "Нічого не знайдено"
+    "noResults": "Нічого не знайдено",
+    "results": "РЕЗУЛЬТАТИ"
   },
   "AccountDashboard": {
     "title": "ВАШ ОБЛІКОВИЙ ЗАПИС",
@@ -491,5 +499,10 @@
   },
   "StorePage": {
     "ourProducts": "НАШІ ТОВАРИ"
+  },
+  "Customer Review": {
+    "customerReviews": "Відгуки клієнтів",
+    "by": "Від",
+    "noReviewsYet": "Відгуків поки немає."
   }
 }

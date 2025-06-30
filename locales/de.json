@@ -205,6 +205,13 @@
     "language": "Sprache",
     "loading": "Laden..."
   },
+  "AdminPanel": {
+    "dashboard": "Armaturenbrett",
+    "seller": "Verkäufer",
+    "category": "Kategorien",
+    "subcategory": "Unterkategorien",
+    "editCategory": "KATEGORIE BEARBEITEN"
+  },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
     "FirstName": "Vorname",
@@ -267,7 +274,8 @@
   },
   "Search": {
     "resultsFor": "Ergebnisse für:",
-    "noResults": "Keine Ergebnisse gefunden"
+    "noResults": "Keine Ergebnisse gefunden",
+     "results": "ERGEBNISSE"
   },
   "AccountDashboard": {
     "title": "IHR KONTO",
@@ -489,5 +497,10 @@
   },
   "StorePage": {
     "ourProducts": "UNSERE PRODUKTE"
+  },
+  "Customer Review": {
+    "customerReviews": "Kundenbewertungen",
+    "by": "Von",
+    "noReviewsYet": "Noch keine Bewertungen."
   }
 }

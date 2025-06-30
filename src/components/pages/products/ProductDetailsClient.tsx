@@ -160,14 +160,16 @@ export default function ProductDetailsClient({
             >
               <span>{product.rating.toFixed(1)}</span>
               <Star size={20} strokeWidth={0} color="#FACC15" fill="#FACC15" />
-              <span>({product.reviewCount} reviews)</span>
+              <Link href={`/${locale}/products/${product.id}/reviews`}>
+                <span  style={{ color: "#0000EE" }}>({product.reviewCount} reviews)</span>
+              </Link>
             </p>
 
             <p className="price">${product.price.toFixed(2)}</p>
 
             <div className="product-actions">
-              <button>{t("addToBasket")}</button>
-              <button>{t("buyNow")}</button>
+              <button className="btn">{t("addToBasket")}</button>
+              <button className="btn">{t("buyNow")}</button>
             </div>
 
             {customerId !== null && (
@@ -213,10 +215,12 @@ export default function ProductDetailsClient({
                   )}
                 </>
               )}
+              <br></br>
+              <hr></hr>
             </div>
 
             <div className="product-description">
-              <h2>{t("aboutThisItem")}</h2>
+              <h2 className="about-title">{t("aboutThisItem")}</h2>
               <ul>
                 {product.description?.split("•").map((line, index) => (
                   <li key={index}>{line.trim()}</li>

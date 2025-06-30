@@ -242,6 +242,13 @@
     "language": "Language",
     "loading": "Loading..."
   },
+  "AdminPanel": {
+    "dashboard": "Dashboard",
+    "seller": "Seller",
+    "category": "Categories",
+    "subcategory": "Subcategories",
+    "editCategory": "EDIT CATEGORY"
+  },
   "ResetPassword": {
     "title": "RESET PASSWORD",
     "InvalidEmail": "Invalid email format",
@@ -268,7 +275,8 @@
   },
   "Search": {
     "resultsFor": "Search results for",
-    "noResults": "No products found"
+    "noResults": "No products found",
+    "results": "RESULTS"
   },
   "AccountDashboard": {
     "title": "YOUR ACCOUNT",
@@ -490,5 +498,11 @@
   },
   "StorePage": {
     "ourProducts": "OUR PRODUCTS"
+  },
+  "Customer Review":{
+    "customerReviews": "Customer Reviews",
+    "by": "By",
+    "noReviewsYet": "No reviews yet."
   }
 }
+

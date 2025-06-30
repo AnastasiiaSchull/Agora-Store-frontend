@@ -64,19 +64,20 @@ export function ProductCard({ product }: { product: Product }) {
         }}
         style={{ cursor: "pointer" }}
       >
-        {isNavigating ? (
-          <div style={{ paddingTop: "150px", paddingBottom: "50px" }}>
-            <Spinner size="small" />
-          </div>
-        ) : (
-          <Image
-            src={product.imagePath || "/default-product.png"}
-            alt={product.name || "photo"}
-            width={225}
-            height={225}
-            style={{ objectFit: "contain" }}
-          />
-        )}
+        <div className="product-img">
+          {isNavigating ? (
+            <div style={{ paddingTop: "150px", paddingBottom: "50px" }}>
+              <Spinner size="small" />
+            </div>
+          ) : (
+            <Image
+              src={product.imagePath || "/default-product.png"}
+              alt={product.name || "photo"}
+              fill
+              style={{ objectFit: "contain" }}
+            />
+          )}
+        </div>
       </div>
       <div className="product-info">
         <h3 className="product-title">{product.name}</h3>
