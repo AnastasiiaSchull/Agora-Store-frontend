@@ -1,19 +1,17 @@
-import { useTranslations } from 'next-intl';
+import {useTranslations} from 'next-intl';
 import EditCategory from '@/components/pages/admin-profile/EditCategory';
 
 type Props = {
-    params: {
-        locale: string;
-        categoryId: string;
-    };
+    locale: string;
+    categoryId: string;
 };
 
-function EditCategoryPage({ params }: Props) {
+async function EditCategoryPage(props: {params: Promise<Props> }) {
     const t = useTranslations('HomePage');
-
+    const params = await props.params;
     return (
         <div>
-            <EditCategory categoryId={params.categoryId} />
+            <EditCategory categoryId={params.categoryId}/>
         </div>
     );
 }
