@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\public",
+    "\\public\\icons",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\[locale]",
+    "\\src\\app\\[locale]\\account",
+    "\\src\\app\\[locale]\\account\\addresses",
+    "\\src\\components",
+    "\\src\\components\\ui"
+  ],
+  "SelectedNode": "\\public\\icons\\menu.svg",
+  "PreviewInSolutionExplorer": false
+}
