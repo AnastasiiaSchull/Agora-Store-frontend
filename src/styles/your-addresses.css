@@ -3,28 +3,18 @@
 
 
 .addresses-container {
-  padding: 40px;
+    padding: 40px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .addresses-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  column-gap: 20px;
-  row-gap: 40px;
-  margin-top: 40px;
-}
-
-.add-address-wrapper {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    flex-wrap: wrap;
-}
-
-.addresses-list {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    width: 100%;
+    column-gap: 20px;
+    row-gap: 40px;
+    margin-top: 40px;
+    flex-direction: column;
 }
 
 .add-address {
@@ -46,15 +36,15 @@
 }
 
 .address-card {
-    border: 1px solid #ccc;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.2s ease;
-    padding: 20px;
-    position: relative;
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  border: 1px solid #ccc;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease;
+  padding: 20px;
+  position: relative;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;  
 }
 
 .address-card:hover {
@@ -113,15 +103,15 @@ a{
 }
 
 @media (max-width: 1300px) {
-    .addresses-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .addresses-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 1024px) {
-    .addresses-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .addresses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
@@ -155,18 +145,20 @@ a{
 
 @media (max-width: 767px) {
     .addresses-grid {
-        display: flex;
         flex-direction: column;
+    }
+
+    .addresses-list {
+        order: -1;
+    }
+
+    .add-address-wrapper {
+        order: 1;
     }
 
     .add-address {
         height: 170px;
         flex-direction: row;
-        order: 1;
-    }
-
-    .address-card {
-        order: 0;
     }
 
     .add-address h3 {
