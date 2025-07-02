@@ -3,11 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import "@/styles/edit-category.css";
+import "@/styles/admin-profile.css";
 import React, { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Roboto_Condensed } from "next/font/google";
 import SubmitButton from "@/components/ui/SubmitButton";
+import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
@@ -76,20 +77,7 @@ export default function EditCategory({ categoryId }: EditCategoryProps) {
     return (
         <div className="page-container">
             <div className="sidebar">
-                <Link href="/" className="logo">
-                    <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30} />
-                </Link>
-                {menuItems.map((item) => (
-                    <div key={item.id} className="menu-item-container">
-                        <Link
-                            href={item.href}
-                            className={`${robotoCondensed.className} menu-item ${isActive(item.href) ? "active" : ""}`}
-                            onClick={() => handleNavigation(item.href)}
-                        >
-                            {item.name}
-                        </Link>
-                    </div>
-                ))}
+                <AdminProfile/>
             </div>
 
             <div className="content">

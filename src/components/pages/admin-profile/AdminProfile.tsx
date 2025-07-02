@@ -3,7 +3,8 @@
 import { Roboto_Condensed } from "next/font/google";
 import React, { useState } from "react";
 import { useTranslations } from "next-intl";
-import "@/styles/menu-profile.css";
+/*import "@/styles/menu-profile.css";*/
+import "@/styles/admin-profile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
@@ -32,7 +33,7 @@ function AdminProfile() {
 
     return (
         <div className="sidebar">
-            <Link href="/" className="logo" style={{ marginLeft: "100px" }}>
+            <Link href="/" className="logo">
                 <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30} />
             </Link>
             {menuItems.map((item) => (
