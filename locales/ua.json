@@ -40,7 +40,8 @@
     "hello": "Привіт",
     "profile": "Профіль",
     "logout": "Вийти",
-    "becomeSeller": "Стати продавцем"
+    "becomeSeller": "Стати продавцем",
+    "adminPanel": "Адміністратор"
   },
   "Categories": {
     "cook": "ГОТУВАТИ ЛЕГКО",

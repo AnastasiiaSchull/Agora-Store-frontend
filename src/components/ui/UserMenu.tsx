@@ -3,12 +3,19 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
-import { getUserRole, RoleResponse, fetchUserProfile, UserInfo } from "@/services/user";
+import {
+  getUserRole,
+  RoleResponse,
+  fetchUserProfile,
+  UserInfo,
+} from "@/services/user";
 import { logout } from "@/services/auth";
 import { useTranslations } from "next-intl";
 
 export default function UserMenu() {
-  const [userInfo, setUserInfo] = useState<(RoleResponse & UserInfo) | null>(null);
+  const [userInfo, setUserInfo] = useState<(RoleResponse & UserInfo) | null>(
+    null
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -43,22 +50,27 @@ export default function UserMenu() {
   if (isLoading) return null;
 
   const profileLink = userInfo
-    ? (userInfo.role === "Seller" || userInfo.role === "Admin")
+    ? userInfo.role === "Seller" || userInfo.role === "Admin"
       ? `/${locale}/seller-profile`
       : `/${locale}/account`
     : `/${locale}/login`;
 
-    const handleLogout = async () => {
-      await logout();
-      localStorage.removeItem("userId");
-      window.location.reload();
-    };
+  const handleLogout = async () => {
+    await logout();
+    localStorage.removeItem("userId");
+    window.location.reload();
+  };
 
   return (
     <div className="user-menu relative" ref={menuRef}>
-      <div className="cursor-pointer" onClick={() => setDropdownOpen(!dropdownOpen)}>
+      <div
+        className="cursor-pointer"
+        onClick={() => setDropdownOpen(!dropdownOpen)}
+      >
         {userInfo ? (
-          <span>{t("hello")}, {userInfo.name}</span>
+          <span>
+            {t("hello")}, {userInfo.name}
+          </span>
         ) : (
           <img src="/icons/user.svg" alt="User" width={20} height={20} />
         )}
@@ -68,16 +80,42 @@ export default function UserMenu() {
         <div className="dropdown">
           {!userInfo ? (
             <>
-              <Link href={`/${locale}/login`} className="dropdown-item">{t("login")}</Link>
-              <Link href={`/${locale}/register-transition`} className="dropdown-item">{t("register")}</Link>           
+              <Link href={`/${locale}/login`} className="dropdown-item">
+                {t("login")}
+              </Link>
+              <Link
+                href={`/${locale}/register-transition`}
+                className="dropdown-item"
+              >
+                {t("register")}
+              </Link>
             </>
           ) : (
             <>
-              <Link href={profileLink} className="dropdown-item">{t("profile")}</Link>
-              {userInfo.role === "Customer" && (
-                <Link href={`/${locale}/register-business`} className="dropdown-item">{t("becomeSeller")}</Link>
+              {userInfo.role === "Admin" && (
+                <Link
+                  href={`/${locale}/admin-profile`}
+                  className="dropdown-item"
+                >
+                  {t("adminPanel")}
+                </Link>
               )}
-              <button onClick={handleLogout} className="dropdown-item">{t("logout")}</button>
+              {userInfo && userInfo.role !== "Admin" && (
+                <Link href={profileLink} className="dropdown-item">
+                  {t("profile")}
+                </Link>
+              )}
+              {userInfo.role === "Customer" && (
+                <Link
+                  href={`/${locale}/register-business`}
+                  className="dropdown-item"
+                >
+                  {t("becomeSeller")}
+                </Link>
+              )}
+              <button onClick={handleLogout} className="dropdown-item">
+                {t("logout")}
+              </button>
             </>
           )}
         </div>

@@ -76,7 +76,8 @@
     "hello": "Hello",
     "profile": "Profile",
     "logout": "Logout",
-    "becomeSeller": "Become a Seller"
+    "becomeSeller": "Become a Seller",
+    "adminPanel": "Administrator"
   },
   "Categories": {
     "cook": "COOK WITH EASE",
@@ -528,10 +529,9 @@
   "StorePage": {
     "ourProducts": "OUR PRODUCTS"
   },
-  "Customer Review":{
+  "Customer Review": {
     "customerReviews": "Customer Reviews",
     "by": "By",
     "noReviewsYet": "No reviews yet."
   }
 }
-

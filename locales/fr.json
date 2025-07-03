@@ -39,7 +39,8 @@
     "hello": "Bonjour",
     "profile": "Profil",
     "logout": "Déconnexion",
-    "becomeSeller": "Devenir vendeur"
+    "becomeSeller": "Devenir vendeur",
+    "adminPanel": "Administrateur"
   },
   "Categories": {
     "cook": "CUISINER AVEC FACILITÉ",

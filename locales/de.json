@@ -39,7 +39,8 @@
     "hello": "Hallo",
     "profile": "Profil",
     "logout": "Abmelden",
-    "becomeSeller": "Verkäufer werden"
+    "becomeSeller": "Verkäufer werden",
+    "adminPanel": "Administrator"
   },
   "Categories": {
     "cook": "MIT LEICHTIGKEIT KOCHEN",
