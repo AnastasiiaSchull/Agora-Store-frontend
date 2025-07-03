@@ -252,7 +252,18 @@
     "UPDATE SUBCATEGORY": "UPDATE SUBCATEGORY",
     "Name": "Name",
     "Select category":  "Select category",
-    "Successfully updated": "Successfully updated"
+    "Successfully updated": "Successfully updated",
+     "SUBCATEGORY": "SUBCATEGORY",
+     "deleteConfirmTitle": "Are you sure?",
+    "deleteConfirmText": "This subcategory will be deleted.",
+    "deleteConfirmYes": "Yes, delete it",
+    "deleteConfirmCancel": "Cancel",
+    "deletedTitle": "Deleted!",
+    "deletedText": "The subcategory has been deleted.",
+    "deleteError": "Could not delete the subcategory.",
+    "deleteErrorTitle": "Error",
+    "editButton": "Edit",
+    "deleteButton": "Delete"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

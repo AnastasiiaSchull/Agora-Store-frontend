@@ -1,6 +1,7 @@
 import Subcategories from '@/components/pages/admin-profile/Subcategories';
 import "@/styles/admin-profile.css";
 import "@/styles/admin-profile-subcategory.css";
+import "@/styles/profile.css";
 
 type PageSearchParamsType = {  
   page?: string;

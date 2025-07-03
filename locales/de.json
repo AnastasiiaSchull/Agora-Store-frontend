@@ -215,7 +215,18 @@
     "UPDATE SUBCATEGORY": "UNTERKATEGORIE AKTUALISIEREN",
     "Name": "Titel",
     "Select category": "Kategorie auswählen",
-    "Successfully updated": "Erfolgreich aktualisiert"
+    "Successfully updated": "Erfolgreich aktualisiert",
+    "SUBCATEGORY": "UNTERKATEGORIE",
+    "deleteConfirmTitle": "Bist du sicher?",
+    "deleteConfirmText": "Diese Unterkategorie wird gelöscht.",
+    "deleteConfirmYes": "Ja, löschen",
+    "deleteConfirmCancel": "Abbrechen",
+    "deletedTitle": "Gelöscht!",
+    "deletedText": "Die Unterkategorie wurde gelöscht.",
+    "deleteError": "Die Unterkategorie konnte nicht gelöscht werden.",
+    "deleteErrorTitle": "Fehler",
+    "editButton": "Bearbeiten",
+    "deleteButton": "Löschen"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
@@ -280,7 +291,7 @@
   "Search": {
     "resultsFor": "Ergebnisse für:",
     "noResults": "Keine Ergebnisse gefunden",
-     "results": "ERGEBNISSE"
+    "results": "ERGEBNISSE"
   },
   "AccountDashboard": {
     "title": "IHR KONTO",

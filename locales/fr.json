@@ -215,7 +215,18 @@
     "UPDATE SUBCATEGORY": "MISE À JOUR DE LA SOUS-CATÉGORIE",
     "Name": "Nom",
     "Select category": "Sélectionnez une catégorie",
-    "Successfully updated": "Mise à jour réussie"
+    "Successfully updated": "Mise à jour réussie",
+    "SUBCATEGORY": "SOUS-CATÉGORIE",
+    "deleteConfirmTitle": "Êtes-vous sûr ?",
+    "deleteConfirmText": "Cette sous-catégorie sera supprimée.",
+    "deleteConfirmYes": "Oui, supprimer",
+    "deleteConfirmCancel": "Annuler",
+    "deletedTitle": "Supprimé !",
+    "deletedText": "La sous-catégorie a été supprimée.",
+    "deleteError": "Impossible de supprimer la sous-catégorie.",
+    "deleteErrorTitle": "Erreur",
+    "editButton": "Modifier",
+    "deleteButton": "Supprimer"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

@@ -3,6 +3,8 @@ import SubcategoriesClient from "@/components/pages/admin-profile/SubcategoriesC
 import { fetchSubcategories } from "@/services/categories";
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import "@/styles/profile.css";
+import {getTranslations} from 'next-intl/server';
 
 type SubcategoriesSearchParams = {
     page?: string;
@@ -18,15 +20,17 @@ export default async function SubcategoriesPage(props: {
     const pageSize = parseInt(searchParams?.pageSize || "10");
     const totalCount = subcategories.length;
     const paginatedSubcategories = subcategories.slice((page - 1) * pageSize, page * pageSize);
+    const locale = await getTranslations('AdminPanel');
 
     return (
-        <div className="subcategory-wrapper">
-            <div className="sidebar">
-                <AdminProfile />
+        <div className="main-div">
+            <div className="left-section">
+                <div className="sidebar">
+                    <AdminProfile />
+                </div>
             </div>
-
-            <div className="content-subcategory">
-                <h1 className="subcategory-title">SUBCATEGORY</h1>
+            <div className="right-section content-subcategory">
+                <h1 className="subcategory-title">{locale('SUBCATEGORY')}</h1>
                 <div className={"pagination-select"}>
                     <PaginationClientSelect
                         page={page}
