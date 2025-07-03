@@ -1,4 +1,5 @@
 export interface Product {
+    deliveryOptions: any;
     id: number;
     name?: string;
     description?: string;
