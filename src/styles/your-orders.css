@@ -5,19 +5,20 @@
 .orders-container {
   padding: 0 230px 20px 230px;
   display: flex;
-  flex-direction: column; 
+  flex-direction: column;
   gap: 20px;
 }
 
 .page-title {
-  font-size: 40px;  
+  font-size: 40px;
   font-weight: 600;
-  text-transform: uppercase;   
+  text-transform: uppercase;
   text-align: left;
   font-family: 'Roboto Condensed', sans-serif;
 }
-.pading-order{  
- padding: 40px 0 20px 230px;
+
+.pading-order {
+  padding: 40px 0 20px 230px;
 }
 
 .filtration-div {
@@ -27,8 +28,10 @@
   font-family: 'Roboto', sans-serif;
 
   display: flex;
-  align-items: center; /* чтобы элементы выровнялись по вертикали */
-  gap: 10px; /* отступ между span и select */
+  align-items: center;
+  /* чтобы элементы выровнялись по вертикали */
+  gap: 10px;
+  /* отступ между span и select */
 }
 
 .order-card {
@@ -42,7 +45,7 @@
   justify-content: space-between;
   padding: 20px 20px 0 20px;
   font-size: 16px;
-  position: relative;  
+  position: relative;
 }
 
 .order-info-left {
@@ -58,13 +61,13 @@
 .label {
   font-weight: 600;
   text-transform: uppercase;
-  font-size: 16px; 
+  font-size: 16px;
   font-family: 'Roboto Condensed', sans-serif;
 }
 
 .value {
   font-weight: normal;
-  font-size: 14px; 
+  font-size: 14px;
 }
 
 .product-image-wrapper {
@@ -127,6 +130,7 @@
     opacity: 0;
     transform: translateX(-50%) scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: translateX(-50%) scale(1);
@@ -172,6 +176,7 @@
   margin-bottom: 11px;
   font-size: 20px;
 }
+
 .order-product-section {
   display: flex;
   flex-direction: column;
@@ -200,7 +205,8 @@
 
 .product-text {
   display: -webkit-box;
-  -webkit-line-clamp: 3; /* Ограничение в 3 строки */
+  -webkit-line-clamp: 3;
+  /* Ограничение в 3 строки */
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -220,12 +226,12 @@
   justify-content: center;
 }
 
-hr{
-    color: #969696;
-    margin: 10px 20px 0 20px;    
-  }
+hr {
+  color: #969696;
+  margin: 10px 20px 0 20px;
+}
 
-  .order-actions-buttons {
+.order-actions-buttons {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -252,31 +258,40 @@ hr{
 }
 
 /*styles for product review:*/
-.margin-product{  
+.margin-product {
   margin: 10px 0 20px 150px;
   width: 640px;
 }
-.add-reviev-form{
-  margin-left: 150px;  
+
+.center {
+  align-items: flex-start;
+}
+
+.add-reviev-form {
+  margin-left: 150px;
   flex-direction: column;
   align-items: left;
   text-align: left;
 }
-.add-reviev-form textarea{
+
+.add-reviev-form textarea {
   font-size: 16px;
   width: 640px;
-  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5); /* #00000080 */
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  /* #00000080 */
   resize: vertical;
   padding: 15px;
   font-family: "Roboto";
   margin-bottom: 20px;
-  margin-bottom: 40px; 
+  margin-bottom: 40px;  
 }
+
 .error-text {
   color: red;
   font-size: 12px;
   margin-top: 5px;
 }
+
 .success-text {
   color: green;
   font-size: 16px;
@@ -300,6 +315,7 @@ hr{
   box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
   margin: 20px 0 20px 0;
 }
+
 .address-card {
   position: relative;
   display: flex;
@@ -312,14 +328,16 @@ hr{
   flex-direction: column;
   padding: 20px 0 15px 27px;
 }
-.address-card p{
+
+.address-card p {
   margin: 5px 0 5px 0;
 }
 
 .image {
   margin: 30px 0 30px 30px;
 }
-.progress-bar-card{
+
+.progress-bar-card {
   position: relative;
   display: flex;
   width: 970px;
@@ -327,6 +345,7 @@ hr{
   background-color: #FFFFFF;
   margin: 20px 0 20px 0;
 }
+
 .progress-container {
   width: 100%;
   margin: 0 25px 0 25px;
@@ -373,15 +392,49 @@ hr{
   font-weight: 600;
 
 }
+
 @media (min-width: 1900px) {
-  .main-container{
+  .main-container {
     padding: 0 300px 0 380px;
   }
 }
 
-@media (min-width: 1740px) and (max-width: 1899px)  {
-  .main-container{
+@media (min-width: 1740px) and (max-width: 1899px) {
+  .main-container {
     padding: 0 300px 0 330px;
   }
 
+}
+
+@media (max-width: 768px) {
+  .margin-product {
+    margin: 10px;
+    width: 100%;
+  }
+
+  .add-reviev-form {
+    margin-left: 10px;
+    margin-right: 10px;
+    width: auto;    
+  }
+
+  .center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .add-reviev-form textarea {
+    width: 290px;
+    padding: 12px;
+    font-size: 14px;    
+  }
+
+  .product-text .product-title {
+    font-size: 14px;
+  }
+
+  .page-title.margin-product {
+    font-size: 25px;
+    margin: 20px 0 30px 10px;
+  }
 }
