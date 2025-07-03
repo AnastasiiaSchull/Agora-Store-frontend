@@ -210,7 +210,12 @@
     "seller": "Verkäufer",
     "category": "Kategorien",
     "subcategory": "Unterkategorien",
-    "editCategory": "KATEGORIE BEARBEITEN"
+    "editCategory": "KATEGORIE BEARBEITEN",
+    "ADD SUBCATEGORY": "UNTERKATEGORIE HINZUFÜGEN",
+    "UPDATE SUBCATEGORY": "UNTERKATEGORIE AKTUALISIEREN",
+    "Name": "Titel",
+    "Select category": "Kategorie auswählen",
+    "Successfully updated": "Erfolgreich aktualisiert"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

@@ -49,7 +49,8 @@ export default async function middleware(req: NextRequest) {
     { role: "Seller", link: `/${currentLocale}/seller-profile/:path*` },
     { role: "Customer", link: `/${currentLocale}/account/:path*` },
     { role: "Customer", link: `/${currentLocale}/checkout/:path*` },
-    { role: "Seller", link: `/${currentLocale}/checkout/:path*` }
+    { role: "Seller", link: `/${currentLocale}/checkout/:path*` },
+    { role: "Admin", link: `/${currentLocale}/admin-profile/:path*` }
   ];
 
   for (const item of privateLinks) { // here i sort through every items in list

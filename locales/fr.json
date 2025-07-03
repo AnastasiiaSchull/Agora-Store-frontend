@@ -210,7 +210,12 @@
     "seller": "Vendeur",
     "category": "Catégories",
     "subcategory": "Sous-catégories",
-    "editCategory": "MODIFIER LA CATÉGORIE"
+    "editCategory": "MODIFIER LA CATÉGORIE",
+    "ADD SUBCATEGORY": "AJOUTER UNE SOUS-CATÉGORIE",
+    "UPDATE SUBCATEGORY": "MISE À JOUR DE LA SOUS-CATÉGORIE",
+    "Name": "Nom",
+    "Select category": "Sélectionnez une catégorie",
+    "Successfully updated": "Mise à jour réussie"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

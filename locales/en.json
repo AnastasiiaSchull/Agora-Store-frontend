@@ -247,7 +247,12 @@
     "seller": "Seller",
     "category": "Categories",
     "subcategory": "Subcategories",
-    "editCategory": "EDIT CATEGORY"
+    "editCategory": "EDIT CATEGORY",
+    "ADD SUBCATEGORY": "ADD SUBCATEGORY",
+    "UPDATE SUBCATEGORY": "UPDATE SUBCATEGORY",
+    "Name": "Name",
+    "Select category":  "Select category",
+    "Successfully updated": "Successfully updated"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

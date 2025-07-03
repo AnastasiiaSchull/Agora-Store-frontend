@@ -212,7 +212,12 @@
     "seller": "Продавець",
     "category": "Категорії",
     "subcategory": "Підкатегорії",
-    "editCategory": "РЕДАГУВАТИ КАТЕГОРІЮ"
+    "editCategory": "РЕДАГУВАТИ КАТЕГОРІЮ",
+    "ADD SUBCATEGORY": "ДОДАТИ ПІДКАТЕГОРІЮ",
+    "UPDATE SUBCATEGORY": "ОНОВЛЕННЯ ПІДКАТЕГОРІЇ",
+    "Name": "Назва",
+    "Select category": "Виберіть категорію",
+    "Successfully updated": "Успішно оновлено"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",
