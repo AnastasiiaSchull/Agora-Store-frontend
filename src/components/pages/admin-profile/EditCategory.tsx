@@ -1,15 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
-import "@/styles/edit-category.css";
+import "@/styles/admin-profile.css";
 import React, { useEffect, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Roboto_Condensed } from "next/font/google";
+import { usePathname, useRouter } from "next/navigation";
 import SubmitButton from "@/components/ui/SubmitButton";
-
-const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
+import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 
 type EditCategoryProps = {
     categoryId: string;
@@ -23,17 +19,6 @@ export default function EditCategory({ categoryId }: EditCategoryProps) {
 
     const [name, setName] = useState("");
     const [isLoading, setIsLoading] = useState(false);
-
-    const handleNavigation = (url: string) => router.push(url);
-
-    const menuItems = [
-        { name: t("dashboard"), id: "dashboard", href: `/${currentLocale}/admin-profile` },
-        { name: t("seller"), id: "seller", href: `/${currentLocale}/admin-profile/sellers` },
-        { name: t("category"), id: "category", href: `/${currentLocale}/admin-profile/categories` },
-        { name: t("subcategory"), id: "subcategory", href: `/${currentLocale}/admin-profile/subcategories` },
-    ];
-
-    const isActive = (href: string) => pathname === href;
 
     useEffect(() => {
         const fetchCategory = async () => {
@@ -65,7 +50,7 @@ export default function EditCategory({ categoryId }: EditCategoryProps) {
 
             if (!res.ok) throw new Error("Failed to update category");
 
-            router.push(`/${currentLocale}`);
+            router.push(`/${currentLocale}/admin-profile/categories`);
         } catch (error) {
             console.error("Failed to update:", error);
         } finally {
@@ -76,24 +61,11 @@ export default function EditCategory({ categoryId }: EditCategoryProps) {
     return (
         <div className="page-container">
             <div className="sidebar">
-                <Link href="/" className="logo">
-                    <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30} />
-                </Link>
-                {menuItems.map((item) => (
-                    <div key={item.id} className="menu-item-container">
-                        <Link
-                            href={item.href}
-                            className={`${robotoCondensed.className} menu-item ${isActive(item.href) ? "active" : ""}`}
-                            onClick={() => handleNavigation(item.href)}
-                        >
-                            {item.name}
-                        </Link>
-                    </div>
-                ))}
+                <AdminProfile/>
             </div>
 
-            <div className="content">
-                <h1>{t("editCategory")}</h1>
+            <div className="edit-content">
+                <h1 className="page-title">{t("editCategory")}</h1>
 
                 <form
                     onSubmit={(e) => {
