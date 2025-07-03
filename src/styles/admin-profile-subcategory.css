@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600&display=swap');
+
+.content-subcategory {
+  flex: 1;
+  padding: 40px 50px;
+  font-family: "Roboto";
+}
+
+.subcategory-wrapper {
+  display: flex;
+}
+
+.subcategory-title {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 0 0 40px 0;
+  font-family: 'Roboto Condensed', sans-serif;
+}
+
+.subcategory-card {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  padding: 26px 30px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 46.875rem;
+  /* 750px */
+}
+
+.subcategory-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.subcategory-info strong {
+  font-size: 20px;
+  color: #000000;
+  font-family: 'Roboto Condensed', sans-serif;
+}
+
+.subcategory-info p {
+  color: #000000;
+  font-size: 18px;
+  margin: 10px 0 0;
+  font-family: "Roboto";
+}
+
+.subcategory-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+  background: #181818;
+  color: #FFFFFF;
+  border: none;
+  padding: 7px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  width: 7.1875rem;
+  /* 115px */
+  height: 1.875rem;
+  /* 30px */
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+  opacity: 0.8;
+}
