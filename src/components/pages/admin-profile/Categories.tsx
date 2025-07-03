@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import "@/styles/admin-profile.css";
 import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 import CategoryCard from "@/components/ui/CategoryCard";
+import { useTranslations } from "next-intl";
 
 type Category = {
     id: number;
@@ -15,6 +16,7 @@ export default function Categories() {
     const [loading, setLoading] = useState(true);
     const [currentPage, setCurrentPage] = useState(1);
     const categoriesPerPage = 6;
+    const t = useTranslations("AdminPanel");
 
     const fetchCategories = async () => {
         try {
@@ -32,6 +34,10 @@ export default function Categories() {
     useEffect(() => {
         fetchCategories();
     }, []);
+
+    const handleDelete = (id: number) => {
+        setCategories(prev => prev.filter(cat => cat.id !== id));
+    };
 
     const totalPages = Math.ceil(categories.length / categoriesPerPage);
 
@@ -55,14 +61,14 @@ export default function Categories() {
             </div>
 
             <div className="content">
-                <h1 className="page-title">CATEGORIES</h1>
+                <h1 className="page-title">{t("CATEGORIES")}</h1>
 
-                {loading && <p>Loading categories...</p>}
-                {!loading && categories.length === 0 && <p>No categories found.</p>}
+                {loading && <p>{t("loadingCategories")}</p>}
+                {!loading && categories.length === 0 && <p>{t("noCategories")}</p>}
 
                 <div className="categories-list">
                     {paginatedCategories.map((cat) => (
-                        <CategoryCard key={cat.id} id={cat.id} name={cat.name} />
+                        <CategoryCard key={cat.id} id={cat.id} name={cat.name} onDelete={handleDelete} />
                     ))}
                 </div>
 
@@ -71,7 +77,7 @@ export default function Categories() {
                         <button onClick={handlePrev} disabled={currentPage === 1} className="pagination-arrow">
                             &lt;
                         </button>
-                        <span className="pagination-info">{currentPage} OF {totalPages}</span>
+                        <span className="pagination-info">{currentPage} {t("OF")} {totalPages}</span>
                         <button onClick={handleNext} disabled={currentPage === totalPages} className="pagination-arrow">
                             &gt;
                         </button>
