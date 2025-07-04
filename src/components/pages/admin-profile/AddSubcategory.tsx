@@ -1,5 +1,4 @@
 import "@/styles/profile.css";
-import "@/styles/edit-category.css";
 import "@/styles/admin-profile.css";
 import {Roboto_Condensed} from "next/font/google";
 import {getTranslations} from "next-intl/server";
@@ -8,6 +7,7 @@ import React from "react";
 import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
 import {GetCategories} from "@/services/admin-profile";
 import SubcategoryForm from "@/components/pages/admin-profile/SubcategoryForm";
+import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 async function AddSubcategory() {
@@ -18,7 +18,7 @@ async function AddSubcategory() {
       <div>
           <div className={"main-div"}>
               <div className="left-section">
-                    <StoreProfile storeId={1}></StoreProfile>
+                  <AdminProfile/>
               </div>
               <div className="right-section background-image" >
                   <h1 className={`${robotoCondensed.className}`}>{locale("ADD SUBCATEGORY")}</h1>

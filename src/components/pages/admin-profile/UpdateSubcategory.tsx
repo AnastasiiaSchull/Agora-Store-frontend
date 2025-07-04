@@ -1,18 +1,19 @@
 import "@/styles/profile.css";
-import "@/styles/edit-category.css";
 import "@/styles/admin-profile.css";
 import {getTranslations} from "next-intl/server";
 import {GetCategories, GetSubcategory} from "@/services/admin-profile";
-import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
 import SubcategoryForm from "@/components/pages/admin-profile/SubcategoryForm";
 import React from "react";
 import {Roboto_Condensed} from "next/font/google";
+import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
+
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 
 type Props = {
     subcategoryId: string;
 }
-async function UpdateSubcategory({subcategoryId} : Props ) {
+
+async function UpdateSubcategory({subcategoryId}: Props) {
     const locale = await getTranslations("AdminPanel");
     const subcategoryIdNumber = Number(subcategoryId);
     const subcategory = await GetSubcategory(subcategoryIdNumber);
@@ -21,9 +22,12 @@ async function UpdateSubcategory({subcategoryId} : Props ) {
         <div>
             <div className={"main-div"}>
                 <div className="left-section">
-                    <StoreProfile storeId={1}></StoreProfile>
+
+                    <AdminProfile/>
+
+
                 </div>
-                <div className="right-section background-image" >
+                <div className="right-section background-image">
                     <h1 className={`${robotoCondensed.className}`}>{locale("UPDATE SUBCATEGORY")}</h1>
                     <SubcategoryForm categories={categories} subcategory={subcategory}/>
                 </div>
@@ -31,4 +35,5 @@ async function UpdateSubcategory({subcategoryId} : Props ) {
         </div>
     );
 }
+
 export default UpdateSubcategory;
