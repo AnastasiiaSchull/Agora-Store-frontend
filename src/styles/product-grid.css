@@ -1,12 +1,12 @@
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 1.5rem; /* 24px */
 }
 
 .catalog-layout {
   display: flex;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .product-grid {
@@ -15,17 +15,17 @@
 
 .catalog-content {
   flex: 1;
-  min-width: 0; 
+  min-width: 0;
 }
 
 .product-card {
   width: 100%;
   margin: 0 auto;
   border: 1px solid #ddd;
-  padding: 12px;
+  padding: 0.75rem; /* 12px */
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
   background-color: white;
   box-sizing: border-box;
   min-width: 0;
@@ -42,9 +42,9 @@
 .product-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  gap: 0.25rem; /* 4px */
+  padding-top: 0.625rem; /* 10px */
+  padding-bottom: 0.625rem; /* 10px */
 }
 
 .product-title {
@@ -52,29 +52,29 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: bold;
-  font-size: 16px;  
+  font-size: 1rem;
 }
 
-a{
-text-decoration: none !important;
-color: black;
-white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
+a {
+  text-decoration: none !important;
+  color: black;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 a span {
-  font-size: 18px;
+  font-size: 1.125rem; /* 18px */
 }
 
-a p{
-  font-size: 18px;
+a p {
+  font-size: 1.125rem; /* 18px */
 }
 
 .product-rating {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0.25rem; /* 4px */
 }
 
 .product-footer {
@@ -93,14 +93,14 @@ a p{
   cursor: pointer;
 }
 
-.product-grid-similar{
+.product-grid-similar {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 24px;
+  gap: 1.5rem; /* 24px */
 }
 
-.similar-products{
- font-size:24px;
+.similar-products {
+  font-size: 1.5rem; /* 24px */
 }
 
 @media (max-width: 1300px) {
@@ -121,17 +121,17 @@ a p{
 
 /* Recommendations */
 .recommendations {
-  margin-top: 80px ;
-  margin-bottom: 60px;
+  margin-top: 5rem; /* 80px */
+  margin-bottom: 3.75rem; /* 60px */
 }
 
 .recommendations-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px; 
+  gap: 1.25rem; /* 20px */
 }
 
-.recommendation-card{
+.recommendation-card {
   display: flex;
   flex: 1;
   margin: 0;
@@ -147,42 +147,42 @@ a p{
 }
 
 @media (max-width: 1024px) {
-  .recommendation-image  {
-    height: 200px !important; 
+  .recommendation-image {
+    height: 200px !important;
   }
 }
 
 .recommendation-title {
-  font-family: 'Roboto Condensed', sans-serif;
+  font-family: "Roboto Condensed", sans-serif;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
   color: black;
-   margin-top:10px;
+  margin-top: 0.625rem; /* 10px */
 }
-                      
+
 .recommendations-title {
-  font-family: 'Roboto Condensed', sans-serif;
+  font-family: "Roboto Condensed", sans-serif;
   font-weight: 600;
   color: black;
-  font-size: 40px;
-  margin-bottom: 32px;
-} 
+  font-size: 2.5rem; /* 40px */
+  margin-bottom: 2rem; /* 32px */
+}
 
 .recommendation-rating {
   display: flex;
   align-items: center;
-  margin-top:10px;
+  margin-top: 0.625rem; /* 10px */
 }
 
 .recommendation-rating-number {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem; /* 14px */
   color: black;
 }
 
 .recommendation-stars {
   display: flex;
-  margin-left: 8px; 
+  margin-left: 0.5rem;
 }
 
 .recommendation-star {
@@ -192,11 +192,11 @@ a p{
 
 .recommendation-price {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
   color: black;
-  margin-top:5px;
-  padding-right: 15px;
-} 
+  margin-top: 0.3125rem; /* 5px */
+  padding-right: 0.9375rem; /* 15px */
+}
 
 .recommendation-card:hover {
   transform: scale(1.02);
@@ -205,7 +205,7 @@ a p{
 
 .recommendation-footer {
   display: flex;
-  justify-content:left;
+  justify-content: left;
   align-items: center;
 }
 
@@ -213,15 +213,15 @@ a p{
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom:30px;
-  margin-top:-10px;
+  padding-bottom: 1.875rem; /* 30px */
+  margin-top: -0.625rem; /* -10px */
 }
 
 .results-title {
   display: none;
-  font-size: 20px;
+  font-size: 1.25rem; /* 20px */
   font-weight: 600;
-  font-family: 'Roboto Condensed', sans-serif;
+  font-family: "Roboto Condensed", sans-serif;
 }
 
 /* скрыты по умолчанию на десктопе */
@@ -249,21 +249,19 @@ a p{
 }
 
 @media (max-width: 768px) {
-   .product-grid {
+  .product-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .product-image {
     height: 115px;
   }
-  .product-title{
-    font-size:12px;
+  .product-title {
+    font-size: 0.75rem; /* 12px */
   }
   .mobile-menu-icon {
     display: block;
   }
-  .results-title{
-     display: block;
+  .results-title {
+    display: block;
   }
 }
-
-

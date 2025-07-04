@@ -1,5 +1,5 @@
 .product-gallery {
-  width: 100%; 
+  width: 100%;
   display: flex;
 }
 
@@ -17,13 +17,13 @@
 .slide-image-wrapper {
   position: relative;
   width: 100%;
-  height: 180px; 
+  height: 180px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #fff; 
+  background-color: #fff;
   overflow: hidden;
-  padding-top: 20px;
+  padding-top: 1.25rem; /* 20px */
 }
 
 .swiper-button-prev,
@@ -43,20 +43,20 @@
 }
 
 .swiper-button-prev {
-  left: -10px; 
+  left: -10px;
 }
 
 .swiper-button-next {
-  right: -10px; 
+  right: -10px;
 }
 
 .swiper-button-prev::after,
 .swiper-button-next::after {
-  font-size: 18px;
+  font-size: 1.125rem; /* 18px */
 }
 
-:root{
---swiper-navigation-size: 10px;
+:root {
+  --swiper-navigation-size: 0.625rem; /* 10px */
 }
 
 @media (max-width: 768px) {

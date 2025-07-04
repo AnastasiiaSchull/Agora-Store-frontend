@@ -1,140 +1,140 @@
 .container {
-    width: 400px;
-    margin: auto;
-    font-family: Roboto, sans-serif;
+  width: 400px;
+  margin: auto;
+  font-family: Roboto, sans-serif;
 }
 
 .title {
-    font-size: 24px;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 20px;
+  font-size: 1.5rem; /* 24px */
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem; /* 20px */
 }
 
 .section-title {
-    font-size: 18px;
-    font-weight: 600;
-    margin-top: 20px;
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  margin-top: 1.25rem; /* 20px */
 }
 
 .info-text {
-    font-size: 12px;
+  font-size: 0.75rem; /* 12px */
 }
 
 .info-div {
-    width: 310px;
-    height: 30px;
-    font-size: 12px;
+  width: 310px;
+  height: 30px;
+  font-size: 0.75rem; /* 12px */
 }
 
 .select-input {
-    border: none;
-    border-bottom: 1px solid #969696;
-    width: 310px;
-    height: 50px;
-    font-size: 16px;
+  border: none;
+  border-bottom: 1px solid #969696;
+  width: 310px;
+  height: 50px;
+  font-size: 1rem;
 }
 
 option {
-    font-size: 16px;
+  font-size: 1rem;
 }
 
 p {
-    width: 310px;
-    height: 50px;
+  width: 310px;
+  height: 50px;
 }
 
 .error-text {
-    color: red;
-    font-size: 12px;
-    margin-top: 5px;
-    margin-left: 45px;
+  color: red;
+  font-size: 0.75rem; /* 12px */
+  margin-top: 0.3125rem; /* 5px */
+  margin-left: 2.8125rem; /* 45px */
 }
 
 .success-text {
-    color: green;
-    font-size: 16px;
-    margin-top: 5px;
+  color: green;
+  font-size: 1rem;
+  margin-top: 0.3125rem; /* 5px */
 }
 
 .right-section {
-    flex: 1;
-    background-color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  flex: 1;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .center-div {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-    max-width: 300px;
-    margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 300px;
+  margin: auto;
 }
 
 .form-div {
-    margin-top: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
+  margin-top: 1.25rem; /* 20px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9375rem; /* 15px */
 }
 
 .main-div {
-    height: 100vh;
-    display: flex;
-    margin: 0;
-    padding: 0;
+  height: 100vh;
+  display: flex;
+  margin: 0;
+  padding: 0;
 }
 
 h1 {
-    font-size: 40px;
-    margin-right: auto;
-    margin-bottom: 10px;
+  font-size: 2.5rem; /* 40px */
+  margin-right: auto;
+  margin-bottom: 0.625rem; /* 10px */
 }
 
 .separator {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    max-width: 320px;
-    margin-left: 40px;
-    margin-top: 10px;
-    margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  margin-left: 2.5rem; /* 40px */
+  margin-top: 0.625rem; /* 10px */
+  margin-bottom: 0.625rem; /* 10px */
 }
 
 .google-btn {
-    margin-left: 40px;
+  margin-left: 2.5rem; /* 40px */
 }
 
 .input-wrapper {
-    position: relative;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
+  position: relative;
+  margin-bottom: 1.25rem; /* 20px */
+  display: flex;
+  flex-direction: column;
 }
 
 .account {
-    margin-left: 45px;
+  margin-left: 2.8125rem; /* 45px */
 }
 
 .forgotPassword {
-    margin-left: 45px;
-    text-align: left;
-    margin-bottom: 20px;
+  margin-left: 2.8125rem; /* 45px */
+  text-align: left;
+  margin-bottom: 1.25rem; /* 20px */
 }
 
 .forgot {
-    text-align: left;
-    margin-left: 45px;
-    height: 57px;
-    margin-bottom: 20px;
+  text-align: left;
+  margin-left: 2.8125rem; /* 45px */
+  height: 57px;
+  margin-bottom: 1.25rem; /* 20px */
 }
 
 .checkEmail {
-    margin-left: 45px;
+  margin-left: 2.8125rem; /* 45px */
 }
