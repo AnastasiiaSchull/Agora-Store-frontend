@@ -16,6 +16,8 @@ import { addProductToWishlist } from "@/services/wishlist-service";
 import "@/styles/product-details.css";
 import CustomWishlistSelect from "./CustomWishlistSelect";
 import { Wishlist } from "@/types/wishlist";
+import Cookies from "js-cookie";
+import { useRouter } from "next/navigation";
 
 type DeliveryOption = {
   id: number;
@@ -45,7 +47,7 @@ export default function ProductDetailsClient({
   const [selectedImage, setSelectedImage] = useState<string>(
     product.imagePath || product.imagesUrls?.[0] || "/default-product.png"
   );
-
+  const router = useRouter();
   console.log("Store:", product.store);
   console.log("Seller:", product.sellerId);
 
@@ -73,11 +75,11 @@ export default function ProductDetailsClient({
   }, [product.store?.id]);
 
   const groupedDeliveryOptions: { [key: string]: DeliveryOption | undefined } =
-  {
-    standard: undefined,
-    express: undefined,
-    sameday: undefined,
-  };
+    {
+      standard: undefined,
+      express: undefined,
+      sameday: undefined,
+    };
 
   deliveryOptions.forEach((opt) => {
     const key = opt.type.toLowerCase();
@@ -118,6 +120,81 @@ export default function ProductDetailsClient({
       });
     }
   };
+
+  const handleAddToBasket = (productId: number) => {
+    const basketCookie = Cookies.get("basket");
+    let basketList: number[] = [];
+
+    if (basketCookie) {
+      try {
+        basketList = JSON.parse(basketCookie);
+      } catch {
+        basketList = [];
+      }
+    }
+
+    if (!basketList.includes(productId)) {
+      basketList.push(productId);
+      Cookies.set("basket", JSON.stringify(basketList), {
+        expires: 7,
+        path: "/",
+      });
+
+      Swal.fire({
+        title: "Product added to basket!",
+        icon: "success",
+        confirmButtonText: "OK",
+      });
+    } else {
+      Swal.fire({
+        title: "Product is already in basket",
+        icon: "info",
+        confirmButtonText: "OK",
+      });
+    }
+  };
+
+  const handleBuyNow = () => {
+  if (!customerId) {
+    Swal.fire({
+      title: "You need to log in",
+      text: "Please log in to proceed with your purchase.",
+      icon: "warning",
+      confirmButtonText: "Login",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        router.push(`/${locale}/login`);
+      }
+    });
+    return;
+  }
+
+  const productId = product.id;
+  const quantity = 1;
+  const deliveryOption = deliveryOptions[0];
+
+  if (!deliveryOption) {
+    Swal.fire({
+      title: t("Please select a delivery option"),
+      icon: "info",
+      confirmButtonText: "OK",
+    });
+    return;
+  }
+
+  const checkoutData = [
+    {
+      productId: productId,
+      quantity: quantity,
+      deliveryOptionId: deliveryOption.id,
+      deliveryPrice: deliveryOption.price,
+    },
+  ];
+
+  sessionStorage.setItem("checkoutProducts", JSON.stringify(checkoutData));
+  router.push(`/${locale}/checkout/address`);
+};
+
 
   return (
     <div>
@@ -161,15 +238,25 @@ export default function ProductDetailsClient({
               <span>{product.rating.toFixed(1)}</span>
               <Star size={20} strokeWidth={0} color="#FACC15" fill="#FACC15" />
               <Link href={`/${locale}/products/${product.id}/reviews`}>
-                <span  style={{ color: "#0000EE" }}>({product.reviewCount} reviews)</span>
+                <span style={{ color: "#0000EE" }}>
+                  ({product.reviewCount} reviews)
+                </span>
               </Link>
             </p>
 
             <p className="price">${product.price.toFixed(2)}</p>
 
             <div className="product-actions">
-              <button className="btn">{t("addToBasket")}</button>
-              <button className="btn">{t("buyNow")}</button>
+              <button
+                className="btn"
+                onClick={() => handleAddToBasket(product.id)}
+              >
+                {t("addToBasket")}
+              </button>
+
+              <button className="btn" onClick={handleBuyNow}>
+                {t("buyNow")}
+              </button>
             </div>
 
             {customerId !== null && (

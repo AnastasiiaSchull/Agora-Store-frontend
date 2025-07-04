@@ -3,16 +3,19 @@
 import React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Swal from "sweetalert2";
+import { useTranslations } from "next-intl";
 
 type CategoryCardProps = {
     id: number;
     name: string;
+    onDelete: (id: number) => void;
 };
 
-export default function CategoryCard({ id, name }: CategoryCardProps) {
+export default function CategoryCard({ id, name, onDelete }: CategoryCardProps) {
     const pathname = usePathname();
     const currentLocale = pathname.split("/")[1];
     const router = useRouter();
+    const t = useTranslations("AdminPanel");
 
     const handleEdit = () => {
         router.push(`/${currentLocale}/admin-profile/categories/update/${id}`);
@@ -20,13 +23,14 @@ export default function CategoryCard({ id, name }: CategoryCardProps) {
 
     const handleDelete = async () => {
         const result = await Swal.fire({
-            title: `Delete category "${name}"?`,
-            text: "This action cannot be undone!",
+            title: t("deleteCategoryTitle", { name }),
+            text: t("deleteCategoryWarning"),
             icon: "warning",
             showCancelButton: true,
             confirmButtonColor: "#d33",
             cancelButtonColor: "#3085d6",
-            confirmButtonText: "Yes, delete it!",
+            confirmButtonText: t("deleteConfirm"),
+            cancelButtonText: t("cancel"),
         });
 
         if (result.isConfirmed) {
@@ -34,12 +38,17 @@ export default function CategoryCard({ id, name }: CategoryCardProps) {
                 const res = await fetch(`http://localhost:5193/api/categories/${id}`, {
                     method: "DELETE",
                 });
-                if (!res.ok) throw new Error("Failed to delete category");
 
-                Swal.fire("Deleted!", "Category has been deleted.", "success");
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    throw new Error(errorText || t("deleteFailed"));
+                }
+
+                await Swal.fire(t("deletedTitle"), t("deletedMessage"), "success");
                 router.refresh();
+                onDelete(id);
             } catch (error) {
-                Swal.fire("Error!", (error as Error).message, "error");
+                await Swal.fire(t("errorTitle"), (error as Error).message, "error");
             }
         }
     };
@@ -48,8 +57,8 @@ export default function CategoryCard({ id, name }: CategoryCardProps) {
         <div className="category-card">
             <span className="category-name">{name}</span>
             <div className="category-actions">
-                <button className="edit-btn" onClick={handleEdit}>Edit</button>
-                <button className="delete-btn" onClick={handleDelete}>Delete</button>
+                <button className="edit-btn" onClick={handleEdit}>{t("editButton")}</button>
+                <button className="delete-btn" onClick={handleDelete}>{t("deleteButton")}</button>
             </div>
         </div>
     );

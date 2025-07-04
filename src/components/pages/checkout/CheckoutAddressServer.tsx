@@ -9,7 +9,7 @@ import CheckoutSummary from "@/components/pages/checkout/CheckoutSummary";
 import CheckoutContinueButton from "@/components/pages/checkout/CheckoutContinueButton";
 
 export default async function CheckoutAddressServer() {
-    const t = await getTranslations("Basket");
+    const t = await getTranslations("Checkout");
     const cookieStore = await cookies();
     const id = cookieStore.get('userId')?.value ?? "";
     const userId:number = Number((await decryptData(id)) ?? "");

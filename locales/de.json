@@ -39,7 +39,8 @@
     "hello": "Hallo",
     "profile": "Profil",
     "logout": "Abmelden",
-    "becomeSeller": "Verkäufer werden"
+    "becomeSeller": "Verkäufer werden",
+    "adminPanel": "Administrator"
   },
   "Categories": {
     "cook": "MIT LEICHTIGKEIT KOCHEN",
@@ -210,12 +211,36 @@
     "seller": "Verkäufer",
     "category": "Kategorien",
     "subcategory": "Unterkategorien",
+    "addCategory": "KATEGORIE HINZUFÜGEN",
     "editCategory": "KATEGORIE BEARBEITEN",
+    "categoryName": "Kategoriename",
+    "CATEGORIES": "KATEGORIEN",
+    "loadingCategories": "Kategorien werden geladen...",
+    "noCategories": "Keine Kategorien gefunden.",
+    "OF": "VON",
+    "deleteCategoryTitle": "Kategorie „{name}“ löschen?",
+    "deleteCategoryWarning": "Diese Aktion kann nicht rückgängig gemacht werden!",
+    "deleteConfirm": "Ja, löschen!",
+    "cancel": "Abbrechen",
+    "deleteFailed": "Kategorie konnte nicht gelöscht werden",
+    "deletedMessage": "Kategorie wurde gelöscht.",
+    "errorTitle": "Fehler!",
     "ADD SUBCATEGORY": "UNTERKATEGORIE HINZUFÜGEN",
     "UPDATE SUBCATEGORY": "UNTERKATEGORIE AKTUALISIEREN",
     "Name": "Titel",
     "Select category": "Kategorie auswählen",
-    "Successfully updated": "Erfolgreich aktualisiert"
+    "Successfully updated": "Erfolgreich aktualisiert",
+    "SUBCATEGORY": "UNTERKATEGORIE",
+    "deleteConfirmTitle": "Bist du sicher?",
+    "deleteConfirmText": "Diese Unterkategorie wird gelöscht.",
+    "deleteConfirmYes": "Ja, löschen",
+    "deleteConfirmCancel": "Abbrechen",
+    "deletedTitle": "Gelöscht!",
+    "deletedText": "Die Unterkategorie wurde gelöscht.",
+    "deleteError": "Die Unterkategorie konnte nicht gelöscht werden.",
+    "deleteErrorTitle": "Fehler",
+    "editButton": "Bearbeiten",
+    "deleteButton": "Löschen"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
@@ -280,7 +305,7 @@
   "Search": {
     "resultsFor": "Ergebnisse für:",
     "noResults": "Keine Ergebnisse gefunden",
-     "results": "ERGEBNISSE"
+    "results": "ERGEBNISSE"
   },
   "AccountDashboard": {
     "title": "IHR KONTO",

@@ -5,6 +5,9 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import "@/styles/your-orders.css";
 import SubmitButton from "@/components/ui/SubmitButton";
+import { useIsMobile } from "@/hooks/useIsMobile";
+import NavbarMobile from "@/components/ui/NavbarMobile";
+import Navbar from "@/components/ui/Navbar";
 
 export default function YourProductReview() {
   const locale = useTranslations("YourOrders");
@@ -12,8 +15,9 @@ export default function YourProductReview() {
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
   const searchParams = useSearchParams();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isMobile = useIsMobile();
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const userId = searchParams.get("userId");
   const productId = searchParams.get("productId");
   const productImage = searchParams.get("productImage");
@@ -65,8 +69,11 @@ export default function YourProductReview() {
     }
   };
 
+  if (isMobile === null) return null;
+
   return (
     <div>
+      {isMobile ? <NavbarMobile /> : <Navbar />}
       <div className="page-title margin-product">{locale("HowWasTheItem")}</div>
       <div className="product-info margin-product">
         <div className="product-image-wrapper">
@@ -78,6 +85,7 @@ export default function YourProductReview() {
           </a>
         </div>
       </div>
+      <div className="center">
       <form className="add-reviev-form" onSubmit={handleSubmit}>
         <div style={{ margin: '12px 0' }}>
           <div style={{ fontSize: 45 }}>
@@ -111,12 +119,12 @@ export default function YourProductReview() {
 
         {submitError && <p className="error-text">{submitError}</p>}
         {submitSuccess && <p className="success-text">{submitSuccess}</p>}
-        <br></br>
+        <br />
         <div>
           <SubmitButton isLoading={isSubmitting} color="white" />
         </div>
       </form>
+      </div>
     </div>
   );
 }
-

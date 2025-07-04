@@ -76,7 +76,8 @@
     "hello": "Hello",
     "profile": "Profile",
     "logout": "Logout",
-    "becomeSeller": "Become a Seller"
+    "becomeSeller": "Become a Seller",
+    "adminPanel": "Administrator"
   },
   "Categories": {
     "cook": "COOK WITH EASE",
@@ -247,12 +248,36 @@
     "seller": "Seller",
     "category": "Categories",
     "subcategory": "Subcategories",
+    "addCategory": "ADD CATEGORY",
     "editCategory": "EDIT CATEGORY",
+    "categoryName": "Category name",
+    "CATEGORIES": "CATEGORIES",
+    "loadingCategories": "Loading categories...",
+    "noCategories": "No categories found.",
+    "OF": "OF",
+    "deleteCategoryTitle": "Delete category \"{name}\"?",
+    "deleteCategoryWarning": "This action cannot be undone!",
+    "deleteConfirm": "Yes, delete it!",
+    "cancel": "Cancel",
+    "deleteFailed": "Failed to delete category",
+    "deletedMessage": "Category has been deleted.",
+    "errorTitle": "Error!",
     "ADD SUBCATEGORY": "ADD SUBCATEGORY",
     "UPDATE SUBCATEGORY": "UPDATE SUBCATEGORY",
     "Name": "Name",
-    "Select category":  "Select category",
-    "Successfully updated": "Successfully updated"
+    "Select category": "Select category",
+    "Successfully updated": "Successfully updated",
+    "SUBCATEGORY": "SUBCATEGORY",
+    "deleteConfirmTitle": "Are you sure?",
+    "deleteConfirmText": "This subcategory will be deleted.",
+    "deleteConfirmYes": "Yes, delete it",
+    "deleteConfirmCancel": "Cancel",
+    "deletedTitle": "Deleted!",
+    "deletedText": "The subcategory has been deleted.",
+    "deleteError": "Could not delete the subcategory.",
+    "deleteErrorTitle": "Error",
+    "editButton": "Edit",
+    "deleteButton": "Delete"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -504,10 +529,9 @@
   "StorePage": {
     "ourProducts": "OUR PRODUCTS"
   },
-  "Customer Review":{
+  "Customer Review": {
     "customerReviews": "Customer Reviews",
     "by": "By",
     "noReviewsYet": "No reviews yet."
   }
 }
-
