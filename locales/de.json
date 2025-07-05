@@ -397,7 +397,8 @@
     "email": "E-Mail",
     "password": "Passwort",
     "loading": "Laden...",
-    "edit": "Bearbeiten"
+    "edit": "Bearbeiten",
+    "save": "Speichern"
   },
   "ProductFilters": {
     "results": "Ergebnisse",

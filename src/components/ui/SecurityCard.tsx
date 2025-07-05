@@ -1,30 +1,42 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 interface SecurityCardProps {
     title: string;
     description: string;
-    href: string;
+    fieldKey: "nameSurname" | "email" | "password";
+    onSave: (newValue: string) => Promise<void>;
 }
 
-export function SecurityCard({ title, description, href }: SecurityCardProps) {
-    const router = useRouter();
+export function SecurityCard({ title, description, fieldKey, onSave }: SecurityCardProps) {
     const locale = useTranslations("SecurityPage");
+    const [isEditing, setIsEditing] = useState(false);
+    const [inputValue, setInputValue] = useState(description);
 
-    const handleEditClick = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        router.push(href);
+    const handleSave = async () => {
+        await onSave(inputValue);
+        setIsEditing(false);
     };
 
     return (
         <div className="security-card">
             <div className="security-card-content">
                 <h3>{title}</h3>
-                <p>{description}</p>
+                {isEditing ? (
+                    <input
+                        type={fieldKey === "password" ? "password" : "text"}
+                        value={inputValue}
+                        onChange={(e) => setInputValue(e.target.value)}
+                    />
+                ) : (
+                    <p>{description}</p>
+                )}
             </div>
-            <button className="edit-button" onClick={handleEditClick}>{locale("edit")}</button>
+            <button className="edit-button" onClick={isEditing ? handleSave : () => setIsEditing(true)}>
+                {isEditing ? locale("save") : locale("edit")}
+            </button>
         </div>
     );
 }

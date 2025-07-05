@@ -34,9 +34,7 @@ export default function Security() {
                     body: JSON.stringify({ userId })
                 });
 
-                if (!response.ok) {
-                    throw new Error("Failed to fetch user data");
-                }
+                if (!response.ok) throw new Error("Failed to fetch user data");
 
                 const data = await response.json();
                 setUserData(data);
@@ -48,6 +46,42 @@ export default function Security() {
         fetchUserData();
     }, []);
 
+    const handleSaveNameSurname = async (newValue: string) => {
+        const [name, ...rest] = newValue.trim().split(" ");
+        const surname = rest.join(" ");
+        const userId = Number(localStorage.getItem("userId"));
+
+        await fetch("http://localhost:5193/api/account/update-name-surname", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ userId, newName: name, newSurname: surname })
+        });
+
+        setUserData(prev => prev ? { ...prev, name, surname } : null);
+    };
+
+    const handleSaveEmail = async (newEmail: string) => {
+        const userId = Number(localStorage.getItem("userId"));
+
+        await fetch("http://localhost:5193/api/account/update-seller-email", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ userId, newEmail })
+        });
+
+        setUserData(prev => prev ? { ...prev, email: newEmail } : null);
+    };
+
+    const handleSavePassword = async (newPassword: string) => {
+        const userId = Number(localStorage.getItem("userId"));
+
+        await fetch("http://localhost:5193/api/account/update-password", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ userId, newPassword })
+        });
+    };
+
     if (!userData) return <p>{locale("loading")}</p>;
 
     return (
@@ -56,17 +90,20 @@ export default function Security() {
             <SecurityCard
                 title={locale("name")}
                 description={`${userData.name} ${userData.surname}`}
-                href="/name"
+                fieldKey="nameSurname"
+                onSave={handleSaveNameSurname}
             />
             <SecurityCard
                 title={locale("email")}
                 description={userData.email}
-                href="/email"
+                fieldKey="email"
+                onSave={handleSaveEmail}
             />
             <SecurityCard
                 title={locale("password")}
                 description="*******"
-                href="/password"
+                fieldKey="password"
+                onSave={handleSavePassword}
             />
         </div>
     );

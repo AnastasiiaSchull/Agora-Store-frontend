@@ -398,7 +398,8 @@
     "email": "Email",
     "password": "Password",
     "loading": "Loading...",
-    "edit": "Edit"
+    "edit": "Edit",
+    "save": "Save"
   },
   "ProductFilters": {
     "results": "Results",
