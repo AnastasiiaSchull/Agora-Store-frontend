@@ -53,9 +53,42 @@ input {
   font-size: 0.875rem; /* 14px */
   cursor: pointer;
   transition: background-color 0.2s ease;
-  margin-right: -1.875rem; /* -30px */
 }
 
 .edit-button:hover {
   background-color: #333;
+}
+
+@media (max-width: 768px) {
+  .security-grid {
+    width: 90%;
+    row-gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .security-title {
+    margin-top: -1rem;
+    font-size: 2rem;
+    text-align: left;
+  }
+
+  .security-card {
+    padding: 1rem 1.25rem;
+  }
+
+  .security-card h3 {
+    font-size: 1rem;
+    word-break: break-word;
+    margin-bottom: 0;
+  }
+
+  .edit-button {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  input {
+    font-size: 0.95rem;
+  }
 }
