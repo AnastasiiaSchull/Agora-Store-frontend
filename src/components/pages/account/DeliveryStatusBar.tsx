@@ -42,7 +42,7 @@ function DeliveryStatusBar({status}: Props) {
 
     useEffect(() => {
         milestoneSteps.forEach((step) => {
-            if (progress >= step.percent ) {
+            if (progress >= step.percent) {
                 setStatusTitle(step.label);
             }
         });
@@ -60,15 +60,27 @@ function DeliveryStatusBar({status}: Props) {
                             style={{width: `${progress}%`}}
                         ></div>
 
+                        {/*{milestoneSteps.map((step, index) => (*/}
+                        {/*    <div*/}
+                        {/*        key={step.label}*/}
+                        {/*        className={`step ${progress >= step.percent ? 'active' : ''}`}*/}
+                        {/*        style={{left: `${step.percent}%`}}*/}
+                        {/*    >*/}
+                        {/*        <span className="status-label">{locale(step.label.replace(/_/g, ' '))}</span>*/}
+                        {/*    </div>*/}
+                        {/*))}*/}
                         {milestoneSteps.map((step, index) => (
                             <div
                                 key={step.label}
                                 className={`step ${progress >= step.percent ? 'active' : ''}`}
                                 style={{left: `${step.percent}%`}}
                             >
-                                <span className="status-label">{locale(step.label.replace(/_/g, ' '))}</span>
+                            <span className={`status-label ${index % 2 === 0 ? 'top' : 'bottom'}`}>
+                              {locale(step.label.replace(/_/g, ' '))}
+                            </span>
                             </div>
                         ))}
+
                     </div>
                 </div>
             </div>

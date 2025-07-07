@@ -17,15 +17,14 @@ async function TrackOrder({orderItem}: Props) {
     const currentLocale = cookie.get("NEXT_LOCALE")?.value;
     return (
         <div className={"main-container"}>
-            <h1 className={"page-title"}
-                style={{margin: "40px 0 40px 0"}}>{locale("ARRIVING")} {orderItem.shippingDTO.arrivingDate}</h1>
+            <h1 className={"page-title"} >{locale("ARRIVING")} {orderItem.shippingDTO.arrivingDate}</h1>
             <div className={"order-card-for-track "}>
                 <Image src={orderItem.productDTO.imagePath} alt={orderItem.productDTO.imagePath} width={120}
                        height={120}
                        className={"image"}/>
                 <div style={{flexDirection: "column", width: "100%", margin: "0"}}>
-                    <p style={{margin: "50px 30px 20px 20px"}}>{orderItem.productDTO.name}</p>
-                    <a href={`/${currentLocale}/account/orders`} style={{display: "flex", justifyContent: "flex-end", padding: "0 30px 20px 0"}}>{locale("See all orders")}</a>
+                    <p className={"product-name"}>{orderItem.productDTO.name}</p>
+                    <a href={`/${currentLocale}/account/orders`} style={{}}>{locale("See all orders")}</a>
 
                 </div>
 

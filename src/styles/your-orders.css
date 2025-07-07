@@ -300,7 +300,9 @@ hr {
   width: fit-content;
   flex-direction: column;
 }
-
+.main-container .page-title{
+  margin: 2.5rem 0;
+}
 .order-card-for-track {
   position: relative;
   display: flex;
@@ -310,7 +312,11 @@ hr {
   box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
   margin: 1.25rem 0; /* 20px 0 20px 0 */
 }
-
+.order-card-for-track a{
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 1.875rem 1.25rem 0;
+}
 .address-card {
   position: relative;
   display: flex;
@@ -325,11 +331,15 @@ hr {
 }
 
 .address-card p {
-  margin: 0.3125rem 0; /* 5px 0 5px 0 */
+  margin: 0 0 0.625rem 0;
 }
 
 .image {
   margin: 1.875rem 0 1.875rem 1.875rem; /* 30px 0 30px 30px */
+}
+.product-name{
+  margin: 3.125rem 1.875rem 1.25rem 1.25rem;
+
 }
 
 .progress-bar-card {
@@ -429,5 +439,60 @@ hr {
   .page-title.margin-product {
     font-size: 1.5625rem; /* 25px */
     margin: 1.25rem 0 1.875rem 0.625rem; /* 20px 0 30px 10px */
+  }
+}
+
+@media (max-width: 450px){
+  .main-container{
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .main-container .page-title{
+    margin: 0 auto 1.875rem 0;
+  }
+  .page-title{
+    font-size: 1.250rem;
+  }
+  .image{
+    width: 80px;
+    height: 80px;
+  }
+  .order-card-for-track{
+    width: 300px;
+    height: 120px;
+    margin: 0;
+  }
+  .order-card-for-track a{
+    padding: 0 0.625rem 1.6875rem 0;
+  }
+
+  .progress-bar-card{
+    width: 300px;
+    height: 50px;
+  }
+  .address-card{
+    width: 300px;
+    height: 100px;
+    font-size: 0.875rem;
+    padding: 1.1875rem 0 1.1875rem 0.625rem;
+  }
+
+
+  .status-label{
+    font-size: 0.750rem;
+  }
+  .status-label.top {
+    top: -1.5rem;
+  }
+  .status-label.bottom {
+    top: 1.5rem;
+  }
+  .product-name{
+    margin: 1.75rem 0.625rem 0.9375rem 0.875rem;
+    font-size: 0.875rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
