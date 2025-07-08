@@ -23,7 +23,7 @@ function AdminProfile() {
 
     const menuItems = [
         { name: locale("dashboard"), id: "dashboard", href: `/${currentLocale}/admin-profile` },
-        { name: locale("seller"), id: "seller", href: `/${currentLocale}/seller-profile` },
+        { name: locale("seller"), id: "seller", href: `/${currentLocale}/admin-profile/sellers` },
         { name: locale("category"), id: "category", href: `/${currentLocale}/admin-profile/categories` },
         { name: locale("subcategory"), id: "subcategory", href: `/${currentLocale}/admin-profile/subcategories` },
     ];

@@ -245,7 +245,7 @@
   },
   "AdminPanel": {
     "dashboard": "Dashboard",
-    "seller": "Seller",
+    "seller": "Sellers",
     "category": "Categories",
     "subcategory": "Subcategories",
     "addCategory": "ADD CATEGORY",
@@ -277,7 +277,11 @@
     "deleteError": "Could not delete the subcategory.",
     "deleteErrorTitle": "Error",
     "editButton": "Edit",
-    "deleteButton": "Delete"
+    "deleteButton": "Delete",
+    "SELLERS": "SELLERS",
+    "loadingSellers": "Loading sellers...",
+    "noSellers": "No sellers found.",
+    "block": "Block"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

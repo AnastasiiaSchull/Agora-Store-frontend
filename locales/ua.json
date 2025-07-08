@@ -210,7 +210,7 @@
   },
   "AdminPanel": {
     "dashboard": "Панель",
-    "seller": "Продавець",
+    "seller": "Продавці",
     "category": "Категорії",
     "subcategory": "Підкатегорії",
     "addCategory": "ДОДАТИ КАТЕГОРІЮ",
@@ -242,7 +242,11 @@
     "deleteError": "Не вдалося видалити підкатегорію.",
     "deleteErrorTitle": "Помилка",
     "editButton": "Редагувати",
-    "deleteButton": "Видалити"
+    "deleteButton": "Видалити",
+    "SELLERS": "ПРОДАВЦІ",
+    "loadingSellers": "Завантаження продавців...",
+    "noSellers": "Продавців не знайдено.",
+    "block": "Заблокувати"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

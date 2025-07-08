@@ -240,7 +240,11 @@
     "deleteError": "Die Unterkategorie konnte nicht gelöscht werden.",
     "deleteErrorTitle": "Fehler",
     "editButton": "Bearbeiten",
-    "deleteButton": "Löschen"
+    "deleteButton": "Löschen",
+    "SELLERS": "VERKÄUFER",
+    "loadingSellers": "Verkäufer werden geladen...",
+    "noSellers": "Keine Verkäufer gefunden.",
+    "block": "Blockieren"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
