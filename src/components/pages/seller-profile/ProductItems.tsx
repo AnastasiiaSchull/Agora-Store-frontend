@@ -19,7 +19,7 @@ interface ProductProps {
     }[];
 
     storeId: number;
-
+    isBlocked: boolean;
 }
 
 const statuses = [
@@ -39,7 +39,7 @@ const setStatus = (status: boolean) => {
         return "Not Available"
 }
 
-const Products: React.FC<ProductProps> = ({data, storeId}) => {
+const Products: React.FC<ProductProps> = ({data, storeId, isBlocked}) => {
     const locale = useTranslations("AdminBusiness");
     const pathname = usePathname();
     const currentLocale = pathname.split("/")[1];
@@ -115,7 +115,8 @@ const Products: React.FC<ProductProps> = ({data, storeId}) => {
                         }}
                         value={String(item.isAvailable)}
                         onChange={(e) => handleChange(e, item.id)}
-                        name="isAvailable">
+                        name="isAvailable"
+                        disabled={isBlocked}>
 
                         <option value="">{locale(`${setStatus(item.isAvailable)}`)}</option>
                         {statuses

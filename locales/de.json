@@ -244,7 +244,14 @@
     "SELLERS": "VERKÄUFER",
     "loadingSellers": "Verkäufer werden geladen...",
     "noSellers": "Keine Verkäufer gefunden.",
-    "block": "Blockieren"
+    "block": "Blockieren",
+    "unblock": "Entblockieren",
+    "confirmBlock": "Möchten Sie diesen Verkäufer wirklich blockieren?",
+    "confirmUnblock": "Möchten Sie diesen Verkäufer wirklich entblockieren?",
+    "blockSuccess": "Verkäufer erfolgreich blockiert.",
+    "unblockSuccess": "Verkäufer erfolgreich entblockiert.",
+    "blockError": "Verkäufer konnte nicht blockiert werden.",
+    "unblockError": "Verkäufer konnte nicht entblockiert werden."
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
