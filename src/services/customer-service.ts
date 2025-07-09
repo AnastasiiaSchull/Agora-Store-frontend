@@ -15,5 +15,5 @@ export async function sendFeedback(data: FeedbackFormData): Promise<string> {
   }
 
   const result = await response.json();
-  return result.message || "Feedback sent successfully";
+  return result.message || "Feedback sent successfully!";
 }
