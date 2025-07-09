@@ -281,7 +281,14 @@
     "SELLERS": "SELLERS",
     "loadingSellers": "Loading sellers...",
     "noSellers": "No sellers found.",
-    "block": "Block"
+    "block": "Block",
+    "unblock": "Unblock",
+    "confirmBlock": "Are you sure you want to block this seller?",
+    "confirmUnblock": "Are you sure you want to unblock this seller?",
+    "blockSuccess": "Seller successfully blocked.",
+    "unblockSuccess": "Seller successfully unblocked.",
+    "blockError": "Failed to block seller.",
+    "unblockError": "Failed to unblock seller."
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

@@ -244,7 +244,14 @@
     "SELLERS": "VENDEURS",
     "loadingSellers": "Chargement des vendeurs...",
     "noSellers": "Aucun vendeur trouvé.",
-    "block": "Bloquer"
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "confirmBlock": "Êtes-vous sûr de vouloir bloquer ce vendeur ?",
+    "confirmUnblock": "Êtes-vous sûr de vouloir débloquer ce vendeur ?",
+    "blockSuccess": "Le vendeur a été bloqué avec succès.",
+    "unblockSuccess": "Le vendeur a débloqué avec succès.",
+    "blockError": "Impossible de bloquer le vendeur.",
+    "unblockError": "Impossible de débloquer le vendeur."
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

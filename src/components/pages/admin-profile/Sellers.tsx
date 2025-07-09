@@ -12,6 +12,7 @@ type Seller = {
     userId?: number;
     name?: string;
     surname?: string;
+    isBlocked: boolean;
 };
 
 export default function Sellers() {
@@ -96,6 +97,8 @@ export default function Sellers() {
                             key={seller.id}
                             name={seller.name}
                             surname={seller.surname}
+                            id={seller.id}
+                            isBlocked={seller.isBlocked}
                         />
                     ))}
                 </div>
