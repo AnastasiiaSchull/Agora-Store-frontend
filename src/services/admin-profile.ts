@@ -1,5 +1,8 @@
 import {SalesByCategory} from "@/types/seller-profile";
 import decryptData from "@/services/session";
+import { Category } from "./categories";
+import { Subcategory } from "@/types/subcategory";
+import { Discount } from "@/types/admin-profile";
 
 export async function GetCategories(): Promise<Category[]>{
     try{
@@ -37,4 +40,29 @@ export async function GetSubcategory(id: number): Promise<Subcategory | null>{
         return null;
     }
 
+}
+
+export async function fetchDiscounts(): Promise<Discount[]> {
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const response = await fetch(`${baseUrl}/api/discount`);
+  if (!response.ok) throw new Error("Failed to fetch discounts");
+  return await response.json();
+}
+
+export async function deleteDiscount(id: number): Promise<boolean> {
+    try {
+        const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+        const response = await fetch(`${baseUrl}/api/discount/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to delete discount");
+        }
+
+        return true;
+    } catch (error) {
+        console.error("Error deleting discount:", error);
+        return false;
+    }
 }
