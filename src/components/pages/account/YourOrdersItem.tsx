@@ -129,7 +129,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
               const today = new Date();
               console.log("today ->" + today);
               const diffInDays = Math.floor((today.getTime() - orderDate.getTime()) / (1000 * 60 * 60 * 24));
-              const canReturn = diffInDays <= 30;
+              const canReturn = (diffInDays <= 30) && (order.status === "Delivered" || order.status === "Completed");
               console.log("diffInDays ->" + diffInDays);
               console.log("order id ->", order.id);
               return (
