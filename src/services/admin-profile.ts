@@ -72,3 +72,11 @@ export const fetchDiscountTypes = async (): Promise<{ key: string; value: number
   if (!res.ok) throw new Error("Failed to fetch discount types");
   return res.json(); 
 };
+
+export async function getDiscountById(id: number) {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/discount/${id}`);
+  if (!response.ok) {
+    throw new Error("Failed to fetch discount");
+  }
+  return response.json();
+}

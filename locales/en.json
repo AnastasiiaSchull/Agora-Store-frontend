@@ -306,7 +306,11 @@
     "date": "Date",
     "startDate": "Start Date",
     "endDate": "End Date",
-    "save": "Save"
+    "save": "Save",
+    "UPDATEDISCOUNT":"UPDATE DISCOUNT",
+    "discountUpdatedSuccess": "Discount successfully updated!",
+    "discountCreatedSuccess": "Discount successfully created!",
+    "discountNotFound": "Discount not found"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
