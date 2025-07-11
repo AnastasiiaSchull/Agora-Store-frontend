@@ -41,3 +41,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Webhint config file (used to suppress accessibility linting warnings in dev)
+.hintrc

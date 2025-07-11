@@ -6,6 +6,8 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import React from "react";
 import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 import DiscountForm from "@/components/pages/admin-profile/DiscountForm";
+import "@/styles/admin-profile-discount.css";
+
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
 async function AddDiscountPage() {
@@ -17,8 +19,8 @@ async function AddDiscountPage() {
                 <div className="left-section">
                     <AdminProfile />
                 </div>
-                <div className="right-section background-image">
-                    <h1 className={`${robotoCondensed.className}`}>{locale("addDiscount")}</h1>
+                <div className="right-section">
+                    <h1 className={`${robotoCondensed.className}`}>{locale("ADDDISCOUNT")}</h1>
                     <DiscountForm />
                 </div>
             </div>

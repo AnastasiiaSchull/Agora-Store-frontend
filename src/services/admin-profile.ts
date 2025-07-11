@@ -66,3 +66,9 @@ export async function deleteDiscount(id: number): Promise<boolean> {
         return false;
     }
 }
+
+export const fetchDiscountTypes = async (): Promise<{ key: string; value: number }[]> => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/discount/types`);
+  if (!res.ok) throw new Error("Failed to fetch discount types");
+  return res.json(); 
+};

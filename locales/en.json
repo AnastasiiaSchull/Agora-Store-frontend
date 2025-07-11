@@ -291,6 +291,7 @@
     "unblockError": "Failed to unblock seller.",
     "allDiscounts": "All Discounts",
     "addDiscount": "Add Discount",
+    "ADDDISCOUNT": "ADD DISCOUNT",
     "discount": "Discount",
     "DISCOUNTS": "DISCOUNTS",
     "discountName": "Discount name",

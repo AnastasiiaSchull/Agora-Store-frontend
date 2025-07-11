@@ -1,0 +1,275 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
+import SubmitButton from "@/components/ui/SubmitButton";
+import { fetchCategories, fetchSubcategories } from "@/services/categories";
+import "@/styles/admin-profile-discount.css";
+import { fetchBrands } from "@/services/products";
+import { fetchDiscountTypes } from "@/services/admin-profile";
+
+export default function DiscountForm() {
+  const t = useTranslations("AdminPanel");
+  const [categories, setCategories] = useState<{ id: number; name: string }[]>(
+    []
+  );
+  const [subcategories, setSubcategories] = useState<
+    { id: number; name: string }[]
+  >([]);
+  const [selectedSubcategories, setSelectedSubcategories] = useState<number[]>(
+    []
+  );
+  const [discountTypes, setDiscountTypes] = useState<
+    { key: string; value: number }[]
+  >([]);
+
+  const [showCategories, setShowCategories] = useState(false);
+  const [showSubcategories, setShowSubcategories] = useState(false);
+  const [showBrands, setShowBrands] = useState(false);
+  const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
+  const [brands, setBrands] = useState<{ id: number; name: string }[]>([]);
+  const [selectedBrands, setSelectedBrands] = useState<number[]>([]);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    percentage: "",
+    startDate: "",
+    endDate: "",
+    type: -1,
+    allProducts: false,
+    categoryIds: [] as number[],
+    subcategoryIds: [] as number[],
+    brandIds: [] as number[],
+    productIds: [] as number[],
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const target = e.target as HTMLInputElement | HTMLSelectElement;
+    const { name, value, type } = target;
+    const checked = (target as HTMLInputElement).checked;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const payload = {
+      ...formData,
+       brands: formData.brandIds.map(id => ({ id })),
+    categories: formData.categoryIds.map(id => ({ id })),
+    subcategories: formData.subcategoryIds.map(id => ({ id })),
+    products: formData.productIds.map(id => ({ id })),
+   type: Number(formData.type),
+      percentage: Number(formData.percentage),
+    };
+
+    console.log("Submitting discount:", payload);
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/discount`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }
+    );
+    if (!response.ok) {
+      console.error("Failed to submit discount");
+    }
+  };
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [catData, subcatData, brandData, typesData] = await Promise.all([
+          fetchCategories(),
+          fetchSubcategories(),
+          fetchBrands(),
+          fetchDiscountTypes(),
+        ]);
+
+        setCategories(catData);
+        setSubcategories(subcatData);
+        setBrands(brandData);
+        setDiscountTypes(typesData);
+      } catch (error) {
+        console.error("Failed to load data", error);
+      }
+    };
+
+    loadData();
+  }, []);
+
+  return (
+    <form className="form" onSubmit={handleSubmit}>
+      <input
+        type="text"
+        name="name"
+        placeholder={t("discountName")}
+        value={formData.name}
+        onChange={handleChange}
+      />
+      <input
+        type="number"
+        name="percentage"
+        placeholder={t("discountPercentage")}
+        value={formData.percentage}
+        onChange={handleChange}
+      />
+      <select name="type" value={formData.type} onChange={handleChange}>
+        <option value="">{t("discountType")}</option>
+        {discountTypes.map((type) => (
+          <option key={type.value} value={type.value}>
+            {type.key}
+          </option>
+        ))}
+      </select>
+
+      <h3>{t("applyTo")}</h3>
+      <div className="form-group">
+        <label onClick={() => setShowCategories((prev) => !prev)}>
+          <input
+            type="checkbox"
+            checked={selectedCategories.length > 0}
+            readOnly
+          />
+          {t("categories")} ⌵
+        </label>
+
+        {showCategories && (
+          <div className="dropdown-checkbox-list">
+            {categories.map((cat) => (
+              <label key={cat.id}>
+                <input
+                  type="checkbox"
+                  value={cat.id}
+                  checked={selectedCategories.includes(cat.id)}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setSelectedCategories((prev) =>
+                      checked
+                        ? [...prev, cat.id]
+                        : prev.filter((id) => id !== cat.id)
+                    );
+                  }}
+                />
+                {cat.name}
+              </label>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="form-group">
+        <label onClick={() => setShowSubcategories((prev) => !prev)}>
+          <input
+            type="checkbox"
+            checked={selectedSubcategories.length > 0}
+            readOnly
+          />
+          {t("subcategories")} ⌵
+        </label>
+
+        {showSubcategories && (
+          <div className="dropdown-checkbox-list">
+            {subcategories.map((sub) => (
+              <label key={sub.id}>
+                <input
+                  type="checkbox"
+                  value={sub.id}
+                  checked={selectedSubcategories.includes(sub.id)}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    const value = Number(e.target.value);
+                    setSelectedSubcategories((prev) =>
+                      checked
+                        ? [...prev, value]
+                        : prev.filter((id) => id !== value)
+                    );
+
+                    setFormData((prev) => ({
+                      ...prev,
+                      subcategoryIds: checked
+                        ? [...prev.subcategoryIds, value]
+                        : prev.subcategoryIds.filter((id) => id !== value),
+                    }));
+                  }}
+                />
+                {sub.name}
+              </label>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="form-group">
+        <label onClick={() => setShowBrands((prev) => !prev)}>
+          <input type="checkbox" checked={selectedBrands.length > 0} readOnly />
+          {t("brands")} ⌵
+        </label>
+
+        {showBrands && (
+          <div className="dropdown-checkbox-list">
+            {brands.map((brand) => (
+              <label key={brand.id}>
+                <input
+                  type="checkbox"
+                  value={brand.id}
+                  checked={selectedBrands.includes(brand.id)}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    const value = Number(e.target.value);
+                    setSelectedBrands((prev) =>
+                      checked
+                        ? [...prev, value]
+                        : prev.filter((id) => id !== value)
+                    );
+
+                    setFormData((prev) => ({
+                      ...prev,
+                      brandIds: checked
+                        ? [...prev.brandIds, value]
+                        : prev.brandIds.filter((id) => id !== value),
+                    }));
+                  }}
+                />
+                {brand.name}
+              </label>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <label>
+        <input
+          type="checkbox"
+          name="allProducts"
+          checked={formData.allProducts}
+          onChange={handleChange}
+        />
+        {t("allProducts")}
+      </label>
+      <h3>{t("date")}</h3>
+      <input
+        type="date"
+        name="startDate"
+        value={formData.startDate}
+        onChange={handleChange}
+      />
+      <input
+        type="date"
+        name="endDate"
+        value={formData.endDate}
+        onChange={handleChange}
+      />
+
+      <SubmitButton isLoading={false} color="white" />
+    </form>
+  );
+}

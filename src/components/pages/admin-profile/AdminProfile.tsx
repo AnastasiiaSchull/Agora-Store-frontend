@@ -60,8 +60,7 @@ function AdminProfile() {
         {
           name: "+ " + locale("addDiscount"),
           id: "addDiscount",
-          //href: `/${currentLocale}/admin-profile/discounts/add`,
-          href: "#",
+          href: `/${currentLocale}/admin-profile/discounts/add`,
         },
       ],
     },
