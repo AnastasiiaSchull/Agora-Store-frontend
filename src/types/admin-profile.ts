@@ -19,11 +19,12 @@ export type Discount = {
   id: number;
   name: string;
   percentage: number;
-  discountType: string;
+  type: number;
   startDate: string;
   endDate: string;
   categories?: Category[];
   subcategories?: Subcategory[];
   brands?: Brand[];
   products?: Product[];
+  allProducts: boolean;
 };
