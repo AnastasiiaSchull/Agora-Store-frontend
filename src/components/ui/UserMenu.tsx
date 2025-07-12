@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from "@/components/ui/Spinner"; 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
@@ -47,7 +48,6 @@ export default function UserMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  if (isLoading) return null;
 
   const profileLink = userInfo
     ? userInfo.role === "Seller" || userInfo.role === "Admin"
@@ -67,7 +67,9 @@ export default function UserMenu() {
         className="cursor-pointer"
         onClick={() => setDropdownOpen(!dropdownOpen)}
       >
-        {userInfo ? (
+         {isLoading ? (
+          <Spinner size="small" />
+        ) : userInfo ? (
           <span>
             {t("hello")}, {userInfo.name}
           </span>
