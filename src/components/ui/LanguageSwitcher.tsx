@@ -9,7 +9,7 @@ const languages = [
   { code: "en", label: "EN", flag: "/icons/flags/gb.svg" },
   { code: "fr", label: "FR", flag: "/icons/flags/fr.svg" },
   { code: "de", label: "DE", flag: "/icons/flags/de.svg" },
-  { code: "ua", label: "UA", flag: "/icons/flags/ua.svg" },
+  { code: "uk", label: "UA", flag: "/icons/flags/ua.svg" },
 ];
 
 export default function LanguageSwitcher() {

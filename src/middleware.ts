@@ -39,7 +39,7 @@ const checkUserRole = async (req: NextRequest) => {
 export default async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
   const locale = pathname.split("/")[1];
-  const supportedLocales = ["en", "de", "fr", "ua"];
+  const supportedLocales = ["en", "de", "fr", "uk"];
   const currentLocale = supportedLocales.includes(locale) ? locale : "en";
 
   const path = req.nextUrl.pathname;//current link path
@@ -87,5 +87,5 @@ export default async function middleware(req: NextRequest) {
 
 
 export const config = {
-  matcher: ['/', '/(de|en|fr|ua)/:path*']
+  matcher: ['/', '/(de|en|fr|uk)/:path*']
 };
