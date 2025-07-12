@@ -5,6 +5,7 @@ import { fetchWishlists } from "@/services/wishlist-service";
 import decryptData from "@/services/session";
 import { cookies } from "next/headers";
 import { Wishlist } from "@/types/wishlist";
+import ResponsiveLayout from "@/components/ui/ResponsiveLayout";
 
 export default async function ProductDetailsServer({ id }: { id: string }) {
   const product = await GetProduct(id);
@@ -30,12 +31,14 @@ export default async function ProductDetailsServer({ id }: { id: string }) {
   const similar = await getSimilarProducts(Number(id));
 
   return (
+     <ResponsiveLayout>
     <ProductDetailsClient
       product={product}
       similar={similar}
       wishlists={wishlists}
       customerId={customerIdDecrypted} 
     />
+    </ResponsiveLayout>
   );
 }
 

@@ -1,4 +1,4 @@
-
+"use client"
 import Navbar from "./Navbar";
 import NavbarMobile from "./NavbarMobile";
 import "@/styles/main.css";

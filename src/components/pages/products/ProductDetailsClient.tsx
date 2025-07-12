@@ -198,7 +198,7 @@ export default function ProductDetailsClient({
 
   return (
     <div>
-      <Navbar />
+      {/* <Navbar /> */}
 
       <div className="product-details-wrapper">
         <div className="product-details-container">
