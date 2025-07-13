@@ -22,7 +22,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
   const [showTooltip, setShowTooltip] = useState(false);
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const router = useRouter();
-  
+   
   // Закрытие при клике вне или через 3 секунды
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
@@ -117,11 +117,39 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
                 order.status === "Shipped" ? locale("trackPackage") :
                   (order.status === "Delivered" || order.status === "Completed") ? locale("getProductSupport") :
                     (order.status === "Cancelled" || order.status === "Refunded") ? locale("buyItAgain") :
-                      (order.status === "Pending" || order.status === "Processing") ? locale("viewOrEditOrder") :
+                      (order.status === "Pending" || order.status === "Processing") ? locale("trackPackage") :
                         "Action"
               }
             </button>
-            <button className="secondary-action">{locale("askProductQuestion")}</button>
+
+            {(() => {
+              const [day, month, year] = order.date.split("/");
+              const orderDate = new Date(`${year}-${month}-${day}`);
+              console.log("orderDate ->" + orderDate);
+              const today = new Date();
+              console.log("today ->" + today);
+              const diffInDays = Math.floor((today.getTime() - orderDate.getTime()) / (1000 * 60 * 60 * 24));
+              const canReturn = (diffInDays <= 30) && (order.status === "Delivered" || order.status === "Completed");
+              console.log("diffInDays ->" + diffInDays);
+              console.log("order id ->", order.id);
+              return (
+                <button
+                  className="secondary-action"
+                  disabled={!canReturn}
+                  style={!canReturn ? { opacity: 0.5, cursor: "not-allowed" } : {}}
+                  onClick={() => {
+                    if (canReturn) {
+                      router.push(`/${localeURL}/account/orders/return-product/${order.id}`, {
+                        scroll: true,
+                      });
+                    }
+                  }}
+                >
+                  {locale("returnProduct")}
+                </button>
+              );
+            })()}
+
             <button
               className="secondary-action"
               onClick={() =>
@@ -132,11 +160,12 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
             >
               {locale("writeProductReview")}
             </button>
-            <button className="secondary-action"onClick={() =>
-                router.push(
-                  `/${localeURL}/account/review-seller?userId=${id}&storeName=${encodeURIComponent(order.storeName)}&sellerId=${encodeURIComponent(order.sellerId)}`
-                )
-              }
+            <button className="secondary-action" onClick={() =>
+              router.push(
+                `/${localeURL}/account/review-seller?userId=${id}&storeName=${encodeURIComponent(order.storeName)}&sellerId=${encodeURIComponent(order.sellerId)}`
+              )
+              
+            }
             >{locale("leaveSellerFeedback")}</button>
           </div>
         </div>

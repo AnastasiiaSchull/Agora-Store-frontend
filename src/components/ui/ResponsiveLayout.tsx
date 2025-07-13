@@ -1,31 +1,13 @@
-"use client";
+"use client"
+import Navbar from "./Navbar";
+import NavbarMobile from "./NavbarMobile";
+import "@/styles/main.css";
 
-import { useEffect, useState } from "react";
-import Navbar from "@/components/ui/Navbar";
-import NavbarMobile from "@/components/ui/NavbarMobile";
-
-type ResponsiveLayoutProps = {
-  children: React.ReactNode;
-};
-
-export default function ResponsiveLayout({ children }: ResponsiveLayoutProps) {
-  const [isMobile, setIsMobile] = useState<null | boolean>(null);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
-    handleResize(); // начальная проверка
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  if (isMobile === null) return null;
-
+export default function ResponsiveLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {isMobile ? <NavbarMobile /> : <Navbar />}
+      <div className="desktop-only"><Navbar /></div>
+      <div className="mobile-only"><NavbarMobile /></div>
       {children}
     </>
   );

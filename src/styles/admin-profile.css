@@ -319,3 +319,46 @@ a {
 .pagination-info {
   font-size: 1.125rem; /* 18px */
 }
+
+.seller-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 1.5625rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s ease;
+    color: inherit;
+    width: 70%;
+}
+
+.category-actions button {
+    margin-left: 0.9375rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+}
+
+.filter {
+    text-align: right;
+}
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -2.5rem;
+    width: 100%;
+}
+
+.sellers-title {
+    font-size: 2.5rem; /* 40px */
+    font-weight: 600;
+    text-transform: uppercase;
+    /* margin: 50px 64px 0px 64px; */
+    /*padding: 50px 0 0 64px;*/
+    /*text-align: left;*/
+    margin-top: -0.625rem;  /*-10px */
+    margin-left: -4rem;
+}

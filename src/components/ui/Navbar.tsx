@@ -24,8 +24,9 @@ export default function Navbar() {
             <Image
               src="/icons/agora.svg"
               alt="Agora Logo"
-              width={120}
+              width={7.5 * 16} // 7.5rem → 120px
               height={30}
+              className="logo-image"
             />
           </Link>
 
