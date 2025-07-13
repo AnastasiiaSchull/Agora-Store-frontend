@@ -14,8 +14,6 @@ interface Props {
     data: string;
 }
 
-
-
 async function CheckoutConfirmServer(props: { searchParams: Props }) {
     const t = await getTranslations("Checkout");
     const cookieStore = await cookies();

@@ -55,3 +55,12 @@ export interface Cart  {
     quantity: number;
     deliveryPrice: number;
 }
+
+export interface GiftCard {
+    id: number;
+    code: string;
+    balance: number;
+    expirationDate: number;
+    customerId: number;
+
+}

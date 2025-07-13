@@ -7,16 +7,14 @@ import {Cart} from "@/types/account";
 import {useEffect, useState} from "react";
 import Cookies from "js-cookie";
 import decryptData from "@/services/session";
+import {LiqpayModel} from "@/types/liqpay";
 
 type Props = {
     amount: number;
     cart: Cart[];
     customerId: number;
 };
-type LiqpayModel = {
-    data: string;
-    signature: string;
-};
+
 type PaymentModel = {
     customerId: number;
     amount: number;
@@ -35,15 +33,12 @@ function SubmitButton({amount, cart, customerId}: Props) {
         const fetchLiqpayModel = async () => {
             if (customerId === null) return;
             const selectedAddress = sessionStorage.getItem("selectedAddress");
-            console.log(selectedAddress);
             try {
                 const dataToSend: PaymentModel = {
                     customerId: customerId,
                     amount: amount,
                     cart: cart
                 };
-
-                console.log("Sending:", JSON.stringify(dataToSend));
 
                 const response = await fetch("http://localhost:5193/api/checkout/pay", {
                     method: "POST",

@@ -12,7 +12,6 @@ async function CheckoutConfirmPage(props : {searchParams: Promise<SearchParams>}
 
         <PageWrapper>
             <Navbar/>
-            <CheckoutConfirmServer searchParams={searchParams}/>
             <Footer/>
         </PageWrapper>
 
