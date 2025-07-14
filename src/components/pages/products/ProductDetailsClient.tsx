@@ -18,6 +18,7 @@ import CustomWishlistSelect from "./CustomWishlistSelect";
 import { Wishlist } from "@/types/wishlist";
 import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
+import LayoutWrapper from "@/components/ui/LayoutWrapper";
 
 type DeliveryOption = {
   id: number;
@@ -197,6 +198,7 @@ export default function ProductDetailsClient({
 
 
   return (
+    <LayoutWrapper>
     <div>
       {/* <Navbar /> */}
 
@@ -324,5 +326,6 @@ export default function ProductDetailsClient({
 
       <Footer />
     </div>
+    </LayoutWrapper>
   );
 }
