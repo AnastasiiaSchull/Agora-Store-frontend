@@ -114,13 +114,13 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
         </li>
         <hr />
         <li>
-          <Link
+          <a
             href={`/${currentLocale}/basket`}
             style={{ display: "flex", alignItems: "center", gap: "10px" }}
           >
             <Image src="/icons/cart.svg" alt="Cart" width={20} height={20} />
             {t("basket")}
-          </Link>
+          </a>
         </li>
         <hr />
         <li>

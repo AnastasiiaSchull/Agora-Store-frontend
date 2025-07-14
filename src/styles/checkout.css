@@ -22,7 +22,6 @@
 .checkout-right {
   margin-top: 2.5rem; /* 40px */
   width: 472px;
-  max-width: 300px;
 }
 
 .btn {
@@ -132,4 +131,45 @@ input[type="checkbox"] {
 .choose-delivery {
   font-weight: bold;
   margin-top: 0.75rem; /* 12px */
+}
+@media (max-width: 420px){
+  .address-block{
+    width: 100%;
+    height: 104px;
+  }
+  .checkout-container{
+    flex-direction: column;
+  }
+  .checkout-right{
+    width: 100%;
+    margin: 0;
+  }
+  .btn, .checkout-left{
+    width: 100%;
+  }
+  .summary .total{
+    font-size: 1.56rem;
+  }
+  input[type="checkbox"]{
+    margin: 2.625rem 0.9375rem 2.625rem 0.625rem;
+
+  }
+  .address-info{
+    margin: 0.800rem 0 0 0.600rem;
+    gap: 10px;
+
+  }
+
+  .selected-items{
+    font-size: 0.875rem;
+    width: 100%;
+    height: 204px;
+  }
+  .title{
+    font-size: 1.25rem;
+  }
+  .main-title{
+    font-size: 1.565rem;
+  }
+
 }

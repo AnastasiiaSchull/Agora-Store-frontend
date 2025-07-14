@@ -28,6 +28,7 @@ export default async function CheckoutAddressServer() {
 
                 <div className="checkout-right">
                    <CheckoutSummary/>
+
                 </div>
 
             </div>

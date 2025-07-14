@@ -34,9 +34,9 @@ export function NavMenu() {
   return (
     <nav className="nav-menu">
       {itemsToRender.map((item) => (
-        <Link key={item.key} href={`/${locale}${item.href}`}>
+        <a key={item.key} href={`/${locale}${item.href}`}>
           {t(item.key)}
-        </Link>
+        </a>
       ))}
     </nav>
   );
