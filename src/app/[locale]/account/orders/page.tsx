@@ -1,8 +1,9 @@
 import Navbar from "@/components/ui/Navbar";
-import {Footer} from "@/components/ui/Footer";
+import { Footer } from "@/components/ui/Footer";
 import PageWrapper from "@/components/ui/PageWrapper";
 import YourOrders from "@/components/pages/account/YourOrders";
 import "@/styles/your-orders.css";
+import ResponsiveLayout from "@/components/ui/ResponsiveLayout";
 
 // type Props = {
 //     searchParams: {
@@ -31,9 +32,10 @@ export default async function YourOrdersPage(props: { searchParams: Promise<Page
     const searchParams = await props.searchParams;
     return (
         <PageWrapper>
-            <Navbar/>
-            <YourOrders searchParams={searchParams}/>
-            <Footer/>
+            <ResponsiveLayout>
+                <YourOrders searchParams={searchParams} />
+            </ResponsiveLayout>
+            <Footer />
         </PageWrapper>
     );
 }

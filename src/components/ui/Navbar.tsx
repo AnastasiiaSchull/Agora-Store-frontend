@@ -49,7 +49,7 @@ export default function Navbar() {
           {/* локализация, заказы, профиль, корзина */}
           <div className="navbar-icons">
             <LanguageSwitcher />
-            <Link href="/" className="navbar-returns">
+            <Link href={`/${currentLocale}/account/orders`} className="navbar-returns">
               {t("returnsOrders")}
             </Link>
             <UserMenu />
