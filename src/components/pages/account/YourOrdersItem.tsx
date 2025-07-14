@@ -22,7 +22,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
   const [showTooltip, setShowTooltip] = useState(false);
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const router = useRouter();
-   
+
   // Закрытие при клике вне или через 3 секунды
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
@@ -100,11 +100,9 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
                 <img src={order.productImage} alt={order.productName} className="product-image" />
               </div>
               <div className="product-meta">
-                <div className="product-text">
-                  <a href="#" className="product-title">
-                    {order.productName} — {order.productDescription}
-                  </a>
-                </div>
+                <a href="#" className="product-title">
+                  {order.productName} — {order.productDescription}
+                </a>
               </div>
             </div>
             <div className="buy-it-again">
@@ -164,7 +162,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
               router.push(
                 `/${localeURL}/account/review-seller?userId=${id}&storeName=${encodeURIComponent(order.storeName)}&sellerId=${encodeURIComponent(order.sellerId)}`
               )
-              
+
             }
             >{locale("leaveSellerFeedback")}</button>
           </div>
