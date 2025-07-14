@@ -13,6 +13,8 @@ import Spinner from "@/components/ui/Spinner";
 import { useState } from "react";
 
 export function ProductCard({ product }: { product: Product }) {
+  console.log("ProductCard data:", product);
+
   const rating = Math.round(product.rating);
   const locale = useLocale();
   const t = useTranslations("Basket");
@@ -53,9 +55,21 @@ export function ProductCard({ product }: { product: Product }) {
       confirmButtonText: "OK",
     });
   };
+  const discountPercentage =
+    product.discountedPrice && product.discountedPrice < product.price
+      ? Math.round(
+          ((product.price - product.discountedPrice) / product.price) * 100
+        )
+      : null;
 
   return (
     <div className="product-card">
+      {discountPercentage && (
+        <div className="discount-badge">
+          -{discountPercentage}%<span className="discount-type"></span>
+        </div>
+      )}
+
       <div
         className="product-image"
         onClick={() => {
@@ -106,7 +120,17 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="product-footer">
-        <p className="product-price">${product.price}</p>
+        {discountPercentage ? (
+          <div className="price-wrapper">
+            <span className="old-price">${product.price.toFixed(2)}</span>
+            <span className="new-price">
+              ${product.discountedPrice?.toFixed(2)}
+            </span>
+          </div>
+        ) : (
+          <span className="new-price">${product.price.toFixed(2)}</span>
+        )}
+
         <button
           className="cart-button"
           onClick={() => handleAddToBasket(product.id)}

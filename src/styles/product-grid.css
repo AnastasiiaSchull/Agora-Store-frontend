@@ -265,3 +265,33 @@ a p {
     display: block;
   }
 }
+
+.product-card {
+  position: relative;
+}
+
+/* cкидка */
+.discount-badge {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  background-color: #facc15;
+  color: black;
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  z-index: 10;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #999;
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.new-price {
+  font-weight: 600;
+  color: black;
+  font-size: 1rem;
+}

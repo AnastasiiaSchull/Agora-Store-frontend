@@ -4,6 +4,7 @@ export interface Product {
     name?: string;
     description?: string;
     price: number;
+    discountedPrice?: number; 
     stockQuantity: number;
     rating: number;
     imagePath?: string;
@@ -25,8 +26,5 @@ export interface Product {
       name: string;
     };
     sellerId: number;
-    discount?: {
-      percentage: number;
-    };
   }
   
