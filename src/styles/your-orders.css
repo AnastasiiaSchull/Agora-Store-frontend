@@ -1,8 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600&display=swap");
 
-@font-face {
-  font-display: swap;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
 }
 
 .orders-container {
@@ -92,7 +99,7 @@
 
 .product-image {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
   object-fit: contain;
   margin: 0;
@@ -301,6 +308,10 @@ hr {
   margin: 0.625rem 0 1.25rem 9.375rem;
   /* 10px 0 20px 150px */
   width: 640px;
+}
+
+.buy-it-again {
+  margin-top: 0.625rem;
 }
 
 .center {
@@ -625,7 +636,7 @@ hr {
   .order-info-right {
     align-items: flex-start;
     text-align: left;
-  }  
+  }
 }
 
 @media (max-width: 450px) {

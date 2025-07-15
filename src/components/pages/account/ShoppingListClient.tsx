@@ -57,7 +57,7 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
   };
 
   return (
-    <div className="main-div">
+    <div className="main-div-shl">
       <div className="page-title padding-title">{t("shoppingList")}</div>
       <div className="lists-title">{t("yourLists")}</div>
       <div className="shopping-list-layout">
