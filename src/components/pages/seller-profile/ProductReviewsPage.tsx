@@ -95,13 +95,13 @@ export default async function ProductReviewsPage({ searchParams, params, }: {
                   <StarRating rating={Number(review.rating)} />
                   <span>{review.date}</span>
                 </div>
-                <div className="product-info">
+                <div className="product-info-review">
                   <img
                     src={review.productImage}
                     alt={review.productName}
                     width={80}
                     height={80}
-                    className="product-image"
+                    className="product-image-review"
                   />
                   <div className="product-details">
                     <div>
