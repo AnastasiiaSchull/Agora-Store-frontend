@@ -156,6 +156,7 @@
     "allOrders": "Alle Bestellungen",
     "newReturns": "Neue Rücksendungen",
     "allReturns": "Alle Rücksendungen",
+    "returns": "RÜCKSENDUNGEN",
     "product": "Produkt",
     "storeName": "Geschäftsname",
     "storeDescription": "Geschäftsbeschreibung",
@@ -204,7 +205,16 @@
     "appartement": "Wohnung",
     "postalCode": "Postleitzahl",
     "language": "Sprache",
-    "loading": "Laden..."
+    "loading": "Laden...",
+    "Requested": "Angefragt",
+    "Approved": "Genehmigt",
+    "Rejected": "Abgelehnt",
+    "InTransit": "Unterwegs",
+    "Received": "Erhalten",
+    "UnderReview": "In Prüfung",    
+    "WaitingForPickup": "Warten auf Abholung",
+    "PartialRefund": "Teilrückerstattung",
+    "returnId": "Rücksende-ID"
   },
   "AdminPanel": {
     "dashboard": "Armaturenbrett",
