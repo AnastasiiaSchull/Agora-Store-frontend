@@ -8,6 +8,10 @@ import { Navigation, Autoplay } from "swiper/modules";
 import "@/styles/main.css";
 
 export function Hero() {
+  
+  // массив с названиями файлов
+  const images = Array.from({ length: 6 }, (_, i) => `hero${i + 1}.png`);
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
   return (
     <section className="hero">
       <Swiper
@@ -17,31 +21,17 @@ export function Hero() {
         loop={true}
         slidesPerView={1} //видим 1 слайд за раз
       >
-        <SwiperSlide>
-          <img src="/hero.jpg" alt="Banner 1" className="hero-image" />
-        </SwiperSlide>
-        <SwiperSlide>
-          <img
-            src="http://localhost:5193/images/hero/hero.jpg"
-            alt="Banner 2"
-            className="hero-image"
-          />        
-        </SwiperSlide>
-        <SwiperSlide>
-          <img
-            src="http://localhost:5193/images/hero/hero1.jpg"
-            alt="Banner 3"
-            className="hero-image"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <img
-            src="http://localhost:5193/images/hero/hero2.jpg"
-            alt="Banner 4"
-            className="hero-image"
-          />
-        </SwiperSlide>
+        {images.map((img, index) => (
+          <SwiperSlide key={index}>
+            <img
+              src={`${baseUrl}/images/hero/${img}`}
+              alt={`Banner ${index + 1}`}
+              className="hero-image"
+            />
+          </SwiperSlide>
+        ))}
       </Swiper>
     </section>
+       
   );
 }
