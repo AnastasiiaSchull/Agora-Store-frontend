@@ -114,4 +114,19 @@
     left: 0;
     margin-bottom: 0.3125rem; /* 5px */
   }
+
+  /* 
+  .discount-badge появлялся в MobileMenu из-за своего абсолютного позиционирования.
+  Хотя компонент этот класс не использует ( его использует ProductCard), но он отображался - поэтому добавлен override для мобильной версии. */
+  .discount-badge {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    background-color: #facc15;
+    color: black;
+    font-weight: bold;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    z-index: 1 !important;
+}
 }
