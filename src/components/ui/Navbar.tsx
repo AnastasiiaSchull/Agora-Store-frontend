@@ -8,11 +8,30 @@ import "@/styles/main.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import UserMenu from "@/components/ui/UserMenu";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import {
+  getUserRole,
+  RoleResponse,
+} from "@/services/user";
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
+
+ const [role, setRole] = useState<string | null>(null);
+
+  useEffect(() => {
+  const fetchRole = async () => {
+    const roleData: RoleResponse | null = await getUserRole();
+    if (roleData?.role) {
+      setRole(roleData.role);
+    }
+  };
+
+  fetchRole();
+}, []);
+  const hideCartAndOrders = role === "Admin" || role === "Seller";
 
   return (
     <header className="navbar">
@@ -50,13 +69,25 @@ export default function Navbar() {
           {/* локализация, заказы, профиль, корзина */}
           <div className="navbar-icons">
             <LanguageSwitcher />
-            <Link href={`/${currentLocale}/account/orders`} className="navbar-returns">
-              {t("returnsOrders")}
-            </Link>
+            {!hideCartAndOrders && (
+              <Link
+                href={`/${currentLocale}/account/orders`}
+                className="navbar-returns"
+              >
+                {t("returnsOrders")}
+              </Link>
+            )}
             <UserMenu />
-            <a href={`/${currentLocale}/basket`}>
-              <Image src="/icons/cart.svg" alt="Cart" width={30} height={30} />
-            </a>
+            {!hideCartAndOrders && (
+              <a href={`/${currentLocale}/basket`}>
+                <Image
+                  src="/icons/cart.svg"
+                  alt="Cart"
+                  width={30}
+                  height={30}
+                />
+              </a>
+            )}
           </div>
         </div>
       </div>

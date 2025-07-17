@@ -2,22 +2,34 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SearchBar } from "../ui/SearchBar";
 import { useTranslations } from "next-intl";
 import MobileMenu from "./MobileMenu";
 import { NavMenu } from "./NavMenu";
 import "@/styles/main.css";
+import { getUserRole, RoleResponse } from "@/services/user";
 
 export default function NavbarMobile() {
   const t = useTranslations("Navbar");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [role, setRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchRole = async () => {
+      const roleData: RoleResponse | null = await getUserRole();
+      if (roleData?.role) {
+        setRole(roleData.role);
+      }
+    };
+
+    fetchRole();
+  }, []);
 
   return (
     <header className="navbar-mobile">
       {/* логотип и бургер */}
       <div className="navbar-mobile-top">
-  
         <Link href="/" className="navbar-logo">
           <Image
             src="/icons/agora.svg"
@@ -45,7 +57,9 @@ export default function NavbarMobile() {
           <NavMenu />
         </div>
       </div>
-      {isMenuOpen && <MobileMenu onClose={() => setIsMenuOpen(false)} />}
+      {isMenuOpen && (
+        <MobileMenu onClose={() => setIsMenuOpen(false)} role={role} />
+      )}
     </header>
   );
 }
