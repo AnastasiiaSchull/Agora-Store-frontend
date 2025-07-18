@@ -157,6 +157,7 @@
     "allOrders": "Toutes commandes",
     "newReturns": "Nouveaux retours",
     "allReturns": "Toutes retours",
+    "returns": "RETOURS",
     "storeName": "Nom du magasin",
     "storeDescription": "Description du magasin",
     "basicInfo": "Informations de base",
@@ -205,6 +206,15 @@
     "postalCode": "Code Postal",
     "language": "Langue",
     "loading": "Chargement...",
+    "Requested": "Demandé",
+    "Approved": "Approuvé",
+    "Rejected": "Rejeté",
+    "InTransit": "En transit",
+    "Received": "Reçu",
+    "UnderReview": "En cours d’examen",
+    "WaitingForPickup": "En attente de ramassage",
+    "PartialRefund": "Remboursement partiel",
+    "returnId": "ID de retour",
     "WITHDRAW FUNDS": "RETIRER DES FONDS"
   },
   "AdminPanel": {

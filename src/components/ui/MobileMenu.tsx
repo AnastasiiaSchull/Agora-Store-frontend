@@ -13,9 +13,10 @@ import LanguageSwitcher from "./LanguageSwitcher";
 
 type MobileMenuProps = {
   onClose: () => void;
+  role: string | null;
 };
 
-export default function MobileMenu({ onClose }: MobileMenuProps) {
+export default function MobileMenu({ onClose, role }: MobileMenuProps) {
   const t = useTranslations("Navbar");
   const router = useRouter();
   const pathname = usePathname();
@@ -23,6 +24,8 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
 
   const [query, setQuery] = useState({ display: "", actual: "" });
   const [isClicked, setIsClicked] = useState(false);
+
+  const hideCartAndOrders = role === "Admin" || role === "Seller";
 
   const handleSearch = async () => {
     setIsClicked(true);
@@ -42,11 +45,10 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
     router.push(
       `/${currentLocale}/products/search?query=${encodeURIComponent(value)}`
     );
-    onClose(); 
+    onClose();
   };
 
   return (
-
     <div className="mobile-menu-overlay">
       <div className="mobile-menu-header">
         <Link href="/">
@@ -113,20 +115,29 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
           </Link>
         </li>
         <hr />
-        <li>
-          <a
-            href={`/${currentLocale}/basket`}
-            style={{ display: "flex", alignItems: "center", gap: "10px" }}
-          >
-            <Image src="/icons/cart.svg" alt="Cart" width={20} height={20} />
-            {t("basket")}
-          </a>
-        </li>
-        <hr />
-        <li>
-          <Link href="/returns">{t("returnsOrders")}</Link>
-        </li>
-        <hr />
+        {!hideCartAndOrders && (
+          <>
+            <li>
+              <a
+                href={`/${currentLocale}/basket`}
+                style={{ display: "flex", alignItems: "center", gap: "10px" }}
+              >
+                <Image
+                  src="/icons/cart.svg"
+                  alt="Cart"
+                  width={20}
+                  height={20}
+                />
+                {t("basket")}
+              </a>
+            </li>
+            <hr />
+            <li>
+              <Link href="/returns">{t("returnsOrders")}</Link>
+            </li>
+            <hr />
+          </>
+        )}
         <li>
           <button
             className="see-all-btn"
@@ -138,9 +149,8 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
         </li>
       </ul>
       <div className="mobile-menu-footer">
-      <LanguageSwitcher />
+        <LanguageSwitcher />
       </div>
     </div>
-   
   );
 }

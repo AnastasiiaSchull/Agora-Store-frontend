@@ -63,7 +63,7 @@ export function ProductCard({ product }: { product: Product }) {
       : null;
 
   return (
-    <div className="product-card">
+    <div className="product-card-grid">
       {discountPercentage && (
         <div className="discount-badge">
           -{discountPercentage}%<span className="discount-type"></span>
@@ -71,7 +71,7 @@ export function ProductCard({ product }: { product: Product }) {
       )}
 
       <div
-        className="product-image"
+        className="product-image-grid"
         onClick={() => {
           setIsNavigating(true);
           router.push(`/${locale}/products/${product.id}`);
@@ -93,9 +93,9 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
       </div>
-      <div className="product-info">
-        <h3 className="product-title">{product.name}</h3>
-        <div className="product-rating">
+      <div className="product-info-grid">
+        <h3 className="product-title-grid">{product.name}</h3>
+        <div className="product-rating-grid">
           <span>{product.rating.toFixed(1)}</span>
           {[...Array(5)].map((_, i) =>
             i < rating ? (
@@ -119,7 +119,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </div>
 
-      <div className="product-footer">
+      <div className="product-footer-grid">
         {discountPercentage ? (
           <div className="price-wrapper">
             <span className="old-price">${product.price.toFixed(2)}</span>

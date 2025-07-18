@@ -158,6 +158,7 @@
     "allOrders": "Всі замовлення",
     "newReturns": "Нові повернення",
     "allReturns": "Всі повернення",
+    "returns": "ПОВЕРНЕННЯ",
     "product": "Продукт",
     "storeName": "Назва магазину",
     "storeDescription": "Опис магазину",
@@ -207,6 +208,15 @@
     "postalCode": "Поштовий індекс",
     "language": "Мова",
     "loading": "Завантаження...",
+    "Requested": "Запитано",
+    "Approved": "Схвалено",
+    "Rejected": "Відхилено",
+    "InTransit": "У дорозі",
+    "Received": "Отримано",
+    "UnderReview": "На розгляді",
+    "WaitingForPickup": "Очікує на отримання",
+    "PartialRefund": "Часткове повернення коштів",
+    "returnId": "ID повернення",
     "WITHDRAW FUNDS": "ЗНЯТИ КОШТИ"
   },
   "AdminPanel": {

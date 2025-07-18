@@ -64,6 +64,11 @@ function AdminProfile() {
         },
       ],
     },
+    {
+        name: "Chat",
+        id: "chat",
+        href: `/${currentLocale}/admin-profile/chat`,
+    },
   ];
 
   return (

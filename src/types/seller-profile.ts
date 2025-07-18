@@ -51,6 +51,18 @@ export interface OrderItemFull {
     shippingDTO: Shipping;
 
 }
+
+export interface ReturnItem {
+    id: number;
+    date: string;
+    quantity: number;
+    status: string;
+    returnDTO: {
+        returnDate: string;
+        status: string;
+    };
+}
+
 export interface ProductForSeller {
     id: number;
     name: string;

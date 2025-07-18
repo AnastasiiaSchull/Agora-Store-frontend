@@ -7,6 +7,7 @@ import "@/styles/menu-profile.css";
 import "@/styles/menu-profile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import Image from "next/image";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
@@ -35,8 +36,8 @@ function StoreProfile({ storeId }: StoreProfileProps) {
       subItems: [
         { name: locale("newOrders"), id: "newOrders", href: `/${currentLocale}/seller-profile/stores/${storeId}/new-orders` },
         { name: locale("allOrders"), id: "allOrders", href: `/${currentLocale}/seller-profile/stores/${storeId}/orders` },
-        { name: locale("newReturns"), id: "newReturns", href: "#" },
-        { name: locale("allReturns"), id: "allReturns", href: "#" },
+        { name: locale("newReturns"), id: "newReturns", href: `/${currentLocale}/seller-profile/stores/${storeId}/new-returns` },
+        { name: locale("allReturns"), id: "allReturns", href: `/${currentLocale}/seller-profile/stores/${storeId}/returns` },
       ],
     },    
     {
@@ -62,7 +63,10 @@ function StoreProfile({ storeId }: StoreProfileProps) {
 
   return (
     <div className="sidebar">
-      <div className={`${robotoCondensed.className} logo`}>LOGO</div>
+      {/*<div className={`${robotoCondensed.className} logo`}>LOGO</div>*/}
+      <Link href="/" className="logo">
+        <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30}  />
+      </Link>
       {menuItems.map((item) => {
         const isCurrentSubMenuOpen = openSubMenu === item.id || isSubMenuActive(item.subItems);
         return (

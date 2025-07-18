@@ -160,6 +160,7 @@
     "allOrders": "All Orders",
     "newReturns": "New Returns",
     "allReturns": "All Returns",
+    "returns": "RETURNS",
     "Status": "Status",
     "Date": "Date",
     "VALUE": "VALUE",
@@ -242,6 +243,15 @@
     "postalCode": "Postal Code",
     "language": "Language",
     "loading": "Loading...",
+    "Requested": "Requested",
+    "Approved": "Approved",
+    "Rejected": "Rejected",
+    "InTransit": "In Transit",
+    "Received": "Received",
+    "UnderReview": "Under Review",
+    "WaitingForPickup": "Waiting for Pickup",
+    "PartialRefund": "Partial Refund",
+    "returnId": "Return ID",
     "WITHDRAW FUNDS": "WITHDRAW FUNDS"
   },
   "AdminPanel": {
@@ -308,7 +318,7 @@
     "startDate": "Start Date",
     "endDate": "End Date",
     "save": "Save",
-    "UPDATEDISCOUNT":"UPDATE DISCOUNT",
+    "UPDATEDISCOUNT": "UPDATE DISCOUNT",
     "discountUpdatedSuccess": "Discount successfully updated!",
     "discountCreatedSuccess": "Discount successfully created!",
     "discountNotFound": "Discount not found"

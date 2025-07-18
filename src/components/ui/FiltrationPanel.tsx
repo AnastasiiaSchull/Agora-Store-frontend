@@ -16,7 +16,8 @@ interface FilterOption {
   }
 
   export default function FiltrationPanel({ onFilterChange, options }: Props) {
-    const [selectedOption, setSelectedOption] = useState("name");
+    /*const [selectedOption, setSelectedOption] = useState("name");*/
+    const [selectedOption, setSelectedOption] = useState(options[0]?.value || "");
     const [inputValue, setInputValue] = useState("");
     const [isOpen, setIsOpen] = useState(false);
     const [activeField, setActiveField] = useState<"select" | "input" | null>(null);

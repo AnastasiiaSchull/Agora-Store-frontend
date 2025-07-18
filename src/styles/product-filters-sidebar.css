@@ -85,3 +85,7 @@ input[type="checkbox"] {
   width: 13px !important;
   height: 13px !important;
 }
+
+.brand-item{
+  height: 1rem;
+}
