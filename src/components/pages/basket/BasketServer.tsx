@@ -8,7 +8,7 @@ import type { Product } from "@/types/product";
 import { ProductForBasket } from "@/types/account";
 
 async function BasketServer(){
-    const t =await getTranslations("Basket");
+    const t = await getTranslations("Basket");
     const cookies = await getCookies();
     const basket = cookies.get("basket");
     const raw = basket?.value ?? "[]";

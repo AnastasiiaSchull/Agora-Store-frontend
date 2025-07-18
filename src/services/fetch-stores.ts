@@ -2,6 +2,7 @@
 export type Store = {
   id: number;
   name: string;
+  fundsBalance: number;
 };
 
 

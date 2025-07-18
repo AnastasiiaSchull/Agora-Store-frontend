@@ -353,6 +353,33 @@ h1 {
 .field-input.active {
   border-bottom: 2px solid #ffbf00;
 }
+.withdraw-funds-block{
+  display: flex;
+  width: 422px;
+  height: 100px;
+  background-color: #ffffff;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  margin: 0.625rem 0 0.625rem 2.50rem ;
+  align-items: center;
+  padding: 1.25rem;
+}
+.withdraw-funds-block input[type="tel"], .withdraw-funds-block input[type="number"] {
+  width: 150px;
+  height: 30px;
+  border: none;
+  margin-left: 1.25rem;
+}
+
+input[type="submit"] {
+  background-color: #000;
+  margin: 0.625rem 0 0.625rem 2.50rem ;
+  color: white;
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  width: 422px;
+  height: 50px;
+}
+
 
 @media (min-width: 1600px) {
   h1 {

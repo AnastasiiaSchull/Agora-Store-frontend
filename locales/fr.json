@@ -204,7 +204,8 @@
     "appartement": "Appartement",
     "postalCode": "Code Postal",
     "language": "Langue",
-    "loading": "Chargement..."
+    "loading": "Chargement...",
+    "WITHDRAW FUNDS": "RETIRER DES FONDS"
   },
   "AdminPanel": {
     "dashboard": "Tableau de bord",

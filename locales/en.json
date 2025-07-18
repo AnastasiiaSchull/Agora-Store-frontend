@@ -241,7 +241,8 @@
     "appartement": "Appartement",
     "postalCode": "Postal Code",
     "language": "Language",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "WITHDRAW FUNDS": "WITHDRAW FUNDS"
   },
   "AdminPanel": {
     "dashboard": "Dashboard",

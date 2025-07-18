@@ -206,7 +206,8 @@
     "appartement": "Квартира",
     "postalCode": "Поштовий індекс",
     "language": "Мова",
-    "loading": "Завантаження..."
+    "loading": "Завантаження...",
+    "WITHDRAW FUNDS": "ЗНЯТИ КОШТИ"
   },
   "AdminPanel": {
     "dashboard": "Панель",

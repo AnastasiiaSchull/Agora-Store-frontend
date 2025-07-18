@@ -204,7 +204,8 @@
     "appartement": "Wohnung",
     "postalCode": "Postleitzahl",
     "language": "Sprache",
-    "loading": "Laden..."
+    "loading": "Laden...",
+    "WITHDRAW FUNDS": "GELD ABHEBEN"
   },
   "AdminPanel": {
     "dashboard": "Armaturenbrett",
