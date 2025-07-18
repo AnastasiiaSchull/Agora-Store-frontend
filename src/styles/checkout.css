@@ -9,6 +9,22 @@
   width: 788px;
   margin-right: 2.5rem; /* 40px */
 }
+.checkout-left input[type="text"] {
+  width: 230px;
+  height: 35px;
+  border: none;
+  margin: 1.25rem 0;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+}
+.checkout-left .btn-for-gift-card-form {
+  background-color: #000;
+  color: white;
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  width: 150px;
+  height: 35px;
+  margin: 0 1.25rem;
+}
 .title {
   font-size: 1.875rem; /* 30px */
   font-weight: 600;
@@ -23,6 +39,7 @@
   margin-top: 2.5rem; /* 40px */
   width: 472px;
 }
+
 
 .btn {
   background-color: #000;

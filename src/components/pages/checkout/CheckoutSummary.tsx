@@ -2,7 +2,7 @@
 import {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
 
-interface SummaryData {
+export interface SummaryData {
     deliveriesPrice: number;
     total: number;
     items: number;
@@ -11,19 +11,46 @@ function CheckoutSummary() {
     const t = useTranslations("Checkout");
     const [summaryData, setSummaryData] = useState<SummaryData | null>(null);
 
+    // useEffect(() => {
+    //     const data = sessionStorage.getItem('total');
+    //     if (data) {
+    //         try {
+    //             const parsedSummaryData: SummaryData = JSON.parse(data);
+    //             parsedSummaryData.items = parsedSummaryData.total - parsedSummaryData.deliveriesPrice;
+    //             setSummaryData(parsedSummaryData);
+    //
+    //         } catch (error) {
+    //             console.error('Ошибка при парсинге localStorage:', error);
+    //         }
+    //     }
+    // }, []);
     useEffect(() => {
-        const data = sessionStorage.getItem('total');
-        if (data) {
-            try {
-                const parsedSummaryData: SummaryData = JSON.parse(data);
-                parsedSummaryData.items = parsedSummaryData.total - parsedSummaryData.deliveriesPrice;
-                setSummaryData(parsedSummaryData);
-
-            } catch (error) {
-                console.error('Ошибка при парсинге localStorage:', error);
+        const loadFromStorage = () => {
+            const data = sessionStorage.getItem('total');
+            if (data) {
+                try {
+                    const parsed: SummaryData = JSON.parse(data);
+                    parsed.items = parsed.total - parsed.deliveriesPrice;
+                    setSummaryData(parsed);
+                } catch (error) {
+                    console.error('Ошибка при парсинге total:', error);
+                }
             }
-        }
+        };
+
+        loadFromStorage(); // изначальная загрузка
+
+        const handleTotalUpdated = (e: Event) => {
+            const customEvent = e as CustomEvent<SummaryData>;
+            setSummaryData(customEvent.detail);
+        };
+
+        window.addEventListener("totalUpdated", handleTotalUpdated);
+        return () => {
+            window.removeEventListener("totalUpdated", handleTotalUpdated);
+        };
     }, []);
+
 
     return (
         <div className="summary">

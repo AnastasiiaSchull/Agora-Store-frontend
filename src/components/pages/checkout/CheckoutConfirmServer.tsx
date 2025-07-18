@@ -9,6 +9,7 @@ import ProductItemsToBuy from "@/components/pages/checkout/ProductItemsToBuy";
 import {Cart, ProductForBasket, ProductForCheckout} from "@/types/account";
 import {GetProductsByIds, GetProductsByIdsForCheckout} from "@/services/products";
 import SubmitButton from "@/components/pages/checkout/SubmitButton";
+import GiftCardCodeForm from "@/components/pages/checkout/GiftCardCodeForm";
 
 interface Props {
     data: string;
@@ -59,7 +60,11 @@ async function CheckoutConfirmServer(props: { searchParams: Props }) {
 
                     <h1 className={"title"}>{t("REVIEW ITEMS AND DELIVERY")}</h1>
                     <ProductItemsToBuy products={products} />
+                    <h4 className={"title"}>GIFT CARD CODE</h4>
+                    <p>only if you have one</p>
+                    <GiftCardCodeForm/>
                     <SubmitButton amount={total} cart={data} customerId={customerIdNumber}/>
+
                 </div>
 
                 <div className="checkout-right" style={{marginTop: "0"}}>
