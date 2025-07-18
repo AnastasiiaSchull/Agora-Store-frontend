@@ -1,6 +1,7 @@
 "use client"
 import {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
+import {Total} from "@/components/pages/checkout/GiftCardCodeForm";
 
 export interface SummaryData {
     deliveriesPrice: number;
@@ -30,7 +31,13 @@ function CheckoutSummary() {
             if (data) {
                 try {
                     const parsed: SummaryData = JSON.parse(data);
-                    parsed.items = parsed.total - parsed.deliveriesPrice;
+                    if(parsed.total == 0 && parsed.total < parsed.deliveriesPrice)
+                        parsed.items = 0;
+                    else
+                        parsed.items = parsed.total - parsed.deliveriesPrice;
+
+
+
                     setSummaryData(parsed);
                 } catch (error) {
                     console.error('Ошибка при парсинге total:', error);
@@ -41,11 +48,19 @@ function CheckoutSummary() {
         loadFromStorage(); // изначальная загрузка
 
         const handleTotalUpdated = (e: Event) => {
-            const customEvent = e as CustomEvent<SummaryData>;
-            setSummaryData(customEvent.detail);
+            const customEvent = e as CustomEvent<Total>;
+            const newSummaryData: SummaryData = {
+                total: customEvent.detail.total,
+                deliveriesPrice: customEvent.detail.deliveriesPrice,
+                items: customEvent.detail.total - customEvent.detail.deliveriesPrice
+            };
+            setSummaryData(newSummaryData);
         };
 
+        // 1. Слушаем кастомное событие
         window.addEventListener("totalUpdated", handleTotalUpdated);
+
+        // 2. Убираем слушатель при размонтировании
         return () => {
             window.removeEventListener("totalUpdated", handleTotalUpdated);
         };

@@ -5,13 +5,33 @@ import "@/styles/checkout.css";
 import {useState} from "react";
 import api from "@/utils/axios";
 
+export interface Total {
+    deliveriesPrice: number;
+    total: number;
+}
 function GiftCardCodeForm() {
     const [code, setCode] = useState("");
     const [submitError, setSubmitError] = useState("");
     const [submitSuccess, setSubmitSuccess] = useState("");
-    const updateTotal = (newSummaryData: SummaryData) => {
-        sessionStorage.setItem('total', JSON.stringify(newSummaryData));
-        window.dispatchEvent(new CustomEvent("totalUpdated", {detail: newSummaryData}));
+
+    const updateTotal = (modifier: (prev: Total) => Total) => {
+        const raw = sessionStorage.getItem("total");
+        if (!raw) return;
+
+        try {
+            const current: Total = JSON.parse(raw);
+            const updated = modifier(current);
+            if(updated.total === 0 || updated.deliveriesPrice > updated.total)
+                updated.deliveriesPrice = 0;
+
+            sessionStorage.setItem("total", JSON.stringify(updated));
+
+            window.dispatchEvent(new CustomEvent<Total>("totalUpdated", {
+                detail: updated,
+            }));
+        } catch (e) {
+            console.error("Ошибка при чтении или обновлении total из sessionStorage:", e);
+        }
     };
 
     const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -19,12 +39,14 @@ function GiftCardCodeForm() {
         try {
             const responce = await api.get(`/api/gift-card/get-by-code/${code}`);
 
-            if(responce.data.ok){
                 setSubmitSuccess("Request successful");
                 setSubmitError("");
                 setCode("");
-                // updateTotal()
-            }
+                updateTotal((prev) => ({
+                    ...prev,
+                    total: Math.max(prev.total - responce.data.balance, 0)
+                }));
+
 
         } catch (error: any) {
             console.error(error);
