@@ -1,41 +1,62 @@
 "use client";
 
+import { useEffect, useState, useRef } from "react";
+import * as signalR from "@microsoft/signalr";
 import "@/styles/chat-client.css";
 
+interface ChatMessage {
+    sender: string;
+    text: string;
+    timestamp: string;
+}
+
 export default function ChatPage() {
-    const messages = [
-        {
-            sender: "admin",
-            text: "Hello! How can I help you?",
-            timestamp: "2025-07-05 15:32",
-        },
-        {
-            sender: "client",
-            text: "Hello! Payment doesn't work!",
-            timestamp: "2025-07-05 15:33",
-        },
-        {
-            sender: "admin",
-            text: "Understood. I'll check it...",
-            timestamp: "2025-07-05 15:34",
-        },
-        {
-            sender: "client",
-            text: "The cat darted across the kitchen floor, chasing a speck of dust only it could see. A sudden breeze rattled the windows, hinting at a storm on the way. He forgot his umbrella, but the rain somehow felt refreshing. Laughter echoed from the apartment above, briefly lifting the gloom. Beneath the streetlight, a moth fluttered in frantic circles.",
-            timestamp: "2025-07-05 15:35",
-        },
-        {
-            sender: "admin",
-            text: "The cat darted across the kitchen floor, chasing a speck of dust only it could see. A sudden breeze rattled the windows, hinting at a storm on the way. He forgot his umbrella, but the rain somehow felt refreshing. Laughter echoed from the apartment above, briefly lifting the gloom. Beneath the streetlight, a moth fluttered in frantic circles.",
-            timestamp: "2025-07-05 15:36",
+    const [messages, setMessages] = useState<ChatMessage[]>([]);
+    const [input, setInput] = useState("");
+    const connectionRef = useRef<signalR.HubConnection | null>(null);
+
+    const clientName = "client";
+
+    useEffect(() => {
+        const connect = new signalR.HubConnectionBuilder()
+            .withUrl("http://localhost:5193/chatHub")
+            .withAutomaticReconnect()
+            .build();
+
+        connect.on("ReceiveMessage", (sender, messageText, sentAt) => {
+            setMessages(prev => [...prev, {
+                sender,
+                text: messageText,
+                timestamp: new Date(sentAt).toLocaleString()
+            }]);
+        });
+
+        connect.start()
+            .then(() => console.log("Connected to ChatHub"))
+            .catch(err => console.error("SignalR Connection Error: ", err));
+
+        connectionRef.current = connect;
+
+        return () => {
+            connect.stop();
+        };
+    }, []);
+
+    const handleSend = async () => {
+        if (!input.trim()) return;
+
+        try {
+            await connectionRef.current?.invoke("SendMessage", clientName, input);
+            setInput("");
+        } catch (err) {
+            console.error("Sending message failed:", err);
         }
-    ];
+    };
 
     return (
         <div className="main-grid">
             <h1 className="chat-title">CHAT</h1>
             <div className="chat-grid">
-
                 {messages.map((msg, index) => (
                     <div
                         key={index}
@@ -54,12 +75,21 @@ export default function ChatPage() {
                     </div>
                 ))}
             </div>
+
             <div className="chat-input-wrapper">
                 <button className="attach-button" onClick={() => console.log("Attach clicked")}>
                     <img src="/attach_file.png" alt="Attach" />
                 </button>
-                <input className="chat-input" placeholder="Ask anything" />
-                <button className="send-button" onClick={() => console.log("Send clicked")}>
+                <input
+                    className="chat-input"
+                    placeholder="Ask anything"
+                    value={input}
+                    onChange={e => setInput(e.target.value)}
+                    onKeyDown={e => {
+                        if (e.key === "Enter") handleSend();
+                    }}
+                />
+                <button className="send-button" onClick={handleSend}>
                     <img src="/send.png" alt="Send" />
                 </button>
             </div>

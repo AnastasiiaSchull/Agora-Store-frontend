@@ -39,7 +39,7 @@ export default function AccountDashboard() {
           icon={<Headphones size={95} />}
           title={t("CustomerService.title")}
           description={t("CustomerService.description")}
-          href={`/${locale}/account/customer-service`}
+          href={`/${locale}/account/chat`}
         />
         <AccountCard
           icon={<Mail size={95} />}

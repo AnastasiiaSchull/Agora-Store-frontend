@@ -472,7 +472,7 @@ a {
     flex-direction: column;
 }
 
-.message-client {
+.message-admin {
     align-self: flex-end;
     background-color: #FBBA05;
     color: white;
@@ -481,7 +481,7 @@ a {
     border-top-right-radius: 40px;
 }
 
-.message-admin {
+.message-client {
     align-self: flex-start;
     background-color: white;
     color: black;
@@ -498,11 +498,11 @@ a {
 }
 
 .sender-label.client {
-    text-align: right;
+    text-align: left;
 }
 
 .sender-label.admin {
-    text-align: left;
+    text-align: right;
 }
 
 .timestamp {
