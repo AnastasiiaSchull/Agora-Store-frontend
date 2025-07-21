@@ -177,6 +177,8 @@
     "Delivered": "Delivered",
     "Cancelled": "Cancelled",
     "Refunded": "Refunded",
+    "PartialRefunded": "Partial Refunded",
+    "RefundRequested": "Refund Requested",
     "Details": "Details",
     "Buy Shipping": "Buy Shipping",
     "ORDER DETAILS": "ORDER DETAILS",
@@ -439,7 +441,10 @@
     "ARRIVING": "ARRIVING",
     "See all orders": "See all orders",
     "DELIVERY ADDRESS": "DELIVERY ADDRESS",
-    "Phone number": "Phone number"
+    "Phone number": "Phone number",
+    "Orders": "Orders",
+    "Returns": "Returns"
+
   },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",

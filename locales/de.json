@@ -135,6 +135,8 @@
     "Delivered": "Zugestellt",
     "Cancelled": "Storniert",
     "Refunded": "Erstattet",
+    "PartialRefunded": "Teilweise Erstattet",
+    "RefundRequested": "Rückerstattung Angefordert",
     "Details": "Einzelheiten",
     "Buy Shipping": "Versand kaufen",
     "ORDER DETAILS": "BESTELLEINZELHEITEN",
@@ -416,7 +418,9 @@
     "ARRIVING": "ANKOMMEN",
     "See all orders": "Alle Bestellungen ansehen",
     "DELIVERY ADDRESS": "LIEFERADRESSE",
-    "Phone number": "Telefonnummer"
+    "Phone number": "Telefonnummer",
+    "Orders": "Bestellungen",
+    "Returns": "Rücksendungen"
   },
   "SecurityPage": {
     "title": "LOGIN & SICHERHEIT",
