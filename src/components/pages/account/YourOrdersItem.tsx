@@ -9,15 +9,16 @@ import { useRouter } from "next/navigation";
 const getStatusColor = (status: string) =>
   status === "Delivered" || status === "Completed" ? "#000000" : "#FFB000";
 
-const getDisplayStatus = (status: string) =>
+const getDisplayStatus = (status: string, translate: (key: string) => string) =>
   status === "Delivered" || status === "Completed"
-    ? "Delivered"
+    ? translate("Delivered")
     : status === "Shipped"
-      ? "Arriving"
-      : status;
+      ? translate("Shipped")
+      : translate(status);
 
 export default function YourOrderItem({ order, id }: { order: any, id: string }) {
   const locale = useTranslations("YourOrders");
+  const l = useTranslations("AdminBusiness");
   const localeURL = useLocale();
   const [showTooltip, setShowTooltip] = useState(false);
   const tooltipRef = useRef<HTMLSpanElement>(null);
@@ -48,6 +49,42 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
       clearTimeout(timeoutId);
     };
   }, [showTooltip]);
+
+  const getPrimaryAction = () => {
+    switch (order.status) {
+      case "Shipped":
+      case "Pending":
+      case "Processing":
+        return {
+          label: locale("trackPackage"),
+          action: () => router.push(`/${localeURL}/account/orders/track/${order.id}`)
+        };
+      case "Delivered":
+      case "Completed":
+        return {
+          label: locale("getProductSupport"),
+          action: () => {
+            /* переход на страницу поддержки */
+          }
+        };
+      case "Cancelled":
+      case "Refunded":
+      case "PartialRefunded":
+      case "RefundRequested":
+        return {
+          label: locale("buyItAgain"),
+          action: () => {
+            /* переход на покупку */
+          }
+        };
+      default:
+        return {
+          label: "Action",
+          action: () => { }
+        };
+    }
+  };
+  const primaryAction = getPrimaryAction();
 
   return (
     <div className="order-card">
@@ -93,7 +130,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
         <div className="order-product-layout">
           <div className="order-product-section">
             <div className="order-status" style={{ color: getStatusColor(order.status), marginBottom: 8 }}>
-              {getDisplayStatus(order.status)}
+              {getDisplayStatus(order.status, l)}
             </div>
             <div className="product-info">
               <div className="product-image-wrapper">
@@ -110,16 +147,12 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
             </div>
           </div>
           <div className="order-actions-buttons">
-            <button className="primary-action">
-              {
-                order.status === "Shipped" ? locale("trackPackage") :
-                  (order.status === "Delivered" || order.status === "Completed") ? locale("getProductSupport") :
-                    (order.status === "Cancelled" || order.status === "Refunded") ? locale("buyItAgain") :
-                      (order.status === "Pending" || order.status === "Processing") ? locale("trackPackage") :
-                        "Action"
-              }
+            <button
+              className="primary-action"
+              onClick={primaryAction.action}
+            >
+              {primaryAction.label}
             </button>
-
             {(() => {
               const [day, month, year] = order.date.split("/");
               const orderDate = new Date(`${year}-${month}-${day}`);

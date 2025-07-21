@@ -1,10 +1,10 @@
-import YourOrderItem from './YourOrdersItem';
 import OrderFilter from '@/components/ui/OrderFilter';
-import {fetchYourOrders} from '@/services/fetch-customer-orders';
-import {cookies} from 'next/headers';
-import {getTranslations} from 'next-intl/server';
-import {PaginationWithLinks} from "@/components/ui/pagination/paginationWithLinks";
-import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import { fetchYourOrders } from '@/services/fetch-customer-orders';
+import { cookies } from 'next/headers';
+import { getTranslations } from 'next-intl/server';
+import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
+import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect";
+import YourOrdersTabs from './YourOrdersTabs';
 import "@/styles/your-orders.css";
 import decryptData from "@/services/session";
 
@@ -37,7 +37,7 @@ export default async function YourOrders(props: {
     const locale = await getTranslations('YourOrders');
     const cookieStore = await cookies();
     const id = cookieStore.get('id')?.value ?? "";
-    const searchParams =  props.searchParams;
+    const searchParams = props.searchParams;
     // Парсим значение months из query, если есть
     const months = searchParams?.months ? parseInt(searchParams.months) : undefined;
 
@@ -53,7 +53,7 @@ export default async function YourOrders(props: {
 
     return (
         <div>
-            <hr/>
+            <hr />
             <div className="page-title pading-order">{locale("YOUR ORDERS")}</div>
             <div className={"pagination-select"}>
                 <PaginationClientSelect
@@ -64,18 +64,11 @@ export default async function YourOrders(props: {
             </div>
             <div className="filtration-div">
                 <span>{orders.length} {locale("orders placed in")}</span>
-                <OrderFilter currentValue={searchParams?.months}/>
+                <OrderFilter currentValue={searchParams?.months} />
             </div>
 
-            <div className="orders-container">
-                {paginatedOrders.length > 0 ? (
-                    paginatedOrders.map((order, index) => (
-                        <YourOrderItem key={index} order={order} id={userId}/>
-                    ))
-                ) : (
-                    <p>{locale("No orders found")}.</p>
-                )}
-            </div>
+            <YourOrdersTabs orders={paginatedOrders} id={userId} />
+
             <div className="pagination">
                 <PaginationWithLinks
                     page={page}
