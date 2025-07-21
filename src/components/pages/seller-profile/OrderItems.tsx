@@ -23,6 +23,8 @@ const statuses = [
     { status: "Cancelled", backColor: "#DC354526", color: "#DC3545" },
     { status: "Refunded", backColor: "#6C757D26", color: "#6C757D" },
     { status: "Completed", backColor: "#19875426", color: "#198754" },
+    { status: "PartialRefunded", backColor: "rgba(255, 191, 0, 0.15)", color: "rgba(255, 191, 0, 1)" },
+    { status: "RefundRequested", backColor: "rgba(255, 94, 0, 0.15)", color: "rgba(255, 94, 0, 1)"},
 
 ];
 const getStatusBackColor = (status: string) => {

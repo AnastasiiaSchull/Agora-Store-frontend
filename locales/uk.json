@@ -137,6 +137,8 @@
     "Delivered": "Доставлено",
     "Cancelled": "Скасовано",
     "Refunded": "Повернено",
+    "PartialRefunded": "Часткове Повернення",
+    "RefundRequested": "Запит На Повернення",
     "Details": "Деталі",
     "Buy Shipping": "Купити доставку",
     "ORDER DETAILS": "ДЕТАЛІ ЗАМОВЛЕННЯ",
@@ -418,7 +420,9 @@
     "ARRIVING": "ПРИБУВАЄ",
     "See all orders": "Переглянути всі замовлення",
     "DELIVERY ADDRESS": "АДРЕСА ДОСТАВКИ",
-    "Phone number": "Номер телефону"
+    "Phone number": "Номер телефону",
+    "Orders": "Замовлення",
+    "Returns": "Повернення"
   },
   "SecurityPage": {
     "title": "ВХІД & БЕЗПЕКА",
