@@ -1,7 +1,10 @@
+.buy-gift-card-container{
+
+}
 .gift-card-form {
-    margin-left: 9.375rem; /* 150px */
     display: flex;
     flex-direction: column;
+    margin-left: 9.375rem; /* 150px */
     align-items: flex-start;
     text-align: left;
 }
@@ -14,4 +17,19 @@
     height: 26px;
     font-family: "Roboto";
     margin-bottom: 2.5rem; /* 40px */
+}
+
+@media (max-width: 440px) {
+    .buy-gift-card-container{
+        justify-content: center;
+        align-items: center;
+    }
+    .gift-card-form{
+        align-items: normal;
+        margin: 0;
+    }
+    .gift-card-form input[type="number"],
+    .gift-card-form input[type="date"]{
+        width: 100%;
+    }
 }

@@ -42,7 +42,7 @@ export default function CustomerService() {
   };
 
   return (
-    <div>
+    <div className="customer-service-container">
       <div className="page-title">
         {t("How can we help you")}
       </div>

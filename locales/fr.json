@@ -551,7 +551,8 @@
     "Email": "E-mail",
     "yourQuestion": "Votre question",
     "submitSuccess": "Votre message a été envoyé avec succès !",
-    "submitError": "Échec de l'envoi de votre message. Veuillez réessayer plus tard."
+    "submitError": "Échec de l'envoi de votre message. Veuillez réessayer plus tard.",
+    "BUY GIFT CARD": "ACHETER UNE CARTE CADEAU"
   },
   "StorePage": {
     "ourProducts": "NOS PRODUITS"

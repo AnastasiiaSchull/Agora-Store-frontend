@@ -3,7 +3,6 @@ import "@/styles/buy-gift-card.css";
 import "@/styles/customer-service.css";
 import {useEffect, useRef, useState} from "react";
 import { useTranslations } from "next-intl";
-import {sendFeedback} from "@/services/customer-service";
 import SubmitButton from "@/components/ui/SubmitButton";
 import api from "@/utils/axios";
 import {LiqpayModel} from "@/types/liqpay";
@@ -63,7 +62,7 @@ function BuyGiftCard({customerId}: Props)  {
         }
     };
     return (
-        <div>
+        <div className="buy-gift-card-container">
             <div className="page-title">
                 {t("BUY GIFT CARD")}
             </div>

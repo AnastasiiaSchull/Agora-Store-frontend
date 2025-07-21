@@ -9,6 +9,9 @@
   text-align: left;
   font-family: "Roboto Condensed", sans-serif;
 }
+.customer-service-container{
+
+}
 .feedback-form {
   margin-left: 9.375rem; /* 150px */
   display: flex;
@@ -46,4 +49,24 @@
   color: green;
   font-size: 1rem; /* 16px */
   margin-top: 0.3125rem; /* 5px */
+}
+@media (max-width: 440px) {
+  .page-title {
+    padding: 0;
+    font-size: 1.565rem;
+    margin-bottom: 1.875rem;
+  }
+  .feedback-form input[type="text"],
+  .feedback-form input[type="email"],
+  .feedback-form textarea{
+    width: 100%;
+  }
+  .feedback-form{
+    align-items: normal;
+    margin: 0;
+  }
+  .customer-service-container{
+    align-items: center;
+    justify-content: center;
+  }
 }

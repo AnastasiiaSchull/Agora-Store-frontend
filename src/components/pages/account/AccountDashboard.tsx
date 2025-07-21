@@ -33,7 +33,7 @@ export default function AccountDashboard() {
           icon={<Gift size={95} />}
           title={t("GiftCards.title")}
           description={t("GiftCards.description")}
-          href={`/${locale}/account/buy-gift-card`}
+          href={`/${locale}/account/gift-card/buy`}
         />
         <AccountCard
           icon={<Headphones size={95} />}

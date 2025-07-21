@@ -212,7 +212,7 @@ label {
     font-size: 1.5625rem; /* 25px */
   }
   .submit-btn {
-    width: 290px;
+    width: 100%;
   }
   .left-section {
     display: none;

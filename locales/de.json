@@ -551,7 +551,8 @@
     "Email": "E-Mail",
     "yourQuestion": "Ihre Frage",
     "submitSuccess": "Ihre Nachricht wurde erfolgreich gesendet!",
-    "submitError": "Das Senden Ihrer Nachricht ist fehlgeschlagen. Bitte versuchen Sie es später erneut."
+    "submitError": "Das Senden Ihrer Nachricht ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "BUY GIFT CARD": "GESCHENKKARTE KAUFEN"
   },
   "StorePage": {
     "ourProducts": "UNSERE PRODUKTE"

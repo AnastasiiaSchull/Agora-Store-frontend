@@ -574,7 +574,8 @@
     "Email": "Email",
     "yourQuestion": "Your question",
     "submitSuccess": "Your message has been sent successfully!",
-    "submitError": "Failed to send your message. Please try again later."
+    "submitError": "Failed to send your message. Please try again later.",
+    "BUY GIFT CARD": "BUY GIFT CARD"
   },
   "StorePage": {
     "ourProducts": "OUR PRODUCTS"
