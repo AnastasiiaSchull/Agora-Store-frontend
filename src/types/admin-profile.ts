@@ -1,16 +1,16 @@
 import { Product } from "./product";
 
-type Category = {
+export type Category = {
   id: number;
   name: string;
 };
-type Subcategory = {
+export type Subcategory = {
   id: number;
   name: string;
   categoryId: number;
 };
 
-type Brand = {
+export type Brand = {
   id: number;
   name: string;
 };

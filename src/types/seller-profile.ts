@@ -131,3 +131,10 @@ export interface TotalStatisticsGeneral {
     rating: number;
 
 }
+
+export interface Seller {
+    id: number;
+    rating: number;
+    userDTO: User;
+    isBlocked: boolean;
+}

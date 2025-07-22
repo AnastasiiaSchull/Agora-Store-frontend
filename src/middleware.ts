@@ -2,6 +2,7 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers'
+import api from "@/utils/axios";
 
 
 const checkUserRole = async (req: NextRequest) => {
@@ -9,8 +10,7 @@ const checkUserRole = async (req: NextRequest) => {
     const cookieStore = await cookies();
     const jwt = cookieStore.get('jwt')?.value ?? "";
 
-    const response = await fetch('http://localhost:5193/api/account/get-user-role', {
-      method: 'GET',
+    const response = await api.get('/api/account/get-user-role', {
       headers: {
         "Content-Type": "application/json",
         "JWT": `${jwt}`
@@ -18,7 +18,7 @@ const checkUserRole = async (req: NextRequest) => {
 
     });
     
-    if (!response.ok) {
+    if (response.status !== 200 ) {
       if (response.status === 401) {
         return 'redirect-to-login';
       }
@@ -26,7 +26,7 @@ const checkUserRole = async (req: NextRequest) => {
       return 'access-denied';
     }
 
-    const data = await response.json();
+    const data = await response.data;
     return data.role;
 
   } catch (error) {

@@ -3,6 +3,9 @@
 import SubmitButton from "@/components/ui/SubmitButton";
 import React, {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
+import {Category} from "@/types/admin-profile";
+import {Subcategory} from "@/types/subcategory";
+
 
 type Props = {
     categories: Category[];
@@ -31,7 +34,7 @@ function SubcategoryForm({categories, subcategory}: Props) {
         if (subcategory) {
             setFormData({
                 id: subcategory.id ?? 0,
-                categoryId: subcategory.categoryId?.toString() ?? "",
+                categoryId: subcategory.categoryDTO.id.toString() ?? "",
                 name: subcategory.name ?? ""
             });
         } else {

@@ -4,7 +4,8 @@ import "@/styles/globals.css";
 import "@/styles/profile.css";
 import {GetFiltredOrders} from "@/services/order";
 import AllProductsClient from "@/components/pages/seller-profile/AllProductsClient";
-import {ProductForSeller} from "@/types/seller-profile";
+import {ProductForSeller, Seller} from "@/types/seller-profile";
+import api from "@/utils/axios";
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 
 
@@ -28,13 +29,11 @@ async function AllProducts({ params, searchParams }: AllProductsProps) {
     if (filterValue == "") {
         data = await GetProductsBySeller(parseInt(params.id));
     }
+    const responce = await api.get(`/api/sellers/${params.id}`);
+    let seller:Seller;
+    seller = responce.data;
 
-    // if(filterValue != ""){
-    //     data = await GetFiltredProducts(
-    //         parseInt(params.id),
-    //         filterField,
-    //         filterValue)
-    // }
+
     const paginatedProducts = data.slice((page - 1) * pageSize, page * pageSize);
 
 
@@ -45,6 +44,7 @@ async function AllProducts({ params, searchParams }: AllProductsProps) {
             pageSize={pageSize}
             products={paginatedProducts}
             totalCount={data.length}
+            isSellerBlocked={seller.isBlocked}
         />
     );
 }

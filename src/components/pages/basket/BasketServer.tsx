@@ -6,6 +6,7 @@ import ProductCards from "@/components/pages/basket/ProductCards";
 import {getTranslations}  from "next-intl/server";
 import type { Product } from "@/types/product";
 import { ProductForBasket } from "@/types/account";
+import api from "@/utils/axios";
 
 async function BasketServer(){
     const t = await getTranslations("Basket");
@@ -16,7 +17,11 @@ async function BasketServer(){
     IDs = JSON.parse(raw);
     let products: ProductForBasket[];
     if(IDs.length > 0){
-         products = await GetProductsByIds(IDs);
+         products = await api.post("/api/products/get-by-ids", IDs, {
+             headers: {
+                 "Content-Type": "application/json"
+             }
+         });
 
     }
     else{

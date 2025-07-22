@@ -14,7 +14,6 @@ import ExportOrdersPart from "@/components/pages/seller-profile/ExportOrdersPart
 import {PaginationWithLinks} from "@/components/ui/pagination";
 import {ProductForSeller} from "@/types/seller-profile";
 
-
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 
 
@@ -24,9 +23,10 @@ interface Props {
     pageSize: number;
     id: number;
     totalCount: number;
+    isSellerBlocked: boolean;
 }
 
-export default function AllProductsClient({products, page, pageSize, id, totalCount}: Props) {
+export default function AllProductsClient({products, page, pageSize, id, totalCount, isSellerBlocked}: Props) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const filterField = searchParams.get("filterField") || "";
@@ -85,7 +85,7 @@ export default function AllProductsClient({products, page, pageSize, id, totalCo
                     />
                 </div>
 
-                <ProductItems data={transformedProducts} storeId={id}/>
+                <ProductItems data={transformedProducts} storeId={id} isSellerBlocked={isSellerBlocked}/>
 
                 <div className="pagination">
                     <PaginationWithLinks
