@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import "@/styles/add-address.css";
+import "@/styles/update-address.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
