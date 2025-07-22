@@ -136,6 +136,8 @@
     "Delivered": "Livré",
     "Cancelled": "Annulé",
     "Refunded": "Remboursé",
+    "PartialRefunded": "Remboursement Partiel",
+    "RefundRequested": "Remboursement Demandé",
     "Details": "Détails",
     "Buy Shipping": "Acheter l'expédition",
     "ORDER DETAILS": "DÉTAILS DE LA COMMANDE",
@@ -416,7 +418,9 @@
     "ARRIVING": "ARRIVÉE",
     "See all orders": "Voir toutes les commandes",
     "DELIVERY ADDRESS": "ADRESSE DE LIVRAISON",
-    "Phone number": "Numéro de téléphone"
+    "Phone number": "Numéro de téléphone",
+    "Orders": "Commandes",
+    "Returns": "Retours"
   },
   "SecurityPage": {
     "title": "CONNEXION & SÉCURITÉ",
