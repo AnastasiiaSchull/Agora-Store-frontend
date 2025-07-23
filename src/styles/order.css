@@ -55,14 +55,15 @@
 }
 
 .item-status {
-  width: 150px;
-  height: 30px;
+ width: 150px;
+  /* height: 30px; */
   padding: 0.375rem 0.75rem; /* 6px 12px */
   text-align: center;
   align-self: center;
   border: solid 1px white;
   font-weight: 600;
   font-size: 1rem; /* 16px */
+  display: inline-block; /* или flex/inline-flex — зависит от задачи */
 }
 
 .item-actions {
