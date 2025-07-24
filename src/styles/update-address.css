@@ -1,0 +1,97 @@
+body {
+    background-image: url("/images/add-address-bg.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top;
+    /*display: flex;
+    flex-direction: column;
+    align-items: center;*/
+    width: 100%;
+    height: 100%;
+}
+
+.container {
+    margin-top: 6.25rem; /* 100px */
+    width: 310px;
+    margin: auto;
+    font-family: Roboto, sans-serif;
+}
+
+.section-title {
+    font-size: 1.125rem; /* 18px */
+    font-weight: 600;
+    margin-top: 1.25rem; /* 20px */
+}
+
+.info-text {
+    font-size: 0.75rem; /* 12px */
+}
+
+.info-div {
+    width: 310px;
+    height: 45px;
+    font-size: 0.75rem; /* 12px */
+}
+
+.select-input {
+    border: none;
+    border-bottom: 1px solid #969696;
+    width: 310px;
+    height: 50px;
+    font-size: 1rem; /* 16px */
+}
+
+option {
+    font-size: 1rem; /* 16px */
+}
+
+p {
+    width: 310px;
+    height: 50px;
+}
+
+.error-text {
+    color: red;
+    font-size: 0.75rem; /* 12px */
+    margin-top: 0.3125rem; /* 5px */
+}
+
+.success-text {
+    color: green;
+    font-size: 1rem; /* 16px */
+    margin-top: 0.3125rem; /* 5px */
+}
+
+input,
+select {
+    border: none;
+    border-bottom: 1px solid #969696;
+    width: 310px;
+    height: 50px;
+    font-size: 1rem; /* 16px */
+    outline: none;
+}
+
+btn-container {
+    padding: 0.75rem; /* 12px */
+    background-color: black;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    margin-top: 1.25rem; /* 20px */
+}
+
+@media (max-width: 768px) {
+    body {
+        background: white !important;
+    }
+
+    h1 {
+        margin-left: 0rem !important;
+    }
+
+    .container {
+        margin-top: -8rem !important;
+    }
+}
