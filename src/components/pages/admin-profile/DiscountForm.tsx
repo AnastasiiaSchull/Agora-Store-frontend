@@ -180,9 +180,10 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
 
   return (
     <div style={{ maxHeight: "90vh", overflowY: "auto", paddingRight: "1rem" }}>
-      <form className="form" onSubmit={handleSubmit}>
+      <form className="discount-form" onSubmit={handleSubmit}>
         <input
           type="text"
+          className="discount-form-input"
           name="name"
           placeholder={t("discountName")}
           value={formData.name}
@@ -190,12 +191,13 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
         />
         <input
           type="number"
+          className="discount-form-input"
           name="percentage"
           placeholder={t("discountPercentage")}
           value={formData.percentage}
           onChange={handleChange}
         />
-        <select name="type" value={formData.type} onChange={handleChange}>
+        <select className="discount-form-select" name="type" value={formData.type} onChange={handleChange}>
           <option value="">{t("discountType")}</option>
           {discountTypes.map((type) => (
             <option key={type.value} value={type.value}>
@@ -205,10 +207,11 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
         </select>
 
         <h3>{t("applyTo")}</h3>
-        <div className="form-group">
+        <div className="discount-form-group">
           <label onClick={() => setShowCategories((prev) => !prev)}>
             <input
               type="checkbox"
+              className="discount-form-checkbox"
               checked={selectedCategories.length > 0}
               readOnly
             />
@@ -216,11 +219,12 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           </label>
 
           {showCategories && (
-            <div className="dropdown-checkbox-list">
+            <div className="discount-checkbox-list">
               {categories.map((cat) => (
                 <label key={cat.id}>
                   <input
                     type="checkbox"
+                    className="discount-form-checkbox"
                     value={cat.id}
                     checked={selectedCategories.includes(cat.id)}
                     onChange={(e) => {
@@ -249,6 +253,7 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
         <div className="form-group">
           <label onClick={() => setShowSubcategories((prev) => !prev)}>
             <input
+              className="discount-form-checkbox"
               type="checkbox"
               checked={selectedSubcategories.length > 0}
               readOnly
@@ -257,11 +262,12 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           </label>
 
           {showSubcategories && (
-            <div className="dropdown-checkbox-list">
+            <div className="discount-dropdown-list">
               {subcategories.map((sub) => (
                 <label key={sub.id}>
                   <input
                     type="checkbox"
+                    className="discount-form-checkbox"
                     value={sub.id}
                     checked={selectedSubcategories.includes(sub.id)}
                     onChange={(e) => {
@@ -288,10 +294,11 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           )}
         </div>
 
-        <div className="form-group">
+        <div className="discount-form-group">
           <label onClick={() => setShowBrands((prev) => !prev)}>
             <input
               type="checkbox"
+              className="discount-form-checkbox"
               checked={selectedBrands.length > 0}
               readOnly
             />
@@ -304,6 +311,7 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
                 <label key={brand.id}>
                   <input
                     type="checkbox"
+                    className="discount-form-checkbox"
                     value={brand.id}
                     checked={selectedBrands.includes(brand.id)}
                     onChange={(e) => {
@@ -333,27 +341,30 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
         <label>
           <input
             type="checkbox"
+            className="discount-form-checkbox"
             name="allProducts"
             checked={formData.allProducts}
             onChange={handleChange}
           />
           {t("allProducts")}
         </label>
-        <h3>{t("date")}</h3>
+        <h3 className="discount-form-heading">{t("date")}</h3>
         <input
           type="date"
+          className="discount-form-input"
           name="startDate"
           value={formData.startDate}
           onChange={handleChange}
         />
         <input
           type="date"
+          className="discount-form-input"
           name="endDate"
           value={formData.endDate}
           onChange={handleChange}
         />
 
-        <SubmitButton isLoading={false} color="white" />
+        <SubmitButton isLoading={false} color="white" className="discount-submit-btn" />
       </form>
     </div>
   );

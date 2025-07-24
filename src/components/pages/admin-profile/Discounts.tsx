@@ -6,12 +6,12 @@ export default async function Discounts({ locale }: { locale: any }) {
   const discounts = await fetchDiscounts();
 
   return (
-    <div className="main-div">
-      <div className="left-section">
+    <div className=" discount-main-div">
+      <div className=" discount-left-section">
         <AdminProfile />
       </div>
-      <div className="right-section content-subcategory">
-        <h1 className="subcategory-title">{locale("DISCOUNTS")}</h1>
+      <div className=" discount-right-section ">
+        <h1 className=" discount-h1">{locale("DISCOUNTS")}</h1>
         <DiscountsClient discounts={discounts} />
       </div>
     </div>
