@@ -589,5 +589,8 @@
     "customerReviews": "Customer Reviews",
     "by": "By",
     "noReviewsYet": "No reviews yet."
+  },
+  "Error": {
+    "Payment went wrong, try later": "Payment went wrong. Try later"
   }
 }

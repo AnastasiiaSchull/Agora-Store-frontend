@@ -94,6 +94,11 @@ input[type="checkbox"] {
   font-weight: bold;
   margin-bottom: 2.375rem; /* 38px */
 }
+.old-price {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 2rem;
+}/*уже такой стиль есть*/
 
 .actions {
   display: flex;

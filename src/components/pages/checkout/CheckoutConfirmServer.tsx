@@ -38,15 +38,14 @@ async function CheckoutConfirmServer(props: { searchParams: Props }) {
 
     let products: ProductForCheckout[];
     products = await GetProductsByIdsForCheckout(data);
-    let total = 0;
-    data.forEach((item) => {
-        total += item.deliveryPrice;
-    })
-    products.forEach((item) => {
-        total += item.price;
-    })
+    // let total = 0;
+    // data.forEach((item) => {
+    //     total += item.deliveryPrice;
+    // })
+    // products.forEach((item) => {
+    //     total += item.price;
+    // })
 
-    console.log("total", total);
     return (
         <div>
             <h1 className={"main-title"}>{t("CHECKOUT")}</h1>
@@ -63,7 +62,7 @@ async function CheckoutConfirmServer(props: { searchParams: Props }) {
                     <h4 className={"title"}>GIFT CARD CODE</h4>
                     <p>only if you have one</p>
                     <GiftCardCodeForm/>
-                    <SubmitButton amount={total} cart={data} customerId={customerIdNumber}/>
+                    <SubmitButton cart={data} customerId={customerIdNumber}/>
 
                 </div>
 

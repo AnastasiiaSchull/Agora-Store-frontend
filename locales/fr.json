@@ -565,5 +565,8 @@
     "customerReviews": "Avis des clients",
     "by": "Par",
     "noReviewsYet": "Aucun avis pour le moment."
+  },
+  "Error": {
+    "Payment went wrong, try later": "Le paiement a échoué. Réessayez plus tard."
   }
 }

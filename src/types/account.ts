@@ -32,6 +32,7 @@ export interface ProductForBasket {
     name: string;
     description: string;
     price: any;
+    discountedPrice: any;
     stockQuantity: number;
     rating: number ;
     isAvailable: boolean;

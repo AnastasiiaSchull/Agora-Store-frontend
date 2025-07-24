@@ -565,5 +565,8 @@
     "customerReviews": "Kundenbewertungen",
     "by": "Von",
     "noReviewsYet": "Noch keine Bewertungen."
+  },
+  "Error": {
+    "Payment went wrong, try later": "Die Zahlung ist fehlgeschlagen. Versuchen Sie es später noch einmal."
   }
 }
