@@ -32,22 +32,23 @@ import Spinner from "@/components/ui/Spinner";
 type SubmitButtonProps = {
   isLoading?: boolean;
   color?: string;
+  className?: string;
 };
 
-function SubmitButton({ isLoading = false, color = "#333" }: SubmitButtonProps) {
+function SubmitButton({ isLoading = false, color = "#333", className = "" }: SubmitButtonProps) {
   const locale = useTranslations("Auth");
 
   return (
     <div>
       {isLoading ? (
-        <div className="submit-btn spinner-wrapper">
+        <div className={`submit-btn spinner-wrapper ${className}`}>
           <Spinner size="medium" color={color} />
         </div>
       ) : (
         <input
           type="submit"
           name="submit"
-          className="submit-btn"
+          className={`submit-btn ${className}`}
           value={locale("continue")}
         />
       )}
