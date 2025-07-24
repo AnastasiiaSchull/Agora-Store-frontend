@@ -36,6 +36,7 @@
 
 .discount-form-group label {
   cursor: pointer;
+  height: 2rem;
 }
 .discount-form-group input[type="checkbox"] {
   cursor: pointer;
@@ -109,3 +110,51 @@ input[type="submit"].discount-submit-btn {
 .discount-submit-btn:hover {
   background-color: #333;
 }
+
+.discount-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.discount-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.discount-table th,
+.discount-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #ccc;
+  text-align: left;
+}
+
+.discount-table th {
+  background-color: #f8f8f8;
+  font-weight: 600;
+}
+
+/* обёртка для кнопок */
+.discount-actions-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.discount-btn {
+  background-color: #000;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.discount-btn:hover {
+  background-color: #333;
+}
+

@@ -1,8 +1,7 @@
 "use client";
 
-import "@/styles/profile.css";
-import "@/styles/admin-profile.css";
 import "@/styles/admin-profile-discount.css";
+import { fetchDiscounts } from "@/services/admin-profile";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Roboto_Condensed } from "next/font/google";
@@ -44,12 +43,12 @@ export default function UpdateDiscount({ discountId }: Props) {
 
   return (
     <div>
-      <div className="main-div">
-        <div className="left-section">
+      <div className="discount-main-div">
+        <div className="discount-left-section">
           <AdminProfile />
         </div>
-        <div className="right-section">
-          <h1 className={robotoCondensed.className}>{t("UPDATEDISCOUNT")}</h1>
+        <div className="discount-right-section">
+          <h1 className=" discount-h1">{t("UPDATEDISCOUNT")}</h1>
           <DiscountForm discount={discount} />
         </div>
       </div>

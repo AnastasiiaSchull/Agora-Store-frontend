@@ -286,7 +286,9 @@
     "UPDATEDISCOUNT": "RABATT BEARBEITEN",
     "discountUpdatedSuccess": "Rabatt erfolgreich aktualisiert!",
     "discountCreatedSuccess": "Rabatt erfolgreich erstellt!",
-    "discountNotFound": "Rabatt nicht gefunden"
+    "discountNotFound": "Rabatt nicht gefunden",
+    "appliesTo": "Gilt für",
+    "actions": "Aktionen"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

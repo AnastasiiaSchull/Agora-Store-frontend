@@ -323,7 +323,9 @@
     "UPDATEDISCOUNT": "UPDATE DISCOUNT",
     "discountUpdatedSuccess": "Discount successfully updated!",
     "discountCreatedSuccess": "Discount successfully created!",
-    "discountNotFound": "Discount not found"
+    "discountNotFound": "Discount not found",
+    "appliesTo": "Applies to",
+    "actions": "Actions"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -444,7 +446,6 @@
     "Phone number": "Phone number",
     "Orders": "Orders",
     "Returns": "Returns"
-
   },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",
