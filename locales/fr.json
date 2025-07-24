@@ -286,7 +286,9 @@
     "UPDATEDISCOUNT": "MODIFIER LA REMISE",
     "discountUpdatedSuccess": "Remise mise à jour avec succès !",
     "discountCreatedSuccess": "Remise créée avec succès !",
-    "discountNotFound": "Remise introuvable"
+    "discountNotFound": "Remise introuvable",
+    "appliesTo": "S'applique à",
+    "actions": "Actions"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

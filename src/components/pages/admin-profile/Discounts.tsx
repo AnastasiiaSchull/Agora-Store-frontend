@@ -1,6 +1,7 @@
 import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 import DiscountsClient from "@/components/pages/admin-profile/DiscountsClient";
 import { fetchDiscounts } from "@/services/admin-profile";
+import "@/styles/admin-profile-discount.css";
 
 export default async function Discounts({ locale }: { locale: any }) {
   const discounts = await fetchDiscounts();

@@ -288,7 +288,9 @@
     "UPDATEDISCOUNT": "ОНОВИТИ ЗНИЖКУ",
     "discountUpdatedSuccess": "Знижку успішно оновлено!",
     "discountCreatedSuccess": "Знижку успішно створено!",
-    "discountNotFound": "Знижку не знайдено"
+    "discountNotFound": "Знижку не знайдено",
+    "appliesTo": "Застосовується до",
+    "actions": "Дії"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",
