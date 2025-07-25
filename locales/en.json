@@ -275,6 +275,10 @@
     "deleteFailed": "Failed to delete category",
     "deletedMessage": "Category has been deleted.",
     "errorTitle": "Error!",
+    "allCategories": "All Categories",
+    "+addCategory": "Add Category",
+    "allSubcategories": "All Subcategories",
+    "addSubcategory": "Add Subcategory",
     "ADD SUBCATEGORY": "ADD SUBCATEGORY",
     "UPDATE SUBCATEGORY": "UPDATE SUBCATEGORY",
     "Name": "Name",
@@ -323,7 +327,9 @@
     "UPDATEDISCOUNT": "UPDATE DISCOUNT",
     "discountUpdatedSuccess": "Discount successfully updated!",
     "discountCreatedSuccess": "Discount successfully created!",
-    "discountNotFound": "Discount not found"
+    "discountNotFound": "Discount not found",
+    "appliesTo": "Applies to",
+    "actions": "Actions"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -444,7 +450,6 @@
     "Phone number": "Phone number",
     "Orders": "Orders",
     "Returns": "Returns"
-
   },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",
@@ -589,5 +594,8 @@
     "customerReviews": "Customer Reviews",
     "by": "By",
     "noReviewsYet": "No reviews yet."
+  },
+  "Error": {
+    "Payment went wrong, try later": "Payment went wrong. Try later"
   }
 }

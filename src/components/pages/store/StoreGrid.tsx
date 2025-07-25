@@ -24,7 +24,7 @@ export default function StoreGrid({ id }: Props) {
 
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get("page") || "1");
-  const pageSize = 15;
+  const [pageSize, setPageSize] = useState(15); // по умолчанию 15
 
   const paginatedProducts = products.slice(
     (page - 1) * pageSize,
@@ -62,11 +62,28 @@ export default function StoreGrid({ id }: Props) {
     fetchStoreData();
   }, [id]);
 
+  useEffect(() => {
+    function updatePageSize() {
+      const width = window.innerWidth;
+      if (width <= 768) {
+        setPageSize(8); // mobile
+      } else {
+        setPageSize(15); // desktop
+      }
+    }
+
+    updatePageSize(); // при первом рендере
+    window.addEventListener("resize", updatePageSize); // при изменении размера окна
+
+    return () => {
+      window.removeEventListener("resize", updatePageSize);
+    };
+  }, []);
+
   if (loading) return <Spinner fullScreen />;
 
   return (
     <div>
-      <Navbar />
       <StoreHero />
       <div>
         <h1>{storeName.toUpperCase()}</h1>

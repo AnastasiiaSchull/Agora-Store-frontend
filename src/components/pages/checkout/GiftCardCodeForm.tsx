@@ -9,6 +9,14 @@ export interface Total {
     deliveriesPrice: number;
     total: number;
 }
+type CheckoutProduct = {
+    productId: number;
+    quantity: number;
+    price: number;
+    deliveryPrice: number;
+    deliveryOptionId: number;
+}
+
 function GiftCardCodeForm() {
     const [code, setCode] = useState("");
     const [submitError, setSubmitError] = useState("");
@@ -23,12 +31,34 @@ function GiftCardCodeForm() {
             const updated = modifier(current);
             if(updated.total === 0 || updated.deliveriesPrice > updated.total)
                 updated.deliveriesPrice = 0;
-
             sessionStorage.setItem("total", JSON.stringify(updated));
-
             window.dispatchEvent(new CustomEvent<Total>("totalUpdated", {
                 detail: updated,
             }));
+
+            const rawProducts = sessionStorage.getItem("checkoutProducts");
+            if (!rawProducts) return;
+
+            const products: (CheckoutProduct)[] = JSON.parse(rawProducts);
+
+            const newProducts = products.map(p => {
+                // Если у товара deliveryPrice больше, чем весь available total — обнуляем
+                const safeDelivery = p.deliveryPrice > updated.total
+                    ? 0
+                    : p.deliveryPrice;
+
+                // (Опционально) Пересчитываем итоговую сумму по товару
+                const itemSubtotal = p.price * p.quantity;
+                const itemTotal = itemSubtotal + safeDelivery;
+
+                return {
+                    ...p,
+                    deliveryPrice: safeDelivery,
+                    itemTotal,
+                };
+            });
+            sessionStorage.setItem("checkoutProducts", JSON.stringify(newProducts));
+
         } catch (e) {
             console.error("Ошибка при чтении или обновлении total из sessionStorage:", e);
         }
@@ -46,12 +76,12 @@ function GiftCardCodeForm() {
                     ...prev,
                     total: Math.max(prev.total - responce.data.balance, 0)
                 }));
-
+                sessionStorage.setItem("GiftCardId", JSON.stringify(responce.data.id));
 
         } catch (error: any) {
             console.error(error);
             if (error.response.status == 400) {
-                setSubmitError(error.response.data.message || "Something went wrong");
+                setSubmitError(error.response.data || "Something went wrong");
             }
             if (error.response.status == 500) {
                 setSubmitError("Server error");

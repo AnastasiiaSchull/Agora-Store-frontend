@@ -240,6 +240,10 @@
     "deleteFailed": "Не вдалося видалити категорію",
     "deletedMessage": "Категорію видалено.",
     "errorTitle": "Помилка!",
+    "allCategories": "Усі категорії",
+    "+addCategory": "Додати категорію",
+    "allSubcategories": "Усі підкатегорії",
+    "addSubcategory": "Додати підкатегорію",
     "ADD SUBCATEGORY": "ДОДАТИ ПІДКАТЕГОРІЮ",
     "UPDATE SUBCATEGORY": "ОНОВЛЕННЯ ПІДКАТЕГОРІЇ",
     "Name": "Назва",
@@ -266,7 +270,31 @@
     "blockSuccess": "Продавця успішно заблоковано.",
     "unblockSuccess": "Продавця успішно розблоковано.",
     "blockError": "Не вдалося заблокувати продавця.",
-    "unblockError": "Не вдалося розблокувати продавця."
+    "unblockError": "Не вдалося розблокувати продавця.",
+    "allDiscounts": "Усі знижки",
+    "addDiscount": "Додати знижку",
+    "ADDDISCOUNT": "ДОДАТИ ЗНИЖКУ",
+    "discount": "Знижка",
+    "DISCOUNTS": "ЗНИЖКИ",
+    "discountName": "Назва знижки",
+    "discountPercentage": "Відсоток (%)",
+    "discountType": "Тип знижки",
+    "applyTo": "Застосувати до:",
+    "categories": "Категорії",
+    "subcategories": "Підкатегорії",
+    "brands": "Бренди",
+    "products": "Продукти",
+    "allProducts": "Усі продукти",
+    "date": "Дата",
+    "startDate": "Дата початку",
+    "endDate": "Дата завершення",
+    "save": "Зберегти",
+    "UPDATEDISCOUNT": "ОНОВИТИ ЗНИЖКУ",
+    "discountUpdatedSuccess": "Знижку успішно оновлено!",
+    "discountCreatedSuccess": "Знижку успішно створено!",
+    "discountNotFound": "Знижку не знайдено",
+    "appliesTo": "Застосовується до",
+    "actions": "Дії"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",
@@ -567,5 +595,8 @@
     "customerReviews": "Відгуки клієнтів",
     "by": "Від",
     "noReviewsYet": "Відгуків поки немає."
+  },
+  "Error": {
+    "Payment went wrong, try later": "Оплата пройшла невдало. Спробуйте пізніше."
   }
 }

@@ -54,69 +54,71 @@ function ProductCards({products}: Props) {
     const router = useRouter();
     const pathname = usePathname();
     const currentLocale = pathname.split("/")[1];
-    const [subtotal, setSubtotal] = useState(0);
-    const [productList, setProductList] = useState(products);
-    const [quantities, setQuantities] = useState<{ [id: number]: number }>({});
+    const [subtotal, setSubtotal] = useState(0); // sum
+    const [productList, setProductList] = useState(products); //list of products from props by IDs
+    const [quantities, setQuantities] = useState<{ [id: number]: number }>({}); // dictionary  of selected products, key value
     const [selectedProductsDeliveryOption, setSelectedProductsDeliveryOption] = useState<{
         productId: number,
+        price: number,
         deliveryOptionId: number,
         quantity: number,
         deliveryPrice: number
-    }[]>([]);
-    const [selectedProducts, setSelectedProducts] = useState<{productId: number, price: number}[]>([]);
-    const [total, setTotal] = useState<{
-        deliveriesPrice: number,
-        total: number
-    }>();
+    }[]>([]); //array of selected products together with other information resource
     const t = useTranslations("Basket");
 
-    useEffect(() => {
-        setProductList(products);
-    }, []);
-
-    useEffect(() => { //обновление общей суммы
+    useEffect(() => { //update total amount
         let total = 0;
-        productList.forEach((item) => {
-            if (selectedProducts.some(selected => selected.productId === item.id)) {
+        productList.forEach((item) => { //im checking every item in basket, has client selected products
+            if (selectedProductsDeliveryOption.some(selected => selected.productId === item.id)) {
+                // im comparing id from all products in a basket and id of selected products
                 const quantity = quantities[item.id] ?? 1;
-                total += item.price * quantity;
+                // than i checking quantity from dictionary by id
+                if (item.discountedPrice != null) // if there is discounted price i use it
+                    total += item.discountedPrice * quantity;
+                else
+                    total += item.price * quantity;
+
+                selectedProductsDeliveryOption.forEach(item => {
+                    total += item.deliveryPrice; // here i additioning delivery prices
+                })
+
             }
         });
         setSubtotal(total);
 
-    }, [quantities, selectedProducts, productList]);
+    }, [quantities, selectedProductsDeliveryOption]);
+    useEffect(() => { // here i updating collection selectedProductsDeliveryOption, adding quantities
+        productList.forEach((item) => {
+            if (selectedProductsDeliveryOption.some(selected => selected.productId === item.id)) {
+                const quantity = quantities[item.id] ?? 1;
+                selectedProductsDeliveryOption.forEach(selectedItem => {
+                    if (selectedItem.productId == item.id) {
+                        setSelectedProductsDeliveryOption(prev => {
+                            return prev.map(selectedItem => {
+                                if (selectedItem.productId === item.id) {
+                                    return {
+                                        ...selectedItem,
+                                        quantity: quantity
+                                    };
+                                }
+                                return selectedItem;
+                            });
+                        });
 
-
-
-    useEffect(() => {
-        const newSelectedProductsDeliveryOption = selectedProductsDeliveryOption.filter(
-            (item) => {
-                return selectedProducts?.some(selected => selected.productId === item.productId);
+                    }
+                })
             }
-        );
-        if (JSON.stringify(newSelectedProductsDeliveryOption) !== JSON.stringify(selectedProductsDeliveryOption)) {
-            const timeout = setTimeout(() => {
-                setSelectedProductsDeliveryOption(newSelectedProductsDeliveryOption);
-            }, 1000);
-            return () => clearTimeout(timeout);
-        }
+        });
 
-    }, [selectedProducts, selectedProductsDeliveryOption,quantities]);
-
-    useEffect(() => {
-        console.log("Updated :", selectedProductsDeliveryOption);
-    }, [selectedProductsDeliveryOption]);
-
-    useEffect(() => {
-
+    }, [quantities]);
+    useEffect(() => { // after updating subtotal, i should update  session storage with fresh data
         const rawTotal = sessionStorage.getItem("total");
-        let deliveriesPrice= 0;
+        let deliveriesPrice = 0;
         selectedProductsDeliveryOption.forEach((item) => {
             deliveriesPrice += item.deliveryPrice;
         })
-        if (rawTotal ) { //может проверка и не нужна
-
-            let totalFromSession = JSON.parse(rawTotal );
+        if (rawTotal) {
+            let totalFromSession = JSON.parse(rawTotal);
             totalFromSession.total = subtotal;
             totalFromSession.deliveriesPrice = deliveriesPrice;
             sessionStorage.setItem("total", JSON.stringify(totalFromSession));
@@ -128,7 +130,7 @@ function ProductCards({products}: Props) {
             sessionStorage.setItem("total", JSON.stringify(total));
         }
 
-    }, [subtotal, selectedProductsDeliveryOption]);
+    }, [subtotal]);
 
     const handleDelete = (id: number) => {
         SetCookie(id, t);
@@ -171,10 +173,14 @@ function ProductCards({products}: Props) {
             [id]: Math.max((prev[id] || 1) - 1, 1), // не меньше 1
         }));
     };
+
     const handleSelectedDelivery = (
         deliveryOptionIdAndPrice: string,
-        productId: number
+        productId: number,
+        price: number,
     ) => {
+        if (deliveryOptionIdAndPrice == "0")
+            return;
         const [deliveryOptionId, deliveryOptionPrice] = deliveryOptionIdAndPrice.split("&");
         const numberPrice: number = Number(deliveryOptionPrice);
         const numberDeliveryOptionId: number = Number(deliveryOptionId);
@@ -185,15 +191,16 @@ function ProductCards({products}: Props) {
             const existingItem = selectedProductsDeliveryOption.find(
                 item => item.productId === productId
             );
-
             const oldDeliveryPrice = existingItem?.deliveryPrice || 0;
             return prev - oldDeliveryPrice + numberPrice;
         });
+
+
         setSelectedProductsDeliveryOption(prev => {
             const index = prev.findIndex(item => item.productId === productId);
-
             const newItem = {
                 productId,
+                price,
                 deliveryOptionId: numberDeliveryOptionId,
                 quantity,
                 deliveryPrice: numberPrice,
@@ -207,22 +214,19 @@ function ProductCards({products}: Props) {
                 return newArray;
             }
         });
-
-
-        // Убедиться, что товар выбран
-        if (! selectedProducts?.some(selected => selected.productId === productId)) {
-            productList.forEach(item => {
-                if(item.id === productId) {
-                    handleSelectedProducts(item.id, item.price);
-                }
-            })
-
-        }
     };
 
-
     const handleSelectedProducts = (productId: number, price: number) => {
-        setSelectedProducts(prev => {
+
+        const selectedProductAndDeliveryOption = {
+            productId: productId,
+            deliveryOptionId: 0,
+            quantity: 0,
+            deliveryPrice: 0,
+            price: price
+        };
+
+        setSelectedProductsDeliveryOption(prev => {
             const current = prev || [];
 
             const isSelected = current.some(item => item.productId === productId);
@@ -230,15 +234,18 @@ function ProductCards({products}: Props) {
             if (isSelected) {
                 return current.filter(item => item.productId !== productId);
             } else {
-                return [...current, { productId, price }];
+                return [...current, selectedProductAndDeliveryOption];
             }
         });
+
+
     };
 
     const handleCheckout = () => {
-        const hasMissingDelivery = selectedProducts.some(product =>
-            !selectedProductsDeliveryOption.some(option => option.productId === product.productId)
+        const hasMissingDelivery = selectedProductsDeliveryOption.some(item =>
+            item.deliveryOptionId == 0 || item.deliveryOptionId == null
         );
+        console.log(hasMissingDelivery);
 
         if (hasMissingDelivery) {
             Swal.fire({
@@ -261,8 +268,8 @@ function ProductCards({products}: Props) {
                 <div key={index}>
                     <div className={"product-card"}>
                         <input type={"checkbox"} style={{width: "20px", height: "20px"}}
-                               onChange={(e) => handleSelectedProducts(item.id, item.price)}
-                               checked={selectedProducts.some(option => option.productId === item.id)}/>
+                               onChange={(e) => handleSelectedProducts(item.id, item.discountedPrice ?? item.price)}
+                               checked={selectedProductsDeliveryOption.some(option => option.productId === item.id)}/>
                         <Image key={item.id || index} src={item.imagePath} alt={item.imagePath} width={120} height={120}
                                className={"image"}/>
                         <div className="product-info">
@@ -278,7 +285,15 @@ function ProductCards({products}: Props) {
                             </div>
 
                             <div className="info-right">
-                                <p className="price">${item.price}</p>
+                                {item.discountedPrice ? (
+                                    <p className="price">
+                                        <span className="old-price">${item.price}</span>{" "}
+                                        <span style={{color: "red"}}>${item.discountedPrice}</span>
+                                    </p>
+                                ) : (
+                                    <p className="price">${item.price}</p>
+                                )}
+
                                 <div className="actions">
                                     <button className={"btn"}
                                             onClick={() => handleDelete(item.id)}>{t("Delete")}</button>
@@ -305,8 +320,9 @@ function ProductCards({products}: Props) {
                             return (
                                 <div className="delivery-option">
                                     <strong>Delivery Option: </strong>
-                                    <select onChange={(e) => handleSelectedDelivery(e.target.value, item.id)}>
-                                        <option value={""}>Select delivery option</option>
+                                    <select
+                                        onChange={(e) => handleSelectedDelivery(e.target.value, item.id, item.discountedPrice ?? item.price)}>
+                                        <option value={0}>Select delivery option</option>
                                         {options}
                                     </select>
                                 </div>

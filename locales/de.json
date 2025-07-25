@@ -238,6 +238,10 @@
     "deleteFailed": "Kategorie konnte nicht gelöscht werden",
     "deletedMessage": "Kategorie wurde gelöscht.",
     "errorTitle": "Fehler!",
+    "allCategories": "Alle Kategorien",
+    "+addCategory": "Kategorie hinzufügen",
+    "allSubcategories": "Alle Unterkategorien",
+    "addSubcategory": "Unterkategorie hinzufügen",
     "ADD SUBCATEGORY": "UNTERKATEGORIE HINZUFÜGEN",
     "UPDATE SUBCATEGORY": "UNTERKATEGORIE AKTUALISIEREN",
     "Name": "Titel",
@@ -264,7 +268,31 @@
     "blockSuccess": "Verkäufer erfolgreich blockiert.",
     "unblockSuccess": "Verkäufer erfolgreich entblockiert.",
     "blockError": "Verkäufer konnte nicht blockiert werden.",
-    "unblockError": "Verkäufer konnte nicht entblockiert werden."
+    "unblockError": "Verkäufer konnte nicht entblockiert werden.",
+    "allDiscounts": "Alle Rabatte",
+    "addDiscount": "Rabatt hinzufügen",
+    "ADDDISCOUNT": "RABATT HINZUFÜGEN",
+    "discount": "Rabatt",
+    "DISCOUNTS": "RABATTE",
+    "discountName": "Rabattname",
+    "discountPercentage": "Prozentsatz (%)",
+    "discountType": "Rabatttyp",
+    "applyTo": "Anwenden auf:",
+    "categories": "Kategorien",
+    "subcategories": "Unterkategorien",
+    "brands": "Marken",
+    "products": "Produkte",
+    "allProducts": "Alle Produkte",
+    "date": "Datum",
+    "startDate": "Startdatum",
+    "endDate": "Enddatum",
+    "save": "Speichern",
+    "UPDATEDISCOUNT": "RABATT BEARBEITEN",
+    "discountUpdatedSuccess": "Rabatt erfolgreich aktualisiert!",
+    "discountCreatedSuccess": "Rabatt erfolgreich erstellt!",
+    "discountNotFound": "Rabatt nicht gefunden",
+    "appliesTo": "Gilt für",
+    "actions": "Aktionen"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
@@ -565,5 +593,8 @@
     "customerReviews": "Kundenbewertungen",
     "by": "Von",
     "noReviewsYet": "Noch keine Bewertungen."
+  },
+  "Error": {
+    "Payment went wrong, try later": "Die Zahlung ist fehlgeschlagen. Versuchen Sie es später noch einmal."
   }
 }

@@ -12,19 +12,6 @@ function CheckoutSummary() {
     const t = useTranslations("Checkout");
     const [summaryData, setSummaryData] = useState<SummaryData | null>(null);
 
-    // useEffect(() => {
-    //     const data = sessionStorage.getItem('total');
-    //     if (data) {
-    //         try {
-    //             const parsedSummaryData: SummaryData = JSON.parse(data);
-    //             parsedSummaryData.items = parsedSummaryData.total - parsedSummaryData.deliveriesPrice;
-    //             setSummaryData(parsedSummaryData);
-    //
-    //         } catch (error) {
-    //             console.error('Ошибка при парсинге localStorage:', error);
-    //         }
-    //     }
-    // }, []);
     useEffect(() => {
         const loadFromStorage = () => {
             const data = sessionStorage.getItem('total');
@@ -56,11 +43,8 @@ function CheckoutSummary() {
             };
             setSummaryData(newSummaryData);
         };
-
-        // 1. Слушаем кастомное событие
         window.addEventListener("totalUpdated", handleTotalUpdated);
 
-        // 2. Убираем слушатель при размонтировании
         return () => {
             window.removeEventListener("totalUpdated", handleTotalUpdated);
         };
