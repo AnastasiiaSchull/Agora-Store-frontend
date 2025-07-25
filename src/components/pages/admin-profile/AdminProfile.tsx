@@ -41,11 +41,35 @@ function AdminProfile() {
       name: locale("category"),
       id: "category",
       href: `/${currentLocale}/admin-profile/categories`,
+      subItems: [
+        {
+          name: locale("allCategories"),
+          id: "listCategories",
+          href: `/${currentLocale}/admin-profile/categories`,
+        },
+        {
+          name: "+ " + locale("+addCategory"),
+          id: "+ddCategory",
+          href: `/${currentLocale}/admin-profile/categories/add`,
+        },
+      ],
     },
     {
       name: locale("subcategory"),
       id: "subcategory",
       href: `/${currentLocale}/admin-profile/subcategories`,
+      subItems: [
+        {
+          name: locale("allSubcategories"),
+          id: "listSubcategories",
+          href: `/${currentLocale}/admin-profile/subcategories`,
+        },
+        {
+          name: "+ " + locale("addSubcategory"),
+          id: "addSubcategory",
+          href: `/${currentLocale}/admin-profile/subcategories/add`,
+        },
+      ],
     },
     {
       name: locale("discount"),
@@ -65,9 +89,9 @@ function AdminProfile() {
       ],
     },
     {
-        name: "Chat",
-        id: "chat",
-        href: `/${currentLocale}/admin-profile/chat`,
+      name: "Chat",
+      id: "chat",
+      href: `/${currentLocale}/admin-profile/chat`,
     },
   ];
 
