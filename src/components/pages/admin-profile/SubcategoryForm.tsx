@@ -5,7 +5,7 @@ import React, {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
 import {Category} from "@/types/admin-profile";
 import {Subcategory} from "@/types/subcategory";
-
+import "@/styles/admin-profile-subcategory.css";
 
 type Props = {
     categories: Category[];
@@ -122,7 +122,7 @@ function SubcategoryForm({categories, subcategory}: Props) {
                     placeholder={locale("Name")}
                     required
                 />
-                <select name="categoryId" value={formData.categoryId} required onChange={handleChange}>
+                <select className="select-category" name="categoryId" value={formData.categoryId} required onChange={handleChange}>
                     <option value="">{locale("Select category")}</option>
                     {categories.map((category) => (
                         <option key={category.id} value={category.id}>{category.name}</option>
@@ -131,7 +131,7 @@ function SubcategoryForm({categories, subcategory}: Props) {
                 {submitError && <p style={{color: "red"}}>{submitError}</p>}
                 {submitSuccess && <p style={{color: "green"}}>{submitSuccess}</p>}
                 <div style={{marginTop: "20px"}}>
-                    <SubmitButton isLoading={false} color="white"/>
+                    <SubmitButton isLoading={false} color="white" className="admin-submit-btn"/>
                 </div>
             </form>
         </>

@@ -65,7 +65,7 @@ export default function EditCategory({ categoryId }: EditCategoryProps) {
             </div>
 
             <div className="edit-content">
-                <h1 className="page-title">{t("editCategory")}</h1>
+                <h1 className="admin-page-title">{t("editCategory")}</h1>
 
                 <form
                     onSubmit={(e) => {
