@@ -74,10 +74,11 @@ export default function Sellers() {
                 <AdminProfile />
             </div>
 
-            <div className="content">
-                <div className="header-bar">
+            <div className="admin-content">
+                {/* <div className="header-bar"> */}
+                <div className="admin-page-title">
                     <h1 className="sellers-title">{t("SELLERS")}</h1>
-                    <div className="filter">
+                    <div className="admin-filter">
                         <FiltrationPanel
                             onFilterChange={handleFilterChange}
                             options={[
@@ -88,7 +89,7 @@ export default function Sellers() {
                     </div>
                 </div>
 
-                {loading && <p>{t("loadingSellers") ?? "Loading sellers..."}</p>}
+                {/* {loading && <p>{t("loadingSellers") ?? ""}</p>} */}
                 {!loading && sellers.length === 0 && <p>{t("noSellers") ?? "No sellers found."}</p>}
 
                 <div className="categories-list" style={{ marginTop: "-0.1rem" }}>

@@ -60,10 +60,11 @@ export default function Categories() {
                 <AdminProfile />
             </div>
 
-            <div className="content">
-                <h1 className="page-title">{t("CATEGORIES")}</h1>
+            <div className="admin-content">
+                
+                <h1 className="admin-page-title">{t("CATEGORIES")}</h1>
 
-                {loading && <p>{t("loadingCategories")}</p>}
+                {/* {loading && <p>{t("loadingCategories")}</p>} */}
                 {!loading && categories.length === 0 && <p>{t("noCategories")}</p>}
 
                 <div className="categories-list">
