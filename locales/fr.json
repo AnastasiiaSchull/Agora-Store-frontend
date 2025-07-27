@@ -292,7 +292,9 @@
     "discountCreatedSuccess": "Remise créée avec succès !",
     "discountNotFound": "Remise introuvable",
     "appliesTo": "S'applique à",
-    "actions": "Actions"
+    "actions": "Actions",
+    "selectAtLeastOneTarget": "Veuillez sélectionner au moins une option",
+    "selectTargetDescription": "Vous devez choisir l'une des options : catégories, sous-catégories, marques ou tous les produits"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

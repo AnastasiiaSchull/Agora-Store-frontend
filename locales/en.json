@@ -329,7 +329,9 @@
     "discountCreatedSuccess": "Discount successfully created!",
     "discountNotFound": "Discount not found",
     "appliesTo": "Applies to",
-    "actions": "Actions"
+    "actions": "Actions",
+    "selectAtLeastOneTarget": "Please select at least one option",
+    "selectTargetDescription": "You must choose one of: categories, subcategories, brands or all products"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

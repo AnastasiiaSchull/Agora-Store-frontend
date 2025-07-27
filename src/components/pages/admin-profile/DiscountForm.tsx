@@ -69,6 +69,24 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    
+  // должно быть выбрано хотя бы 1 область применения
+  const nothingSelected =
+    !formData.allProducts &&
+    formData.categoryIds.length === 0 &&
+    formData.subcategoryIds.length === 0 &&
+    formData.brandIds.length === 0;
+
+  if (nothingSelected) {
+    await Swal.fire({
+      icon: "warning",
+      title: t("selectAtLeastOneTarget"),
+      text: t("selectTargetDescription"),
+      confirmButtonText: "OK",
+    });
+    return;
+  }
+
     const payload = {
       id: discount?.id,
       ...formData,
@@ -188,6 +206,7 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           placeholder={t("discountName")}
           value={formData.name}
           onChange={handleChange}
+          required
         />
         <input
           type="number"
@@ -196,12 +215,14 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           placeholder={t("discountPercentage")}
           value={formData.percentage}
           onChange={handleChange}
+          required
         />
         <select
           className="discount-form-select"
           name="type"
           value={formData.type}
           onChange={handleChange}
+          required
         >
           <option value="">{t("discountType")}</option>
           {discountTypes.map((type) => (
@@ -369,6 +390,7 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           name="startDate"
           value={formData.startDate}
           onChange={handleChange}
+          required
         />
         <input
           type="date"
@@ -376,6 +398,7 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           name="endDate"
           value={formData.endDate}
           onChange={handleChange}
+          required
         />
 
         <SubmitButton

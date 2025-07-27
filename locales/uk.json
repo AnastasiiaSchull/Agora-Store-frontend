@@ -294,7 +294,9 @@
     "discountCreatedSuccess": "Знижку успішно створено!",
     "discountNotFound": "Знижку не знайдено",
     "appliesTo": "Застосовується до",
-    "actions": "Дії"
+    "actions": "Дії",
+    "selectAtLeastOneTarget": "Будь ласка, оберіть хоча б одну опцію",
+    "selectTargetDescription": "Ви повинні вибрати одну з опцій: категорії, підкатегорії, бренди або всі товари"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

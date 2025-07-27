@@ -292,7 +292,9 @@
     "discountCreatedSuccess": "Rabatt erfolgreich erstellt!",
     "discountNotFound": "Rabatt nicht gefunden",
     "appliesTo": "Gilt für",
-    "actions": "Aktionen"
+    "actions": "Aktionen",
+    "selectAtLeastOneTarget": "Bitte wählen Sie mindestens eine Option",
+    "selectTargetDescription": "Sie müssen eine der folgenden Optionen wählen: Kategorien, Unterkategorien, Marken oder alle Produkte"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
