@@ -10,10 +10,28 @@ import { useTranslations } from "next-intl";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import Spinner from "@/components/ui/Spinner";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { fetchDiscounts } from "@/services/admin-profile";
 
 export function ProductCard({ product }: { product: Product }) {
   console.log("ProductCard data:", product);
+const [discountName, setDiscountName] = useState<string | null>(null);
+
+useEffect(() => {
+  async function load() {
+    const discounts = await fetchDiscounts();
+   const matched =
+  discounts.find((d) => d.products?.some((p) => p.id === product.id)) ??
+  discounts.find((d) => d.subcategories?.some((s) => s.id === product.subcategoryId)) ??
+  discounts.find((d) => d.categories?.some((c) => c.id === product.categoryId)) ??
+  discounts.find((d) => d.brands?.some((b) => b.id === product.brandId)) ??
+  discounts.find((d) => d.allProducts);
+
+    setDiscountName(matched?.name ?? null);
+  }
+
+  load();
+}, [product]);
 
   const rating = Math.round(product.rating);
   const locale = useLocale();
@@ -64,11 +82,16 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="product-card-grid">
-      {discountPercentage && (
-        <div className="discount-badge">
-          -{discountPercentage}%<span className="discount-type"></span>
-        </div>
-      )}
+      <div className="discount-badge-wrapper">
+  <div className="discount-badge">
+    -{discountPercentage}%
+    <span className="discount-type"></span>
+  </div>
+  {discountName && (
+    <div className="custom-tooltip">{discountName}</div>
+  )}
+</div>
+
 
       <div
         className="product-image-grid"

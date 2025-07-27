@@ -296,4 +296,28 @@ a p {
   font-size: 1rem;
 }
 
+.discount-badge-wrapper {
+  position: relative;
+  display: inline-block;
+}
 
+.custom-tooltip {
+  position: absolute;
+  top: 100%;
+  /* left: -20px;  */
+  background-color: #4d4d4d; 
+  color: #facc15; 
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  z-index: 10;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.2s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.discount-badge-wrapper:hover .custom-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}

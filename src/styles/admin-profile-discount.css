@@ -28,7 +28,6 @@
   align-content: start;
 }
 
-
 .discount-form {
   display: flex;
   flex-direction: column;
@@ -63,7 +62,7 @@
 
 .discount-form-input {
   height: 2rem;
-   border: none;
+  border: none;
   border-bottom: 1px solid #ccc;
   border-radius: 0;
   width: 100%;
@@ -76,7 +75,7 @@
 }
 
 .discount-form-select {
-   border: none;
+  border: none;
   border-bottom: 1px solid #ccc;
   border-radius: 0;
   width: 100%;
@@ -94,9 +93,9 @@
 }
 
 .discount-h1 {
-    font-size: 2.5rem;
-    margin-right: auto;
-    padding: 0;
+  font-size: 2.5rem;
+  margin-right: auto;
+  padding: 0;
 }
 
 input[type="submit"].discount-submit-btn {
@@ -106,7 +105,7 @@ input[type="submit"].discount-submit-btn {
   font-weight: 600;
   width: 310px;
   height: 50px;
-  margin:0;
+  margin: 0;
 }
 
 .discount-submit-btn:hover {
@@ -160,3 +159,20 @@ input[type="submit"].discount-submit-btn {
   background-color: #333;
 }
 
+.discount-checkbox-list {
+  display: flex;
+  flex-wrap: wrap;         
+  gap: 0.75rem;
+  max-height: 200px;        
+  overflow-y: auto;          
+  background-color: #f9f9f9;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.discount-checkbox-list label {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
