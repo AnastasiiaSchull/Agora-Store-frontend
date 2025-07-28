@@ -439,6 +439,31 @@ h1 {
   outline: none;
 }
 
+.chat-finish-wrapper {
+    position: relative;
+    max-width: 1000px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+}
+
+.finish-button {
+    flex: 1;
+    padding: 10px 40px 10px 50px;
+    font-size: 16px;
+    border: 1.5px solid #ccc;
+    outline: none;
+    color: white;
+    background-color: #FBBA05;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.finish-button:hover {
+    background-color: #FBDA05;
+}
+
 .attach-button {
   position: absolute;
   background: none;
