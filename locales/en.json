@@ -284,6 +284,7 @@
     "Name": "Name",
     "Select category": "Select category",
     "Successfully updated": "Successfully updated",
+    "Successfully created": "Successfully created",
     "SUBCATEGORY": "SUBCATEGORY",
     "deleteConfirmTitle": "Are you sure?",
     "deleteConfirmText": "This subcategory will be deleted.",

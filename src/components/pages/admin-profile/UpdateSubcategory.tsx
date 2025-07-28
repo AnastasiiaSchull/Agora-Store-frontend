@@ -20,7 +20,7 @@ async function UpdateSubcategory({subcategoryId}: Props) {
     return (
         <div>
             <div className={"main-div"}>
-                <div className="left-section">
+                <div className="sidebar">
 
                     <AdminProfile/>
 

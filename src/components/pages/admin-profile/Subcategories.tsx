@@ -17,7 +17,7 @@ export default async function SubcategoriesPage(props: {
   const searchParams = props.searchParams;
   const subcategories = await fetchSubcategories();
   const page = parseInt(searchParams?.page || "1");
-  const pageSize = parseInt(searchParams?.pageSize || "10");
+  const pageSize = parseInt(searchParams?.pageSize || "4");
   const totalCount = subcategories.length;
   const paginatedSubcategories = subcategories.slice(
     (page - 1) * pageSize,

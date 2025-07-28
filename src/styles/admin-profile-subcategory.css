@@ -102,10 +102,10 @@ h1 {
   align-items: flex-start;
 }
 
-.select-category{
-  width: 27%!important;
+/* .select-category{
+  width: 35%!important;
   flex: none;
-}
+} */
 
 .admin-filter div  {
  
