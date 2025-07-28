@@ -20,6 +20,13 @@ export default function DiscountsClient({ discounts }: DiscountsClientProps) {
   const handleEdit = (id: number) => {
     router.push(`/${currentLocale}/admin-profile/discounts/update/${id}`);
   };
+  
+   const discountTypeMap: Record<number, string> = {
+      0: "Seasonal",
+      1: "Prime",
+      2: "Black Friday",
+      3: "Other",
+    };
 
   const handleDelete = async (id: number) => {
     const confirmed = await Swal.fire({
@@ -66,8 +73,30 @@ export default function DiscountsClient({ discounts }: DiscountsClientProps) {
             <tr key={discount.id}>
               <td>{discount.name}</td>
               <td>{discount.percentage}%</td>
-              <td>{discount.type}</td>
-              <td>{discount.products?.[0]?.name || "-"}</td>
+              <td>{discountTypeMap[discount.type] ?? "Promo"}</td>
+
+              {/* <td>{discount.products?.[0]?.name || "-"}</td> */}
+              <td>
+  {discount.allProducts ? (
+    "All products"
+  ) : (
+    <>
+      {discount.brands?.length ? (
+        <div>Brands: {discount.brands.map((b) => b.name).join(", ")}</div>
+      ) : null}
+      {discount.categories?.length ? (
+        <div>Categories: {discount.categories.map((c) => c.name).join(", ")}</div>
+      ) : null}
+      {discount.subcategories?.length ? (
+        <div>Subcategories: {discount.subcategories.map((s) => s.name).join(", ")}</div>
+      ) : null}
+      {discount.products?.length ? (
+        <div>Products: {discount.products.map((p) => p.name).join(", ")}</div>
+      ) : null}
+    </>
+  )}
+</td>
+
               <td>{discount.startDate}</td>
               <td>{discount.endDate}</td>
               <td>

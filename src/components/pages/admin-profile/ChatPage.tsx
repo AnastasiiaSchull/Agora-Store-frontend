@@ -111,7 +111,7 @@ export default function ChatPage() {
                 <AdminProfile />
             </div>
 
-            <div className="content">
+            <div className="admin-content">
                 <h1 className="chat-title">CHAT</h1>
                 <div className="chat-grid">
                     {messages.map((msg, index) => (

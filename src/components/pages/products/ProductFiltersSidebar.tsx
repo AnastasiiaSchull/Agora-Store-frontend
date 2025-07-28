@@ -200,6 +200,7 @@ export default function ProductFiltersSidebar() {
             onChange={(e) => setMinRating(parseFloat(e.target.value))}
             style={{
               width: "50px",
+              height:"30px",
               padding: "4px",
               border: "1px solid #ccc",
               fontSize: "14px",

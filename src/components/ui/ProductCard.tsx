@@ -10,16 +10,42 @@ import { useTranslations } from "next-intl";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import Spinner from "@/components/ui/Spinner";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { fetchDiscounts } from "@/services/admin-profile";
+
 
 export function ProductCard({ product }: { product: Product }) {
   console.log("ProductCard data:", product);
+  const [discountName, setDiscountName] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function load() {
+      const discounts = await fetchDiscounts();
+      const matched =
+        discounts.find((d) => d.products?.some((p) => p.id === product.id)) ??
+        discounts.find((d) =>
+          d.subcategories?.some((s) => s.id === product.subcategoryId)
+        ) ??
+        discounts.find((d) =>
+          d.categories?.some((c) => c.id === product.categoryId)
+        ) ??
+        discounts.find((d) =>
+          d.brands?.some((b) => b.id === product.brandId)
+        ) ??
+        discounts.find((d) => d.allProducts);
+
+      setDiscountName(matched?.name ?? null);
+    }
+
+    load();
+  }, [product]);
 
   const rating = Math.round(product.rating);
   const locale = useLocale();
   const t = useTranslations("Basket");
   const [isNavigating, setIsNavigating] = useState(false);
   const router = useRouter();
+  const [isReviewLoading, setIsReviewLoading] = useState(false);
 
   const handleAddToBasket = (productId: number) => {
     const basketCookie = Cookies.get("basket");
@@ -64,11 +90,12 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="product-card-grid">
-      {discountPercentage && (
+      <div className="discount-badge-wrapper">
         <div className="discount-badge">
           -{discountPercentage}%<span className="discount-type"></span>
         </div>
-      )}
+        {discountName && <div className="custom-tooltip">{discountName}</div>}
+      </div>
 
       <div
         className="product-image-grid"
@@ -96,29 +123,54 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="product-info-grid">
         <h3 className="product-title-grid">{product.name}</h3>
         <div className="product-rating-grid">
-          <span>{product.rating.toFixed(1)}</span>
-          {[...Array(5)].map((_, i) =>
-            i < rating ? (
-              <Star
-                key={i}
-                size={18}
-                strokeWidth={1}
-                color="#FACC15"
-                fill="#FACC15"
-              />
+          <div
+            className="product-rating-grid"
+            style={{ cursor: "pointer", display: "flex", alignItems: "center" }}
+            onClick={() => {
+              setIsReviewLoading(true);
+              router.push(`/${locale}/products/${product.id}/reviews`);
+            }}
+          >
+            {isReviewLoading ? (
+              <div style={{ textAlign: "center", paddingLeft:"90px", width: "100%" }}>
+              <Spinner size="small" />
+              </div>
             ) : (
-              <Star
-                key={i}
-                strokeWidth={1}
-                fill="none"
-                size={18}
-                color="#d1d5db"
-              />
-            )
-          )}
+              <>
+                <span>{product.rating.toFixed(1)}</span>
+                {[...Array(5)].map((_, i) =>
+                  i < rating ? (
+                    <Star
+                      key={i}
+                      size={18}
+                      strokeWidth={1}
+                      color="#FACC15"
+                      fill="#FACC15"
+                    />
+                  ) : (
+                    <Star
+                      key={i}
+                      strokeWidth={1}
+                      fill="none"
+                      size={18}
+                      color="#d1d5db"
+                    />
+                  )
+                )}
+                {/* <span
+                  style={{
+                    marginLeft: "4px",
+                    fontSize: "13px",
+                    color: "#0000EE",
+                  }}
+                >
+                  ({product.reviewCount} reviews)
+                </span> */}
+              </>
+            )}
+          </div>
         </div>
       </div>
-
       <div className="product-footer-grid">
         {discountPercentage ? (
           <div className="price-wrapper">

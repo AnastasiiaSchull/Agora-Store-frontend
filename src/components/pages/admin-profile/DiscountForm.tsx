@@ -69,6 +69,24 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    
+  // должно быть выбрано хотя бы 1 область применения
+  const nothingSelected =
+    !formData.allProducts &&
+    formData.categoryIds.length === 0 &&
+    formData.subcategoryIds.length === 0 &&
+    formData.brandIds.length === 0;
+
+  if (nothingSelected) {
+    await Swal.fire({
+      icon: "warning",
+      title: t("selectAtLeastOneTarget"),
+      text: t("selectTargetDescription"),
+      confirmButtonText: "OK",
+    });
+    return;
+  }
+
     const payload = {
       id: discount?.id,
       ...formData,
@@ -188,6 +206,7 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           placeholder={t("discountName")}
           value={formData.name}
           onChange={handleChange}
+          required
         />
         <input
           type="number"
@@ -196,8 +215,15 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           placeholder={t("discountPercentage")}
           value={formData.percentage}
           onChange={handleChange}
+          required
         />
-        <select className="discount-form-select" name="type" value={formData.type} onChange={handleChange}>
+        <select
+          className="discount-form-select"
+          name="type"
+          value={formData.type}
+          onChange={handleChange}
+          required
+        >
           <option value="">{t("discountType")}</option>
           {discountTypes.map((type) => (
             <option key={type.value} value={type.value}>
@@ -220,32 +246,35 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
 
           {showCategories && (
             <div className="discount-checkbox-list">
-              {categories.map((cat) => (
-                <label key={cat.id}>
-                  <input
-                    type="checkbox"
-                    className="discount-form-checkbox"
-                    value={cat.id}
-                    checked={selectedCategories.includes(cat.id)}
-                    onChange={(e) => {
-                      const checked = e.target.checked;
-                      const value = Number(e.target.value);
-                      setSelectedCategories((prev) =>
-                        checked
-                          ? [...prev, value]
-                          : prev.filter((id) => id !== value)
-                      );
-                      setFormData((prev) => ({
-                        ...prev,
-                        categoryIds: checked
-                          ? [...prev.categoryIds, value]
-                          : prev.categoryIds.filter((id) => id !== value),
-                      }));
-                    }}
-                  />
-                  {cat.name}
-                </label>
-              ))}
+              {categories
+                .slice()
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((cat) => (
+                  <label key={cat.id}>
+                    <input
+                      type="checkbox"
+                      className="discount-form-checkbox"
+                      value={cat.id}
+                      checked={selectedCategories.includes(cat.id)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        const value = Number(e.target.value);
+                        setSelectedCategories((prev) =>
+                          checked
+                            ? [...prev, value]
+                            : prev.filter((id) => id !== value)
+                        );
+                        setFormData((prev) => ({
+                          ...prev,
+                          categoryIds: checked
+                            ? [...prev.categoryIds, value]
+                            : prev.categoryIds.filter((id) => id !== value),
+                        }));
+                      }}
+                    />
+                    {cat.name}
+                  </label>
+                ))}
             </div>
           )}
         </div>
@@ -262,34 +291,37 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           </label>
 
           {showSubcategories && (
-            <div className="discount-dropdown-list">
-              {subcategories.map((sub) => (
-                <label key={sub.id}>
-                  <input
-                    type="checkbox"
-                    className="discount-form-checkbox"
-                    value={sub.id}
-                    checked={selectedSubcategories.includes(sub.id)}
-                    onChange={(e) => {
-                      const checked = e.target.checked;
-                      const value = Number(e.target.value);
-                      setSelectedSubcategories((prev) =>
-                        checked
-                          ? [...prev, value]
-                          : prev.filter((id) => id !== value)
-                      );
+            <div className="discount-checkbox-list">
+              {subcategories
+                .slice()
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((sub) => (
+                  <label key={sub.id}>
+                    <input
+                      type="checkbox"
+                      className="discount-form-checkbox"
+                      value={sub.id}
+                      checked={selectedSubcategories.includes(sub.id)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        const value = Number(e.target.value);
+                        setSelectedSubcategories((prev) =>
+                          checked
+                            ? [...prev, value]
+                            : prev.filter((id) => id !== value)
+                        );
 
-                      setFormData((prev) => ({
-                        ...prev,
-                        subcategoryIds: checked
-                          ? [...prev.subcategoryIds, value]
-                          : prev.subcategoryIds.filter((id) => id !== value),
-                      }));
-                    }}
-                  />
-                  {sub.name}
-                </label>
-              ))}
+                        setFormData((prev) => ({
+                          ...prev,
+                          subcategoryIds: checked
+                            ? [...prev.subcategoryIds, value]
+                            : prev.subcategoryIds.filter((id) => id !== value),
+                        }));
+                      }}
+                    />
+                    {sub.name}
+                  </label>
+                ))}
             </div>
           )}
         </div>
@@ -306,34 +338,37 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           </label>
 
           {showBrands && (
-            <div className="dropdown-checkbox-list">
-              {brands.map((brand) => (
-                <label key={brand.id}>
-                  <input
-                    type="checkbox"
-                    className="discount-form-checkbox"
-                    value={brand.id}
-                    checked={selectedBrands.includes(brand.id)}
-                    onChange={(e) => {
-                      const checked = e.target.checked;
-                      const value = Number(e.target.value);
-                      setSelectedBrands((prev) =>
-                        checked
-                          ? [...prev, value]
-                          : prev.filter((id) => id !== value)
-                      );
+            <div className="discount-checkbox-list">
+              {brands
+                .slice()
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((brand) => (
+                  <label key={brand.id}>
+                    <input
+                      type="checkbox"
+                      className="discount-form-checkbox"
+                      value={brand.id}
+                      checked={selectedBrands.includes(brand.id)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        const value = Number(e.target.value);
+                        setSelectedBrands((prev) =>
+                          checked
+                            ? [...prev, value]
+                            : prev.filter((id) => id !== value)
+                        );
 
-                      setFormData((prev) => ({
-                        ...prev,
-                        brandIds: checked
-                          ? [...prev.brandIds, value]
-                          : prev.brandIds.filter((id) => id !== value),
-                      }));
-                    }}
-                  />
-                  {brand.name}
-                </label>
-              ))}
+                        setFormData((prev) => ({
+                          ...prev,
+                          brandIds: checked
+                            ? [...prev.brandIds, value]
+                            : prev.brandIds.filter((id) => id !== value),
+                        }));
+                      }}
+                    />
+                    {brand.name}
+                  </label>
+                ))}
             </div>
           )}
         </div>
@@ -355,6 +390,7 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           name="startDate"
           value={formData.startDate}
           onChange={handleChange}
+          required
         />
         <input
           type="date"
@@ -362,9 +398,14 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
           name="endDate"
           value={formData.endDate}
           onChange={handleChange}
+          required
         />
 
-        <SubmitButton isLoading={false} color="white" className="discount-submit-btn" />
+        <SubmitButton
+          isLoading={false}
+          color="white"
+          className="discount-submit-btn"
+        />
       </form>
     </div>
   );
