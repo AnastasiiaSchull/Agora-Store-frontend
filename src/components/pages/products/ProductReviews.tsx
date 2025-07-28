@@ -3,19 +3,31 @@ import { notFound } from "next/navigation";
 import ProductReviewsClient from "@/components/pages/products/ProductReviewsClient";
 import {fetchProductReviewsByProductId} from '@/services/fetch-product-reviews';
 
-export default async function ProductRewiewsPage({ id }: { id: string }) {
-  const product = await GetProduct(id);
+export default async function ProductRewiewsPage({
+  params,
+  searchParams,
+}: {
+  params: { id: string };
+  searchParams?: {
+    page?: string;
+    pageSize?: string;
+  };
+}) {
+  const product = await GetProduct(params.id);
   if (!product) return notFound();
 
-  const prodactId = Number(id);
+  const productId = Number(params.id);
 
-  const reviews = await fetchProductReviewsByProductId(prodactId) || [];
+  const reviews = await fetchProductReviewsByProductId(productId) || [];
 
   return (
     <ProductReviewsClient
-          product={product}
-          reviews={reviews}/>
+      product={product}
+      reviews={reviews}
+      searchParams={searchParams}
+    />
   );
 }
+
 
 

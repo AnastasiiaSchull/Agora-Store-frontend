@@ -3,23 +3,29 @@
 }
 
 .container {
-  width: 1080px;
-  margin: 2.5rem 9.375rem 0 9.375rem; /* 40px 150px 0px 150px */
+  max-width: 1080px;
+  margin: 2.5rem 9.375rem 0 9.375rem;
+  /* 40px 150px 0px 150px */
   border-radius: 8px;
 }
 
 .title {
-  font-size: 2.5rem; /* 40px */
+  font-size: 2.5rem;
+  /* 40px */
   font-weight: 600;
-  margin-bottom: 2.5rem; /* 40px */
+  margin-bottom: 2.5rem;
+  /* 40px */
   text-transform: uppercase;
 }
 
 .reviews {
   display: flex;
-  gap: 1.25rem; /* 20px */
-  margin-top: 5rem; /* 80px */
-  margin-bottom: 5rem; /* 80px */
+  gap: 1.25rem;
+  /* 20px */
+  margin-top: 5rem;
+  /* 80px */
+  margin-bottom: 5rem;
+  /* 80px */
 }
 
 .review-card {
@@ -32,15 +38,20 @@
   justify-content: top;
   align-items: left;
   font-family: "Roboto", sans-serif;
-  font-size: 1.125rem; /* 18px */
-  padding-left: 1.25rem; /* 20px */
-  padding-top: 0.6875rem; /* 11px */
-  padding-right: 1.25rem; /* 20px */
+  font-size: 1.125rem;
+  /* 18px */
+  padding-left: 1.25rem;
+  /* 20px */
+  padding-top: 0.6875rem;
+  /* 11px */
+  padding-right: 1.25rem;
+  /* 20px */
 }
 
 .review-card-res {
   font-family: "Roboto", sans-serif;
-  font-size: 2.5rem; /* 40px */
+  font-size: 2.5rem;
+  /* 40px */
   color: black;
 }
 
@@ -53,14 +64,17 @@
   word-wrap: break-word;
   position: relative;
   line-height: 130%;
-  margin-bottom: 3.75rem; /* 60px */
+  margin-bottom: 3.75rem;
+  /* 60px */
 }
 
 .reviewAuthor {
   font-family: "Roboto Condensed", sans-serif;
   font-weight: 600;
-  font-size: 1.25rem; /* 20px */
-  margin-bottom: 1.25rem; /* 20px */
+  font-size: 1.25rem;
+  /* 20px */
+  margin-bottom: 1.25rem;
+  /* 20px */
 }
 
 .reviewDate {
@@ -70,23 +84,28 @@
   line-height: 1rem;
   display: flex;
   justify-content: space-between;
-  margin-top: 1.25rem; /* 20px */
+  margin-top: 1.25rem;
+  /* 20px */
 }
 
 .rating-bar {
   display: flex;
   align-items: center;
-  gap: 0.5rem; /* 8px */
-  margin: 0.0625rem 0; /* 1px 0 */
+  gap: 0.5rem;
+  /* 8px */
+  margin: 0.0625rem 0;
+  /* 1px 0 */
 }
 
 .rating-label {
-  font-size: 1.125rem; /* 18px */
+  font-size: 1.125rem;
+  /* 18px */
   color: #ffb000;
 }
 
 .rating-number {
-  font-size: 0.875rem; /* 14px */
+  font-size: 0.875rem;
+  /* 14px */
   font-weight: bold;
 }
 
@@ -106,10 +125,12 @@
 }
 
 .rating-count {
-  font-size: 0.75rem; /* 12px */
+  font-size: 0.75rem;
+  /* 12px */
   color: #000;
   position: absolute;
-  left: calc(100% + 0.25rem); /* 4px */
+  left: calc(100% + 0.25rem);
+  /* 4px */
   /* Ставим число сразу за закрашенной областью */
   top: 50%;
   transform: translateY(-50%);
@@ -120,9 +141,11 @@
 
 .product-info {
   display: flex;
-  gap: 0.625rem; /* 10px */
+  gap: 0.625rem;
+  /* 10px */
   align-items: flex-start;
-  margin-top: 0.625rem; /* 10px */
+  margin-top: 0.625rem;
+  /* 10px */
 }
 
 .product-container {
@@ -148,6 +171,9 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+
+  max-width: 100%; 
+  word-break: break-word; 
 }
 
 .product-name.link:hover {
@@ -158,12 +184,86 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding-top: 0.625rem; /* 10px */
-  padding-bottom: 0.625rem; /* 10px */
+  padding-top: 0.625rem;
+  /* 10px */
+  padding-bottom: 0.625rem;
+  /* 10px */
+  flex: 1;
+  min-width: 0;
 }
+
 .product-image {
   width: 100px;
   height: 100px;
-  flex-shrink: 0; /* чтобы не сжималась */
-  position: relative; /* для next/image с fill */
+  flex-shrink: 0;
+  /* чтобы не сжималась */
+  position: relative;
+  /* для next/image с fill */
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    margin: 1rem auto;
+    padding: 0 1rem;
+  }
+
+  .title {
+    font-size: 1.75rem;    
+    margin-bottom: 1.5rem;
+  }
+
+  .product-container {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .product-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .product-info {
+    flex: 1;
+    padding-left: 40px;
+  }
+
+  .product-name {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .visit-store-link {
+    font-size: 0.875rem;
+  }
+
+  .reviews {
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .review-card {
+    width: 100%;
+    height: auto;
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  .reviewAuthor {
+    font-size: 1.125rem;
+  }
+
+  .reviewDate {
+    font-size: 0.875rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .reviewContainer {
+    font-size: 0.9375rem;
+    margin-bottom: 2rem;
+  }
 }

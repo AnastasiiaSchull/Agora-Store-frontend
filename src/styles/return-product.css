@@ -81,3 +81,57 @@
   background-color: #f0f8ff;
   border-color: #3399ff;
 }
+
+@media (max-width: 768px) {
+  .image-preview-container {
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: visible;
+  }
+
+  .image-preview {
+    width: 100px;
+    height: 100px;
+  }
+
+  .dropzone {
+    padding: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .feedback-form textarea {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .page-title {
+    font-size: 1.25rem;    
+    margin: 1rem 0;
+    padding: 0 1rem;
+  }
+
+  .feedback-form {
+    padding: 0 1rem;
+  }
+
+  .upload-label {
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .success-text,
+  .error-text {
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .preview-wrapper {
+    margin-bottom: 0.75rem;
+  }
+}

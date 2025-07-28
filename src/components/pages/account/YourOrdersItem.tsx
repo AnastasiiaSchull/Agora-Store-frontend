@@ -5,6 +5,8 @@ import { useState, useEffect, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 const getStatusColor = (status: string) =>
   status === "Delivered" || status === "Completed" ? "#000000" : "#FFB000";
@@ -23,7 +25,9 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
   const [showTooltip, setShowTooltip] = useState(false);
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const router = useRouter();
+  const pathname = usePathname();
 
+  const currentLocale = pathname.split("/")[1];
   // Закрытие при клике вне или через 3 секунды
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
@@ -137,13 +141,18 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
                 <img src={order.productImage} alt={order.productName} className="product-image" />
               </div>
               <div className="product-meta">
-                <a href="#" className="product-title">
+                <a href={`/${currentLocale}/products/${order.productId}`} className="product-title">
                   {order.productName} — {order.productDescription}
                 </a>
               </div>
             </div>
             <div className="buy-it-again">
-              <button className="secondary-action">{locale("buyItAgain")}</button>
+              <button
+                className="secondary-action"
+                onClick={() => router.push(`/${currentLocale}/products/${order.productId}`)}
+              >
+                {locale("buyItAgain")}
+              </button>
             </div>
           </div>
           <div className="order-actions-buttons">
