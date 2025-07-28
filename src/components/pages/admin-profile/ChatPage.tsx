@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import * as signalR from "@microsoft/signalr";
 import "@/styles/admin-profile.css";
 import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
+import Swal from "sweetalert2";
 
 interface ChatMessage {
     sender: string;
@@ -15,6 +16,7 @@ export default function ChatPage() {
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [input, setInput] = useState("");
     const connectionRef = useRef<signalR.HubConnection | null>(null);
+    const [canSend, setCanSend] = useState(false);
 
     useEffect(() => {
         const connect = new signalR.HubConnectionBuilder()
@@ -30,6 +32,25 @@ export default function ChatPage() {
             }]);
         });
 
+        connect.on("ChatCleared", () => {
+            setMessages([]);
+
+            Swal.fire({
+                title: "Chat Finished",
+                text: "The conversation has been cleared for both sides.",
+                icon: "success",
+                confirmButtonText: "OK"
+            }).then(() => {
+                window.location.reload();
+            });
+
+            console.log("Chat was cleared by someone");
+        });
+
+        connect.on("ChatStatusChanged", (canChat: boolean) => {
+            setCanSend(canChat);
+        });
+
         connect.start()
             .then(() => console.log("Connected to ChatHub"))
             .catch(err => console.error("SignalR Connection Error: ", err));
@@ -41,6 +62,13 @@ export default function ChatPage() {
         };
     }, []);
 
+    useEffect(() => {
+        fetch("http://localhost:5193/api/chat/can-admin-chat")
+            .then(res => res.json())
+            .then(data => setCanSend(data.canChat))
+            .catch(err => console.error("Failed to fetch admin chat permission:", err));
+    }, []);
+
     const handleSend = async () => {
         if (!input.trim()) return;
 
@@ -49,6 +77,31 @@ export default function ChatPage() {
             setInput("");
         } catch (err) {
             console.error("Sending message failed:", err);
+        }
+    };
+
+    const handleFinishChat = async () => {
+        try {
+            await fetch("http://localhost:5193/api/chat/clear", {
+                method: "DELETE"
+            });
+
+            setMessages([]);
+
+            await connectionRef.current?.stop();
+
+            Swal.fire({
+                title: "Chat Finished",
+                text: "The conversation has been cleared for both sides.",
+                icon: "success",
+                confirmButtonText: "OK"
+            }).then(() => {
+                window.location.reload();
+            });
+
+            console.log("Chat finished and messages cleared.");
+        } catch (err) {
+            console.error("Failed to finish chat:", err);
         }
     };
 
@@ -85,16 +138,23 @@ export default function ChatPage() {
                         <img src="/attach_file.png" alt="Attach" />
                     </button>
                     <input
+                        disabled={!canSend}
                         className="chat-input"
-                        placeholder="Ask anything"
+                        placeholder={canSend ? "Ask anything" : "Wait for client to start..."}
                         value={input}
                         onChange={e => setInput(e.target.value)}
-                        onKeyDown={e => { if (e.key === "Enter") handleSend(); }}
+                        onKeyDown={e => { if (e.key === "Enter" && canSend) handleSend(); }}
                     />
-                    <button className="send-button" onClick={handleSend}>
+                    <button className="send-button" onClick={handleSend} disabled={!canSend}>
                         <img src="/send.png" alt="Send" />
                     </button>
                 </div>
+
+                {canSend && (
+                    <div className="chat-finish-wrapper">
+                        <button className="finish-button" onClick={handleFinishChat}>FINISH CHAT</button>
+                    </div>
+                )}
             </div>
         </div>
     );

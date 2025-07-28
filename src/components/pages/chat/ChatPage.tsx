@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import * as signalR from "@microsoft/signalr";
 import "@/styles/chat-client.css";
+import Swal from "sweetalert2";
 
 interface ChatMessage {
     sender: string;
@@ -14,6 +15,7 @@ export default function ChatPage() {
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [input, setInput] = useState("");
     const connectionRef = useRef<signalR.HubConnection | null>(null);
+    const [canSend, setCanSend] = useState(false);
 
     const clientName = "client";
 
@@ -29,6 +31,25 @@ export default function ChatPage() {
                 text: messageText,
                 timestamp: new Date(sentAt).toLocaleString()
             }]);
+        });
+
+        connect.on("ChatCleared", () => {
+            setMessages([]);
+
+            Swal.fire({
+                title: "Chat Finished",
+                text: "The conversation has been cleared for both sides.",
+                icon: "success",
+                confirmButtonText: "OK"
+            }).then(() => {
+                window.location.reload();
+            });
+
+            console.log("Chat was cleared by someone");
+        });
+
+        connect.on("ChatStatusChanged", (canChat: boolean) => {
+            setCanSend(canChat);
         });
 
         connect.start()
@@ -50,6 +71,31 @@ export default function ChatPage() {
             setInput("");
         } catch (err) {
             console.error("Sending message failed:", err);
+        }
+    };
+
+    const handleFinishChat = async () => {
+        try {
+            await fetch("http://localhost:5193/api/chat/clear", {
+                method: "DELETE"
+            });
+
+            setMessages([]);
+
+            await connectionRef.current?.stop();
+
+            Swal.fire({
+                title: "Chat Finished",
+                text: "The conversation has been cleared for both sides.",
+                icon: "success",
+                confirmButtonText: "OK"
+            }).then(() => {
+                window.location.reload();
+            });
+
+            console.log("Chat finished and messages cleared.");
+        } catch (err) {
+            console.error("Failed to finish chat:", err);
         }
     };
 
@@ -93,6 +139,12 @@ export default function ChatPage() {
                     <img src="/send.png" alt="Send" />
                 </button>
             </div>
+
+            {canSend && (
+                <div className="chat-finish-wrapper">
+                    <button className="finish-button" onClick={handleFinishChat}>FINISH CHAT</button>
+                </div>
+            )}
         </div>
     );
 }
