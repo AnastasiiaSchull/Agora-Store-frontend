@@ -5,6 +5,7 @@ import React, {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
 import {Category} from "@/types/admin-profile";
 import {Subcategory} from "@/types/subcategory";
+import api from "@/utils/axios";
 
 
 type Props = {
@@ -58,7 +59,6 @@ function SubcategoryForm({categories, subcategory}: Props) {
         try {
 
             const form = new FormData();
-            const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
             let response;
             if (formData.id) {
                 form.append("id", formData.id.toString());
@@ -70,24 +70,18 @@ function SubcategoryForm({categories, subcategory}: Props) {
             }
 
             if (subcategoryState !== null) {
-                response = await fetch(`${baseUrl}/api/subcategories/${subcategoryState.id}`, {
-                    method: "PUT",
-                    body: form,
-                });
+                response = await api.put(`/api/subcategories/${subcategoryState.id}`, form);
 
             } else {
                 console.log("Subcategory ");
-                response = await fetch(`${baseUrl}/api/subcategories/`, {
-                    method: "POST",
-                    body: form,
-                });
+                response = await api.post(`/api/subcategories/`, form);
 
 
             }
 
             if (response != undefined) {
-                if (!response.ok) {
-                    const errorText = await response.text();
+                if (response.status !== 200) {
+                    const errorText = await response.data;
                     console.error("Server response:", errorText);
                     throw new Error("Failed to submit product");
                 }

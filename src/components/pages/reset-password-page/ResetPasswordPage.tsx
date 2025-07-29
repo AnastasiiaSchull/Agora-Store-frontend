@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import SubmitButton from "@/components/ui/SubmitButton";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
+import api from "@/utils/axios";
 
 function ResetPasswordPage() {
     const locale = useTranslations("ResetPassword");
@@ -42,16 +43,14 @@ function ResetPasswordPage() {
         try {
             const email = searchParams.get("email");
 
-            const response = await fetch("http://localhost:5193/api/account/reset-password", {
-                method: "POST",
+            const response = await api.post("/api/account/reset-password",{ email, token, newPassword: password }, {
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, token, newPassword: password })
             });
 
-            const data = await response.json();
+            const data = await response.data;
 
-            if (!response.ok) {
-                throw new Error(data.message || locale("ResetFailed"));
+            if (response.status === 200) {
+                throw new Error(data || locale("ResetFailed"));
             }
 
             setMessage(locale("ResetSuccess"));

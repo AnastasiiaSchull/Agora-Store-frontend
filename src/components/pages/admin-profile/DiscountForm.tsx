@@ -11,6 +11,7 @@ import { Discount } from "@/types/admin-profile";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 import { usePathname } from "next/navigation";
+import api from "@/utils/axios";
 
 type DiscountFormProps = {
   discount?: Discount;
@@ -82,33 +83,36 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
 
     const method = discount ? "PUT" : "POST";
     const url = discount
-      ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/discount/${discount.id}`
-      : `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/discount`;
+      ? `/api/discount/${discount.id}`
+      : `/api/discount`;
+    let response;
+    if(method === "PUT")
+      response = await api.put(url, payload, {headers: {"Content-Type": "application/json"}});
+    if (method === "POST")
+      response = await api.post(url, payload, {headers: {"Content-Type": "application/json"}});
 
-    const response = await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Failed to submit discount:", errorText);
-      await Swal.fire({
-        title: t("discountSubmitFailed"),
-        text: errorText,
-        icon: "error",
-        confirmButtonText: "OK",
-      });
-    } else {
-      await Swal.fire({
-        title: discount
-          ? t("discountUpdatedSuccess")
-          : t("discountCreatedSuccess"),
-        icon: "success",
-        timer: 2000,
-        showConfirmButton: false,
-      });
+    if(response !== undefined){
+      if (response.status !== 200) {
+        const errorText = await response.data;
+        console.error("Failed to submit discount:", errorText);
+        await Swal.fire({
+          title: t("discountSubmitFailed"),
+          text: errorText,
+          icon: "error",
+          confirmButtonText: "OK",
+        });
+      } else {
+        await Swal.fire({
+          title: discount
+              ? t("discountUpdatedSuccess")
+              : t("discountCreatedSuccess"),
+          icon: "success",
+          timer: 2000,
+          showConfirmButton: false,
+        });
+    }
+
 
       // сброс формы при создании
       if (!discount) {

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SecurityCard } from "@/components/ui/SecurityCard";
 import "@/styles/security.css";
 import { useTranslations } from "next-intl";
+import api from "@/utils/axios";
 
 interface UserData {
     name: string;
@@ -25,18 +26,16 @@ export default function Security() {
             }
 
             try {
-                const response = await fetch(`http://localhost:5193/api/account/getById/${userId}`, {
-                    method: "POST",
+                const response = await api.post(`/api/account/getById/${userId}`, { userId } ,{
+                    withCredentials: true,
                     headers: {
                         'Content-Type': 'application/json'
-                    },
-                    credentials: "include",
-                    body: JSON.stringify({ userId })
+                    }
                 });
 
-                if (!response.ok) throw new Error("Failed to fetch user data");
+                if (response.status !== 200) throw new Error("Failed to fetch user data");
 
-                const data = await response.json();
+                const data = await response.data;
                 setUserData(data);
             } catch (error) {
                 console.error("Error:", error);
@@ -51,10 +50,8 @@ export default function Security() {
         const surname = rest.join(" ");
         const userId = Number(localStorage.getItem("userId"));
 
-        await fetch("http://localhost:5193/api/account/update-name-surname", {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userId, newName: name, newSurname: surname })
+        await api.put("/api/account/update-name-surname",{ userId, newName: name, newSurname: surname }, {
+            headers: { "Content-Type": "application/json" }
         });
 
         setUserData(prev => prev ? { ...prev, name, surname } : null);
@@ -63,10 +60,8 @@ export default function Security() {
     const handleSaveEmail = async (newEmail: string) => {
         const userId = Number(localStorage.getItem("userId"));
 
-        await fetch("http://localhost:5193/api/account/update-seller-email", {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userId, newEmail })
+        await api.put("/api/account/update-seller-email", { userId, newEmail }, {
+            headers: { "Content-Type": "application/json" }
         });
 
         setUserData(prev => prev ? { ...prev, email: newEmail } : null);
@@ -75,10 +70,8 @@ export default function Security() {
     const handleSavePassword = async (newPassword: string) => {
         const userId = Number(localStorage.getItem("userId"));
 
-        await fetch("http://localhost:5193/api/account/update-password", {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userId, newPassword })
+        await api.put("/api/account/update-password",{ userId, newPassword }, {
+            headers: { "Content-Type": "application/json" }
         });
     };
 

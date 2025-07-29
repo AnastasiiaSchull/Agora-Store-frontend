@@ -5,6 +5,7 @@ import "@/styles/admin-profile.css";
 import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 import CategoryCard from "@/components/ui/CategoryCard";
 import { useTranslations } from "next-intl";
+import api from "@/utils/axios";
 
 type Category = {
     id: number;
@@ -20,9 +21,9 @@ export default function Categories() {
 
     const fetchCategories = async () => {
         try {
-            const res = await fetch("http://localhost:5193/api/categories");
-            if (!res.ok) throw new Error("Failed to fetch categories");
-            const data = await res.json();
+            const res = await api.get("/api/categories");
+            if (res.status !== 200) throw new Error("Failed to fetch categories");
+            const data = await res.data;
             setCategories(data);
         } catch (error) {
             console.error("Error fetching categories:", error);

@@ -7,6 +7,7 @@ import { getTranslations } from "next-intl/server";
 import SearchResultsClient from "@/components/pages/products/SearchResultsClient";
 import Fuse from "fuse.js";
 import { categoryMap } from "@/utils/category-map";
+import api from "@/utils/axios";
 
 type SearchParams = {
   query?: string;
@@ -53,11 +54,25 @@ export default async function SearchServer(props: {
   //Если в адресной строке есть isImageSearch, то копмпонент SearchResultClient достанет объекты поиска из sessionStorage
   if (!isImageSearch) {
     // сначала пробуем мультиязычный поиск
-    products = await searchMultilangProducts(mappedQuery, locale);
+    const params = new URLSearchParams({
+      query: mappedQuery,
+      locale,
+    });
+    const multilangResponse = await api.get(`/api/products/search-multilang?${params.toString()}`);
+    if (multilangResponse.status !== 200) throw new Error("Multilang search failed");
+    products = multilangResponse.data;
 
     // обычный поиск, если multilang ничего не дал
     if (!products.length) {
-      products = await searchProductsByName(mappedQuery);
+      const searchResponse = await api.get(`/api/products/search?name=${mappedQuery}`);
+      if (searchResponse.status !== 200) {
+        if (searchResponse.status === 404 || searchResponse.status === 400) {
+          //нет результатов, не ошибка
+          return [];
+        }
+        throw new Error(`Ошибка поиска продуктов: ${searchResponse.status}`);
+      }
+      products = searchResponse.data;
       // если ничего не найдено —fuse.js
       if (!products.length) {
         const all = await fetchAllProducts();

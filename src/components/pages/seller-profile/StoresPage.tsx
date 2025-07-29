@@ -5,13 +5,14 @@ import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
 import { getTranslations } from 'next-intl/server';
 import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
-import { fetchStores } from '@/services/fetch-stores';
+import {fetchStores, Store} from '@/services/fetch-stores';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
 import CustomBarChart from "./BarChart";
 import CustomLineChart from "./LineChart";
 import { GetWeeklyStatisticsStore, GetMonthyRevenueStore, GetTotalStatisticsStore, GetTop10ProductsStore } from "@/services/store-profile";
 import CustomBarChartHorizontal from './BarChartHorizontal';
+import api from "@/utils/axios";
 
 type Props = {
   storeId: number;
@@ -42,29 +43,34 @@ export default async function StoresPage({ storeId }: Props) {
   }
 
 
-  const stores = await fetchStores(sellerId);
+  const storesResponse = await api.get<Store[]>(`/api/stores/${sellerId}/stores`);
+  const stores: Store[] = storesResponse.data;
   const store = stores.find((s) => s.id === storeId);
 
-  const weeklyStatistics = await GetWeeklyStatisticsStore(storeId);
+  const weeklyStatisticsResponse = await api.get<ChartData[]>(`/api/statistics/weekly-by-sales/${storeId}`);
+  const weeklyStatistics: ChartData[] = weeklyStatisticsResponse.data;
   const transformedWeeklyStatistics = weeklyStatistics.map((item) => ({
     dayOfWeek: item.dayOfWeek,
     quantityOfSales: item.quantityOfSales,
   }));
 
-  const topProducts = await GetTop10ProductsStore(storeId);
-  const transformedtopProducts = topProducts.map((item) => ({
+  const topProductsResponse = await api.get<ChartDataHoriz[]>(`/api/statistics/top-products/${storeId}`);
+  const topProducts: ChartDataHoriz[] = topProductsResponse.data;
+  const transformedTopProducts = topProducts.map((item) => ({
     productName: item.productName,
     quantitySold: item.quantitySold,
   }));
 
-  const monthlyRevenueStatistics = await GetMonthyRevenueStore(storeId);
+  const monthlyRevenueResponse = await api.get<MonthyRevenue[]>(`/api/statistics/revenue/general-monthly/store/${storeId}`);
+  const monthlyRevenueStatistics: MonthyRevenue[] = monthlyRevenueResponse.data;
   const transformedMonthlyRevenueStatistics = monthlyRevenueStatistics.map((item) => ({
     date: item.date,
     thisMonth: item.thisMonth,
-    lastMonth: item.lastMonth
+    lastMonth: item.lastMonth,
   }));
 
-  const totalStatistics: TotalStatisticsStore = await GetTotalStatisticsStore(storeId);
+  const totalStatisticsResponse = await api.get<TotalStatisticsStore>(`/api/statistics/total-statistics/${storeId}`);
+  const totalStatistics: TotalStatisticsStore = totalStatisticsResponse.data;
 
   return (
     <div className="main-div">
@@ -104,8 +110,8 @@ export default async function StoresPage({ storeId }: Props) {
             <div className='child-of-charts-epmty'><p>{locale("noStatisticsAvailable")}</p></div>
           )}
 
-          {transformedtopProducts.length > 0 ? (
-            <CustomBarChartHorizontal data={transformedtopProducts} />
+          {transformedTopProducts.length > 0 ? (
+            <CustomBarChartHorizontal data={transformedTopProducts} />
           ) : (
             <div className='child-of-charts-epmty'><p>{locale("noTopProductsData")}</p></div>
           )}

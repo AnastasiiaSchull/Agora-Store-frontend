@@ -6,6 +6,7 @@ import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 import SellerCard from "@/components/ui/SellerCard";
 import { useTranslations } from "next-intl";
 import FiltrationPanel from "@/components/ui/FiltrationPanel";
+import api from "@/utils/axios";
 
 type Seller = {
     id: number;
@@ -26,9 +27,9 @@ export default function Sellers() {
 
     const fetchSellers = async () => {
         try {
-            const res = await fetch("http://localhost:5193/api/sellers");
-            if (!res.ok) throw new Error("Failed to fetch sellers");
-            const data = await res.json();
+            const res = await api.get("/api/sellers");
+            if (res.status !== 200) throw new Error("Failed to fetch sellers");
+            const data = await res.data;
             setSellers(data);
         } catch (error) {
             console.error("Error fetching sellers:", error);

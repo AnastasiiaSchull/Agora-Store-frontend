@@ -37,7 +37,7 @@ export async function GetFiltredReturns(id: number, field: string, value: string
     }
 }
 
-export async function GetNewReturns(id: number): Promise<ReturnItem[]> {
+export async function GetNewReturns(id: number): Promise<> {
     try {
 
         const response = await fetch(`http://localhost:5193/api/return/get-new-returns-by-store/${id}`);

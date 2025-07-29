@@ -5,6 +5,7 @@ import "@/styles/add-address.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import api from "@/utils/axios";
 
 export default function AddAddress() {
     const [countries, setCountries] = useState([]);
@@ -28,8 +29,8 @@ export default function AddAddress() {
 
         const fetchCountries = async () => {
             try {
-                const res = await fetch("http://localhost:5193/api/countries");
-                const data = await res.json();
+                const res = await api.get("/api/countries");
+                const data = await res.data;
                 setCountries(data);
             } catch (error) {
                 console.error("Error fetching countries:", error);
@@ -47,19 +48,17 @@ export default function AddAddress() {
         e.preventDefault();
 
         try {
-            const res = await fetch("http://localhost:5193/api/addresses/create-address", {
-                method: "POST",
+            const res = await api.post("/api/addresses/create-address", formData, {
                 headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(formData),
+                    "Content-Type": "application/json"
+                }
             });
 
-            if (res.ok) {
+            if (res.status === 200) {
                 router.push("/en/account/addresses");
             } else {
-                const errorData = await res.json();
-                alert("Error: " + errorData.message);
+                const errorData = await res.data;
+                alert("Error: " + errorData);
             }
         } catch (error) {
             console.error("Error adding address:", error);

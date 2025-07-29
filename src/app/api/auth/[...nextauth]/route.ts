@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import { cookies } from 'next/headers'
+import api from "@/utils/axios";
 
 const handler = NextAuth({
 
@@ -23,29 +24,23 @@ const handler = NextAuth({
 
             if (user) {
 
-                const response = await fetch("http://localhost:5193/api/account/google-login", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    credentials: "include",
-                    body: JSON.stringify({
-                        email: user.email,
-                        name: user.name,
-                        image: user.image,
-                        googleId: user.id
-                    }),
-
+                const response = await api.post("/api/account/google-login",{
+                    email: user.email,
+                    name: user.name,
+                    image: user.image,
+                    googleId: user.id
+                }, {
+                    headers: { "Content-Type": "application/json" }
                 });
 
-                if (!response.ok) {
-                    const errorData = await response.json();
+                if (response.status !== 200) {
+                    const errorData = await response.data;
                     console.log(errorData);
                     const cookieStore = await cookies()
                     const locale = cookieStore.get("NEXT_LOCALE")?.value ?? "en";
                     return `/${locale}/login?error=${encodeURIComponent(errorData.message)}`;
                 }
-
-                const data = await response.json();
-                console.log("token: " + data.jwtToken);
+                const data = await response.data;
 
             }
 

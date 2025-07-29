@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
 import {Shipping} from "@/types/seller-profile";
+import api from "@/utils/axios";
 
 interface Props {
     orderItemId: number;
@@ -25,13 +26,9 @@ export default function ShippmentForm({ orderItemId, shippingDTO }: Props) {
         event.preventDefault();
         const id =  shippingDTO.id;
         try {
-            const response = await fetch('http://localhost:5193/api/Shipping/create-shipping', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ orderItemId, trackingNumber, id}),
+            const response = await api.post('/api/Shipping/create-shipping',{ orderItemId, trackingNumber, id}, {
+                headers: { 'Content-Type': 'application/json' }
             });
-            console.log(response);
-            if (!response.ok) throw new Error('Failed to send shipment');
 
              router.refresh();
         } catch (error) {

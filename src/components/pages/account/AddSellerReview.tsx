@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import "@/styles/your-orders.css";
 import SubmitButton from "@/components/ui/SubmitButton";
+import api from "@/utils/axios";
 
 export default function YourSellerReview() {
   const locale = useTranslations("YourOrders");
@@ -37,18 +38,16 @@ export default function YourSellerReview() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch(`http://localhost:5193/api/seller-reviews/${sellerId}/review`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerId: Number(userId),
-          sellerId,
-          rating,
-          comment
-        }),
+      const res = await api.post(`/api/seller-reviews/${sellerId}/review`, {
+        customerId: Number(userId),
+        sellerId,
+        rating,
+        comment
+      }, {
+        headers: { "Content-Type": "application/json" }
       });
 
-      if (!res.ok) throw new Error("Failed to submit review");
+      if (res.status !== 200) throw new Error("Failed to submit review");
 
       setSubmitSuccess(locale("reviewSubmitted") || "Review submitted successfully!");
       setComment('');

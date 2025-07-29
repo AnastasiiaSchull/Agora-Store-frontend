@@ -2,6 +2,7 @@ import ReturnsClient from "@/components/pages/seller-profile/ReturnsClient";
 import { GetFiltredReturns, GetReturns } from "@/services/returns";
 import "@/styles/profile.css";
 import { ReturnItem } from "@/types/seller-profile";
+import api from "@/utils/axios";
 
 export default async function Returns({ searchParams, params, }: {
     params: { id: string };
@@ -18,15 +19,13 @@ export default async function Returns({ searchParams, params, }: {
     const filterValue = (searchParams?.filterValue || "").toLowerCase();
     let data: ReturnItem[] = [];
     if (filterValue == "") {
-        console.log("id store ->" + params.id);
-        data = await GetReturns(parseInt(params.id));
+        const response = await api.get(`/api/return/get-new-returns-by-store/${parseInt(params.id)}`,);
+        data = response.data;
     }
 
     if (filterValue != "") {
-        data = await GetFiltredReturns(
-            parseInt(params.id),
-            filterField,
-            filterValue)
+        const response = await api.get(`/api/return/get-filtered-returns-by-store/id=${parseInt(params.id)}&filterField=${filterField}&filterValue=${filterValue}`);
+        data = response.data;
     }
     const paginatedReturns = data.slice((page - 1) * pageSize, page * pageSize);
 

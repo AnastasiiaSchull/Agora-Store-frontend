@@ -5,6 +5,7 @@ import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLi
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
 import "@/styles/profile.css";
 import {getTranslations} from 'next-intl/server';
+import api from "@/utils/axios";
 
 type SubcategoriesSearchParams = {
     page?: string;
@@ -15,7 +16,9 @@ export default async function SubcategoriesPage(props: {
     searchParams: SubcategoriesSearchParams
 }) {
     const searchParams = props.searchParams;
-    const subcategories = await fetchSubcategories();
+    const response = await api.get("/api/subcategories");
+    if (response.status !== 200) throw new Error("ошибка при получении подкатегории");
+    const subcategories = response?.data;
     const page = parseInt(searchParams?.page || "1");
     const pageSize = parseInt(searchParams?.pageSize || "10");
     const totalCount = subcategories.length;

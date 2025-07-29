@@ -9,8 +9,8 @@ import ShopTable from "./ShopsCharts";
 import SellerProfile from '@/components/pages/seller-profile/SellerProfile';
 import { cookies } from 'next/headers';
 import decryptData from "@/services/session"
-import { GetInfoAbtStores, GetMonthyRevenueGeneral, GetSalesByCategoryGeneral, GetTotalStatisticsGeneral, GetWeeklyStatisticsGeneral } from "@/services/seller-profile";
-import {TotalStatisticsGeneral} from "@/types/seller-profile";
+import {InfoAbtStoresData, SalesByCategory, TotalStatisticsGeneral} from "@/types/seller-profile";
+import api from "@/utils/axios";
 
 async function Dashboard() {
   const locale = await getTranslations("AdminBusiness");
@@ -37,34 +37,39 @@ async function Dashboard() {
   }
 
 
-  const weeklyStatistics = await GetWeeklyStatisticsGeneral(id);
+
+  const weeklyStatisticsResponse = await api.get<ChartData[]>(`/api/statistics/weekly-by-sales-general/${sellerId}`);
+  const weeklyStatistics = weeklyStatisticsResponse.data;
   const transformedWeeklyStatistics = weeklyStatistics.map((item) => ({
     dayOfWeek: item.dayOfWeek,
     quantityOfSales: item.quantityOfSales,
   }));
 
-  const infoAbtStoresStatistics = await GetInfoAbtStores(id);
+  const infoAbtStoresResponse = await api.get<InfoAbtStoresData[]>(`/api/statistics/info-abt-stores/${sellerId}`);
+  const infoAbtStoresStatistics = infoAbtStoresResponse.data;
   const transformedinfoAbtStoresStatistics = infoAbtStoresStatistics.map((item) => ({
     storeName: item.storeName,
     totalOrders: item.totalOrders,
-    totalRevenue: item.totalRevenue
+    totalRevenue: item.totalRevenue,
   }));
 
-
-  const monthlyRevenueStatistics = await GetMonthyRevenueGeneral(id);
+  const monthlyRevenueResponse = await api.get<MonthyRevenue[]>(`/api/statistics/revenue/general-monthly/${sellerId}`);
+  const monthlyRevenueStatistics = monthlyRevenueResponse.data;
   const transformedMonthlyRevenueStatistics = monthlyRevenueStatistics.map((item) => ({
     date: item.date,
     thisMonth: item.thisMonth,
-    lastMonth: item.lastMonth
+    lastMonth: item.lastMonth,
   }));
 
-  const salesByCategoryStatistics = await GetSalesByCategoryGeneral(id);
+  const salesByCategoryResponse = await api.get<SalesByCategory[]>(`/api/statistics/category-sales/${sellerId}`);
+  const salesByCategoryStatistics = salesByCategoryResponse.data;
   const transformedSalesByCategoryStatistics = salesByCategoryStatistics.map((item) => ({
     categoryName: item.categoryName,
-    quantityOfSales: item.quantityOfSales
+    quantityOfSales: item.quantityOfSales,
   }));
 
-  const totalStatistics: TotalStatisticsGeneral = await GetTotalStatisticsGeneral(id);
+  const totalStatisticsResponse = await api.get<TotalStatisticsGeneral>(`/api/statistics/total-statistics-general/${sellerId}`);
+  const totalStatistics: TotalStatisticsGeneral = totalStatisticsResponse.data;
 
 
 

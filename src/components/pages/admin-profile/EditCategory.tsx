@@ -6,6 +6,7 @@ import React, { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import SubmitButton from "@/components/ui/SubmitButton";
 import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
+import api from "@/utils/axios";
 
 type EditCategoryProps = {
     categoryId: string;
@@ -25,9 +26,9 @@ export default function EditCategory({ categoryId }: EditCategoryProps) {
             if (!categoryId) return;
 
             try {
-                const res = await fetch(`http://localhost:5193/api/categories/${categoryId}`);
-                if (!res.ok) throw new Error("Failed to load category");
-                const data = await res.json();
+                const res = await api.get(`/api/categories/${categoryId}`);
+                if (res.status !== 200) throw new Error("Failed to load category");
+                const data = await res.data;
                 setName(data.name || "");
             } catch (error) {
                 console.error("Failed to fetch category:", error);
@@ -42,13 +43,11 @@ export default function EditCategory({ categoryId }: EditCategoryProps) {
 
         setIsLoading(true);
         try {
-            const res = await fetch(`http://localhost:5193/api/categories/${categoryId}`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id: Number(categoryId), name }),
+            const res = await api.put(`/api/categories/${categoryId}`,{ id: Number(categoryId), name }, {
+                headers: { "Content-Type": "application/json" }
             });
 
-            if (!res.ok) throw new Error("Failed to update category");
+            if (res.status !== 200) throw new Error("Failed to update category");
 
             router.push(`/${currentLocale}/admin-profile/categories`);
         } catch (error) {

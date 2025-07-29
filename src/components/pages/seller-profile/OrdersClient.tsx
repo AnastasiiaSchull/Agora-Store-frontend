@@ -10,7 +10,7 @@ import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
 import {useTranslations} from "next-intl";
 import "@/styles/globals.css";
 import "@/styles/profile.css";
-import { useRouter, useSearchParams } from "next/navigation";
+import {useRouter, useSearchParams} from "next/navigation";
 import {OrderItem} from "@/types/seller-profile";
 
 
@@ -33,15 +33,11 @@ export default function OrdersClient({orders, page, pageSize, id, totalCount}: P
     const filterValue = searchParams.get("filterValue") || "";
     const locale = useTranslations("AdminBusiness");
     const handleFilterChange = (field: string, value: string) => {
-
-
         if (filterField === field && filterValue === value) return;
-        console.log(field, value);
         const params = new URLSearchParams(searchParams.toString());
         params.set("filterField", field);
         params.set("filterValue", value);
         params.set("page", "1");
-
         router.push(`?${params.toString()}`);
 
     };
@@ -56,10 +52,10 @@ export default function OrdersClient({orders, page, pageSize, id, totalCount}: P
     }));
 
     const filterOptions = [
-        { value: "name", label: locale("Name") },
-        { value: "status", label: locale("Status") },
-        { value: "date", label: locale("Date") },
-      ];
+        {value: "name", label: locale("Name")},
+        {value: "status", label: locale("Status")},
+        {value: "date", label: locale("Date")},
+    ];
 
     return (
         <>
@@ -80,14 +76,13 @@ export default function OrdersClient({orders, page, pageSize, id, totalCount}: P
                     </div>
 
                     <div className="filtration-export-block">
-                        <FiltrationPanel onFilterChange={handleFilterChange} options={filterOptions} />
+                        <FiltrationPanel onFilterChange={handleFilterChange} options={filterOptions}/>
                         <ExportOrdersPart
                             data={orders}
                             fileName="orders.xlsx"
                             label="EXPORT"
                         />
                     </div>
-
 
 
                     <OrderItems data={transformedOrders}/>

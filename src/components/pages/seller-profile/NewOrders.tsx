@@ -8,6 +8,8 @@ import "@/styles/profile.css";
 import "@/styles/globals.css";
 import {PaginationWithLinks} from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import api from "@/utils/axios";
+import {OrderItem} from "@/types/seller-profile";
 
 interface Props {
     id: number;
@@ -18,7 +20,9 @@ interface Props {
 async function NewOrders({ id, page, pageSize }: Props) {
     const locale = await getTranslations("AdminBusiness");
 
-    const allOrders = await GetNewOrders(id);
+    let allOrders: OrderItem[];
+    const res = await api.get(`/api/order/get-new-orders/${id}`);
+    allOrders = res.data;
     const totalCount = allOrders.length;
 
     const paginatedOrders = allOrders.slice((page - 1) * pageSize, page * pageSize);

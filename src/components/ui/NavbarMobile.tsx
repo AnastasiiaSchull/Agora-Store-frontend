@@ -9,6 +9,7 @@ import MobileMenu from "./MobileMenu";
 import { NavMenu } from "./NavMenu";
 import "@/styles/main.css";
 import { getUserRole, RoleResponse } from "@/services/user";
+import api from "@/utils/axios";
 
 export default function NavbarMobile() {
   const t = useTranslations("Navbar");
@@ -17,9 +18,15 @@ export default function NavbarMobile() {
 
   useEffect(() => {
     const fetchRole = async () => {
-      const roleData: RoleResponse | null = await getUserRole();
-      if (roleData?.role) {
-        setRole(roleData.role);
+
+      const response = await api.get("/api/account/get-user-role", {
+        withCredentials: true,
+      });
+      if(response.status === 200){
+        let roleData: RoleResponse | null = response.data;
+        if(roleData?.role){
+          setRole(roleData.role);
+        }
       }
     };
 

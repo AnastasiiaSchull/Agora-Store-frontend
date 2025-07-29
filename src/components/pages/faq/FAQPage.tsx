@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import "@/styles/faq.css";
+import api from "@/utils/axios";
 
 interface FAQ {
     id: number;
@@ -23,11 +24,11 @@ export default function FAQPage() {
     useEffect(() => {
         const fetchData = async () => {
             const [faqRes, catRes] = await Promise.all([
-                fetch("http://localhost:5193/api/faq/faqs"),
-                fetch("http://localhost:5193/api/faq/categories")
+                api.get("/api/faq/faqs"),
+                api.get("/api/faq/categories")
             ]);
-            const faqsData = await faqRes.json();
-            const catsData = await catRes.json();
+            const faqsData = await faqRes.data;
+            const catsData = await catRes.data;
             setFaqs(faqsData);
             setCategories(catsData);
         };

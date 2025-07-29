@@ -7,9 +7,11 @@ import {useEffect, useState} from "react";
 import "@/styles/profile.css";
 import "@/styles/menu-profile.css";
 import "@/styles/add-product.css";
-import {router} from "next/client";
+import { useRouter } from "next/navigation";
 import {usePathname} from "next/navigation";
 import {ProductForSeller} from "@/types/seller-profile";
+import api from "@/utils/axios";
+import {router} from "next/client";
 
 
 interface Props {
@@ -34,6 +36,7 @@ function  UpdateProduct({ params, product, files }: Props) {
     const [submitSuccess, setSubmitSuccess] = useState("");
     const [isDragOver, setIsDragOver] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const router = useRouter();
 
     const price = product.price.toString().replace(".", ",");
     const [formData, setFormData] = useState({
@@ -51,7 +54,6 @@ function  UpdateProduct({ params, product, files }: Props) {
 
 
     useEffect(() => {
-        console.log(selectedFiles);
         const previews = selectedFiles.map((file) => URL.createObjectURL(file));
         setImagePreviews(previews);
 
@@ -66,13 +68,13 @@ function  UpdateProduct({ params, product, files }: Props) {
         const fetchData = async () => {
             try {
                 const [brandsRes, categoriesRes, subcategoriesRes] = await Promise.all([
-                    fetch("http://localhost:5193/api/brands"),
-                    fetch("http://localhost:5193/api/categories"),
-                    fetch("http://localhost:5193/api/subcategories")
+                    api.get("/api/brands"),
+                    api.get("/api/categories"),
+                    api.get("/api/subcategories")
                 ]);
-                setBrands(await brandsRes.json());
-                setCategories(await categoriesRes.json());
-                setSubcategories(await subcategoriesRes.json());
+                setBrands(brandsRes.data);
+                setCategories(categoriesRes.data);
+                setSubcategories(subcategoriesRes.data);
             } catch (error) {
                 console.error("Error fetching data:", error);
             }
@@ -114,7 +116,7 @@ function  UpdateProduct({ params, product, files }: Props) {
         const files = e.target.files;
         if (files) {
             const selected = Array.from(files);
-            setSelectedFiles(selected);
+            setSelectedFiles(prev => [...prev, ...selected]);
             setFormData(prev => ({
                 ...prev,
                 files: selected
@@ -124,9 +126,7 @@ function  UpdateProduct({ params, product, files }: Props) {
 
     const removeImage = (indexToRemove: number) => {
 
-        console.log("selected " + selectedFiles);
         const updatedFiles = selectedFiles.filter((_, i) => i !== indexToRemove);
-        console.log("updated " + updatedFiles);
         setSelectedFiles(updatedFiles);
         setFormData(prev => ({
             ...prev,
@@ -164,32 +164,23 @@ function  UpdateProduct({ params, product, files }: Props) {
                 form.append("images", file);
             });
 
-            const response = await fetch(`http://localhost:5193/api/products/update/${product.id}`, {
-                method: "PUT",
-                body: form,
-            });
-
-
-            if (!response.ok) {
-                const errorText = await response.text();
-                console.error("Server response:", errorText);
-                throw new Error("Failed to submit product");
-            }
+            const response = await api.put(`/api/products/update/${product.id}`, form);
 
             setSubmitSuccess(locale("productAddedSuccess"));
-            // setFormData({
-            //     id: 0,
-            //     productName: "",
-            //     description: "",
-            //     brandId: 0,
-            //     categoryId: 0,
-            //     subcategoryId: 0,
-            //     price: 0,
-            //     // stockQuantity: "",
-            //     files: []
-            // });
-            // setSelectedFiles([]);
-            // setImagePreviews([]);
+            setFormData({
+                id: 0,
+                productName: "",
+                description: "",
+                brandId: 0,
+                categoryId: 0,
+                subcategoryId: 0,
+                price: 0,
+                stockQuantity:0,
+                imagesPath: "",
+                files: [],
+            });
+            setSelectedFiles([]);
+            setImagePreviews([]);
             setTimeout(() => {
                 router.push(`/${currentLocale}/seller-profile/stores/${params.id}/products`);
             }, 2000);

@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 import Swal from "sweetalert2";
 import { useRouter, usePathname } from "next/navigation";
 import { deleteDiscount } from "@/services/admin-profile"; 
-import { Discount } from "@/types/admin-profile"; 
+import { Discount } from "@/types/admin-profile";
+import api from "@/utils/axios";
 
 interface DiscountsClientProps {
     discounts: Discount[];
@@ -33,8 +34,13 @@ export default function DiscountsClient({ discounts }: DiscountsClientProps) {
 
         if (confirmed.isConfirmed) {
             try {
-                const success = await deleteDiscount(id); 
-                if (success) {
+                const response = await api.delete(`/api/discount/${id}`);
+                let isSuccess = false;
+                if (response.status !== 200) {
+                    throw new Error("Failed to delete discount");
+                }
+                isSuccess = true;
+                if (isSuccess) {
                     await Swal.fire(t("deletedTitle"), t("deletedText"), "success");
                     window.location.reload();
                 } else {

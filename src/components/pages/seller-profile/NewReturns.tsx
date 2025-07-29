@@ -8,6 +8,8 @@ import "@/styles/profile.css";
 import "@/styles/globals.css";
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import api from "@/utils/axios";
+import {ReturnItem} from "@/types/seller-profile";
 
 interface Props {
     id: number;
@@ -18,7 +20,9 @@ interface Props {
 async function NewReturns({ id, page, pageSize }: Props) {
     const locale = await getTranslations("AdminBusiness");
 
-    const allNewReturns = await GetNewReturns(id);
+    let allNewReturns: ReturnItem[];
+    const res = await api.get(`/api/return/get-new-returns-by-store/${id}`);
+    allNewReturns = res.data;
     const totalCount = allNewReturns.length;
 
     const paginatedReturns = allNewReturns.slice((page - 1) * pageSize, page * pageSize);

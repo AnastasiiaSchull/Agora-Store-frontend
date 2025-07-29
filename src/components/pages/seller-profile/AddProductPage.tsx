@@ -9,6 +9,7 @@ import Swal from "sweetalert2";
 import "@/styles/profile.css";
 import "@/styles/menu-profile.css";
 import "@/styles/add-product.css";
+import api from "@/utils/axios";
 
 interface AddProductPageProps {
   storeId: number;
@@ -43,17 +44,19 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
     const fetchData = async () => {
       try {
         const [brandsRes, categoriesRes, subcategoriesRes] = await Promise.all([
-          fetch("http://localhost:5193/api/brands"),
-          fetch("http://localhost:5193/api/categories"),
-          fetch("http://localhost:5193/api/subcategories")
+          api.get("/api/brands"),
+          api.get("/api/categories"),
+          api.get("/api/subcategories")
         ]);
-        setBrands(await brandsRes.json());
-        setCategories(await categoriesRes.json());
-        setSubcategories(await subcategoriesRes.json());
+
+        setBrands(brandsRes.data);
+        setCategories(categoriesRes.data);
+        setSubcategories(subcategoriesRes.data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
     };
+
     fetchData();
   }, []);
 
@@ -119,15 +122,12 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
 
       selectedFiles.forEach(file => data.append("Images", file));
 
-      const res = await fetch("http://localhost:5193/api/products", {
-        method: "POST",
-        body: data,
+      const res = await api.post("/api/products", data, {
+        headers: {
+          "Content-Type": "multipart/form-data", // если `data` — это FormData
+        },
       });
 
-      if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text || "Failed to add product");
-      }
 
       await Swal.fire({
         title: locale("productAddedSuccess"),
@@ -151,7 +151,8 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
 
       router.push(`/${currentLocale}/seller-profile/stores/${storeId}/products`);
     } catch (err: any) {
-      console.error("Submit error:", err);
+      const message = err.response?.data || "Failed to add product";
+      console.error("Submit error:", message);
       await Swal.fire({
         title: locale("storeAddFailed"),
         text: err.message,

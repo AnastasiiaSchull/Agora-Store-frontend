@@ -5,6 +5,7 @@ import "@/styles/update-address.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import api from "@/utils/axios";
 
 type UpdateAddressPageProps = {
     addressId: number;
@@ -35,8 +36,8 @@ export default function UpdateAddress({ addressId }: UpdateAddressPageProps) {
 
         const fetchCountries = async () => {
             try {
-                const res = await fetch("http://localhost:5193/api/countries");
-                const data = await res.json();
+                const res = await api.get("/api/countries");
+                const data = await res.data;
                 setCountries(data);
             } catch (error) {
                 console.error("Error fetching countries:", error);
@@ -54,9 +55,9 @@ export default function UpdateAddress({ addressId }: UpdateAddressPageProps) {
 
         const fetchAddress = async () => {
             try {
-                const res = await fetch(`http://localhost:5193/api/addresses/${addressId}`);
-                if (res.ok) {
-                    const addressData = await res.json();
+                const res = await api.get(`/api/addresses/${addressId}`);
+                if (res.status === 200) {
+                    const addressData = await res.data;
                     setFormData(addressData);
                 } else {
                     console.error("Failed to fetch address data.");
@@ -82,19 +83,17 @@ export default function UpdateAddress({ addressId }: UpdateAddressPageProps) {
         }
 
         try {
-            const res = await fetch(`http://localhost:5193/api/addresses/update-address/${addressId}`, {
-                method: "PUT",
+            const res = await api.put(`/api/addresses/update-address/${addressId}`, { ...formData, id: addressId }, {
                 headers: {
                     "Content-Type": "application/json",
-                },
-                body: JSON.stringify({ ...formData, id: addressId }),
+                }
             });
 
-            if (res.ok) {
+            if (res.status == 200) {
                 router.push("/en/account/addresses");
             } else {
-                const errorData = await res.json();
-                alert("Error: " + errorData.message);
+                const errorData = await res.data;
+                alert("Error: " + errorData);
             }
         } catch (error) {
             console.error("Error updating address:", error);

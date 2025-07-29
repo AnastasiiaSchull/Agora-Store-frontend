@@ -6,6 +6,7 @@ import Swal from "sweetalert2";
 import { deleteSubcategory } from "@/services/subcategories";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
+import api from "@/utils/axios";
 
 interface SubcategoriesClientProps {
     subcategories: Subcategory[];
@@ -33,7 +34,10 @@ export default function SubcategoriesClient({ subcategories }: SubcategoriesClie
 
         if (confirmed.isConfirmed) {
             try {
-                const success = await deleteSubcategory(id);
+                const response = await api.delete(`/api/subcategories/${id}`);
+                let success = false;
+                if(response.status === 200)
+                    success = true;
                 if (success) {
                     await Swal.fire(t("deletedTitle"), t("deletedText"), "success");
                     window.location.reload();

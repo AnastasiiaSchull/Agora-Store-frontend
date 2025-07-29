@@ -9,6 +9,7 @@ import Image from "next/image";
 import { Roboto_Condensed } from "next/font/google";
 import "@/styles/seller-settings.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import api from "@/utils/axios";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
@@ -39,8 +40,8 @@ export default function SellerSettingsPage() {
         };
 
         const loadCountries = async () => {
-            const res = await fetch("http://localhost:5193/api/countries");
-            const data = await res.json();
+            const res = await api.get("/api/countries");
+            const data = await res.data;
             setCountries(data);
         };
 
@@ -48,14 +49,14 @@ export default function SellerSettingsPage() {
             if (!sellerId) return;
 
             const [accountRes, addressRes] = await Promise.all([
-                fetch(`http://localhost:5193/api/account/seller-info/${sellerId}`),
-                fetch(`http://localhost:5193/api/addresses/seller-address/${sellerId}`)
+                api.get(`/api/account/seller-info/${sellerId}`),
+                api.get(`/api/addresses/seller-address/${sellerId}`)
             ]);
 
-            if (!accountRes.ok || !addressRes.ok) return;
+            if (accountRes.status !== 200 || addressRes.status !== 200) return;
 
-            const accountData = await accountRes.json();
-            const addressData = await addressRes.json();
+            const accountData = await accountRes.data;
+            const addressData = await addressRes.data;
 
             setUser({
                 id: accountData.id,
@@ -81,39 +82,34 @@ export default function SellerSettingsPage() {
     }, [sellerId]);
 
     const handleSaveEmail = async () => {
-        await fetch("http://localhost:5193/api/account/update-seller-email", {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userId: sellerId, newEmail: user.email })
+        await api.put("/api/account/update-seller-email", {
+            userId: sellerId,
+            newEmail: user.email
         });
         setIsEditingEmail(false);
     };
 
     const handleSavePhone = async () => {
-        await fetch("http://localhost:5193/api/account/update-seller-phone", {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userId: sellerId, newPhoneNumber: user.phone })
+        await api.put("/api/account/update-seller-phone", {
+            userId: sellerId,
+            newPhoneNumber: user.phone
         });
         setIsEditingPhone(false);
     };
 
     const handleSaveAddress = async () => {
-        await fetch(`http://localhost:5193/api/account/update-seller-address/${sellerId}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                addressId: user.address.id,
-                building: user.address.building,
-                appartement: user.address.appartement,
-                street: user.address.street,
-                city: user.address.city,
-                postalCode: user.address.postalcode,
-                countryId: user.address.countryId
-            })
+        await api.put(`/api/account/update-seller-address/${sellerId}`, {
+            addressId: user.address.id,
+            building: user.address.building,
+            appartement: user.address.appartement,
+            street: user.address.street,
+            city: user.address.city,
+            postalCode: user.address.postalcode,
+            countryId: user.address.countryId
         });
         setIsEditingAddress(false);
     };
+
 
     const menuItems = [
         { name: t("dashboard"), id: "dashboard", href: `/${currentLocale}/seller-profile` },

@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import SubmitButton from "@/components/ui/SubmitButton";
 import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
+import api from "@/utils/axios";
 
 export default function AddCategory() {
     const t = useTranslations("AdminPanel");
@@ -19,13 +20,11 @@ export default function AddCategory() {
     const handleCreate = async () => {
         setIsLoading(true);
         try {
-            const res = await fetch(`http://localhost:5193/api/categories`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ name }),
+            const res = await api.post(`/api/categories`, { name }, {
+                headers: { "Content-Type": "application/json" }
             });
 
-            if (!res.ok) throw new Error("Failed to create category");
+            if (res.status !== 200) throw new Error("Failed to create category");
 
             router.push(`/${currentLocale}/admin-profile/categories`);
         } catch (error) {

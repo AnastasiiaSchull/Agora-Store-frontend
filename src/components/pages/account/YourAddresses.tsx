@@ -7,6 +7,7 @@ import { fetchUserProfile, UserInfo } from "@/services/user";
 import "@/styles/your-addresses.css";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import api from "@/utils/axios";
 
 interface Address {
     id: number;
@@ -36,11 +37,10 @@ export default function YourAddresses() {
                 const userId = parseInt(storedUserId, 10);
 
                 const [addressesRes, profile] = await Promise.all([
-                    fetch(`http://localhost:5193/api/addresses/user/${userId}`, {
-                        credentials: "include",
+                    api.get(`/api/addresses/user/${userId}`, {
                     }).then((res) => {
-                        if (!res.ok) throw new Error(`Ошибка запроса: ${res.status}`);
-                        return res.json();
+                        if (res.status !== 200) throw new Error(`Ошибка запроса: ${res.status}`);
+                        return res.data;
                     }),
 
                     fetchUserProfile(userId.toString()),
@@ -68,12 +68,9 @@ export default function YourAddresses() {
         if (!confirmDelete) return;
 
         try {
-            const res = await fetch(`http://localhost:5193/api/addresses/${id}`, {
-                method: "DELETE",
-                credentials: "include",
-            });
+            const res = await api.delete(`/api/addresses/${id}`);
 
-            if (res.ok) {
+            if (res.status == 200) {
                 alert(t("deleteSuccess"));
                 setAddresses(prev => prev.filter(addr => addr.id !== id));
             } else {

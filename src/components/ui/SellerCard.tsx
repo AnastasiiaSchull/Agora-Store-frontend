@@ -2,6 +2,7 @@ import React from "react";
 import "@/styles/admin-profile.css";
 import { useTranslations } from "next-intl";
 import Swal from "sweetalert2";
+import api from "@/utils/axios";
 
 type Props = {
     id: number;
@@ -33,11 +34,9 @@ export default function SellerCard({ id, name, surname, isBlocked }: Props) {
         if (!confirmResult.isConfirmed) return;
 
         try {
-            const res = await fetch(`http://localhost:5193/api/sellers/${action}/${id}`, {
-                method: "PUT"
-            });
+            const res = await api.put(`http://localhost:5193/api/sellers/${action}/${id}`);
 
-            if (!res.ok) throw new Error(`Failed to ${action} seller`);
+            if (res.status !== 200) throw new Error(`Failed to ${action} seller`);
 
             await Swal.fire({
                 icon: "success",

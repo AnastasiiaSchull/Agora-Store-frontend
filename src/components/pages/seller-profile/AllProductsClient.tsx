@@ -36,7 +36,6 @@ export default function AllProductsClient({products, page, pageSize, id, totalCo
 
 
         if (filterField === field && filterValue === value) return;
-        console.log(field, value);
         const params = new URLSearchParams(searchParams.toString());
         params.set("filterField", field);
         params.set("filterValue", value);

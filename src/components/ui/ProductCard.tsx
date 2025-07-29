@@ -13,7 +13,6 @@ import Spinner from "@/components/ui/Spinner";
 import { useState } from "react";
 
 export function ProductCard({ product }: { product: Product }) {
-  console.log("ProductCard data:", product);
 
   const rating = Math.round(product.rating);
   const locale = useLocale();

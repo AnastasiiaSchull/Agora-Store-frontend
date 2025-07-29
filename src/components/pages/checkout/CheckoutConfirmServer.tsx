@@ -10,6 +10,7 @@ import {Cart, ProductForBasket, ProductForCheckout} from "@/types/account";
 import {GetProductsByIds, GetProductsByIdsForCheckout} from "@/services/products";
 import SubmitButton from "@/components/pages/checkout/SubmitButton";
 import GiftCardCodeForm from "@/components/pages/checkout/GiftCardCodeForm";
+import api from "@/utils/axios";
 
 interface Props {
     data: string;
@@ -22,7 +23,10 @@ async function CheckoutConfirmServer(props: { searchParams: Props }) {
     const customerId = cookieStore.get('id')?.value ?? "";
     const userId: number = Number((await decryptData(id)) ?? "");
     const customerIdNumber: number = Number((await decryptData(customerId)) ?? "");
-    const user = await fetchUserProfile(userId.toString());
+    const response = await api.get(`/api/account/get-user/${userId}`, {
+        withCredentials: true
+    });
+    const user = response.data;
     const raw = props.searchParams.data;
 
     let data: Cart[] = [];
@@ -37,14 +41,13 @@ async function CheckoutConfirmServer(props: { searchParams: Props }) {
     }
 
     let products: ProductForCheckout[];
-    products = await GetProductsByIdsForCheckout(data);
-    // let total = 0;
-    // data.forEach((item) => {
-    //     total += item.deliveryPrice;
-    // })
-    // products.forEach((item) => {
-    //     total += item.price;
-    // })
+    const responseOfProducts = await api.post("/api/products/get-by-ids-for-checkout/", data, {
+        headers: {
+            "Content-Type": "application/json",
+        }
+    });
+
+   products = responseOfProducts.data;
 
     return (
         <div>

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { sendFeedback } from "@/services/customer-service";
+import api from "@/utils/axios";
 
 export default function CustomerService() {
   const t = useTranslations("CustomerService");
@@ -31,11 +32,15 @@ export default function CustomerService() {
     setSubmitSuccess("");
 
     try {
-      const message = await sendFeedback(formData);
-      setSubmitSuccess(message);
+      const response = await api.post("/api/feedback", formData, {
+        headers: {
+          "Content-Type": "application/json",
+        }
+      });
+      setSubmitSuccess(response.data);
       setFormData({ name: "", email: "", message: "" });
     } catch (error: any) {
-      setSubmitError(error.message || "An error occurred");
+      setSubmitError(error || "An error occurred");
     } finally {
       setIsSubmitting(false);
     }
