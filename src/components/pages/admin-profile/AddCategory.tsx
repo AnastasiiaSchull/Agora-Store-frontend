@@ -41,7 +41,7 @@ export default function AddCategory() {
             </div>
 
             <div className="edit-content">
-                <h1 className="page-title">{t("addCategory")}</h1>
+                <h1 className="admin-page-title">{t("addCategory")}</h1>
 
                 <form
                     onSubmit={(e) => {
@@ -59,7 +59,7 @@ export default function AddCategory() {
                     />
 
                     <div style={{ marginTop: "50px" }}>
-                        <SubmitButton isLoading={isLoading} color="white" />
+                        <SubmitButton isLoading={isLoading} color="white" className="admin-submit-btn" />
                     </div>
                 </form>
             </div>

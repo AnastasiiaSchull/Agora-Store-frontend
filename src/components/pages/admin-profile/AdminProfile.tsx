@@ -7,6 +7,7 @@ import "@/styles/admin-profile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
+import Spinner from "@/components/ui/Spinner";
 
 const robotoCondensed = Roboto_Condensed({
   subsets: ["latin"],
@@ -19,12 +20,18 @@ function AdminProfile() {
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
   const router = useRouter();
+  const [navigatingTo, setNavigatingTo] = useState<string | null>(null);
 
   const handleNavigation = (url: string) => {
-    router.push(url);
+    setNavigatingTo(url);
+    requestAnimationFrame(() => {
+      router.push(url);
+    });
   };
 
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) => {
+    return navigatingTo === href;
+  };
 
   const menuItems = [
     {
@@ -41,11 +48,35 @@ function AdminProfile() {
       name: locale("category"),
       id: "category",
       href: `/${currentLocale}/admin-profile/categories`,
+      subItems: [
+        {
+          name: locale("allCategories"),
+          id: "listCategories",
+          href: `/${currentLocale}/admin-profile/categories`,
+        },
+        {
+          name: "+ " + locale("+addCategory"),
+          id: "+ddCategory",
+          href: `/${currentLocale}/admin-profile/categories/add`,
+        },
+      ],
     },
     {
       name: locale("subcategory"),
       id: "subcategory",
       href: `/${currentLocale}/admin-profile/subcategories`,
+      subItems: [
+        {
+          name: locale("allSubcategories"),
+          id: "listSubcategories",
+          href: `/${currentLocale}/admin-profile/subcategories`,
+        },
+        {
+          name: "+ " + locale("addSubcategory"),
+          id: "addSubcategory",
+          href: `/${currentLocale}/admin-profile/subcategories/add`,
+        },
+      ],
     },
     {
       name: locale("discount"),
@@ -65,9 +96,9 @@ function AdminProfile() {
       ],
     },
     {
-        name: "Chat",
-        id: "chat",
-        href: `/${currentLocale}/admin-profile/chat`,
+      name: "Chat",
+      id: "chat",
+      href: `/${currentLocale}/admin-profile/chat`,
     },
   ];
 
@@ -75,7 +106,7 @@ function AdminProfile() {
     <div className="sidebar">
       <Link href="/" className="logo">
         <Image
-          src="/icons/agora.svg"
+          src="/icons/agora_white.svg"
           alt="Agora Logo"
           width={120}
           height={30}
@@ -86,9 +117,8 @@ function AdminProfile() {
           <Link
             href={item.href}
             className={`${robotoCondensed.className} menu-item ${
-              isActive(item.href) ? "active" : ""
+              !item.subItems && isActive(item.href) ? "active" : ""
             }`}
-            // onClick={() => handleNavigation(item.href)}
             onClick={(e) => {
               if (item.subItems) {
                 e.preventDefault();
@@ -98,11 +128,26 @@ function AdminProfile() {
               }
             }}
           >
-            {item.name}
-            {item.subItems && (
-              <span className="arrow">
-                {openSubMenu === item.id ? "▲" : "▼"}
-              </span>
+           
+            {item.subItems ? (
+              <>
+                {item.name}
+                <span className="arrow">
+                  {openSubMenu === item.id ? "▲" : "▼"}
+                </span>
+              </>
+            ) : navigatingTo === item.href ? (
+              <div
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <Spinner size="small" color="#fff" />
+              </div>
+            ) : (
+              item.name
             )}
           </Link>
           {item.subItems && openSubMenu === item.id && (
@@ -116,7 +161,23 @@ function AdminProfile() {
                   }`}
                   onClick={() => handleNavigation(sub.href)}
                 >
-                  {sub.name}
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+
+                      justifyContent: "center",
+                      width: "100%",
+                      minHeight: "30px",
+                      paddingTop: "5px",
+                    }}
+                  >
+                    {navigatingTo === sub.href ? (
+                      <Spinner size="small" color="#fff" />
+                    ) : (
+                      sub.name
+                    )}
+                  </span>
                 </Link>
               ))}
             </div>

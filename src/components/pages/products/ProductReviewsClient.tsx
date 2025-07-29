@@ -7,19 +7,29 @@ import { BasicProductReview } from "@/types/product-review";
 import StarRating from "@/components/ui/StarRating";
 import "@/styles/reviews.css";
 import Spinner from "@/components/ui/Spinner";
+import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 
 export default async function ProductRewiewsClient({
   product,
-  reviews
+  reviews,
+  searchParams
 }: {
   product: Product;
   reviews: BasicProductReview[];
+  searchParams?: {
+    page?: string;
+    pageSize?: string;
+  };
 }) {
   const t = useTranslations("Customer Review");
   const l = useTranslations("AdminBusiness");
   const locale = useLocale();
+  const page = parseInt(searchParams?.page || "1");
+  const pageSize = parseInt(searchParams?.pageSize || "10");
 
   const totalReviews = reviews.length;
+  const paginatedReviews = reviews.slice((page - 1) * pageSize, page * pageSize);
 
   const ratingCounts = [1, 2, 3, 4, 5].map((rating) => ({
     rating,
@@ -85,12 +95,22 @@ export default async function ProductRewiewsClient({
           ))}
         </div>
       </div>
-
+      {reviews.length > 0 && (
+        <>
+          <div className={"pagination-select"}>
+            <PaginationClientSelect
+              page={page}
+              pageSize={pageSize}
+              totalCount={totalReviews}
+            />
+          </div>
+        </>
+      )}
       <div className="review-list">
         {reviews.length === 0 ? (
-          <p>{t("noReviewsYet")}</p> 
+          <p>{t("noReviewsYet")}</p>
         ) : (
-          reviews.map((review, index) => (
+          paginatedReviews.map((review, index) => (
             <div key={index} className="reviewContainer">
               <br />
               <div className="reviewAuthor">
@@ -105,6 +125,22 @@ export default async function ProductRewiewsClient({
           ))
         )}
       </div>
+      {reviews.length > 0 && (
+        <>
+          <div className="pagination">
+            <PaginationWithLinks
+              page={page}
+              pageSize={pageSize}
+              totalCount={totalReviews}
+              pageSearchParam="page"
+              pageSizeSelectOptions={{
+                pageSizeSearchParam: "pageSize",
+                pageSizeOptions: [1, 2, 20],
+              }}
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 }

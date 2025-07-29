@@ -240,6 +240,10 @@
     "deleteFailed": "Не вдалося видалити категорію",
     "deletedMessage": "Категорію видалено.",
     "errorTitle": "Помилка!",
+    "allCategories": "Усі категорії",
+    "+addCategory": "Додати категорію",
+    "allSubcategories": "Усі підкатегорії",
+    "addSubcategory": "Додати підкатегорію",
     "ADD SUBCATEGORY": "ДОДАТИ ПІДКАТЕГОРІЮ",
     "UPDATE SUBCATEGORY": "ОНОВЛЕННЯ ПІДКАТЕГОРІЇ",
     "Name": "Назва",
@@ -288,7 +292,11 @@
     "UPDATEDISCOUNT": "ОНОВИТИ ЗНИЖКУ",
     "discountUpdatedSuccess": "Знижку успішно оновлено!",
     "discountCreatedSuccess": "Знижку успішно створено!",
-    "discountNotFound": "Знижку не знайдено"
+    "discountNotFound": "Знижку не знайдено",
+    "appliesTo": "Застосовується до",
+    "actions": "Дії",
+    "selectAtLeastOneTarget": "Будь ласка, оберіть хоча б одну опцію",
+    "selectTargetDescription": "Ви повинні вибрати одну з опцій: категорії, підкатегорії, бренди або всі товари"
   },
   "RegisterUser": {
     "title": "СТВОРИТИ АКАУНТ",

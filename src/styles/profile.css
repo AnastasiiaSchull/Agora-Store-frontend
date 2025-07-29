@@ -7,6 +7,7 @@ body {
 .main-div {
   display: flex;
   height: 100%;
+  height: 100vh;
   width: 100%;
   /*margin: 0 auto;*/
   min-width: 100vw;
@@ -444,3 +445,4 @@ input[type="submit"] {
     left: 36%;
   }
 }
+

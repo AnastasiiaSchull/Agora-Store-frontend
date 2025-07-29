@@ -4,11 +4,20 @@ import ProductReviewsClient from "@/components/pages/products/ProductReviewsClie
 import {fetchProductReviewsByProductId} from '@/services/fetch-product-reviews';
 import api from "@/utils/axios";
 
-export default async function ProductRewiewsPage({ id }: { id: string }) {
-  const product = await GetProduct(id);
+export default async function ProductRewiewsPage({
+  params,
+  searchParams,
+}: {
+  params: { id: string };
+  searchParams?: {
+    page?: string;
+    pageSize?: string;
+  };
+}) {
+  const product = await GetProduct(params.id);
   if (!product) return notFound();
 
-  const productId = Number(id);
+  const productId = Number(params.id);
 
   const response = await api.get(`/api/product-reviews/product/${productId}`);
   if (response.status !== 200) {
@@ -18,8 +27,10 @@ export default async function ProductRewiewsPage({ id }: { id: string }) {
   const reviews = response.data;
   return (
     <ProductReviewsClient
-          product={product}
-          reviews={reviews}/>
+      product={product}
+      reviews={reviews}
+      searchParams={searchParams}
+    />
   );
 }
 

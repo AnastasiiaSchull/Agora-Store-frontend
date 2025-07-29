@@ -275,11 +275,16 @@
     "deleteFailed": "Failed to delete category",
     "deletedMessage": "Category has been deleted.",
     "errorTitle": "Error!",
+    "allCategories": "All Categories",
+    "+addCategory": "Add Category",
+    "allSubcategories": "All Subcategories",
+    "addSubcategory": "Add Subcategory",
     "ADD SUBCATEGORY": "ADD SUBCATEGORY",
     "UPDATE SUBCATEGORY": "UPDATE SUBCATEGORY",
     "Name": "Name",
     "Select category": "Select category",
     "Successfully updated": "Successfully updated",
+    "Successfully created": "Successfully created",
     "SUBCATEGORY": "SUBCATEGORY",
     "deleteConfirmTitle": "Are you sure?",
     "deleteConfirmText": "This subcategory will be deleted.",
@@ -323,7 +328,11 @@
     "UPDATEDISCOUNT": "UPDATE DISCOUNT",
     "discountUpdatedSuccess": "Discount successfully updated!",
     "discountCreatedSuccess": "Discount successfully created!",
-    "discountNotFound": "Discount not found"
+    "discountNotFound": "Discount not found",
+    "appliesTo": "Applies to",
+    "actions": "Actions",
+    "selectAtLeastOneTarget": "Please select at least one option",
+    "selectTargetDescription": "You must choose one of: categories, subcategories, brands or all products"
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",
@@ -444,7 +453,6 @@
     "Phone number": "Phone number",
     "Orders": "Orders",
     "Returns": "Returns"
-
   },
   "SecurityPage": {
     "title": "LOGIN & SECURITY",

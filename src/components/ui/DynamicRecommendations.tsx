@@ -9,12 +9,38 @@ import type { Product } from "@/types/product";
 import { useTranslations } from "next-intl";
 import Spinner from "@/components/ui/Spinner";
 import "@/styles/spinner.css";
+import { fetchDiscounts } from "@/services/admin-profile";
+import type { Discount } from "@/types/admin-profile";
 import api from "@/utils/axios";
 
 export default function DynamicRecommendations() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [discounts, setDiscounts] = useState<Discount[]>([]);
   const [loading, setLoading] = useState(true);
   const t = useTranslations("Recommendations");
+
+  useEffect(() => {
+    async function loadDiscounts() {
+      const data = await fetchDiscounts();
+      setDiscounts(data);
+    }
+    loadDiscounts();
+  }, []);
+
+  const getDiscountForProduct = (product: Product): Discount | null => {
+    return (
+      discounts.find((d) => d.products?.some((p) => p.id === product.id)) ??
+      discounts.find((d) =>
+        d.subcategories?.some((s) => s.id === product.subcategoryId)
+      ) ??
+      discounts.find((d) =>
+        d.categories?.some((c) => c.id === product.categoryId)
+      ) ??
+      discounts.find((d) => d.brands?.some((b) => b.id === product.brandId)) ??
+      discounts.find((d) => d.allProducts) ??
+      null
+    );
+  };
 
   useEffect(() => {
     const queries: string[] = JSON.parse(
@@ -48,11 +74,11 @@ export default function DynamicRecommendations() {
   }, []);
 
   return (
-    <section className="recommendations">      
-      <div style={{ display: "flex", alignItems: "center",  gap: "8px" }}>
+    <section className="recommendations">
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
         <h2 className="recommendations-title">{t("title")}</h2>
         <div className="spinner-inline-right">
-        {loading && <Spinner size="small" />}
+          {loading && <Spinner size="small" />}
         </div>
       </div>
       {loading ? (
@@ -60,18 +86,23 @@ export default function DynamicRecommendations() {
       ) : products.length === 0 ? (
         <p>No recommendations</p>
       ) : (
-      <div className="recommendations-grid">
-        {products.map((product) => (
-          <RecommendationCard
-            key={product.id}
-            id={product.id}
-            title={product.name || "Unnamed Product"}
-            image={product.imagePath ?? "/default-product.png"}
-            rating={product.rating || 0}
-            price={`$${product.price ?? "0.00"}`}
-            />
-        ))}
-      </div>
+        <div className="recommendations-grid">
+          {products.map((product) => {
+            const discount = getDiscountForProduct(product);
+            return (
+              <RecommendationCard
+                key={product.id}
+                id={product.id}
+                title={product.name || "Unnamed Product"}
+                image={product.imagePath ?? "/default-product.png"}
+                rating={product.rating || 0}
+                price={`$${product.price ?? "0.00"}`}
+                product={product}
+                discount={discount}
+              />
+            );
+          })}
+        </div>
       )}
     </section>
   );

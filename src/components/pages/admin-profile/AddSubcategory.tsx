@@ -1,4 +1,4 @@
-import "@/styles/profile.css";
+
 import "@/styles/admin-profile.css";
 import {Roboto_Condensed} from "next/font/google";
 import {getTranslations} from "next-intl/server";
@@ -17,10 +17,10 @@ async function AddSubcategory() {
     return (
       <div>
           <div className={"main-div"}>
-              <div className="left-section">
+              <div className="sidebar">
                   <AdminProfile/>
               </div>
-              <div className="right-section background-image" >
+              <div className="background-image admin-content" >
                   <h1 className={`${robotoCondensed.className}`}>{locale("ADD SUBCATEGORY")}</h1>
                   <SubcategoryForm categories={categories} subcategory={null}/>
               </div>

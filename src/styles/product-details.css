@@ -126,7 +126,7 @@
   width: 100%;
 }
 
-.btn {
+.detail-btn {
   width: 100%;
   padding: 6px 0 !important;
 }
@@ -214,9 +214,11 @@
     padding-left: 1rem;
     padding-right: 1rem;
   }
-  .product-info {  
+  
+  .detail-product-info {  
     padding-right: 1rem;
     padding-top:0 !important;
+    align-items: flex-start !important;
   }
   .title {
     font-size: 1.2rem;
@@ -252,8 +254,9 @@
   .product-gallery {
     display: none;
   }
-  .btn {
+  .detail-btn {
     height: 40px;
+    width:115px;
   }
 }
 

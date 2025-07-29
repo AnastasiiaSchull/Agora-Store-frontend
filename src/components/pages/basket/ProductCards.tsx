@@ -287,11 +287,11 @@ function ProductCards({products}: Props) {
                             <div className="info-right">
                                 {item.discountedPrice ? (
                                     <p className="price">
-                                        <span className="old-price">${item.price}</span>{" "}
-                                        <span style={{color: "red"}}>${item.discountedPrice}</span>
+                                        <span className="old-price">${item.price.toFixed(2)}</span>{" "}
+                                        <span style={{color: "red"}}>${item.discountedPrice.toFixed(2)}</span>
                                     </p>
                                 ) : (
-                                    <p className="price">${item.price}</p>
+                                    <p className="price">${item.price.toFixed(2)}</p>
                                 )}
 
                                 <div className="actions">
@@ -311,8 +311,8 @@ function ProductCards({products}: Props) {
                             const options: JSX.Element[] = [];
                             item.deliveryOptions.forEach((deliveryOption, i) => {
                                 options.push(
-                                    <option key={i} value={`${deliveryOption.id}&${deliveryOption.price}`}>
-                                        {deliveryOption.type} ${deliveryOption.price}
+                                    <option key={i} value={`${deliveryOption.id}&${deliveryOption.price.toFixed(2)}`}>
+                                        {deliveryOption.type} ${deliveryOption.price.toFixed(2)}
                                     </option>
                                 );
                             });
@@ -321,7 +321,7 @@ function ProductCards({products}: Props) {
                                 <div className="delivery-option">
                                     <strong>Delivery Option: </strong>
                                     <select
-                                        onChange={(e) => handleSelectedDelivery(e.target.value, item.id, item.discountedPrice ?? item.price)}>
+                                        onChange={(e) => handleSelectedDelivery(e.target.value, item.id, item.discountedPrice.toFixed(2) ?? item.price.toFixed(2))}>
                                         <option value={0}>Select delivery option</option>
                                         {options}
                                     </select>
@@ -337,7 +337,7 @@ function ProductCards({products}: Props) {
             ))}
             <div className={"subtotal-container"}>
                 <p style={{fontSize: "20px", fontWeight: "400", margin: "30px 30px 30px auto"}}>{t("Subtotal:")}
-                    <strong>${subtotal}</strong></p>
+                    <strong>${subtotal.toFixed(2)}</strong></p>
             </div>
             <div style={{display: "flex", justifyContent: "space-between"}}>
                 <button className={"submit-btn btn"} onClick={handleCheckout}>{t("PROCEED TO CHECKOUT")}</button>

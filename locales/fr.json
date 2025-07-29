@@ -238,6 +238,10 @@
     "deleteFailed": "Échec de la suppression de la catégorie",
     "deletedMessage": "La catégorie a été supprimée.",
     "errorTitle": "Erreur!",
+    "allCategories": "Toutes les catégories",
+    "+addCategory": "Ajouter une catégorie",
+    "allSubcategories": "Toutes les sous-catégories",
+    "addSubcategory": "Ajouter une sous-catégorie",
     "ADD SUBCATEGORY": "AJOUTER UNE SOUS-CATÉGORIE",
     "UPDATE SUBCATEGORY": "MISE À JOUR DE LA SOUS-CATÉGORIE",
     "Name": "Nom",
@@ -286,7 +290,11 @@
     "UPDATEDISCOUNT": "MODIFIER LA REMISE",
     "discountUpdatedSuccess": "Remise mise à jour avec succès !",
     "discountCreatedSuccess": "Remise créée avec succès !",
-    "discountNotFound": "Remise introuvable"
+    "discountNotFound": "Remise introuvable",
+    "appliesTo": "S'applique à",
+    "actions": "Actions",
+    "selectAtLeastOneTarget": "Veuillez sélectionner au moins une option",
+    "selectTargetDescription": "Vous devez choisir l'une des options : catégories, sous-catégories, marques ou tous les produits"
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

@@ -238,6 +238,10 @@
     "deleteFailed": "Kategorie konnte nicht gelöscht werden",
     "deletedMessage": "Kategorie wurde gelöscht.",
     "errorTitle": "Fehler!",
+    "allCategories": "Alle Kategorien",
+    "+addCategory": "Kategorie hinzufügen",
+    "allSubcategories": "Alle Unterkategorien",
+    "addSubcategory": "Unterkategorie hinzufügen",
     "ADD SUBCATEGORY": "UNTERKATEGORIE HINZUFÜGEN",
     "UPDATE SUBCATEGORY": "UNTERKATEGORIE AKTUALISIEREN",
     "Name": "Titel",
@@ -286,7 +290,11 @@
     "UPDATEDISCOUNT": "RABATT BEARBEITEN",
     "discountUpdatedSuccess": "Rabatt erfolgreich aktualisiert!",
     "discountCreatedSuccess": "Rabatt erfolgreich erstellt!",
-    "discountNotFound": "Rabatt nicht gefunden"
+    "discountNotFound": "Rabatt nicht gefunden",
+    "appliesTo": "Gilt für",
+    "actions": "Aktionen",
+    "selectAtLeastOneTarget": "Bitte wählen Sie mindestens eine Option",
+    "selectTargetDescription": "Sie müssen eine der folgenden Optionen wählen: Kategorien, Unterkategorien, Marken oder alle Produkte"
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",

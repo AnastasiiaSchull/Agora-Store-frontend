@@ -1,4 +1,3 @@
-import "@/styles/profile.css";
 import "@/styles/admin-profile.css";
 import {getTranslations} from "next-intl/server";
 import {GetCategories, GetSubcategory} from "@/services/admin-profile";
@@ -21,13 +20,13 @@ async function UpdateSubcategory({subcategoryId}: Props) {
     return (
         <div>
             <div className={"main-div"}>
-                <div className="left-section">
+                <div className="sidebar">
 
                     <AdminProfile/>
 
 
                 </div>
-                <div className="right-section background-image">
+                <div className="content-subcategory background-image">
                     <h1 className={`${robotoCondensed.className}`}>{locale("UPDATE SUBCATEGORY")}</h1>
                     <SubcategoryForm categories={categories} subcategory={subcategory}/>
                 </div>

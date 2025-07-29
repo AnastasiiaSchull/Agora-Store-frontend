@@ -1,6 +1,5 @@
 .form {
   display: flex;
-  padding: 2.5rem; /* 40px */
   flex-direction: column;
   gap: 1.25rem; /* 20px */
 }
@@ -30,11 +29,16 @@
   }
 }
 
-/*body{*/
-/*    margin: 0;*/
-/*    padding: 0;*/
-/*}*/
 
+body {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+div {
+  unicode-bidi: normal  !important;
+}
 .sidebar {
   width: 330px;
   background: #181818;
@@ -42,7 +46,7 @@
   flex-direction: column;
   align-items: center;
   padding-top: 1.25rem; /* 20px */
-  /*min-height: 100vh;*/
+  min-height: 100vh;
 }
 
 .logo {
@@ -73,7 +77,6 @@
   font-size: 1.875rem; /* 30px */
   font-weight: 600;
   text-align: left;
-  /*padding-left: 110px;*/
   padding: 0 3.4375rem; /* 55px */
   border: none;
   cursor: pointer;
@@ -84,20 +87,19 @@
   background: #ffb000;
 }
 
-.content {
+.admin-content {
   flex: 1;
-  padding: 3.125rem; /* 50px */
+  padding-top: 3.125rem !important; /* 50px */
+  padding-left: 40px !important;
   position: relative;
 }
 
-.page-title {
+.admin-page-title h1 {
   font-size: 2.5rem; /* 40px */
   font-weight: 600;
   text-transform: uppercase;
-  /* margin: 50px 64px 0px 64px; */
-  /*padding: 50px 0 0 64px;
-    text-align: left;*/
-  margin-top: -0.625rem; /* -10px */
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .store-name {
@@ -132,7 +134,7 @@
   align-items: center;
   border: none;
   color: white;
-  font-size: 1.4375rem; /* 23px */
+  font-size: 1.4375rem !important; /* 23px */
   text-align: left;
   padding: 0 3.4375rem; /* 55px */
   cursor: pointer;
@@ -147,6 +149,10 @@ a {
   text-decoration: none;
 }
 
+.submenu-item span {
+  font-size: 1.4375rem !important;
+}
+
 .page-container {
   display: flex;
   flex-direction: row;
@@ -156,6 +162,7 @@ a {
 .edit-content {
   flex: 1;
   padding: 3.125rem; /* 50px */
+  padding-left: 40px;
   background-image: url("/images/Add Delivery Options.png");
   background-size: cover;
   background-position: center;
@@ -245,7 +252,7 @@ a {
 .categories-list {
   display: flex;
   flex-direction: column;
-  gap: 0.9375rem; /* 15px */
+  gap: 0.9375rem;  /* 15px */
   margin-top: 1.875rem; /* 30px */
 }
 
@@ -267,6 +274,11 @@ a {
   font-size: 1rem;
   cursor: pointer;
   border: none;
+}
+
+.category-actions {
+  display: flex;
+  gap: 0.625rem;
 }
 
 .edit-btn {
@@ -321,90 +333,113 @@ a {
 }
 
 .seller-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.3rem 1.5625rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.2s ease;
-    color: inherit;
-    width: 70%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 1.5625rem !important;
+  font-size: 1.25rem;
+  font-weight: 600;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease;
+  color: inherit;
+  width: 70%;
 }
 
 .category-actions button {
-    margin-left: 0.9375rem;
-    font-size: 1rem;
-    cursor: pointer;
-    border: none;
+  margin-left: 0.9375rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
 }
 
-.filter {
-    text-align: right;
+.admin-filter {
+  text-align: right;
+  margin-top: -40px;
+  margin-bottom: 40px;
+  margin-right: 100px;
 }
 
 .header-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: -2.5rem;
-    width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -2.5rem;
+  width: 100%;
 }
 
 .sellers-title {
-    font-size: 2.5rem; /* 40px */
-    font-weight: 600;
-    text-transform: uppercase;
-    /* margin: 50px 64px 0px 64px; */
-    /*padding: 50px 0 0 64px;*/
-    /*text-align: left;*/
-    margin-top: -0.625rem;  /*-10px */
-    margin-left: -4rem;
+  font-size: 2.5rem; /* 40px */
+  font-weight: 600;
+  text-transform: uppercase;
 }
-
+.sellers-title h1 {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+h1 {
+  padding: 0 !important;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
 .chat-grid {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
-    font-family: sans-serif;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-family: sans-serif;
+  gap: 20px;
 
-    height: 60vh;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #FBBA05 #e0e0e0;
+  height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #fbba05 #e0e0e0;
 }
 
 .chat-grid::-webkit-scrollbar {
-    width: 8px;
+  width: 8px;
 }
 
 .chat-grid::-webkit-scrollbar-track {
-    background: #e0e0e0;
+  background: #e0e0e0;
 }
 
 .chat-grid::-webkit-scrollbar-thumb {
-    background-color: #FBBA05;
-    border-radius: 8px;
+  background-color: #fbba05;
+  border-radius: 8px;
 }
 
 .chat-title {
-    text-align: left;
-    font-size: 32px;
-    font-weight: bold;
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
-    font-family: sans-serif;
-    gap: 20px;
+  text-align: left;
+  font-size: 32px;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-family: sans-serif;
+  gap: 20px;
 }
 
 .chat-input-wrapper {
+  position: relative;
+  max-width: 1000px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 40px 10px 50px;
+  font-size: 16px;
+  border: 1.5px solid #ccc;
+  outline: none;
+}
+
+.chat-finish-wrapper {
     position: relative;
     max-width: 1000px;
     margin: 20px auto 0;
@@ -413,108 +448,142 @@ a {
     align-items: center;
 }
 
-.chat-input {
+.finish-button {
     flex: 1;
     padding: 10px 40px 10px 50px;
     font-size: 16px;
     border: 1.5px solid #ccc;
     outline: none;
+    color: white;
+    background-color: #FBBA05;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.finish-button:hover {
+    background-color: #FBDA05;
 }
 
 .attach-button {
-    position: absolute;
-    background: none;
-    cursor: pointer;
-    padding: 0;
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: content-box;
-    border: none;
-    border-right: 1.5px solid #ccc;
-    padding: 0.8%;
+  position: absolute;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  border: none;
+  border-right: 1.5px solid #ccc;
+  padding: 0.8%;
 }
 
 .attach-button img {
-    width: 15px;
-    height: 20px;
+  width: 15px;
+  height: 20px;
 }
 
 .send-button {
-    position: absolute;
-    right: 30px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0;
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
 }
 
 .send-button img {
-    width: 20px;
-    height: 15px;
-    margin-top: 2px;
+  width: 20px;
+  height: 15px;
+  margin-top: 2px;
 }
 
 .message {
-    max-width: 60%;
-    padding: 12px 16px;
-    position: relative;
-    word-wrap: break-word;
-    font-size: 16px;
+  max-width: 60%;
+  padding: 12px 16px;
+  position: relative;
+  word-wrap: break-word;
+  font-size: 16px;
 }
 
 .message-wrapper {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .message-admin {
-    align-self: flex-end;
-    background-color: #FBBA05;
-    color: white;
-    border-top-left-radius: 30px;
-    border-bottom-left-radius: 30px;
-    border-top-right-radius: 40px;
+  align-self: flex-end;
+  background-color: #fbba05;
+  color: white;
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+  border-top-right-radius: 40px;
 }
 
 .message-client {
-    align-self: flex-start;
-    background-color: white;
-    color: black;
-    box-shadow: 0 0 6px rgba(0,0,0,0.2);
-    border-top-right-radius: 30px;
-    border-bottom-right-radius: 30px;
-    border-top-left-radius: 40px;
+  align-self: flex-start;
+  background-color: white;
+  color: black;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+  border-top-left-radius: 40px;
 }
 
 .sender-label {
-    font-size: 12px;
-    color: gray;
-    margin-bottom: 4px;
+  font-size: 12px;
+  color: gray;
+  margin-bottom: 4px;
 }
 
 .sender-label.client {
-    text-align: left;
+  text-align: left;
 }
 
 .sender-label.admin {
-    text-align: right;
+  text-align: right;
 }
 
 .timestamp {
-    font-size: 12px;
-    color: gray;
-    margin-top: 6px;
+  font-size: 12px;
+  color: gray;
+  margin-top: 6px;
 }
 
 .timestamp-admin {
-    text-align: right;
+  text-align: right;
 }
 
 .timestamp-client {
-    text-align: left;
+  text-align: left;
+}
+
+.admin-submit-btn  {
+  background-color: #000;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.admin-submit-btn:hover {
+  background-color: #333;
+}
+
+input[type="submit"] {
+  margin: 0 !important;
+  width: 310px !important;
+}
+
+.right-section {
+  justify-content: flex-start;
+  align-items: flex-start;
 }
