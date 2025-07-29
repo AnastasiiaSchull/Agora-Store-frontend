@@ -217,7 +217,10 @@
     "WaitingForPickup": "Warten auf Abholung",
     "PartialRefund": "Teilrückerstattung",
     "returnId": "Rücksende-ID",
-    "WITHDRAW FUNDS": "GELD ABHEBEN"
+    "WITHDRAW FUNDS": "GELD ABHEBEN",
+    "deliveryOptions": "Lieferoptionen",
+    "allOptions": "Alle Lieferungen",
+    "addOption": "Lieferung hinzufügen"
   },
   "AdminPanel": {
     "dashboard": "Armaturenbrett",
