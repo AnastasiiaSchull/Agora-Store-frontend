@@ -5,6 +5,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useRouter} from "next/navigation";
 import Swal from 'sweetalert2';
+import api from "@/utils/axios";
 
 
 interface ProductProps {
@@ -50,14 +51,7 @@ const Products: React.FC<ProductProps> = ({data, storeId, isSellerBlocked}) => {
             const value = e.target.value === "true";
             const form = new FormData();
             form.append("status", value.toString());
-            const response = await fetch(`http://localhost:5193/api/products/update-status/${id}`, {
-                method: "PUT",
-                body: form,
-            });
-            if (!response.ok) {
-                const errorText = await response.text();
-                throw new Error(errorText);
-            }
+            const response = await api.put(`/api/products/update-status/${id}`, form);
             setTimeout(() => {
                 router.push(`/${currentLocale}/seller-profile/stores/${storeId}/products`);
             }, 100);

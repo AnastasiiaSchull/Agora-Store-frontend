@@ -9,6 +9,7 @@ import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
 import GoogleAuth from "./GoogleAuth";
 import PasswordInput from "@/components/ui/PasswordInput";
+import api from "@/utils/axios";
 
 
 function RegisterUserPage() {
@@ -44,8 +45,8 @@ function RegisterUserPage() {
 
         try {
             // check if email already exists
-            const response = await fetch(`http://localhost:5193/api/account/check-email?email=${encodeURIComponent(email)}`);
-            const data = await response.json();
+            const response = await api.get(`/api/account/check-email?email=${encodeURIComponent(email)}`);
+            const data = await response.data;
             if (data.exists) {
                 setEmailError(locale("EmailAlreadyExists"));
             } else {
@@ -81,16 +82,13 @@ function RegisterUserPage() {
         const { confirmPassword, ...requestData } = formData;
 
         try {
-            const response = await fetch("http://localhost:5193/api/account/register-user", {
-                method: "POST",
+            const response = await api.post("/api/account/register-user", requestData,{
                 headers: {
                     "Content-Type": "application/json",
                 },
-                credentials: "include",
-                body: JSON.stringify(requestData),
             });
 
-            if (!response.ok) {
+            if (response.status !== 200) {
                 throw new Error("Failed to register user");
             }
 

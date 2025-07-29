@@ -18,10 +18,10 @@ export default function ChatPage() {
     const [canSend, setCanSend] = useState(false);
 
     const clientName = "client";
-
+    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
     useEffect(() => {
         const connect = new signalR.HubConnectionBuilder()
-            .withUrl("http://localhost:5193/chatHub")
+            .withUrl(`${baseUrl}/chatHub`)
             .withAutomaticReconnect()
             .build();
 

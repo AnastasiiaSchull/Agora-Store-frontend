@@ -9,6 +9,7 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import Swal from "sweetalert2";
+import api from "@/utils/axios";
 
 type Props = {
     id: number;
@@ -41,15 +42,13 @@ export default function AddDeliveryOption( props: { params: Props } ) {
         };
 
         try {
-            const res = await fetch("http://localhost:5193/api/delivery-options/create-delivery-option", {
-                method: "POST",
+            const res = await api.post("/api/delivery-options/create-delivery-option", deliveryOption, {
                 headers: {
                     "Content-Type": "application/json"
-                },
-                body: JSON.stringify(deliveryOption)
+                }
             });
 
-            if (res.ok) {
+            if (res.status  == 200) {
                 await Swal.fire({
                     icon: "success",
                     title: t("deliverySuccess"),

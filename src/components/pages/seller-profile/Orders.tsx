@@ -2,6 +2,7 @@ import OrdersClient from "@/components/pages/seller-profile/OrdersClient";
 import {GetFiltredOrders, GetOrders} from "@/services/order";
 import "@/styles/profile.css";
 import {OrderItem} from "@/types/seller-profile";
+import api from "@/utils/axios";
 
 export default async function Orders({searchParams, params,}: {
     params: { id: string };
@@ -18,7 +19,8 @@ export default async function Orders({searchParams, params,}: {
     const filterValue = (searchParams?.filterValue || "").toLowerCase();
     let data: OrderItem[] = [];
     if(filterValue == ""){
-        data = await GetOrders(parseInt(params.id));
+        const res = await api.get(`/api/order/get-orders-by-store/${parseInt(params.id)}`);
+        data = res.data;
     }
 
     if(filterValue != ""){

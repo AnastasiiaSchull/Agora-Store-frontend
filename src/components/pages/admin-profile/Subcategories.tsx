@@ -2,9 +2,11 @@ import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 import SubcategoriesClient from "@/components/pages/admin-profile/SubcategoriesClient";
 import { fetchSubcategories } from "@/services/categories";
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
-import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect";
+import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import "@/styles/profile.css";
 import "@/styles/admin-profile-subcategory.css";
 import { getTranslations } from "next-intl/server";
+import api from "@/utils/axios";
 
 type SubcategoriesSearchParams = {
   page?: string;
@@ -14,16 +16,18 @@ type SubcategoriesSearchParams = {
 export default async function SubcategoriesPage(props: {
   searchParams: SubcategoriesSearchParams;
 }) {
-  const searchParams = props.searchParams;
-  const subcategories = await fetchSubcategories();
-  const page = parseInt(searchParams?.page || "1");
-  const pageSize = parseInt(searchParams?.pageSize || "4");
-  const totalCount = subcategories.length;
+    const searchParams = props.searchParams;
+    const response = await api.get("/api/subcategories");
+    if (response.status !== 200) throw new Error("ошибка при получении подкатегории");
+    const subcategories = response?.data;
+    const page = parseInt(searchParams?.page || "1");
+    const pageSize = parseInt(searchParams?.pageSize || "10");
+    const totalCount = subcategories.length;
+    const locale = await getTranslations('AdminPanel');
   const paginatedSubcategories = subcategories.slice(
     (page - 1) * pageSize,
     page * pageSize
   );
-  const locale = await getTranslations("AdminPanel");
 
   return (
     <div className="main-div">
@@ -38,7 +42,7 @@ export default async function SubcategoriesPage(props: {
           <PaginationClientSelect
             page={page}
             pageSize={pageSize}
-            totalCount={totalCount}         
+            totalCount={totalCount}
           />
         </div>
         <SubcategoriesClient subcategories={paginatedSubcategories} />

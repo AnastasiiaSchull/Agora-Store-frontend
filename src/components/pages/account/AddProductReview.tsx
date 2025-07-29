@@ -8,6 +8,7 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import NavbarMobile from "@/components/ui/NavbarMobile";
 import Navbar from "@/components/ui/Navbar";
+import api from "@/utils/axios";
 
 export default function YourProductReview() {
   const locale = useTranslations("YourOrders");
@@ -43,18 +44,16 @@ export default function YourProductReview() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch(`http://localhost:5193/api/product-reviews/${productId}/review`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerId: Number(userId),
-          productId,
-          rating,
-          comment
-        }),
+      const res = await api.post(`/api/product-reviews/${productId}/review`,{
+        customerId: Number(userId),
+        productId,
+        rating,
+        comment
+      }, {
+        headers: { "Content-Type": "application/json" }
       });
 
-      if (!res.ok) throw new Error("Failed to submit review");
+      if (res.status !== 200) throw new Error("Failed to submit review");
 
       setSubmitSuccess(locale("reviewSubmitted") || "Review submitted successfully!");
       setComment('');

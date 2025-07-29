@@ -11,6 +11,7 @@ import { fetchFilteredProductReviews } from '@/services/fetch-product-reviews';
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
 import ProductReviewsClientPart from './ProductReviewsClientPart';
+import api from "@/utils/axios";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -41,11 +42,12 @@ export default async function ProductReviewsPage({ searchParams, params, }: {
   let reviews: ProductReview[] = [];
 
   if (filterValue == "") {
-    reviews = await fetchProductReviews(parseInt(params.id));
+    const response = await api.get(`/api/product-reviews/store/${parseInt(params.id)}`);
+    reviews = response.data;
   }
   if (filterValue != "") {
-    reviews = await fetchFilteredProductReviews(parseInt(params.id), filterField,
-      filterValue);
+    const response = await api.get(`/api/product-reviews/get-filtered-reviews-by-store/id=${parseInt(params.id)}&filterField=${filterField}&filterValue=${filterValue}`);
+    reviews = response.data;
   }
   const totalCount = reviews.length;
   const paginatedReviews = reviews.slice((page - 1) * pageSize, page * pageSize);

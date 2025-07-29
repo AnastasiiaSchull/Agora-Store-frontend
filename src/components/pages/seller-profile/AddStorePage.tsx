@@ -10,6 +10,7 @@ import SellerProfile from "@/components/pages/seller-profile/SellerProfile";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useState } from "react";
 import Swal from "sweetalert2";
+import api from "@/utils/axios";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
@@ -55,21 +56,17 @@ function AddStoreForm({ sellerId, locale }: { sellerId: string; locale: any }) {
         SellerId: parseInt(sellerId),
       };
 
-      const res = await fetch("http://localhost:5193/api/stores", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+      const res = await api.post("/api/stores",payload, {
+        headers: { "Content-Type": "application/json" }
       });
-
-      const data = await res.json();
-
-      if (!res.ok) {
+      const data = await res.data;
+      if (res.status !== 200) {
         console.error("Server error:", data);
-        throw new Error(data.message || "Unknown error");
+        throw new Error(data || "Unknown error");
       }
 
-      const newStoreId = data.storeId;
 
+      const newStoreId = data.storeId;
       await Swal.fire({
         title: locale("storeAddedSuccess"),
         icon: "success",

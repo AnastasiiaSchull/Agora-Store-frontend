@@ -7,13 +7,18 @@ import decryptData from "@/services/session";
 import {fetchUserProfile} from "@/services/user";
 import CheckoutSummary from "@/components/pages/checkout/CheckoutSummary";
 import CheckoutContinueButton from "@/components/pages/checkout/CheckoutContinueButton";
+import api from "@/utils/axios";
 
 export default async function CheckoutAddressServer() {
     const t = await getTranslations("Checkout");
     const cookieStore = await cookies();
     const id = cookieStore.get('userId')?.value ?? "";
     const userId:number = Number((await decryptData(id)) ?? "");
-    const addresses = await GetUserAddresses(userId);
+    const response = await api.get(`/api/addresses/user/${userId}`);
+    if (response.status !== 200) {
+        throw new Error("Failed to fetch");
+    }
+    const addresses = response.data;
     const user = await fetchUserProfile(userId.toString());
     return (
         <div >

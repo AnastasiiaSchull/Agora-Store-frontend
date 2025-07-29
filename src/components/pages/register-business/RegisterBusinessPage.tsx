@@ -10,6 +10,7 @@ import PasswordInput from "@/components/ui/PasswordInput";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Link from "next/link";
 import Image from "next/image";
+import api from "@/utils/axios";
 
 function RegisterBusinessPage() {
   const locale = useTranslations("RegBusiness");
@@ -44,8 +45,8 @@ function RegisterBusinessPage() {
   useEffect(() => {
     const fetchCountries = async () => {
       try {
-        const response = await fetch("http://localhost:5193/api/countries");
-        const data = await response.json();
+        const response = await api.get("/api/countries");
+        const data = await response.data;
         setCountries(data);
       } catch (error) {
         console.error("Error fetching countries:", error);
@@ -69,8 +70,8 @@ function RegisterBusinessPage() {
 
     try {
       // check if email already exists
-      const response = await fetch(`http://localhost:5193/api/account/check-email?email=${encodeURIComponent(email)}`);
-      const data = await response.json();
+      const response = await api.get(`/api/account/check-email?email=${encodeURIComponent(email)}`);
+      const data = await response.data;
       if (data.exists) {
         setEmailError(locale("EmailAlreadyExists"));
       } else {
@@ -112,16 +113,13 @@ function RegisterBusinessPage() {
     const { confirmPassword, ...requestData } = formData;
 
     try {
-      const response = await fetch("http://localhost:5193/api/account/register-seller", {
-        method: "POST",
+      const response = await api.post("/api/account/register-seller",requestData, {
         headers: {
           "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify(requestData),
+        }
       });
 
-      if (!response.ok) {
+      if (response.status !== 200) {
         throw new Error("Failed to register business");
       }
 

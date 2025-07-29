@@ -9,6 +9,7 @@ import DeliveryCard from "@/components/ui/DeliveryCard";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import Swal from "sweetalert2";
+import api from "@/utils/axios";
 
 type DeliveryOption = {
     id: number;
@@ -30,9 +31,8 @@ export default function DeliveryOptionsPage( props: { params: Props } ) {
     useEffect(() => {
         async function fetchOptions() {
             try {
-                const response = await fetch(`http://localhost:5193/api/delivery-options/${storeId}`);
-                if (!response.ok) throw new Error("Failed to fetch delivery options");
-                const data: DeliveryOption[] = await response.json();
+                const response = await api.get(`/api/delivery-options/${storeId}`);
+                const data: DeliveryOption[] = response.data;
                 setDeliveryOptions(data);
             } catch (error) {
                 console.error("Error loading delivery options:", error);
@@ -52,11 +52,9 @@ export default function DeliveryOptionsPage( props: { params: Props } ) {
         });
 
         if (result.isConfirmed) {
+
             try {
-                const response = await fetch(`http://localhost:5193/api/delivery-options/${deliveryId}`, {
-                    method: "DELETE",
-                });
-                if (!response.ok) throw new Error("Failed to delete");
+                const response = await api.delete(`/api/delivery-options/${deliveryId}`);
 
                 setDeliveryOptions((prev) => prev.filter(opt => opt.id !== deliveryId));
 

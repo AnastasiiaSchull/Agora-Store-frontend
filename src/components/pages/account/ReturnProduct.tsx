@@ -10,6 +10,7 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 import NavbarMobile from "@/components/ui/NavbarMobile";
 import Navbar from "@/components/ui/Navbar";
 import { useRouter, usePathname } from "next/navigation";
+import api from "@/utils/axios";
 
 type Props = {
   orderItemId: string;
@@ -105,8 +106,8 @@ export default function ReturnProduct({ orderItemId }: Props) {
         form.append("photo", formData.photo);
       }
 
-      const message = await returnProduct(form);
-      setSubmitSuccess(message);
+      const response = await api.post("/api/return", form);
+      setSubmitSuccess(response.data);
       setFormData({ message: "", photo: null });
       setImagePreview(null);
 

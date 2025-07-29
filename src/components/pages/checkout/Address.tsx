@@ -2,6 +2,7 @@
 import {UserInfo} from "@/services/user";
 import {useEffect, useState} from "react";
 import {Address} from "@/types/account";
+import api from "@/utils/axios";
 
 interface Props{
     user: UserInfo;
@@ -14,9 +15,9 @@ function AddressComponent({ user}: Props) {
     useEffect(() => {
         const fetchAddress = async (addressId:string):Promise<Address | undefined>  => {
             try {
-                const res = await fetch(`http://localhost:5193/api/addresses/${addressId}`);
-                if (res.ok) {
-                    const addressData = await res.json();
+                const res = await api.get(`/api/addresses/${addressId}`);
+                if (res.status == 200) {
+                    const addressData = await res.data;
                     return addressData;
                 } else {
                     console.error("Failed to fetch address data.");

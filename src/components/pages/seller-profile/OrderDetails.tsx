@@ -7,6 +7,8 @@ import "@/styles/order.css";
 const robotoCondensed = Roboto_Condensed({subsets: ['latin'], weight: ['400', '600']});
 import {GetOrderDetails} from "@/services/order";
 import ShipmentForm from "@/components/pages/seller-profile/ShippentForm";
+import {OrderItemFull} from "@/types/seller-profile";
+import api from "@/utils/axios";
 
 interface Props {
     orderId: number;
@@ -23,10 +25,14 @@ export default async function OrderDetails({orderId, storeId}: Props) {
         { status: "Cancelled", backColor: "#DC354526", color: "#DC3545" },
         { status: "Refunded", backColor: "#6C757D26", color: "#6C757D" },
         { status: "Completed", backColor: "#19875426", color: "#198754" },
+        { status: "RefundRequested", backColor: "rgba(255, 94, 0, 0.15)", color: "rgba(255, 94, 0, 1)"},
+        { status: "PartialRefunded", backColor: "rgba(255, 191, 0, 0.15)", color: "rgba(255, 191, 0, 1)" },
 
     ];
     const locale = await getTranslations("AdminBusiness");
-    const data = await GetOrderDetails(orderId);
+    let data : OrderItemFull;
+    const res = await api.get(`/api/order/get-order-details/${orderId}`);
+    data = res.data;
     const address = data?.shippingDTO.addressDTO;
     const shipping = data?.shippingDTO;
     const product = data?.productDTO;

@@ -87,7 +87,7 @@ export async function GetProductForSeller(
   id: string
 ): Promise<ProductForSeller> {
   const response = await fetch(
-    `http://localhost:5193/api/products/details/${id}`
+    `http://localhost:5193${id}`
   );
 
   if (!response.ok) {
@@ -105,6 +105,7 @@ export async function createFile(url: string) {
     type: "image/jpeg",
   };
   let file = new File([data], "test.jpg", metadata);
+
   return file;
 }
 export async function GetProductsByIds(

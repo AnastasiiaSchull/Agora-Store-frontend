@@ -3,6 +3,7 @@
 import { ScanSearch } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import {usePathname, useRouter, useSearchParams} from "next/navigation";
+import api from "@/utils/axios";
 
 
 export default function FindByImage() {
@@ -40,15 +41,8 @@ export default function FindByImage() {
         formData.append("image", file);
 
         try {
-            const response = await fetch('http://localhost:5193/api/prediction/s', {
-                method: 'POST',
-                body: formData
-            });
-
-            if (!response.ok) {
-                throw new Error("Image search failed");
-            }
-            const data = await response.json();
+            const response = await api.post('/api/prediction/s', formData);
+            const data = await response.data;
             setProducts(data);
         } catch (error) {
             console.error("Error during image search:", error);

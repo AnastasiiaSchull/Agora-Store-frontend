@@ -8,6 +8,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { fetchStores, Store } from '@/services/fetch-stores';
 import Image from "next/image";
+import api from "@/utils/axios";
 
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
 
@@ -22,7 +23,6 @@ function SellerProfile({ sellerId }: SellerProfileProps) {
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
   const router = useRouter();
-  console.log("Fetch seller id " + sellerId);
   const handleNavigation = (url: string) => {
     router.push(url);
     //window.location.href = url; // Принудительно перезагружаем страницу, чтобы меню растягивалось по размеру страницы
@@ -32,8 +32,9 @@ function SellerProfile({ sellerId }: SellerProfileProps) {
   useEffect(() => {
     const loadStores = async () => {
       if (!sellerId) return;
-      const data = await fetchStores(sellerId);
-      setStores(data);
+      const res= await api.get(`/api/stores/${sellerId}/stores`);
+
+      setStores(res.data);
     };
   
     loadStores();

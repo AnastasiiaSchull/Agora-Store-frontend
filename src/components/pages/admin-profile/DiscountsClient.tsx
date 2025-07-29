@@ -4,8 +4,8 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import Swal from "sweetalert2";
 import { useRouter, usePathname } from "next/navigation";
-import { deleteDiscount } from "@/services/admin-profile";
 import { Discount } from "@/types/admin-profile";
+import api from "@/utils/axios";
 
 interface DiscountsClientProps {
   discounts: Discount[];
@@ -20,7 +20,7 @@ export default function DiscountsClient({ discounts }: DiscountsClientProps) {
   const handleEdit = (id: number) => {
     router.push(`/${currentLocale}/admin-profile/discounts/update/${id}`);
   };
-  
+
    const discountTypeMap: Record<number, string> = {
       0: "Seasonal",
       1: "Prime",
@@ -38,21 +38,26 @@ export default function DiscountsClient({ discounts }: DiscountsClientProps) {
       cancelButtonText: t("deleteConfirmCancel"),
     });
 
-    if (confirmed.isConfirmed) {
-      try {
-        const success = await deleteDiscount(id);
-        if (success) {
-          await Swal.fire(t("deletedTitle"), t("deletedText"), "success");
-          window.location.reload();
-        } else {
-          Swal.fire(t("deleteErrorTitle"), t("deleteError"), "error");
+        if (confirmed.isConfirmed) {
+            try {
+                const response = await api.delete(`/api/discount/${id}`);
+                let isSuccess = false;
+                if (response.status !== 200) {
+                    throw new Error("Failed to delete discount");
+                }
+                isSuccess = true;
+                if (isSuccess) {
+                    await Swal.fire(t("deletedTitle"), t("deletedText"), "success");
+                    window.location.reload();
+                } else {
+                    Swal.fire(t("deleteErrorTitle"), t("deleteError"), "error");
+                }
+            } catch (error) {
+                console.error(error);
+                Swal.fire(t("deleteErrorTitle"), t("deleteError"), "error");
+            }
         }
-      } catch (error) {
-        console.error(error);
-        Swal.fire(t("deleteErrorTitle"), t("deleteError"), "error");
-      }
-    }
-  };
+    };
 
   return (
     <div className="discount-table-wrapper">

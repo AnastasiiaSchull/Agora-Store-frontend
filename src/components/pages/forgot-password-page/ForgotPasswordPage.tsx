@@ -6,6 +6,7 @@ import SendLinkButton from "@/components/ui/SendLinkButton";
 import "@/styles/reg-user.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
+import api from "@/utils/axios";
 
 
 function ForgotPasswordPage() {
@@ -26,15 +27,13 @@ function ForgotPasswordPage() {
         setError("");
 
         try {
-            const response = await fetch("http://localhost:5193/api/account/forgot-password", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email })
+            const response = await api.post("/api/account/forgot-password",{ email }, {
+                headers: { "Content-Type": "application/json" }
             });
 
-            const data = await response.json();
+            const data = await response.data;
 
-            if (!response.ok) {
+            if (response.status !== 200) {
                 throw new Error(data.message || locale("RequestFailed"));
             }
 

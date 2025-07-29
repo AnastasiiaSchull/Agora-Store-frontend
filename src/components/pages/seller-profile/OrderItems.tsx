@@ -35,9 +35,11 @@ const getStatusColor = (status: string) => {
 }
 const OrderItems: React.FC<OrderItemProps> = ({ data }) => {
     const locale = useTranslations("AdminBusiness");
-    const pathname = usePathname();
+    let pathname = usePathname();
+    if(pathname.includes("new-orders", 7))
+        pathname = pathname.replace("new-orders", "orders");
+
     const currentLocale = pathname.split("/")[1];
-    console.log(pathname)
     return (
         <div className="item-list-container">
 

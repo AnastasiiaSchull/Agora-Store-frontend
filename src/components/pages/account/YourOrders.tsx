@@ -8,23 +8,6 @@ import YourOrdersTabs from './YourOrdersTabs';
 import "@/styles/your-orders.css";
 import decryptData from "@/services/session";
 
-// type Props = {
-//   searchParams: {
-//     months?: string;
-//     page?: string;
-//     pageSize?: string;
-//   };
-// };
-
-
-// type PageProps = Promise<{
-//     months?: string;
-//     page?: string;
-//     pageSize?: string;
-// }>;
-// export default async function YourOrders(props: {
-//     searchParams: PageProps,
-// }) {
 type YourOrdersSearchParams = {
     months?: string;
     page?: string;

@@ -4,6 +4,7 @@ import React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 import { useTranslations } from "next-intl";
+import api from "@/utils/axios";
 
 type CategoryCardProps = {
     id: number;
@@ -35,12 +36,10 @@ export default function CategoryCard({ id, name, onDelete }: CategoryCardProps) 
 
         if (result.isConfirmed) {
             try {
-                const res = await fetch(`http://localhost:5193/api/categories/${id}`, {
-                    method: "DELETE",
-                });
+                const res = await api.delete(`/api/categories/${id}`);
 
-                if (!res.ok) {
-                    const errorText = await res.text();
+                if (res.status !== 200) {
+                    const errorText = await res.data;
                     throw new Error(errorText || t("deleteFailed"));
                 }
 

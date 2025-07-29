@@ -11,6 +11,7 @@ import Spinner from "@/components/ui/Spinner";
 import "@/styles/spinner.css";
 import { fetchDiscounts } from "@/services/admin-profile";
 import type { Discount } from "@/types/admin-profile";
+import api from "@/utils/axios";
 
 export default function DynamicRecommendations() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -51,10 +52,14 @@ export default function DynamicRecommendations() {
       try {
         if (queries.length === 0 && basket.length === 0) {
           // если нет данных, то показываем первые 8 товаров
-          const all = await fetchAllProducts();
+          let all;
+          const response= await api.get("/api/products/all");
+          all = response.data;
           setProducts(all.slice(0, 8));
         } else {
-          const recommended = await getRecommendedProducts(queries, basket);
+          let recommended:Product[];
+          const response = await api.post("/api/products/recommendations", { queries, basket });
+          recommended = response.data;
           setProducts(recommended);
         }
       } catch (error) {

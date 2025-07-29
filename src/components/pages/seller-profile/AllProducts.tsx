@@ -27,7 +27,8 @@ async function AllProducts({ params, searchParams }: AllProductsProps) {
     const filterValue = (searchParams?.filterValue || "").toLowerCase();
     let data: ProductForSeller[] = [];
     if (filterValue == "") {
-        data = await GetProductsBySeller(parseInt(params.id));
+        const response = await api.get(`/api/products/get-all-by-seller/${parseInt(params.id)}`);
+        data = response.data;
     }
     const responce = await api.get(`/api/sellers/${params.id}`);
     let seller:Seller;

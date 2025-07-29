@@ -9,6 +9,7 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import Swal from "sweetalert2";
+import api from "@/utils/axios";
 
 type Props = {
     storeId: number;
@@ -31,9 +32,9 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
     useEffect(() => {
         async function fetchDeliveryOption() {
             try {
-                const res = await fetch(`http://localhost:5193/api/delivery-options/option/${deliveryOptionId}`);
-                if (res.ok) {
-                    const data = await res.json();
+                const res = await api.get(`/api/delivery-options/option/${deliveryOptionId}`);
+                if (res.status == 200) {
+                    const data = await res.data;
                     setType(data.type);
                     setPrice(data.price.toString());
                     setEstimatedDays(data.estimatedDays.toString());
@@ -68,15 +69,13 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
         };
 
         try {
-            const res = await fetch(`http://localhost:5193/api/delivery-options/update-delivery-option/${deliveryOptionId}`, {
-                method: "PUT",
+            const res = await api.put(`/api/delivery-options/update-delivery-option/${deliveryOptionId}`,deliveryOption, {
                 headers: {
                     "Content-Type": "application/json"
-                },
-                body: JSON.stringify(deliveryOption)
+                }
             });
 
-            if (res.ok) {
+            if (res.status == 200) {
                 await Swal.fire({
                     icon: "success",
                     title: t("deliveryUpdated"),

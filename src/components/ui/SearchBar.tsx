@@ -52,7 +52,6 @@ export function SearchBar() {
         console.error("Ошибка при переводе:", err);
       }
     }
-    console.log("Итоговое значение:", value);
     router.push(
       `/${currentLocale}/products/search?query=${encodeURIComponent(value)}`
     );

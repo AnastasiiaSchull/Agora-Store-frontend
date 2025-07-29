@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import Spinner from "@/components/ui/Spinner";
 import { useSearchParams, useRouter } from "next/navigation";
 import { PaginationWithLinks } from "@/components/ui/pagination";
+import api from "@/utils/axios";
 
 type Props = {
   id: string; // storeId
@@ -35,19 +36,8 @@ export default function StoreGrid({ id }: Props) {
   useEffect(() => {
     async function fetchStoreData() {
       try {
-        const res = await fetch(
-          `http://localhost:5193/api/stores/${id}/with-products`
-        );
-        if (!res.ok) {
-          const errorText = await res.text();
-          console.error("Ошибка :", errorText);
-          return;
-        }
-        const data = await res.json();
-        console.log("товары:", data.products);
-
-        console.log("данные:", data);
-        console.log("1й товар:", data.products?.[0]);
+        const res = await api.get(`/api/stores/${id}/with-products`);
+        const data = await res.data;
 
         setStoreName(data.store.name);
         setStoreDescription(data.store.description);

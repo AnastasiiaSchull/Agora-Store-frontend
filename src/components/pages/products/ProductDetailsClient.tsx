@@ -19,6 +19,7 @@ import { Wishlist } from "@/types/wishlist";
 import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
 import LayoutWrapper from "@/components/ui/LayoutWrapper";
+import api from "@/utils/axios";
 
 type DeliveryOption = {
   id: number;
@@ -59,11 +60,9 @@ export default function ProductDetailsClient({
       setIsLoadingDelivery(true);
 
       try {
-        const res = await fetch(
-          `http://localhost:5193/api/delivery-options/by-store-id/${product.store?.id}`
-        );
+        const res = await api.get(`/api/delivery-options/by-store-id/${product.store?.id}`);
 
-        const data = await res.json();
+        const data = await res.data;
         setDeliveryOptions(data);
       } catch (err) {
         console.error("Failed to fetch delivery options", err);
