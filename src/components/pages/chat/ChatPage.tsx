@@ -19,6 +19,7 @@ export default function ChatPage() {
 
     const clientName = "client";
     const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+
     useEffect(() => {
         const connect = new signalR.HubConnectionBuilder()
             .withUrl(`${baseUrl}/chatHub`)
@@ -42,7 +43,7 @@ export default function ChatPage() {
                 icon: "success",
                 confirmButtonText: "OK"
             }).then(() => {
-                window.location.reload();
+                window.location.href = "http://localhost:3000/en";
             });
 
             console.log("Chat was cleared by someone");
@@ -52,15 +53,34 @@ export default function ChatPage() {
             setCanSend(canChat);
         });
 
-        connect.start()
-            .then(() => console.log("Connected to ChatHub"))
-            .catch(err => console.error("SignalR Connection Error: ", err));
+        Swal.fire({
+            title: "Important",
+            text: "If you leave or close this page, the chat will be cleared for both sides.",
+            icon: "warning",
+            confirmButtonText: "OK"
+        });
 
-        connectionRef.current = connect;
+        connect.start()
+            .then(() => {
+                console.log("Connected to ChatHub");
+                connectionRef.current = connect;
+            })
+            .catch(err => console.error("SignalR Connection Error: ", err));
 
         return () => {
             connect.stop();
         };
+    }, []);
+
+    useEffect(() => {
+        const handleUnload = () => {
+            if (connectionRef.current) {
+                connectionRef.current.invoke("UserLeftChat").catch(err => console.error(err));
+            }
+        };
+
+        window.addEventListener("beforeunload", handleUnload);
+        return () => window.removeEventListener("beforeunload", handleUnload);
     }, []);
 
     const handleSend = async () => {
@@ -90,7 +110,7 @@ export default function ChatPage() {
                 icon: "success",
                 confirmButtonText: "OK"
             }).then(() => {
-                window.location.reload();
+                window.location.href = "http://localhost:3000/en";
             });
 
             console.log("Chat finished and messages cleared.");

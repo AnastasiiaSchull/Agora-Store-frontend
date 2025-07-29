@@ -1,0 +1,1159 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\chat\\ChatPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\chat\\ChatPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\ChatPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\admin-profile\\ChatPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\chat-client.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\chat-client.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\your-addresses.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\your-addresses.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\admin-profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\admin-profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\security.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\security.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\UpdateAddress.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\account\\UpdateAddress.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\update-address.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\update-address.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\add-address.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\add-address.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\middleware.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\middleware.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\account\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\AdminProfile.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\admin-profile\\AdminProfile.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Categories.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\admin-profile\\Categories.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\categories\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\admin-profile\\categories\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\LoginSecurityPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\account\\LoginSecurityPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\security\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\account\\security\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Sellers.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\admin-profile\\Sellers.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\SellerCard.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\SellerCard.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\CategoryCard.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\CategoryCard.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\AllProducts.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\AllProducts.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\en.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:locales\\en.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\ProductItems.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\ProductItems.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\de.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:locales\\de.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\fr.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:locales\\fr.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\products\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\seller-profile\\stores\\[id]\\products\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\FiltrationButton.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\FiltrationButton.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\FiltrationPanel.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\FiltrationPanel.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\SecurityCard.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\SecurityCard.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerSettings.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\SellerSettings.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\EditCategory.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\admin-profile\\EditCategory.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\subcategories\\add\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\admin-profile\\subcategories\\add\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\AddSubcategory.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\admin-profile\\AddSubcategory.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Subcategories.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\admin-profile\\Subcategories.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\UpdateSubcategory.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\admin-profile\\UpdateSubcategory.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\subcategories\\update\\[subcategoryId]\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\admin-profile\\subcategories\\update\\[subcategoryId]\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\delivery-card.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\delivery-card.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\DeliveryOptionsPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\DeliveryOptionsPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\addresses\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\account\\addresses\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\menu-profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\menu-profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\YourAddresses.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\account\\YourAddresses.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\main.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\main.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\Navbar.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\Navbar.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\Footer.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\Footer.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\page-wrapper.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\page-wrapper.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\Dashboard.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\Dashboard.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\login\\Login.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\login\\Login.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\UpdateProduct.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\UpdateProduct.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerProfile.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\SellerProfile.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\EditDeliveryOption.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\EditDeliveryOption.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\LanguageSwitcher.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\LanguageSwitcher.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerReviewsPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\SellerReviewsPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\AddDeliveryOption.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\AddDeliveryOption.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\addresses\\add\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\account\\addresses\\add\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\DynamicRecommendations.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ui\\DynamicRecommendations.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\layout.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\layout.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\errors\\NotFoundContent.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\errors\\NotFoundContent.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\add\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\add\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\StoresPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\seller-profile\\StoresPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\register-user\\RegisterUser.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\register-user\\RegisterUser.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\register-business\\RegisterBusinessPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\register-business\\RegisterBusinessPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\reg-user.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\reg-user.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\reg-business.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\reg-business.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\forgot-password-page\\ForgotPasswordPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\forgot-password-page\\ForgotPasswordPage.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\forgot-password\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\[locale]\\forgot-password\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\customer-profile\\CustomerProfile.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\customer-profile\\CustomerProfile.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\account-dashboard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\styles\\account-dashboard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\home\\Home.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\pages\\home\\Home.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ChatPage.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\ChatPage.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\admin-profile\\ChatPage.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\ChatPage.tsx",
+              "RelativeToolTip": "src\\components\\pages\\admin-profile\\ChatPage.tsx",
+              "ViewState": "AgIAADIAAAAAAAAAAAAAADAAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-17T12:48:02.035Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "chat-client.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\chat-client.css",
+              "RelativeDocumentMoniker": "src\\styles\\chat-client.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\chat-client.css",
+              "RelativeToolTip": "src\\styles\\chat-client.css",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAFIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-07-17T10:39:39.569Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UpdateAddress.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\UpdateAddress.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\account\\UpdateAddress.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\UpdateAddress.tsx",
+              "RelativeToolTip": "src\\components\\pages\\account\\UpdateAddress.tsx",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAiwIEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-22T14:57:16.541Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "your-addresses.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\your-addresses.css",
+              "RelativeDocumentMoniker": "src\\styles\\your-addresses.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\your-addresses.css",
+              "RelativeToolTip": "src\\styles\\your-addresses.css",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAAAJwAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-07-01T17:48:57.607Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ChatPage.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\chat\\ChatPage.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\chat\\ChatPage.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\chat\\ChatPage.tsx",
+              "RelativeToolTip": "src\\components\\pages\\chat\\ChatPage.tsx",
+              "ViewState": "AgIAACoAAAAAAAAAAAAiwC0AAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-17T10:39:32.859Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "admin-profile.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\admin-profile.css",
+              "RelativeDocumentMoniker": "src\\styles\\admin-profile.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\admin-profile.css",
+              "RelativeToolTip": "src\\styles\\admin-profile.css",
+              "ViewState": "AgIAAKIBAAAAAAAAAAAkwLkBAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-07-05T17:06:06.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "middleware.ts",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\middleware.ts",
+              "RelativeDocumentMoniker": "src\\middleware.ts",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\middleware.ts",
+              "RelativeToolTip": "src\\middleware.ts",
+              "ViewState": "AgIAACYAAAAAAAAAAAAiwFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-22T09:20:24.024Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "security.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\security.css",
+              "RelativeDocumentMoniker": "src\\styles\\security.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\security.css",
+              "RelativeToolTip": "src\\styles\\security.css",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAADYAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-29T14:35:10.014Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\categories\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\admin-profile\\categories\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\categories\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\admin-profile\\categories\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-03T08:59:27.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\account\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\account\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-02T15:49:29.202Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "update-address.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\update-address.css",
+              "RelativeDocumentMoniker": "src\\styles\\update-address.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\update-address.css",
+              "RelativeToolTip": "src\\styles\\update-address.css",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-07-22T11:54:04.482Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AdminProfile.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\AdminProfile.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\admin-profile\\AdminProfile.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\AdminProfile.tsx",
+              "RelativeToolTip": "src\\components\\pages\\admin-profile\\AdminProfile.tsx",
+              "ViewState": "AgIAADEAAAAAAAAAAAAiwEcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-02T13:32:46.111Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CategoryCard.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\CategoryCard.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\CategoryCard.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\CategoryCard.tsx",
+              "RelativeToolTip": "src\\components\\ui\\CategoryCard.tsx",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAcwBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-02T19:14:03.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "add-address.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\add-address.css",
+              "RelativeDocumentMoniker": "src\\styles\\add-address.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\add-address.css",
+              "RelativeToolTip": "src\\styles\\add-address.css",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAkwFMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-06-04T15:19:38.529Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Categories.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Categories.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\admin-profile\\Categories.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Categories.tsx",
+              "RelativeToolTip": "src\\components\\pages\\admin-profile\\Categories.tsx",
+              "ViewState": "AgIAADUAAAAAAAAAAAAAwD0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-02T19:13:38.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LoginSecurityPage.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\LoginSecurityPage.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\account\\LoginSecurityPage.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\LoginSecurityPage.tsx",
+              "RelativeToolTip": "src\\components\\pages\\account\\LoginSecurityPage.tsx",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAQwG4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-29T14:18:43.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\security\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\account\\security\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\security\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\account\\security\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-19T12:17:03.393Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Sellers.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Sellers.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\admin-profile\\Sellers.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Sellers.tsx",
+              "RelativeToolTip": "src\\components\\pages\\admin-profile\\Sellers.tsx",
+              "ViewState": "AgIAADIAAAAAAAAAAAAAwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-08T16:51:58.863Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "fr.json",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\fr.json",
+              "RelativeDocumentMoniker": "locales\\fr.json",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\fr.json",
+              "RelativeToolTip": "locales\\fr.json",
+              "ViewState": "AgIAAOsAAAAAAAAAAAAAAP0AAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-05T16:50:58.751Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "de.json",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\de.json",
+              "RelativeDocumentMoniker": "locales\\de.json",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\de.json",
+              "RelativeToolTip": "locales\\de.json",
+              "ViewState": "AgIAAOcAAAAAAAAAAAAvwP0AAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-05T16:48:03.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "en.json",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\en.json",
+              "RelativeDocumentMoniker": "locales\\en.json",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\locales\\en.json",
+              "RelativeToolTip": "locales\\en.json",
+              "ViewState": "AgIAAA0BAAAAAAAAAAApwCIBAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-05T16:42:18.312Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "SellerCard.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\SellerCard.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\SellerCard.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\SellerCard.tsx",
+              "RelativeToolTip": "src\\components\\ui\\SellerCard.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-09T12:30:21.263Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\products\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\seller-profile\\stores\\[id]\\products\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\products\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\seller-profile\\stores\\[id]\\products\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-09T15:51:10.476Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ProductItems.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\ProductItems.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\ProductItems.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\ProductItems.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\ProductItems.tsx",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAiwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-09T15:53:04.735Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AllProducts.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\AllProducts.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\AllProducts.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\AllProducts.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\AllProducts.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-09T15:51:28.967Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "FiltrationButton.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\FiltrationButton.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\FiltrationButton.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\FiltrationButton.tsx",
+              "RelativeToolTip": "src\\components\\ui\\FiltrationButton.tsx",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABkAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-08T14:34:18.389Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "FiltrationPanel.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\FiltrationPanel.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\FiltrationPanel.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\FiltrationPanel.tsx",
+              "RelativeToolTip": "src\\components\\ui\\FiltrationPanel.tsx",
+              "ViewState": "AgIAADoAAAAAAAAAAAAiwE4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-08T14:34:35.614Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "SecurityCard.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\SecurityCard.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\SecurityCard.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\SecurityCard.tsx",
+              "RelativeToolTip": "src\\components\\ui\\SecurityCard.tsx",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-12T16:09:56.127Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "SellerSettings.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerSettings.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\SellerSettings.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerSettings.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\SellerSettings.tsx",
+              "ViewState": "AgIAAL4AAAAAAAAAAAAAACcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-12T17:56:19.58Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "AddSubcategory.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\AddSubcategory.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\admin-profile\\AddSubcategory.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\AddSubcategory.tsx",
+              "RelativeToolTip": "src\\components\\pages\\admin-profile\\AddSubcategory.tsx",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-03T09:26:18.989Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\subcategories\\add\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\admin-profile\\subcategories\\add\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\subcategories\\add\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\admin-profile\\subcategories\\add\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-03T09:24:17.696Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "EditCategory.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\EditCategory.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\admin-profile\\EditCategory.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\EditCategory.tsx",
+              "RelativeToolTip": "src\\components\\pages\\admin-profile\\EditCategory.tsx",
+              "ViewState": "AgIAADIAAAAAAAAAAAAAwEEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-26T15:43:23.661Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "profile.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\profile.css",
+              "RelativeDocumentMoniker": "src\\styles\\profile.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\profile.css",
+              "RelativeToolTip": "src\\styles\\profile.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-28T15:45:00.859Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Subcategories.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Subcategories.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\admin-profile\\Subcategories.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\Subcategories.tsx",
+              "RelativeToolTip": "src\\components\\pages\\admin-profile\\Subcategories.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-03T09:28:54.114Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "UpdateSubcategory.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\UpdateSubcategory.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\admin-profile\\UpdateSubcategory.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\admin-profile\\UpdateSubcategory.tsx",
+              "RelativeToolTip": "src\\components\\pages\\admin-profile\\UpdateSubcategory.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-03T09:25:27.619Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\subcategories\\update\\[subcategoryId]\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\admin-profile\\subcategories\\update\\[subcategoryId]\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\admin-profile\\subcategories\\update\\[subcategoryId]\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\admin-profile\\subcategories\\update\\[subcategoryId]\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-07-03T09:24:45.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "DeliveryOptionsPage.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\DeliveryOptionsPage.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\DeliveryOptionsPage.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\DeliveryOptionsPage.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\DeliveryOptionsPage.tsx",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAAwF0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-11T13:40:04.581Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\addresses\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\account\\addresses\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\addresses\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\account\\addresses\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-26T15:50:32.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "delivery-card.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\delivery-card.css",
+              "RelativeDocumentMoniker": "src\\styles\\delivery-card.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\delivery-card.css",
+              "RelativeToolTip": "src\\styles\\delivery-card.css",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAF4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-06-04T15:24:16.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-04T15:34:07.014Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "menu-profile.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\menu-profile.css",
+              "RelativeDocumentMoniker": "src\\styles\\menu-profile.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\menu-profile.css",
+              "RelativeToolTip": "src\\styles\\menu-profile.css",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAAAHQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-28T15:45:04.851Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "YourAddresses.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\YourAddresses.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\account\\YourAddresses.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\account\\YourAddresses.tsx",
+              "RelativeToolTip": "src\\components\\pages\\account\\YourAddresses.tsx",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAIIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-15T15:52:09.922Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "main.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\main.css",
+              "RelativeDocumentMoniker": "src\\styles\\main.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\main.css",
+              "RelativeToolTip": "src\\styles\\main.css",
+              "ViewState": "AgIAAIgBAAAAAAAAAAAAAJYBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-02T15:48:09.598Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Navbar.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\Navbar.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\Navbar.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\Navbar.tsx",
+              "RelativeToolTip": "src\\components\\ui\\Navbar.tsx",
+              "ViewState": "AgIAADQAAAAAAAAAAAAiwEsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-26T15:51:07.833Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Footer.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\Footer.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\Footer.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\Footer.tsx",
+              "RelativeToolTip": "src\\components\\ui\\Footer.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-26T15:52:09.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "page-wrapper.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\page-wrapper.css",
+              "RelativeDocumentMoniker": "src\\styles\\page-wrapper.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\page-wrapper.css",
+              "RelativeToolTip": "src\\styles\\page-wrapper.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-06-26T16:15:41.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Dashboard.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\Dashboard.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\Dashboard.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\Dashboard.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\Dashboard.tsx",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAGsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-26T12:33:58.793Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Login.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\login\\Login.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\login\\Login.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\login\\Login.tsx",
+              "RelativeToolTip": "src\\components\\pages\\login\\Login.tsx",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-26T15:00:12.065Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "UpdateProduct.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\UpdateProduct.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\UpdateProduct.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\UpdateProduct.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\UpdateProduct.tsx",
+              "ViewState": "AgIAAC8BAAAAAAAAAAAAAD8BAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-26T14:57:01.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "SellerProfile.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerProfile.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\SellerProfile.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerProfile.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\SellerProfile.tsx",
+              "ViewState": "AgIAABoAAAAAAAAAAAAAwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-28T14:37:31.51Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "EditDeliveryOption.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\EditDeliveryOption.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\EditDeliveryOption.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\EditDeliveryOption.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\EditDeliveryOption.tsx",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-09T19:03:12.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-26T12:06:24.292Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "LanguageSwitcher.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\LanguageSwitcher.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\LanguageSwitcher.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\LanguageSwitcher.tsx",
+              "RelativeToolTip": "src\\components\\ui\\LanguageSwitcher.tsx",
+              "ViewState": "AgIAADYAAAAAAAAAAAAiwE8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-17T15:36:03.409Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "SellerReviewsPage.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerReviewsPage.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\SellerReviewsPage.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\SellerReviewsPage.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\SellerReviewsPage.tsx",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-12T14:59:56.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "AddDeliveryOption.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\AddDeliveryOption.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\AddDeliveryOption.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\AddDeliveryOption.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\AddDeliveryOption.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-11T15:53:24.915Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\addresses\\add\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\account\\addresses\\add\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\account\\addresses\\add\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\account\\addresses\\add\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-22T11:46:00.239Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "DynamicRecommendations.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\DynamicRecommendations.tsx",
+              "RelativeDocumentMoniker": "src\\components\\ui\\DynamicRecommendations.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\ui\\DynamicRecommendations.tsx",
+              "RelativeToolTip": "src\\components\\ui\\DynamicRecommendations.tsx",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAiwEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-11T13:11:59.781Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "layout.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\layout.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\layout.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\layout.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\layout.tsx",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-11T12:19:58.798Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "NotFoundContent.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\errors\\NotFoundContent.tsx",
+              "RelativeDocumentMoniker": "src\\components\\errors\\NotFoundContent.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\errors\\NotFoundContent.tsx",
+              "RelativeToolTip": "src\\components\\errors\\NotFoundContent.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-11T12:00:07.269Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\add\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\add\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\add\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\seller-profile\\stores\\[id]\\delivery-options\\add\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-06-05T16:24:43.694Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "StoresPage.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\StoresPage.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\seller-profile\\StoresPage.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\seller-profile\\StoresPage.tsx",
+              "RelativeToolTip": "src\\components\\pages\\seller-profile\\StoresPage.tsx",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-28T14:58:13.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "reg-user.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\reg-user.css",
+              "RelativeDocumentMoniker": "src\\styles\\reg-user.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\reg-user.css",
+              "RelativeToolTip": "src\\styles\\reg-user.css",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAAAIwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-14T15:36:18.271Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\forgot-password\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\[locale]\\forgot-password\\page.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\app\\[locale]\\forgot-password\\page.tsx",
+              "RelativeToolTip": "src\\app\\[locale]\\forgot-password\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-14T14:41:10.619Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "RegisterUser.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\register-user\\RegisterUser.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\register-user\\RegisterUser.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\register-user\\RegisterUser.tsx",
+              "RelativeToolTip": "src\\components\\pages\\register-user\\RegisterUser.tsx",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAAwHIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-01T10:07:58.247Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "RegisterBusinessPage.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\register-business\\RegisterBusinessPage.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\register-business\\RegisterBusinessPage.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\register-business\\RegisterBusinessPage.tsx",
+              "RelativeToolTip": "src\\components\\pages\\register-business\\RegisterBusinessPage.tsx",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAAwNAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-14T16:08:03.064Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "reg-business.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\reg-business.css",
+              "RelativeDocumentMoniker": "src\\styles\\reg-business.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\reg-business.css",
+              "RelativeToolTip": "src\\styles\\reg-business.css",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAADsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-14T16:10:00.616Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "ForgotPasswordPage.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\forgot-password-page\\ForgotPasswordPage.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\forgot-password-page\\ForgotPasswordPage.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\forgot-password-page\\ForgotPasswordPage.tsx",
+              "RelativeToolTip": "src\\components\\pages\\forgot-password-page\\ForgotPasswordPage.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-14T17:26:40.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "CustomerProfile.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\customer-profile\\CustomerProfile.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\customer-profile\\CustomerProfile.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\customer-profile\\CustomerProfile.tsx",
+              "RelativeToolTip": "src\\components\\pages\\customer-profile\\CustomerProfile.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-03T13:43:46.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "account-dashboard.css",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\account-dashboard.css",
+              "RelativeDocumentMoniker": "src\\styles\\account-dashboard.css",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\styles\\account-dashboard.css",
+              "RelativeToolTip": "src\\styles\\account-dashboard.css",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-02T15:51:22.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "Home.tsx",
+              "DocumentMoniker": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\home\\Home.tsx",
+              "RelativeDocumentMoniker": "src\\components\\pages\\home\\Home.tsx",
+              "ToolTip": "C:\\Users\\mrser\\Documents\\projects\\Programs\\agora-front-end\\src\\components\\pages\\home\\Home.tsx",
+              "RelativeToolTip": "src\\components\\pages\\home\\Home.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-05-01T11:23:23.831Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
