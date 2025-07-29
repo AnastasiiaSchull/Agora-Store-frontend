@@ -219,7 +219,10 @@
     "WaitingForPickup": "Очікує на отримання",
     "PartialRefund": "Часткове повернення коштів",
     "returnId": "ID повернення",
-    "WITHDRAW FUNDS": "ЗНЯТИ КОШТИ"
+    "WITHDRAW FUNDS": "ЗНЯТИ КОШТИ",
+    "deliveryOptions": "Доставка",
+    "allOptions": "Усі доставки",
+    "addOption": "Додати доставку"
   },
   "AdminPanel": {
     "dashboard": "Панель",

@@ -48,6 +48,14 @@ function StoreProfile({ storeId }: StoreProfileProps) {
         { name: "+" + locale("addProduct"), id: "addProduct", href: `/${currentLocale}/seller-profile/stores/${storeId}/add-product` },
       ],
     },
+    {
+      name: locale("deliveryOptions"),
+      id: "deliveryOptions",
+      subItems: [
+        { name: locale("allOptions"), id: "allOptions", href: `/${currentLocale}/seller-profile/stores/${storeId}/delivery-options` },
+        { name: "+" + locale("addOption"), id: "addOption", href: `/${currentLocale}/seller-profile/stores/${storeId}/delivery-options/add` },
+      ],
+    },
     { name: locale("review"), id: "review", href: `/${currentLocale}/seller-profile/stores/${storeId}/product-reviews` },
   ];
 
@@ -65,7 +73,7 @@ function StoreProfile({ storeId }: StoreProfileProps) {
     <div className="sidebar">
       {/*<div className={`${robotoCondensed.className} logo`}>LOGO</div>*/}
       <Link href="/" className="logo">
-        <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30}  />
+        <Image src="/icons/agora_white.svg" alt="Agora Logo" width={120} height={30}  />
       </Link>
       {menuItems.map((item) => {
         const isCurrentSubMenuOpen = openSubMenu === item.id || isSubMenuActive(item.subItems);

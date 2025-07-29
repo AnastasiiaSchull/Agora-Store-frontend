@@ -70,7 +70,7 @@ function SellerProfile({ sellerId }: SellerProfileProps) {
     <div className="sidebar">
       {/*<div className={`${robotoCondensed.className} logo`}>LOGO</div>*/}
       <Link href="/" className="logo">
-        <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30}  />
+        <Image src="/icons/agora_white.svg" alt="Agora Logo" width={120} height={30}  />
       </Link>
       {menuItems.map((item) => {
       const isCurrentSubMenuOpen = openSubMenu === item.id || isSubMenuActive(item.subItems);
