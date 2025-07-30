@@ -254,7 +254,10 @@
     "WaitingForPickup": "Waiting for Pickup",
     "PartialRefund": "Partial Refund",
     "returnId": "Return ID",
-    "WITHDRAW FUNDS": "WITHDRAW FUNDS"
+    "WITHDRAW FUNDS": "WITHDRAW FUNDS",
+    "deliveryOptions": "Delivery",
+    "allOptions": "All Deliveries",
+    "addOption" : "Add Delivery"
   },
   "AdminPanel": {
     "dashboard": "Dashboard",

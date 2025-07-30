@@ -90,9 +90,9 @@ export default function DeliveryOptionsPage( props: { params: Props } ) {
                         <p>{t("deliveryAvailable")}</p>
                     )}
 
-                    <Link href={`/en/seller-profile/stores/${storeId}/delivery-options/add`}>
+                    {/*<Link href={`/en/seller-profile/stores/${storeId}/delivery-options/add`}>
                         <button className="add-delivery-button">ADD DELIVERY</button>
-                    </Link>
+                    </Link>*/}
                 </div>
             </div>
         </div>

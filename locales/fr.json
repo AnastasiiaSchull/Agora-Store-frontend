@@ -217,7 +217,10 @@
     "WaitingForPickup": "En attente de ramassage",
     "PartialRefund": "Remboursement partiel",
     "returnId": "ID de retour",
-    "WITHDRAW FUNDS": "RETIRER DES FONDS"
+    "WITHDRAW FUNDS": "RETIRER DES FONDS",
+    "deliveryOptions": "Livraison",
+    "allOptions": "Toutes les livraisons",
+    "addOption": "Ajouter une livraison"
   },
   "AdminPanel": {
     "dashboard": "Tableau de bord",

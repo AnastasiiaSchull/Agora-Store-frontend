@@ -1,0 +1,17 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\[locale]",
+    "\\src\\app\\[locale]\\admin-profile",
+    "\\src\\app\\[locale]\\admin-profile\\chat",
+    "\\src\\components",
+    "\\src\\components\\pages",
+    "\\src\\components\\pages\\account",
+    "\\src\\components\\pages\\admin-profile",
+    "\\src\\components\\pages\\chat",
+    "\\src\\styles"
+  ],
+  "PreviewInSolutionExplorer": false
+}
