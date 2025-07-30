@@ -53,14 +53,17 @@ export default function DynamicRecommendations() {
         if (queries.length === 0 && basket.length === 0) {
           // если нет данных, то показываем первые 8 товаров
           let all;
-          const response= await api.get("/api/products/all");
+          const response = await api.get("/api/products/all");
           all = response.data;
           setProducts(all.slice(0, 8));
         } else {
-          let recommended:Product[];
-          const response = await api.post("/api/products/recommendations", { queries, basket });
+          let recommended: Product[];
+          const response = await api.post("/api/products/recommendations", {
+            queries,
+            basket,
+          });
           recommended = response.data;
-          setProducts(recommended);
+          setProducts(recommended.slice(0, 8));
         }
       } catch (error) {
         console.error("Ошибка загрузки рекомендаций:", error);
@@ -74,7 +77,7 @@ export default function DynamicRecommendations() {
   }, []);
 
   return (
-    <section className="recommendations">
+    <section id="recommendations" className="recommendations">
       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
         <h2 className="recommendations-title">{t("title")}</h2>
         <div className="spinner-inline-right">
@@ -87,19 +90,25 @@ export default function DynamicRecommendations() {
         <p>No recommendations</p>
       ) : (
         <div className="recommendations-grid">
-          {products.map((product) => {
+          {products.map((product, index) => {
             const discount = getDiscountForProduct(product);
             return (
-              <RecommendationCard
-                key={product.id}
-                id={product.id}
-                title={product.name || "Unnamed Product"}
-                image={product.imagePath ?? "/default-product.png"}
-                rating={product.rating || 0}
-                price={`$${product.price ?? "0.00"}`}
-                product={product}
-                discount={discount}
-              />
+              <div key={product.id}>
+                <RecommendationCard
+                  key={product.id}
+                  id={product.id}
+                  title={product.name || "Unnamed Product"}
+                  image={product.imagePath ?? "/default-product.png"}
+                  rating={product.rating || 0}
+                  price={`$${product.price ?? "0.00"}`}
+                  product={product}
+                  discount={discount}
+                />
+                {/* отступ после каждых 4 карточек */}
+                {(index + 1) % 4 === 0 && (
+                  <div style={{ marginBottom: "36px" }} />
+                )}
+              </div>
             );
           })}
         </div>

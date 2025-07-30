@@ -10,13 +10,13 @@ export function NavMenu() {
   const [isMobile, setIsMobile] = useState(false);
 
   const navItems = [
-    { key: "todaysDeals", href: "/todays-deals" },
-    { key: "buyAgain", href: "/buy-again" },
-    { key: "customerService", href: "/customer-service" },
-    { key: "giftCards", href: "/gift-cards" },
-    { key: "sell", href: "/sell" },
-    { key: "browsingHistory", href: "/browsing-history" },
-    { key: "registry", href: "/registry" },
+    { key: "todaysDeals", href:"#" }, 
+    { key: "buyAgain", href: "/account/orders" },
+    { key: "customerService", href: "/account" },
+    { key: "giftCards", href: "/account/gift-card/buy" },
+    { key: "sell", href: "/register-business" },
+    { key: "browsingHistory", href: "/#recommendations"}, 
+    { key: "registry", href: "/account/shopping-list" },
   ];
 
   useEffect(() => {

@@ -55,7 +55,7 @@ export default function MobileMenu({ onClose, role }: MobileMenuProps) {
           <Image src="/icons/agora.svg" alt="Logo" width={100} height={30} />
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <UserMenu />
+          <UserMenu user={undefined} />
           <button className="close-btn" onClick={onClose}>
             <X size={24} />
           </button>

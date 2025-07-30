@@ -18,7 +18,7 @@ export default function NavbarMobile() {
 
   useEffect(() => {
     const fetchRole = async () => {
-
+      try {
       const response = await api.get("/api/account/get-user-role", {
         withCredentials: true,
       });
@@ -27,7 +27,14 @@ export default function NavbarMobile() {
         if(roleData?.role){
           setRole(roleData.role);
         }
+      } 
+      }  catch (error: any) {
+      if (error.response?.status === 401) {
+        console.warn("Пользователь не авторизован");
+      } else {
+        console.error("Ошибка при получении роли:", error);
       }
+    }
     };
 
     fetchRole();
