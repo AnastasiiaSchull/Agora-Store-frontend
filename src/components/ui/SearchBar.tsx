@@ -9,6 +9,7 @@ import VoiceSearchButton from "@/components/ui/VoiceSearchButton";
 import { Search } from "lucide-react";
 import FindByImage from "@/components/ui/FindByImage";
 import { translateQuery } from "@/services/multilang-search";
+import api from "@/utils/axios";
 
 export function SearchBar() {
   const t = useTranslations("Navbar");
@@ -27,9 +28,14 @@ export function SearchBar() {
   const [isClicked, setIsClicked] = useState(false);
 
   useEffect(() => {
-    fetchCategories()
-      .then(setCategories)
-      .catch((err) => console.error("Ошибка:", err));
+    const fetchCategories = async () => {
+      const response = await api.get("/api/categories");
+      if (response.status === 200) {
+        setCategories(response.data);
+      }
+    };
+    fetchCategories();
+
     if (pathname.search("products/search") > 0) {
       setIsSearchPage(true);
     } else {

@@ -21,6 +21,7 @@ export default function Navbar() {
   const currentLocale = pathname.split("/")[1];
 
  const [role, setRole] = useState<string | null>(null);
+ const [user, setUser] = useState<RoleResponse>();
 
   useEffect(() => {
   const fetchRole = async () => {
@@ -29,8 +30,11 @@ export default function Navbar() {
     });
     if(response.status === 200){
       let roleData: RoleResponse | null = response.data;
+
       if(roleData?.role){
+        console.log("roleData", roleData);
         setRole(roleData.role);
+        setUser(roleData);
       }
     }
   };
@@ -83,7 +87,7 @@ export default function Navbar() {
                 {t("returnsOrders")}
               </Link>
             )}
-            <UserMenu />
+            <UserMenu user={user}/>
             {!hideCartAndOrders && (
               <a href={`/${currentLocale}/basket`}>
                 <Image

@@ -13,10 +13,11 @@ import {
 import { logout } from "@/services/auth";
 import { useTranslations } from "next-intl";
 
-export default function UserMenu() {
-  const [userInfo, setUserInfo] = useState<(RoleResponse & UserInfo) | null>(
-    null
-  );
+type Props = {
+  user: RoleResponse | undefined;
+}
+export default function UserMenu({ user }: Props) {
+  const [userInfo, setUserInfo] = useState<(RoleResponse) | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -24,19 +25,11 @@ export default function UserMenu() {
   const t = useTranslations("Navbar");
 
   useEffect(() => {
-    const fetchUserData = async () => {
-      const roleData = await getUserRole();
-      if (!roleData) {
+      if (!user) {
         setIsLoading(false);
         return;
       }
-
-      const profileData = await fetchUserProfile(roleData.userId.toString());
-      setUserInfo({ ...roleData, ...profileData });
-      setIsLoading(false);
-    };
-
-    fetchUserData();
+      setUserInfo(user);
 
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -46,7 +39,7 @@ export default function UserMenu() {
 
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [user]);
 
 
   const profileLink = userInfo
@@ -71,7 +64,7 @@ export default function UserMenu() {
           <Spinner size="small" />
         ) : userInfo ? (
           <span>
-            {t("hello")}, {userInfo.name}
+            {t("hello")}
           </span>
         ) : (
           <img src="/icons/user.svg" alt="User" width={20} height={20} />
