@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import "@/styles/menu-profile.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { fetchStores, Store } from '@/services/fetch-stores';
+import { fetchStores, Store } from '@/services/fetch-stores'; 
 import Image from "next/image";
 import api from "@/utils/axios";
 

@@ -10,6 +10,7 @@ import "@/styles/mobile-menu.css";
 import { translateQuery } from "@/services/multilang-search";
 import UserMenu from "./UserMenu";
 import LanguageSwitcher from "./LanguageSwitcher";
+import api from "@/utils/axios";
 
 type MobileMenuProps = {
   onClose: () => void;
@@ -36,7 +37,11 @@ export default function MobileMenu({ onClose, role }: MobileMenuProps) {
 
     if (currentLocale !== "en") {
       try {
-        value = await translateQuery(value, currentLocale);
+        const res = await api.post("/api/translate", {
+          query: value,
+          locale: currentLocale,
+        });
+        value = res.data.translatedText;
       } catch (err) {
         console.error("Ошибка при переводе:", err);
       }

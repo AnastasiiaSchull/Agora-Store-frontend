@@ -21,8 +21,8 @@ export default function DynamicRecommendations() {
 
   useEffect(() => {
     async function loadDiscounts() {
-      const data = await fetchDiscounts();
-      setDiscounts(data);
+      const res = await api.get("/api/discount");
+      setDiscounts(res.data);
     }
     loadDiscounts();
   }, []);

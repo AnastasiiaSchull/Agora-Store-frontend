@@ -53,7 +53,11 @@ export function SearchBar() {
 
     if (currentLocale !== "en") {
       try {
-        value = await translateQuery(value, currentLocale);
+        const response = await api.post("/api/translate", {
+          query: value,
+          lang: currentLocale,
+        });
+        value = response.data.translatedText;
       } catch (err) {
         console.error("Ошибка при переводе:", err);
       }

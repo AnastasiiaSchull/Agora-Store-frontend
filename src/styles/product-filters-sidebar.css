@@ -34,7 +34,7 @@
   margin-top: 0.375rem; /* 6px */
 }
 
-.price-row {
+.filter-price-row {
   display: flex;
   align-items: center;
   gap: 0.625rem; /* 10px */
@@ -49,15 +49,16 @@
   border: none;
   font-size: 0.875rem; /* 14px */
   cursor: pointer;
+  margin-top: 0 !important;
 }
 
-.price-inputs {
+.filter-price-inputs {
   display: flex;
   align-items: center;
   gap: 0.5rem; /* 8px */
 }
 
-.price-inputs input {
+.filter-price-inputs input {
   width: 50px;
   height: 30px;
   padding: 0.25rem; /* 4px */
