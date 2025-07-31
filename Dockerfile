@@ -4,11 +4,14 @@ FROM node:18-alpine AS base
 # Set the working directory inside the container
 WORKDIR /app
 
+# Устанавливаем build tools и python для сборки canvas и других нативных пакетов
+RUN apk add --no-cache python3 make g++ cairo-dev pango-dev giflib-dev
+
 # Copy package.json and package-lock.json to the working directory
 COPY package*.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm install --verbose
 
 # Copy the rest of the application files
 COPY . .

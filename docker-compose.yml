@@ -1,0 +1,8 @@
+services:
+  agora-front:
+    build: .
+    image: agora-front:latest
+    container_name: agora-front
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
