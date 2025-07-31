@@ -1,0 +1,58 @@
+name: Deploy Frontend to Test Server
+
+on:
+  push:
+    branches:
+      - test_production
+
+jobs:
+  deploy-frontend:
+    runs-on: [self-hosted, frontend]
+
+    env:
+      GH_PAT: ${{ secrets.GH_PAT }}
+      NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
+      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+      NEXT_PUBLIC_API_BASE_URL: ${{ secrets.NEXT_PUBLIC_API_BASE_URL }}
+
+    steps:
+      - name: Checkout frontend repo
+        uses: actions/checkout@v3
+
+      - name: Deploy frontend to test server via SSH
+        run: |
+          ssh -o StrictHostKeyChecking=no dev@172.17.9.24 "bash -s" <<EOF
+            if [ ! -d ~/agora-frontend ]; then
+              git clone https://agorastore2025:${GH_PAT}@github.com/agorastore2025/agora-frontend.git ~/agora-frontend
+            fi
+
+            cd ~/agora-frontend
+
+            git fetch origin
+            git reset --hard origin/test_production
+
+            # Создаём или перезаписываем .env.production
+            echo "GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}" > .env.production
+            echo "GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}" >> .env.production
+            echo "NEXTAUTH_SECRET=${NEXTAUTH_SECRET}" >> .env.production
+            echo "SESSION_SECRET=${SESSION_SECRET}" >> .env.production
+            echo "NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}" >> .env.production
+
+            # Останавливаем и удаляем старые контейнеры и образы
+            docker compose down --remove-orphans
+
+            # Собираем и запускаем контейнер
+            docker compose up -d --build
+
+            # Чистим неиспользуемые ресурсы
+            docker system prune -f
+
+            # Подключаем к общей сети, если нужно
+            docker network connect agora-network agora-front
+
+            docker restart nginx-proxy
+
+          EOF
