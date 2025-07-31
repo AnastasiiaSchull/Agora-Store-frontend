@@ -9,10 +9,7 @@ import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import UserMenu from "@/components/ui/UserMenu";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  getUserRole,
-  RoleResponse,
-} from "@/services/user";
+import { getUserRole, RoleResponse } from "@/services/user";
 import api from "@/utils/axios";
 
 export default function Navbar() {
@@ -20,27 +17,36 @@ export default function Navbar() {
   const pathname = usePathname();
   const currentLocale = pathname.split("/")[1];
 
- const [role, setRole] = useState<string | null>(null);
- const [user, setUser] = useState<RoleResponse>();
+  const [role, setRole] = useState<string | null>(null);
+  const [user, setUser] = useState<RoleResponse>();
+  const isLoggedIn = role !== null; // true , значит роль есть - пользователь авторизован
 
   useEffect(() => {
-  const fetchRole = async () => {
-    const response = await api.get("/api/account/get-user-role", {
-      withCredentials: true,
-    });
-    if(response.status === 200){
-      let roleData: RoleResponse | null = response.data;
+    const fetchRole = async () => {
+      try {
+        const response = await api.get("/api/account/get-user-role", {
+          withCredentials: true,
+        });
+        if (response.status === 200) {
+          let roleData: RoleResponse | null = response.data;
 
-      if(roleData?.role){
-        console.log("roleData", roleData);
-        setRole(roleData.role);
-        setUser(roleData);
+          if (roleData?.role) {
+            console.log("roleData", roleData);
+            setRole(roleData.role);
+            setUser(roleData);
+          }
+        }
+      } catch (error: any) {
+        if (error.response?.status === 401) {
+          console.warn("Пользователь не авторизован");
+        } else {
+          console.error("Ошибка при получении роли:", error);
+        }
       }
-    }
-  };
+    };
 
-  fetchRole();
-}, []);
+    fetchRole();
+  }, []);
   const hideCartAndOrders = role === "Admin" || role === "Seller";
 
   return (
@@ -79,7 +85,7 @@ export default function Navbar() {
           {/* локализация, заказы, профиль, корзина */}
           <div className="navbar-icons">
             <LanguageSwitcher />
-            {!hideCartAndOrders && (
+            {isLoggedIn && !hideCartAndOrders && (
               <Link
                 href={`/${currentLocale}/account/orders`}
                 className="navbar-returns"
@@ -87,7 +93,7 @@ export default function Navbar() {
                 {t("returnsOrders")}
               </Link>
             )}
-            <UserMenu user={user}/>
+            <UserMenu user={user} />
             {!hideCartAndOrders && (
               <a href={`/${currentLocale}/basket`}>
                 <Image

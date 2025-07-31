@@ -106,7 +106,14 @@ export default function ShoppingListItem({ products, wishlist }: ShoppingListIte
         console.log("Image src:", product.imagePath || product.imagesUrls?.[0]);
         console.log("Product:", product);
         const pw = productWishlists.find(pw => pw.productId === product.id);
-        const dateAdded = pw?.dateAdded ? new Date(pw.dateAdded).toLocaleDateString() : null;
+       // const dateAdded = pw?.dateAdded ? new Date(pw.dateAdded).toLocaleDateString() : null;
+        const dateAdded = pw?.dateAdded
+        ? new Date(pw.dateAdded).toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          })
+        : null;
 
         return (
           <div key={product.id} className="product-card">
