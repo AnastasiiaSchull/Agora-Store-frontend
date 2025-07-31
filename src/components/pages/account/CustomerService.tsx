@@ -1,6 +1,7 @@
 "use client";
 
 import "@/styles/customer-service.css";
+import "@/styles/globals.css";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import SubmitButton from "@/components/ui/SubmitButton";

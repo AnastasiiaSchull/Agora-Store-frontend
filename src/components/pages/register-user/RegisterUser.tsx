@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import SubmitButton from "@/components/ui/SubmitButton";
-import "@/styles/reg-user.css";
+// import "@/styles/reg-user.css";
+import "@/styles/auth.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import Image from "next/image";
 import GoogleAuth from "./GoogleAuth";
@@ -104,10 +105,10 @@ function RegisterUserPage() {
     };
 
     return (
-        <div className="main-div">
-            <div className="right-section">
-                <div className="center-div">
-                    <div className="form-div">
+        <div className="auth-main-div">
+            <div className="auth-right-section">
+                <div className="auth-center-div">
+                    <div className="auth-form-div">
                         <form className="container" onSubmit={handleSubmit}>
                             <h1>{locale("title")}</h1>
 
@@ -174,7 +175,7 @@ function RegisterUserPage() {
                 </div>
             </div>
 
-            <div className="left-section">
+            <div className="auth-left-section">
                 <Image
                     src="/52b77e8ceb16e0801b375cb91226bde0.jpeg"
                     alt="Sunflowers"

@@ -94,7 +94,7 @@ function WithdrawFunds({id, store}: Props) {
                 </form>
                 {submitError && <p className="error-text">{submitError}</p>}
                 {submitSuccess && <p className="success-text">{submitSuccess}</p>}
-                <input type={"submit"} onClick={handleClick}/>
+                <input type={"submit"} onClick={handleClick} className={"withdraw-funds-submit-btn"}/>
 
                 {liqpayData && (
                     <form

@@ -1,5 +1,6 @@
 "use client"
 
+import "@/styles/globals.css";
 import {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
 

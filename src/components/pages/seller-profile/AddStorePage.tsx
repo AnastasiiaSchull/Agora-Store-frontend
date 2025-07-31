@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import "@/styles/profile.css";
 import "@/styles/menu-profile.css";
 import "@/styles/add-store.css";
+import "@/styles/globals.css";
 import SellerProfile from "@/components/pages/seller-profile/SellerProfile";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useState } from "react";

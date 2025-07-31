@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import "@/styles/admin-profile.css";
+import "@/styles/globals.css";
 import AdminProfile from "@/components/pages/admin-profile/AdminProfile";
 import CategoryCard from "@/components/ui/CategoryCard";
 import { useTranslations } from "next-intl";

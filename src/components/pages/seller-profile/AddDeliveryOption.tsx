@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
 import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
-import "@/styles/add-delivery.css";
+import "@/styles/delivery-option.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -79,9 +79,9 @@ export default function AddDeliveryOption( props: { params: Props } ) {
                 <StoreProfile storeId={storeId} />
             </div>
 
-            <div className="right-section">
-                <div className="delivery-grid">
-                    <form className="container" onSubmit={handleSubmit}>
+            <div className="right-section ">
+                <div className="delivery-option-container">
+                    <form className="form-container-delivery-option" onSubmit={handleSubmit}>
                         <h2 className="delivery-title">{t("deliveryTitle")}</h2>
                         <select style={{ marginTop: "15px" }} value={type} aria-placeholder="Delivery Type" onChange={(e) => setType(e.target.value)}>
                             {deliveryTypes.map(dt => (

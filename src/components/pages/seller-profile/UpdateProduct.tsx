@@ -7,6 +7,7 @@ import {useEffect, useState} from "react";
 import "@/styles/profile.css";
 import "@/styles/menu-profile.css";
 import "@/styles/add-product.css";
+import "@/styles/globals.css";
 import { useRouter } from "next/navigation";
 import {usePathname} from "next/navigation";
 import {ProductForSeller} from "@/types/seller-profile";

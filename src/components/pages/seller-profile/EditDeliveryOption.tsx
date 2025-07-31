@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
 import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
-import "@/styles/add-delivery.css";
+import "@/styles/delivery-option.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -109,8 +109,8 @@ export default function EditDeliveryOption({ storeId, deliveryOptionId }: Props)
             </div>
 
             <div className="right-section">
-                <div className="delivery-grid">
-                    <form className="container" onSubmit={handleSubmit}>
+                <div className="delivery-option-container">
+                    <form className="form-container-delivery-option" onSubmit={handleSubmit}>
                         <h2 className="delivery-title">{t("deliveryUpdateTitle")}</h2>
                         <select
                             style={{ marginTop: "15px" }}

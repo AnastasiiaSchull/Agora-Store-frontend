@@ -56,7 +56,7 @@ export default async function ProductRewiewsClient({
         </div>
 
         <div className="product-info">
-          <a href={`/${locale}/products/${product.id}`} className="product-name link">
+          <a href={`/${locale}/products/${product.id}`} className="reviews-product-name link">
             {product.name} {product.description}
           </a>
           {product.store?.id && (

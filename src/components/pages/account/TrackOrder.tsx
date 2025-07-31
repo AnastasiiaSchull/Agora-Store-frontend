@@ -1,6 +1,7 @@
 import {OrderItemFull} from "@/types/seller-profile";
 import {getTranslations} from "next-intl/server";
 import "@/styles/your-orders.css";
+import "@/styles/globals.css";
 import Image from "next/image";
 import DeliveryStatusBar from "@/components/pages/account/DeliveryStatusBar";
 import { cookies } from 'next/headers'
@@ -23,7 +24,7 @@ async function TrackOrder({orderItem}: Props) {
                        height={120}
                        className={"image"}/>
                 <div style={{flexDirection: "column", width: "100%", margin: "0"}}>
-                    <p className={"product-name"}>{orderItem.productDTO.name}</p>
+                    <p className={"tracked-product-name"}>{orderItem.productDTO.name}</p>
                     <a href={`/${currentLocale}/account/orders`} style={{}}>{locale("See all orders")}</a>
 
                 </div>

@@ -4,6 +4,7 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import "@/styles/your-orders.css";
+import "@/styles/globals.css";
 import SubmitButton from "@/components/ui/SubmitButton";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import NavbarMobile from "@/components/ui/NavbarMobile";

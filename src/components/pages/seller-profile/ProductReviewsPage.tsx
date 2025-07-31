@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import "@/styles/menu-profile.css";
 import "@/styles/review-seller-product.css";
 import "@/styles/profile.css"
+import "@/styles/globals.css";
 import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
 import { fetchProductReviews } from '@/services/fetch-product-reviews';
 import { fetchFilteredProductReviews } from '@/services/fetch-product-reviews';
@@ -70,7 +71,7 @@ export default async function ProductReviewsPage({ searchParams, params, }: {
           <StoreProfile storeId={parseInt(params.id)} />
         </div>
         <div className="right-section">
-          <div className={`${robotoCondensed.className} page-title`}>{locale("review")}</div >
+          <h1 className={`${robotoCondensed.className} page-title`}>{locale("review")}</h1 >
           <div className={"pagination-select"}>
             <PaginationClientSelect
               page={page}

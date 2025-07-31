@@ -6,6 +6,7 @@ import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLi
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect";
 import YourOrdersTabs from './YourOrdersTabs';
 import "@/styles/your-orders.css";
+import "@/styles/globals.css";
 import decryptData from "@/services/session";
 
 type YourOrdersSearchParams = {
@@ -37,7 +38,7 @@ export default async function YourOrders(props: {
     return (
         <div>
             <hr />
-            <div className="page-title pading-order">{locale("YOUR ORDERS")}</div>
+            <h1 className="page-title pading-order">{locale("YOUR ORDERS")}</h1>
             <div className={"pagination-select"}>
                 <PaginationClientSelect
                     page={page}

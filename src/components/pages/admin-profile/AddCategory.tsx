@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import "@/styles/admin-profile.css";
+import "@/styles/globals.css";
 import React, { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import SubmitButton from "@/components/ui/SubmitButton";

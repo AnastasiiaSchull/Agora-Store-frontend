@@ -1,6 +1,7 @@
 "use client";
 
 import "@/styles/shopping-list.css";
+import "@/styles/globals.css";
 import { useState } from "react";
 import ShoppingListItem from "@/components/pages/account/ShoppingListItem";
 import { useTranslations } from "next-intl";
@@ -58,7 +59,7 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
 
   return (
     <div className="main-div-shl">
-      <div className="page-title padding-title">{t("shoppingList")}</div>
+      <h1 className="page-title">{t("shoppingList")}</h1>
       <div className="lists-title">{t("yourLists")}</div>
       <div className="shopping-list-layout">
         <div className="left-column">

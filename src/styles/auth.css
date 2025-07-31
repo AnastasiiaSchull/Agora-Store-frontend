@@ -9,14 +9,14 @@ body {
   padding: 0;
 }
 
-.main-div {
+.auth-main-div {
   height: 100vh;
   display: flex;
   margin: 0;
   padding: 0;
 }
 
-.center-div {
+.auth-center-div {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -27,7 +27,7 @@ body {
   margin: auto;
 }
 
-.form-div {
+.auth-form-div {
   margin-top: 1.25rem; /* 20px */
   display: flex;
   flex-direction: column;
@@ -35,7 +35,7 @@ body {
   gap: 0.9375rem; /* 15px */
 }
 
-.right-section {
+.auth-right-section {
   flex: 1;
   background-color: white;
   display: flex;
@@ -43,7 +43,7 @@ body {
   align-items: center;
 }
 
-.left-section {
+.auth-left-section {
   flex: 2;
   position: relative;
 }

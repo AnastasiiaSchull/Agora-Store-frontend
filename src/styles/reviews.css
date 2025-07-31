@@ -160,11 +160,10 @@
   font-size: 1rem;
 }
 
-.product-name {
+.reviews-product-name {
   font-size: 20px;
   color: #0000ee;
   text-decoration: none;
-
   display: -webkit-box;
   -webkit-line-clamp: 3;
   /* Ограничение на 3 строки */
@@ -173,7 +172,7 @@
   text-overflow: ellipsis;
 
   max-width: 100%; 
-  word-break: break-word; 
+  word-break: break-word;
 }
 
 .product-name.link:hover {

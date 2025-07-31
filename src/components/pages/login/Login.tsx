@@ -7,7 +7,6 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import {useSearchParams} from "next/navigation";
 import {usePathname, useRouter} from "next/navigation";
-import {login} from "@/services/auth";
 import PasswordInput from "@/components/ui/PasswordInput";
 import React, {useState} from "react";
 import GoogleAuth from "@/components/pages/login/GoogleAuth";
@@ -53,12 +52,12 @@ function Login() {
     };
 
     return (
-        <div className="main-div">
+        <div className="auth-main-div">
             {/* <h1>{locale('title')}</h1> */}
 
-            <div className="right-section">
-                <div className="center-div">
-                    <div className="form-div">
+            <div className="auth-right-section">
+                <div className="auth-center-div">
+                    <div className="auth-form-div">
                         <h1>{locale("title")}</h1>
                         <form onSubmit={onSubmit}>
                             <input
@@ -111,7 +110,7 @@ function Login() {
                 </div>
             </div>
 
-            <div className="left-section">
+            <div className="auth-left-section">
                 <Image
                     src="/52b77e8ceb16e0801b375cb91226bde0.jpeg"
                     alt="Sunflowers"

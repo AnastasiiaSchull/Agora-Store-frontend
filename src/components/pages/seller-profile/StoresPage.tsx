@@ -3,6 +3,7 @@ const robotoCondensed = Roboto_Condensed({ subsets: ['latin'], weight: ['400', '
 
 import "@/styles/menu-profile.css";
 import "@/styles/profile.css";
+import "@/styles/globals.css";
 import { getTranslations } from 'next-intl/server';
 import StoreProfile from '@/components/pages/seller-profile/StoreProfile';
 import {fetchStores, Store} from '@/services/fetch-stores';

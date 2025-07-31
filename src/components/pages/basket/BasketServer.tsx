@@ -1,5 +1,6 @@
 import "@/styles/your-orders.css";
 import "@/styles/basket.css"
+import "@/styles/globals.css";
 import { cookies as getCookies} from 'next/headers';
 import ProductCards from "@/components/pages/basket/ProductCards";
 import {getTranslations}  from "next-intl/server";
@@ -27,7 +28,7 @@ async function BasketServer(){
     }
 
     return (
-        <div  className={"main-div"}>
+        <div  className={"basket-main-div"}>
             <div className="page-title padding-title">{t("SHOPPING BASKET")}</div>
             <ProductCards products={products}></ProductCards>
         </div>

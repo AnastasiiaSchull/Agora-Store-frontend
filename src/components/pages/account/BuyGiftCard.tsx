@@ -1,6 +1,7 @@
 "use client";
 import "@/styles/buy-gift-card.css";
 import "@/styles/customer-service.css";
+import "@/styles/globals.css";
 import {useEffect, useRef, useState} from "react";
 import { useTranslations } from "next-intl";
 import SubmitButton from "@/components/ui/SubmitButton";
@@ -63,9 +64,9 @@ function BuyGiftCard({customerId}: Props)  {
     };
     return (
         <div className="buy-gift-card-container">
-            <div className="page-title">
+            <h1 className="page-title">
                 {t("BUY GIFT CARD")}
-            </div>
+            </h1>
             <form className="gift-card-form" onSubmit={handleSubmit}>
                 <input
                     type="number"

@@ -30,7 +30,7 @@
   text-align: center;
 }
 
-.main-div {
+.basket-main-div {
   display: flex;
   flex-direction: column;
   gap: 1.25rem; /* 20px */

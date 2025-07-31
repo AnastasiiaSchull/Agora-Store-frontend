@@ -19,12 +19,20 @@ export default async function ProductRewiewsPage({
 
   const productId = Number(params.id);
 
-  const response = await api.get(`/api/product-reviews/product/${productId}`);
-  if (response.status !== 200) {
-    console.error(`Failed to fetch reviews. Status: ${response.status}`);
-    return [];
+  let reviews = [];
+  
+  try {
+    const response = await api.get(`/api/product-reviews/product/${productId}`);
+    reviews = response.data;
+  } catch (error: any) {
+    if (error.response?.status === 404) {
+      reviews = [];
+    } else {
+      console.error('Error fetching reviews:', error);
+      reviews = [];
+    }
   }
-  const reviews = response.data;
+
   return (
     <ProductReviewsClient
       product={product}

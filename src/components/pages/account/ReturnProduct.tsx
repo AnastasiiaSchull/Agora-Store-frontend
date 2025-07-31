@@ -2,6 +2,7 @@
 
 import "@/styles/customer-service.css";
 import "@/styles/return-product.css";
+import "@/styles/globals.css";
 import { useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import SubmitButton from "@/components/ui/SubmitButton";
@@ -124,7 +125,7 @@ export default function ReturnProduct({ orderItemId }: Props) {
   return (
     <div>
       {isMobile ? <NavbarMobile /> : <Navbar />}
-      <div className="page-title">{t("returnProductTitle")}</div>
+      <h1 className="page-title">{t("returnProductTitle")}</h1>
 
       <form className="feedback-form" onSubmit={handleSubmit}>
         <textarea

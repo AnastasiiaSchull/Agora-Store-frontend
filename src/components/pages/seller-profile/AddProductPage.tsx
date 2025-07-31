@@ -9,6 +9,7 @@ import Swal from "sweetalert2";
 import "@/styles/profile.css";
 import "@/styles/menu-profile.css";
 import "@/styles/add-product.css";
+import "@/styles/globals.css";
 import api from "@/utils/axios";
 
 interface AddProductPageProps {
