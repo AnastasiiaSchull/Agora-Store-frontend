@@ -222,7 +222,17 @@
     "WITHDRAW FUNDS": "ЗНЯТИ КОШТИ",
     "deliveryOptions": "Доставка",
     "allOptions": "Усі доставки",
-    "addOption": "Додати доставку"
+    "addOption": "Додати доставку",
+    "returnDetails": "ДЕТАЛІ ПОВЕРНЕННЯ",
+    "return": "Повернення",
+    "customer": "Клієнт",
+    "Email": "Електронна пошта",
+    "Return ID": "ID повернення",
+    "Return Reason": "Причина повернення",
+    "Return Status": "Статус повернення",
+    "Order Date": "Дата замовлення",
+    "Price": "Ціна",
+    "Change Of Status": "Зміна статусу"
   },
   "AdminPanel": {
     "dashboard": "Панель",

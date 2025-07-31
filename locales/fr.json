@@ -220,7 +220,17 @@
     "WITHDRAW FUNDS": "RETIRER DES FONDS",
     "deliveryOptions": "Livraison",
     "allOptions": "Toutes les livraisons",
-    "addOption": "Ajouter une livraison"
+    "addOption": "Ajouter une livraison",
+    "returnDetails": "DÉTAILS DU RETOUR",
+    "return": "Retour",
+    "customer": "Client",
+    "Email": "E-mail",
+    "Return ID": "ID de retour",
+    "Return Reason": "Raison du retour",
+    "Return Status": "Statut du retour",
+    "Order Date": "Date de commande",
+    "Price": "Prix",
+    "Change Of Status": "Changement de statut"
   },
   "AdminPanel": {
     "dashboard": "Tableau de bord",

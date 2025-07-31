@@ -33,8 +33,9 @@ const getStatusColor = (status: string) => {
 }
 const ReturnItems: React.FC<ReturnItemProps> = ({ data }) => {
     const locale = useTranslations("AdminBusiness");
-    const pathname = usePathname();
-    const currentLocale = pathname.split("/")[1];
+    let pathname = usePathname();
+    if(pathname.includes("new-returns", 7))
+        pathname = pathname.replace("new-returns", "returns");
 
     return (
         <div className="item-list-container">

@@ -220,7 +220,17 @@
     "WITHDRAW FUNDS": "GELD ABHEBEN",
     "deliveryOptions": "Lieferoptionen",
     "allOptions": "Alle Lieferungen",
-    "addOption": "Lieferung hinzufügen"
+    "addOption": "Lieferung hinzufügen",
+    "returnDetails": "RÜCKGABEZUSAMMENFASSUNG",
+    "return": "Rückgabe",
+    "customer": "Kunde",
+    "Email": "E-Mail",
+    "Return ID": "Rückgabe-ID",
+    "Return Reason": "Rückgabegrund",
+    "Return Status": "Rückgabestatus",
+    "Order Date": "Bestelldatum",
+    "Price": "Preis",
+    "Change Of Status": "Statusänderung"
   },
   "AdminPanel": {
     "dashboard": "Armaturenbrett",
