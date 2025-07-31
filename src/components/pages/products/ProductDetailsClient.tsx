@@ -60,7 +60,9 @@ export default function ProductDetailsClient({
       setIsLoadingDelivery(true);
 
       try {
-        const res = await api.get(`/api/delivery-options/by-store-id/${product.store?.id}`);
+        const res = await api.get(
+          `/api/delivery-options/by-store-id/${product.store?.id}`
+        );
 
         const data = await res.data;
         setDeliveryOptions(data);
@@ -103,15 +105,23 @@ export default function ProductDetailsClient({
 
   const handleWishlistSelect = async (wishlistId: number) => {
     setSelectedWishlistId(wishlistId);
-    const success = await addProductToWishlist(wishlistId, product.id);
-    if (success) {
-      await Swal.fire({
-        title: t("Product added"),
-        text: `${product.name} ${t("has been added to your wishlist")}`,
-        icon: "success",
-        confirmButtonText: "OK",
-      });
-    } else {
+    try {
+      const res = await api.post(
+        `/api/Wishlist/${wishlistId}/add-product/${product.id}`
+      );
+
+      if (res.status === 200) {
+        await Swal.fire({
+          title: t("Product added"),
+          text: `${product.name} ${t("has been added to your wishlist")}`,
+          icon: "success",
+          confirmButtonText: "OK",
+        });
+      } else {
+        throw new Error("Failed to add product");
+      }
+    } catch (err) {
+      console.error("Ошибка при добавлении в вишлист:", err);
       await Swal.fire({
         title: t("Error"),
         text: t("Failed to add product to wishlist"),

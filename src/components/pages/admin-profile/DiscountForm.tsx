@@ -158,21 +158,21 @@ export default function DiscountForm({ discount }: DiscountFormProps) {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const [catData, subcatData, brandData, typesData] = await Promise.all([
-          fetchCategories(),
-          fetchSubcategories(),
-          fetchBrands(),
-          fetchDiscountTypes(),
-        ]);
+          const [catData, subcatData, brandData, typesData] = await Promise.all([
+        api.get("/api/categories"),
+        api.get("/api/subcategories"),
+        api.get("/api/brands"),
+        api.get("/api/discount/types"),
+      ]);
 
-        setCategories(catData);
-        setSubcategories(subcatData);
-        setBrands(brandData);
-        setDiscountTypes(typesData);
-      } catch (error) {
-        console.error("Failed to load data", error);
-      }
-    };
+      setCategories(catData.data);
+      setSubcategories(subcatData.data);
+      setBrands(brandData.data);
+      setDiscountTypes(typesData.data);
+    } catch (error) {
+      console.error("Failed to load data", error);
+    }
+  };
 
     loadData();
   }, []);
