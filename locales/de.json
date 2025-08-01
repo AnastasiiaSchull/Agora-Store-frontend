@@ -93,7 +93,8 @@
     "help": "Hilfe",
     "deliverTo": "Liefern nach",
     "country": "Land",
-    "languageCode": "DE"
+    "languageCode": "DE",
+    "faq": "Häufig gestellte Fragen"
   },
   "AdminBusiness": {
     "dashboard": "Armaturenbrett",
