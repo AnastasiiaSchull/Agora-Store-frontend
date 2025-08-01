@@ -1,54 +1,36 @@
 ﻿"use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { fetchStores, Store } from "@/services/fetch-stores"; 
-import Image from "next/image";
-import { Roboto_Condensed } from "next/font/google";
 import "@/styles/seller-settings.css";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import api from "@/utils/axios";
-
-const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600"] });
+import SellerProfile from "@/components/pages/seller-profile/SellerProfile";
 
 export default function SellerSettingsPage() {
     const searchParams = useSearchParams();
     const sellerId = searchParams.get("sellerId");
     const t = useTranslations("AdminBusiness");
-    const [stores, setStores] = useState<Store[]>([]);
+
     const [user, setUser] = useState<any>(null);
+    const [countries, setCountries] = useState<{ id: number; name: string }[]>([]);
+
     const [isEditingEmail, setIsEditingEmail] = useState(false);
     const [isEditingPhone, setIsEditingPhone] = useState(false);
     const [isEditingAddress, setIsEditingAddress] = useState(false);
-    const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
-    const pathname = usePathname();
-    const router = useRouter();
-    const currentLocale = pathname.split("/")[1];
-    const [countries, setCountries] = useState<{ id: number; name: string }[]>([]);
 
-    const handleNavigation = (url: string) => {
-        router.push(url);
-    };
+    if (!sellerId) {
+        return <div>No sellerId</div>;
+    }
 
     useEffect(() => {
-        const loadStores = async () => {
-            if (!sellerId) return;
-            const res= await api.get(`/api/stores/${sellerId}/stores`);
-
-           setStores(res.data);
-        };
-
         const loadCountries = async () => {
             const res = await api.get("/api/countries");
-            const data = await res.data;
-            setCountries(data);
+            setCountries(res.data);
         };
 
         const loadSeller = async () => {
-            if (!sellerId) return;
-
             const [accountRes, addressRes] = await Promise.all([
                 api.get(`/api/account/seller-info/${sellerId}`),
                 api.get(`/api/addresses/seller-address/${sellerId}`)
@@ -56,28 +38,24 @@ export default function SellerSettingsPage() {
 
             if (accountRes.status !== 200 || addressRes.status !== 200) return;
 
-            const accountData = await accountRes.data;
-            const addressData = await addressRes.data;
-
             setUser({
-                id: accountData.id,
-                email: accountData.email,
-                phone: accountData.phone,
+                id: accountRes.data.id,
+                email: accountRes.data.email,
+                phone: accountRes.data.phone,
                 address: {
-                    id: addressData.id,
-                    country: addressData.country ?? "",
-                    city: addressData.city ?? "",
-                    street: addressData.street ?? "",
-                    building: addressData.building ?? "",
-                    postalcode: addressData.postalСode ?? "",
-                    appartement: addressData.appartement ?? "",
-                    countryId: addressData.countryId ?? 1
+                    id: addressRes.data.id,
+                    country: addressRes.data.country ?? "",
+                    city: addressRes.data.city ?? "",
+                    street: addressRes.data.street ?? "",
+                    building: addressRes.data.building ?? "",
+                    postalcode: addressRes.data.postalСode ?? "",
+                    appartement: addressRes.data.appartement ?? "",
+                    countryId: addressRes.data.countryId ?? 1
                 },
                 language: "English"
             });
         };
 
-        loadStores();
         loadCountries();
         loadSeller();
     }, [sellerId]);
@@ -111,86 +89,24 @@ export default function SellerSettingsPage() {
         setIsEditingAddress(false);
     };
 
-
-    const menuItems = [
-        { name: t("dashboard"), id: "dashboard", href: `/${currentLocale}/seller-profile` },
-        {
-            name: t("mystores"),
-            id: "mystores",
-            subItems: [
-                ...stores.map((store) => ({
-                    name: store.name,
-                    id: store.id,
-                    href: `/${currentLocale}/seller-profile/stores/${store.id}`
-                })),
-                {
-                    name: "+" + t("addStore"),
-                    id: "addstore",
-                    href: `/${currentLocale}/seller-profile/add-store?sellerId=${sellerId}`
-                }
-            ]
-        },
-        { name: t("review"), id: "review", href: `/${currentLocale}/seller-profile/reviews` },
-        { name: t("settings"), id: "settings", href: `/${currentLocale}/seller-profile/seller-settings?sellerId=${sellerId}` }
-    ];
-
-    const isActive = (href: string) => pathname === href;
-    const isSubMenuActive = (subItems?: { href: string }[]) =>
-        subItems?.some((subItem) => isActive(subItem.href));
-
     return (
         <div className="page-container">
-            <div className="sidebar">
-                <Link href="/" className="logo">
-                    <Image src="/icons/agora.svg" alt="Agora Logo" width={120} height={30} />
-                </Link>
-                {menuItems.map((item) => {
-                    const isCurrentSubMenuOpen = openSubMenu === item.id || isSubMenuActive(item.subItems);
-                    return (
-                        <div key={item.id} className="menu-item-container">
-                            <Link
-                                href={item.href ?? "#"}
-                                className={`${robotoCondensed.className} menu-item ${isActive(item.href ?? "#") ? "active" : ""}`}
-                                onClick={(e) => {
-                                    if (item.subItems) {
-                                        e.preventDefault();
-                                        setOpenSubMenu(isCurrentSubMenuOpen ? null : item.id);
-                                    } else {
-                                        handleNavigation(item.href ?? "#");
-                                    }
-                                }}
-                            >
-                                {item.name}
-                                {item.subItems && <span className={`arrow ${isCurrentSubMenuOpen ? "up" : "down"}`}>▼</span>}
-                            </Link>
-                            {item.subItems && isCurrentSubMenuOpen && (
-                                <div className="submenu">
-                                    {item.subItems.map((subItem) => (
-                                        <Link
-                                            key={subItem.id}
-                                            href={subItem.href}
-                                            className={`submenu-item ${isActive(subItem.href) ? "active" : ""}`}
-                                            onClick={() => handleNavigation(subItem.href)}
-                                        >
-                                            {subItem.name}
-                                        </Link>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    );
-                })}
+            <div className="left-section">
+                <SellerProfile sellerId={sellerId} />
             </div>
 
             <div className="content">
-                <h1>{t("settings2")}</h1>
+                <h1 className="title">{t("settings2")}</h1>
 
                 {user ? (
                     <div className="settings-grid">
                         <div className="settings-card">
                             <div className="settings-card-header">
                                 <h3>{t("email")}</h3>
-                                <button className="edit-button" onClick={isEditingEmail ? handleSaveEmail : () => setIsEditingEmail(true)}>
+                                <button
+                                    className="edit-button"
+                                    onClick={isEditingEmail ? handleSaveEmail : () => setIsEditingEmail(true)}
+                                >
                                     {isEditingEmail ? t("save") : t("Edit")}
                                 </button>
                             </div>
@@ -208,7 +124,10 @@ export default function SellerSettingsPage() {
                         <div className="settings-card">
                             <div className="settings-card-header">
                                 <h3>{t("phone")}</h3>
-                                <button className="edit-button" onClick={isEditingPhone ? handleSavePhone : () => setIsEditingPhone(true)}>
+                                <button
+                                    className="edit-button"
+                                    onClick={isEditingPhone ? handleSavePhone : () => setIsEditingPhone(true)}
+                                >
                                     {isEditingPhone ? t("save") : t("Edit")}
                                 </button>
                             </div>
@@ -226,7 +145,10 @@ export default function SellerSettingsPage() {
                         <div className="settings-card">
                             <div className="settings-card-header">
                                 <h3>{t("address")}</h3>
-                                <button className="edit-button" onClick={isEditingAddress ? handleSaveAddress : () => setIsEditingAddress(true)}>
+                                <button
+                                    className="edit-button"
+                                    onClick={isEditingAddress ? handleSaveAddress : () => setIsEditingAddress(true)}
+                                >
                                     {isEditingAddress ? t("save") : t("Edit")}
                                 </button>
                             </div>
@@ -239,7 +161,8 @@ export default function SellerSettingsPage() {
                                                 value={user.address.countryId}
                                                 onChange={(e) => {
                                                     const selectedId = parseInt(e.target.value);
-                                                    const selectedCountry = countries.find(c => c.id === selectedId)?.name ?? "";
+                                                    const selectedCountry =
+                                                        countries.find((c) => c.id === selectedId)?.name ?? "";
                                                     setUser({
                                                         ...user,
                                                         address: {
@@ -257,20 +180,81 @@ export default function SellerSettingsPage() {
                                                 ))}
                                             </select>
                                         </p>
-                                        <p><strong>{t("city")}:</strong> <input value={user.address.city} onChange={(e) => setUser({ ...user, address: { ...user.address, city: e.target.value } })} /></p>
-                                        <p><strong>{t("streetAddress")}:</strong> <input value={user.address.street} onChange={(e) => setUser({ ...user, address: { ...user.address, street: e.target.value } })} /></p>
-                                        <p><strong>{t("building")}:</strong> <input value={user.address.building} onChange={(e) => setUser({ ...user, address: { ...user.address, building: e.target.value } })} /></p>
-                                        <p><strong>{t("appartement")}:</strong> <input value={user.address.appartement} onChange={(e) => setUser({ ...user, address: { ...user.address, appartement: e.target.value } })} /></p>
-                                        <p><strong>{t("postalCode")}:</strong> <input value={user.address.postalcode} onChange={(e) => setUser({ ...user, address: { ...user.address, postalcode: e.target.value } })} /></p>
+                                        <p>
+                                            <strong>{t("city")}:</strong>{" "}
+                                            <input
+                                                value={user.address.city}
+                                                onChange={(e) =>
+                                                    setUser({ ...user, address: { ...user.address, city: e.target.value } })
+                                                }
+                                            />
+                                        </p>
+                                        <p>
+                                            <strong>{t("streetAddress")}:</strong>{" "}
+                                            <input
+                                                value={user.address.street}
+                                                onChange={(e) =>
+                                                    setUser({ ...user, address: { ...user.address, street: e.target.value } })
+                                                }
+                                            />
+                                        </p>
+                                        <p>
+                                            <strong>{t("building")}:</strong>{" "}
+                                            <input
+                                                value={user.address.building}
+                                                onChange={(e) =>
+                                                    setUser({
+                                                        ...user,
+                                                        address: { ...user.address, building: e.target.value }
+                                                    })
+                                                }
+                                            />
+                                        </p>
+                                        <p>
+                                            <strong>{t("appartement")}:</strong>{" "}
+                                            <input
+                                                value={user.address.appartement}
+                                                onChange={(e) =>
+                                                    setUser({
+                                                        ...user,
+                                                        address: { ...user.address, appartement: e.target.value }
+                                                    })
+                                                }
+                                            />
+                                        </p>
+                                        <p>
+                                            <strong>{t("postalCode")}:</strong>{" "}
+                                            <input
+                                                value={user.address.postalcode}
+                                                onChange={(e) =>
+                                                    setUser({
+                                                        ...user,
+                                                        address: { ...user.address, postalcode: e.target.value }
+                                                    })
+                                                }
+                                            />
+                                        </p>
                                     </>
                                 ) : (
                                     <>
-                                        <p><strong>{t("country")}:</strong> {user.address.country}</p>
-                                        <p><strong>{t("city")}:</strong> {user.address.city}</p>
-                                        <p><strong>{t("streetAddress")}:</strong> {user.address.street}</p>
-                                        <p><strong>{t("building")}:</strong> {user.address.building}</p>
-                                        <p><strong>{t("appartement")}:</strong> {user.address.appartement}</p>
-                                        <p><strong>{t("postalCode")}:</strong> {user.address.postalcode}</p>
+                                        <p>
+                                            <strong>{t("country")}:</strong> {user.address.country}
+                                        </p>
+                                        <p>
+                                            <strong>{t("city")}:</strong> {user.address.city}
+                                        </p>
+                                        <p>
+                                            <strong>{t("streetAddress")}:</strong> {user.address.street}
+                                        </p>
+                                        <p>
+                                            <strong>{t("building")}:</strong> {user.address.building}
+                                        </p>
+                                        <p>
+                                            <strong>{t("appartement")}:</strong> {user.address.appartement}
+                                        </p>
+                                        <p>
+                                            <strong>{t("postalCode")}:</strong> {user.address.postalcode}
+                                        </p>
                                     </>
                                 )}
                             </div>

@@ -3,6 +3,11 @@ body {
   padding: 0;
 }
 
+.title {
+    margin-top: -3.5rem;
+    margin-left: -4rem;
+}
+
 .sidebar {
   width: 330px;
   background: #181818;
@@ -180,4 +185,8 @@ a {
   justify-content: space-between;
   align-items: center;
   height: 40px;
+}
+
+.left-section {
+    background: #181818 !important;
 }
