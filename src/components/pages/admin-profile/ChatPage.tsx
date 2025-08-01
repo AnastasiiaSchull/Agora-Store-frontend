@@ -17,11 +17,17 @@ export default function ChatPage() {
     const [input, setInput] = useState("");
     const connectionRef = useRef<signalR.HubConnection | null>(null);
     const [canSend, setCanSend] = useState(false);
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const isUploadingRef = useRef(false);
+
+    const adminName = "admin";
 
     const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+
     useEffect(() => {
         const connect = new signalR.HubConnectionBuilder()
             .withUrl(`${baseUrl}/chatHub`)
+            .configureLogging(signalR.LogLevel.Debug)
             .withAutomaticReconnect()
             .build();
 
@@ -52,6 +58,14 @@ export default function ChatPage() {
             setCanSend(canChat);
         });
 
+        connect.on("ReceiveImage", (image) => {
+            setMessages(prev => [...prev, {
+                sender: image.sender,
+                text: `<img src="${image.base64Image}" alt="${image.fileName}" style="max-width: 200px;" />`,
+                timestamp: new Date(image.timestamp).toLocaleString()
+            }]);
+        });
+
         connect.start()
             .then(() => console.log("Connected to ChatHub"))
             .catch(err => console.error("SignalR Connection Error: ", err));
@@ -79,6 +93,32 @@ export default function ChatPage() {
         } catch (err) {
             console.error("Sending message failed:", err);
         }
+    };
+
+    const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (!file || !connectionRef.current) return;
+
+        isUploadingRef.current = true;
+
+        const reader = new FileReader();
+        reader.onload = async () => {
+            const base64 = reader.result?.toString();
+            if (!base64) return;
+
+            try {
+                await connectionRef.current?.invoke("SendImage", {
+                    base64Image: base64,
+                    fileName: file.name,
+                    contentType: file.type,
+                    sender: adminName,
+                    timestamp: new Date().toISOString()
+                });
+            } catch (err) {
+                console.error("Failed to send image:", err);
+            }
+        };
+        reader.readAsDataURL(file);
     };
 
     const handleFinishChat = async () => {
@@ -125,7 +165,7 @@ export default function ChatPage() {
                                 {msg.sender === "admin" ? "You" : "Client"}
                             </div>
                             <div className={`message message-${msg.sender}`}>
-                                {msg.text}
+                                <div dangerouslySetInnerHTML={{ __html: msg.text }} />
                             </div>
                             <div className={`timestamp timestamp-${msg.sender}`}>
                                 {msg.timestamp}
@@ -135,7 +175,14 @@ export default function ChatPage() {
                 </div>
 
                 <div className="chat-input-wrapper">
-                    <button className="attach-button" onClick={() => console.log("Attach clicked")}>
+                    <input
+                        type="file"
+                        accept="image/*"
+                        style={{ display: "none" }}
+                        ref={fileInputRef}
+                        onChange={handleFileUpload}
+                    />
+                    <button className="attach-button" onClick={() => fileInputRef.current?.click()}>
                         <img src="/attach_file.png" alt="Attach" />
                     </button>
                     <input
