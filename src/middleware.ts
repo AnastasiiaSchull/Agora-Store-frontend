@@ -10,9 +10,9 @@ const checkUserRole = async (req: NextRequest) => {
     const cookieStore = await cookies();
     const jwt = cookieStore.get('jwt')?.value ?? "";
     const response = await api.get('/api/account/get-user-role', {
+      withCredentials: true,
       headers: {
-        "Content-Type": "application/json",
-        "JWT": `${jwt}`
+        "Content-Type": "application/json"
       },
 
     });
