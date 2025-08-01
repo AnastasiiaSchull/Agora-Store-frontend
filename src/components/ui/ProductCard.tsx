@@ -13,6 +13,7 @@ import Spinner from "@/components/ui/Spinner";
 import { useEffect, useState } from "react";
 import { fetchDiscounts } from "@/services/admin-profile";
 import api from "@/utils/axios";
+import {Discount} from "@/types/admin-profile";
 
 export function ProductCard({ product }: { product: Product }) {
   console.log("ProductCard data:", product);
@@ -21,7 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
   useEffect(() => {
     async function load() {
       const res = await api.get("/api/discount"); 
-      const discounts = res.data;;
+      const discounts:Discount[] = res.data;
       const matched =
         discounts.find((d) => d.products?.some((p) => p.id === product.id)) ??
         discounts.find((d) =>
