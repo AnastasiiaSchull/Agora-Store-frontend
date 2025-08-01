@@ -136,9 +136,9 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
             <div className="order-status" style={{ color: getStatusColor(order.status), marginBottom: 8 }}>
               {getDisplayStatus(order.status, l)}
             </div>
-            <div className="product-info">
+            <div className="your-orders-product-info">
               <div className="product-image-wrapper">
-                <img src={order.productImage} alt={order.productName} className="product-image" />
+                <img src={order.productImage} alt={order.productName} className="your-orders-product-image" />
               </div>
               <div className="product-meta">
                 <a href={`/${currentLocale}/products/${order.productId}`} className="product-title">

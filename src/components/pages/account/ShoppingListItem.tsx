@@ -128,7 +128,7 @@ export default function ShoppingListItem({
             <img
               src={product.imagePath}
               alt={product.name || "Product image"}
-              className="product-image"
+              className="shopping-list-product-image"
             />
             <div className="product-info">
               <a

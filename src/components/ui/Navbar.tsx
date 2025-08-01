@@ -26,6 +26,7 @@ export default function Navbar() {
       try {
         const response = await api.get("/api/account/get-user-role", {
           withCredentials: true,
+
         });
         if (response.status === 200) {
           let roleData: RoleResponse | null = response.data;
