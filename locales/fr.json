@@ -230,7 +230,15 @@
     "Return Status": "Statut du retour",
     "Order Date": "Date de commande",
     "Price": "Prix",
-    "Change Of Status": "Changement de statut"
+    "Change Of Status": "Changement de statut",
+    "Error": "Erreur",
+    "Success": "Succès",
+    "FailedToLoadReturnStatuses": "Échec du chargement des statuts de retour.",
+    "PleaseSelectReturnStatus": "Veuillez sélectionner un statut de retour.",
+    "ReturnStatusUpdatedSuccessfully": "Le statut du retour a été mis à jour avec succès.",
+    "FailedToUpdateReturnStatus": "Échec de la mise à jour du statut du retour.",
+    "SelectReturnStatus": "Sélectionnez un statut de retour",
+    "Change": "Changer"
   },
   "AdminPanel": {
     "dashboard": "Tableau de bord",

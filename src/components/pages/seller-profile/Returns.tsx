@@ -19,8 +19,9 @@ export default async function Returns({ searchParams, params, }: {
     const filterValue = (searchParams?.filterValue || "").toLowerCase();
     let data: ReturnItem[] = [];
     if (filterValue == "") {
-        const response = await api.get(`/api/return/get-new-returns-by-store/${parseInt(params.id)}`,);
+        const response = await api.get(`/api/return/get-returns-by-store/${parseInt(params.id)}`,);
         data = response.data;
+        console.log("return from back ->", JSON.stringify(data, null, 2));
     }
 
     if (filterValue != "") {

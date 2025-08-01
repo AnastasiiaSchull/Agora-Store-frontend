@@ -257,8 +257,8 @@
     "WITHDRAW FUNDS": "WITHDRAW FUNDS",
     "deliveryOptions": "Delivery",
     "allOptions": "All Deliveries",
-    "addOption" : "Add Delivery",
-    "returnDetails" : "RETURN DETAILS",
+    "addOption": "Add Delivery",
+    "returnDetails": "RETURN DETAILS",
     "return": "Return",
     "customer": "Customer",
     "Email": "Email",
@@ -267,7 +267,15 @@
     "Return Status": "Return Status",
     "Order Date": "Order Date",
     "Price": "Price",
-    "Change Of Status": "Change Of Status"
+    "Change Of Status": "Change Of Status",
+    "Error": "Error",
+    "Success": "Success",
+    "FailedToLoadReturnStatuses": "Failed to load return statuses.",
+    "PleaseSelectReturnStatus": "Please select a return status.",
+    "ReturnStatusUpdatedSuccessfully": "Return status updated successfully.",
+    "FailedToUpdateReturnStatus": "Failed to update return status.",
+    "SelectReturnStatus": "Select return status",
+    "Change": "Change"
   },
   "AdminPanel": {
     "dashboard": "Dashboard",

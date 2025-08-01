@@ -232,7 +232,15 @@
     "Return Status": "Статус повернення",
     "Order Date": "Дата замовлення",
     "Price": "Ціна",
-    "Change Of Status": "Зміна статусу"
+    "Change Of Status": "Зміна статусу",
+    "Error": "Помилка",
+    "Success": "Успіх",
+    "FailedToLoadReturnStatuses": "Не вдалося завантажити статуси повернення.",
+    "PleaseSelectReturnStatus": "Будь ласка, виберіть статус повернення.",
+    "ReturnStatusUpdatedSuccessfully": "Статус повернення успішно оновлено.",
+    "FailedToUpdateReturnStatus": "Не вдалося оновити статус повернення.",
+    "SelectReturnStatus": "Виберіть статус повернення",
+    "Change": "Змінити"
   },
   "AdminPanel": {
     "dashboard": "Панель",

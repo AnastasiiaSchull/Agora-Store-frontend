@@ -68,6 +68,7 @@ export interface ReturnItemDetails {
   returnDate: string | null;
   reason: string | null;
   status: string;
+  returnId: number;
 
   productImage: string | null;
   productName: string | null;
