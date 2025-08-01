@@ -21,7 +21,7 @@ function ProductItemsToBuy({products}: Props) {
                         alt={product.imagePath}
                         width={120}
                         height={120}
-                        className="product-image"
+                        className="checkout-product-image"
                     />
                     <div className="product-details">
                         <p className="product-title">{product.name}</p>

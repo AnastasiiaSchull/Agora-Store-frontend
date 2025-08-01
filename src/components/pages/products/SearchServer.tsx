@@ -93,8 +93,6 @@ export default async function SearchServer(props: {
           const queryWithoutSpaces = mappedQuery.replace(/\s+/g, "");
           fuseResults = fuse.search(queryWithoutSpaces);
         }
-        console.log("search for:", mappedQuery);
-        console.log("res:", fuseResults);
 
         products = fuseResults.map((r) => r.item);
       }

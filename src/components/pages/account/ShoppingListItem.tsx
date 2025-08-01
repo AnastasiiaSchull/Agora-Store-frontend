@@ -120,7 +120,7 @@ export default function ShoppingListItem({ products, wishlist }: ShoppingListIte
             <img
               src={product.imagePath}
               alt={product.name || "Product image"}
-              className="product-image"
+              className="shopping-list-product-image"
             />
             <div className="product-info">
               <a href={`/${currentLocale}/products/${product.id}`} className="product-name link">

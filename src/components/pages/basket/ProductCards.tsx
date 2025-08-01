@@ -272,7 +272,7 @@ function ProductCards({products}: Props) {
                                checked={selectedProductsDeliveryOption.some(option => option.productId === item.id)}/>
                         <Image key={item.id || index} src={item.imagePath} alt={item.imagePath} width={120} height={120}
                                className={"image"}/>
-                        <div className="product-info">
+                        <div className="basket-product-info">
                             <div className="info-left">
                                 <p className="name-of-product">{item.name}</p>
                                 <p style={{marginBottom: "17px"}}>In stock</p>
