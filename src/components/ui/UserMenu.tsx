@@ -1,6 +1,6 @@
 "use client";
 
-import Spinner from "@/components/ui/Spinner"; 
+import Spinner from "@/components/ui/Spinner";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
@@ -16,9 +16,9 @@ import api from "@/utils/axios";
 
 type Props = {
   user: RoleResponse | undefined;
-}
+};
 export default function UserMenu({ user }: Props) {
-  const [userInfo, setUserInfo] = useState<(RoleResponse) | null>(null);
+  const [userInfo, setUserInfo] = useState<RoleResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -26,11 +26,11 @@ export default function UserMenu({ user }: Props) {
   const t = useTranslations("Navbar");
 
   useEffect(() => {
-      if (!user) {
-        setIsLoading(false);
-        return;
-      }
-      setUserInfo(user);
+    if (!user) {
+      setIsLoading(false);
+      return;
+    }
+    setUserInfo(user);
 
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -42,7 +42,6 @@ export default function UserMenu({ user }: Props) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [user]);
 
-
   const profileLink = userInfo
     ? userInfo.role === "Seller" || userInfo.role === "Admin"
       ? `/${locale}/seller-profile`
@@ -50,7 +49,10 @@ export default function UserMenu({ user }: Props) {
     : `/${locale}/login`;
 
   const handleLogout = async () => {
-    await api.post("/api/account/logout");
+    await api.post("/api/account/logout", null, {
+      withCredentials: true,
+    });
+
     localStorage.removeItem("userId");
     window.location.reload();
   };
@@ -61,12 +63,10 @@ export default function UserMenu({ user }: Props) {
         className="cursor-pointer"
         onClick={() => setDropdownOpen(!dropdownOpen)}
       >
-         {isLoading ? (
+        {isLoading ? (
           <Spinner size="small" />
         ) : userInfo ? (
-          <span>
-            {t("hello")}
-          </span>
+          <span>{t("hello")}</span>
         ) : (
           <img src="/icons/user.svg" alt="User" width={20} height={20} />
         )}
