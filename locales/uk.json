@@ -94,7 +94,8 @@
     "help": "Допомога",
     "deliverTo": "Доставка в",
     "country": "Країна",
-    "languageCode": "UA"
+    "languageCode": "UA",
+    "faq": "Питання та відповіді"
   },
   "AdminBusiness": {
     "dashboard": "Панель",
