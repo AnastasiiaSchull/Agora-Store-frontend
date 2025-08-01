@@ -43,8 +43,8 @@ export default function PriceFilter({
   return (
     <div className="filter-section">
       <h3 className="filter-section-title">{t("price")}</h3>
-      <div className="price-row">
-        <div className="price-inputs">
+      <div className="filter-price-row">
+        <div className="filter-price-inputs">
           <input type="text" value={range[0]} readOnly />
           <span>–</span>
           <input type="text" value={range[1] + "+"} readOnly />

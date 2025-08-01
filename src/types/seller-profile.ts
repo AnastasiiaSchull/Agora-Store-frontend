@@ -63,6 +63,34 @@ export interface ReturnItem {
     };
 }
 
+export interface ReturnItemDetails {
+  returnItemId: number;
+  returnDate: string | null;
+  reason: string | null;
+  status: string;
+  returnId: number;
+
+  productImage: string | null;
+  productName: string | null;
+
+  orderItemId: number | null;
+  orderDate: string | null;
+  price: number | null;
+
+  userName: string | null;
+  userSurname: string | null;
+
+  building: string | null;
+  appartement: string | null;
+  street: string | null;
+  city: string | null;
+  country: string | null;
+
+  telephone: string | null;
+  email: string | null;
+}
+
+
 export interface ProductForSeller {
     id: number;
     name: string;
