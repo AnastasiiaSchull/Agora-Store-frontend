@@ -14,7 +14,10 @@ export default async function ProductRewiewsPage({
     pageSize?: string;
   };
 }) {
-  const product = await GetProduct(params.id);
+
+  const response = await api.get(`/api/products/details/${params.id}`);
+  const product = response.data;
+  
   if (!product) return notFound();
 
   const productId = Number(params.id);

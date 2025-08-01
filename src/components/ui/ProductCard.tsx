@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 import Spinner from "@/components/ui/Spinner";
 import { useEffect, useState } from "react";
 import { fetchDiscounts } from "@/services/admin-profile";
-
+import api from "@/utils/axios";
 
 export function ProductCard({ product }: { product: Product }) {
   console.log("ProductCard data:", product);
@@ -20,7 +20,8 @@ export function ProductCard({ product }: { product: Product }) {
 
   useEffect(() => {
     async function load() {
-      const discounts = await fetchDiscounts();
+      const res = await api.get("/api/discount"); 
+      const discounts = res.data;;
       const matched =
         discounts.find((d) => d.products?.some((p) => p.id === product.id)) ??
         discounts.find((d) =>

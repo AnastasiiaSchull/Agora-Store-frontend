@@ -7,6 +7,7 @@ import PriceFilter from "@/components/ui/PriceFilter";
 import { useRouter, useSearchParams } from "next/navigation";
 import { fetchCategories, fetchSubcategories } from "@/services/categories";
 import { Star, FunnelX } from "lucide-react";
+import api from "@/utils/axios";
 
 export default function ProductFiltersSidebar() {
   const t = useTranslations("ProductFilters");
@@ -29,8 +30,8 @@ export default function ProductFiltersSidebar() {
     const loadBrands = async () => {
       try {
         const [subcategories, categories] = await Promise.all([
-          fetchSubcategories(),
-          fetchCategories(),
+          api.get("/api/subcategories").then((res) => res.data),
+          api.get("/api/categories").then((res) => res.data),
         ]);
 
         const query = (searchParams.get("query") ?? "").toLowerCase().trim();
@@ -55,29 +56,25 @@ export default function ProductFiltersSidebar() {
         );
 
         if (matchedSub) {
-          const brands = await fetchBrandsBySubcategoryOrCategory(
-            matchedSub.id,
-            undefined
+          const response = await api.get(
+            `/api/brands/by-subcategory-or-category?subcategoryId=${matchedSub.id}`
           );
-          setBrands(brands);
+          setBrands(response.data);
         } else if (matchedCat) {
-          const brands = await fetchBrandsBySubcategoryOrCategory(
-            undefined,
-            matchedCat.id
+          const response = await api.get(
+            `/api/brands/by-subcategory-or-category?categoryId=${matchedCat.id}`
           );
-          setBrands(brands);
+          setBrands(response.data);
         } else if (fallbackSub) {
-          const brands = await fetchBrandsBySubcategoryOrCategory(
-            fallbackSub.id,
-            undefined
+          const response = await api.get(
+            `/api/brands/by-subcategory-or-category?subcategoryId=${fallbackSub.id}`
           );
-          setBrands(brands);
+          setBrands(response.data);
         } else if (fallbackCat) {
-          const brands = await fetchBrandsBySubcategoryOrCategory(
-            undefined,
-            fallbackCat.id
+          const response = await api.get(
+            `/api/brands/by-subcategory-or-category?categoryId=${fallbackCat.id}`
           );
-          setBrands(brands);
+          setBrands(response.data);
         } else {
           setBrands([]);
         }
@@ -134,7 +131,7 @@ export default function ProductFiltersSidebar() {
 
   useEffect(() => {
     if (resetTriggered) {
-      setMinRating(4.0); 
+      setMinRating(4.0);
     }
   }, [resetTriggered]);
 
@@ -200,7 +197,7 @@ export default function ProductFiltersSidebar() {
             onChange={(e) => setMinRating(parseFloat(e.target.value))}
             style={{
               width: "50px",
-              height:"30px",
+              height: "30px",
               padding: "4px",
               border: "1px solid #ccc",
               fontSize: "14px",

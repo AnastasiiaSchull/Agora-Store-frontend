@@ -2,7 +2,7 @@
 import {UserInfo} from "@/services/user";
 import {useEffect, useState} from "react";
 import {Address} from "@/types/account";
-import api from "@/utils/axios";
+import api from "@/utils/axios"; 
 
 interface Props{
     user: UserInfo;
