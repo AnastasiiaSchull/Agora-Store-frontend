@@ -93,7 +93,8 @@
     "help": "Aide",
     "deliverTo": "Livrer à",
     "country": "Pays",
-    "languageCode": "FR"
+    "languageCode": "FR",
+    "faq": "Foire aux questions" 
   },
   "AdminBusiness": {
     "dashboard": "Tableau de bord",

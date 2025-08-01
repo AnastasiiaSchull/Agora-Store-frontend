@@ -130,7 +130,8 @@
     "help": "Help",
     "deliverTo": "Deliver to",
     "country": "Country",
-    "languageCode": "EN"
+    "languageCode": "EN",
+    "faq": "FAQ"
   },
   "AdminBusiness": {
     "dashboard": "Dashboard",
