@@ -17,13 +17,13 @@ const checkUserRole = async (req: NextRequest) => {
 
     });
     
-    if (response.status !== 200 ) {
+    // if (response.status !== 200 ) {
       if (response.status === 401) {
         return 'redirect-to-login';
       }
 
-      return 'access-denied';
-    }
+    //   return 'access-denied';
+    // }
 
     const data = await response.data;
     return data.role;
@@ -68,7 +68,6 @@ export default async function middleware(req: NextRequest) {
         return createMiddleware(routing)(req); // i allow user go to the page 
         
       }
-     
     }
 
   };
