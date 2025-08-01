@@ -12,6 +12,7 @@ import {
 } from "@/services/user";
 import { logout } from "@/services/auth";
 import { useTranslations } from "next-intl";
+import api from "@/utils/axios";
 
 type Props = {
   user: RoleResponse | undefined;
@@ -49,7 +50,7 @@ export default function UserMenu({ user }: Props) {
     : `/${locale}/login`;
 
   const handleLogout = async () => {
-    await logout();
+    await api.post("/api/account/logout");
     localStorage.removeItem("userId");
     window.location.reload();
   };

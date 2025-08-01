@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { fetchStores, Store } from "@/services/fetch-stores";
+import { fetchStores, Store } from "@/services/fetch-stores"; 
 import Image from "next/image";
 import { Roboto_Condensed } from "next/font/google";
 import "@/styles/seller-settings.css";
@@ -35,8 +35,9 @@ export default function SellerSettingsPage() {
     useEffect(() => {
         const loadStores = async () => {
             if (!sellerId) return;
-            const data = await fetchStores(sellerId);
-            setStores(data);
+            const res= await api.get(`/api/stores/${sellerId}/stores`);
+
+           setStores(res.data);
         };
 
         const loadCountries = async () => {

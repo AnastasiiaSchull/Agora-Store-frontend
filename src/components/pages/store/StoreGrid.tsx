@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { ProductCard } from "@/components/ui/ProductCard";
 import type { Product } from "@/types/product";
-import Navbar from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { StoreHero } from "./StoreHero";
 import { useTranslations } from "next-intl";

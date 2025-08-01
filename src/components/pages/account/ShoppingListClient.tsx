@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { Wishlist } from "@/types/wishlist";
 import { createWishlist } from "@/services/wishlist-service";
 import Spinner from "@/components/ui/Spinner";
+import api from "@/utils/axios";
 
 type Props = {
   userId: number;
@@ -18,7 +19,9 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
   const t = useTranslations("ShoppingList");
 
   const [wishlistState, setWishlistState] = useState<Wishlist[]>(wishlists);
-  const [activeList, setActiveList] = useState<Wishlist | null>(wishlists[0] ?? null);
+  const [activeList, setActiveList] = useState<Wishlist | null>(
+    wishlists[0] ?? null
+  );
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newListName, setNewListName] = useState("");
@@ -41,10 +44,12 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
     try {
       setIsLoading(true);
 
-      const newWishlist = await createWishlist({
-        name: newListName,
-        customer: { id: userId },
-      });
+      const newWishlist = await api
+        .post("/api/Wishlist/create", {
+          name: newListName,
+          customer: { id: userId },
+        })
+        .then((res) => res.data);
 
       setWishlistState((prev) => [...prev, newWishlist]);
       setActiveList(newWishlist);
@@ -67,13 +72,18 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
             {wishlistState.map((list) => (
               <li
                 key={list.id}
-                className={`wishlist-item ${activeList?.id === list.id ? "active" : ""}`}
+                className={`wishlist-item ${
+                  activeList?.id === list.id ? "active" : ""
+                }`}
                 onClick={() => handleSelectList(list.id)}
               >
                 {list.name}
               </li>
             ))}
-            <li className="wishlist-item create-list-button" onClick={openModal}>
+            <li
+              className="wishlist-item create-list-button"
+              onClick={openModal}
+            >
               + {t("createShoppingList")}
             </li>
           </ul>
@@ -86,9 +96,7 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
               wishlist={activeList}
             />
           ) : (
-            <div className="empty-list-message">
-              {t("noLists")}
-            </div>
+            <div className="empty-list-message">{t("noLists")}</div>
           )}
         </div>
       </div>
@@ -96,7 +104,9 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
       {isModalOpen && (
         <div className="modal-overlay">
           <div className="modal">
-            <button className="modal-close" onClick={closeModal}>×</button>
+            <button className="modal-close" onClick={closeModal}>
+              ×
+            </button>
             <div className="title">{t("createNewList")}</div>
             <label className="list-name">
               {t("listName")}
@@ -112,14 +122,24 @@ export default function ShoppingListClient({ userId, wishlists }: Props) {
             <div className="modal-footer">
               <div className="footer-text">
                 <p>{t("celebrationQuestion")}</p>
-                <p><a href="#">{t("createGiftList")}</a></p>
+                <p>
+                  <a href="#">{t("createGiftList")}</a>
+                </p>
               </div>
               <div className="modal-actions">
                 <button className="btn btn-secondary" onClick={closeModal}>
                   {t("cancel")}
                 </button>
-                <button className="btn btn-secondary" onClick={handleCreateList} disabled={isLoading}>
-                  {isLoading ? <Spinner size="small" color="#fff" /> : t("create")}
+                <button
+                  className="btn btn-secondary"
+                  onClick={handleCreateList}
+                  disabled={isLoading}
+                >
+                  {isLoading ? (
+                    <Spinner size="small" color="#fff" />
+                  ) : (
+                    t("create")
+                  )}
                 </button>
               </div>
             </div>

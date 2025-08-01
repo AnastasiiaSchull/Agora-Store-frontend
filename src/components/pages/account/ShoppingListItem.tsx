@@ -8,13 +8,17 @@ import Swal from "sweetalert2";
 import Cookies from "js-cookie";
 import { deleteWishlistItem } from "@/services/wishlist-service";
 import { usePathname } from "next/navigation";
+import api from "@/utils/axios";
 
 type ShoppingListItemProps = {
   products: Product[];
   wishlist: Wishlist;
 };
 
-export default function ShoppingListItem({ products, wishlist }: ShoppingListItemProps) {
+export default function ShoppingListItem({
+  products,
+  wishlist,
+}: ShoppingListItemProps) {
   const productWishlists = wishlist?.productWishlists ?? [];
   const t = useTranslations("ShoppingList");
   const b = useTranslations("Basket");
@@ -67,12 +71,17 @@ export default function ShoppingListItem({ products, wishlist }: ShoppingListIte
     });
 
     if (confirmed.isConfirmed) {
-      const success = await deleteWishlistItem(wishlistId, productId);
-      if (success) {
-        Swal.fire(t("Deleted"), t("The item has been removed"), "success").then(() => {
-          window.location.reload();
-        });
-      } else {
+      try {
+        await api.delete(
+          `/api/Wishlist/${wishlistId}/remove-product/${productId}`
+        );
+        Swal.fire(t("Deleted"), t("The item has been removed"), "success").then(
+          () => {
+            window.location.reload();
+          }
+        );
+      } catch (error) {
+        console.error("Error deleting wishlist item:", error);
         Swal.fire(t("Error"), t("Could not delete item"), "error");
       }
     }
@@ -99,36 +108,40 @@ export default function ShoppingListItem({ products, wishlist }: ShoppingListIte
     }
   };
 
-
   return (
     <div className="shopping-items">
       {products.map((product) => {
         console.log("Image src:", product.imagePath || product.imagesUrls?.[0]);
         console.log("Product:", product);
-        const pw = productWishlists.find(pw => pw.productId === product.id);
-       // const dateAdded = pw?.dateAdded ? new Date(pw.dateAdded).toLocaleDateString() : null;
+        const pw = productWishlists.find((pw) => pw.productId === product.id);
+        // const dateAdded = pw?.dateAdded ? new Date(pw.dateAdded).toLocaleDateString() : null;
         const dateAdded = pw?.dateAdded
-        ? new Date(pw.dateAdded).toLocaleDateString("en-GB", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-          })
-        : null;
+          ? new Date(pw.dateAdded).toLocaleDateString("en-GB", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            })
+          : null;
 
         return (
           <div key={product.id} className="product-card">
             <img
               src={product.imagePath}
               alt={product.name || "Product image"}
-              className="product-image"
+              className="shopping-list-product-image"
             />
             <div className="product-info">
-              <a href={`/${currentLocale}/products/${product.id}`} className="product-name link">
+              <a
+                href={`/${currentLocale}/products/${product.id}`}
+                className="product-name link"
+              >
                 {product.name} {product.description}
               </a>
 
               {product.store?.name && (
-                <div className="product-seller">{t("by")} {product.store.name}</div>
+                <div className="product-seller">
+                  {t("by")} {product.store.name}
+                </div>
               )}
               <StarRating rating={product.rating} />
 
@@ -143,7 +156,12 @@ export default function ShoppingListItem({ products, wishlist }: ShoppingListIte
               )}
 
               <div className="product-actions">
-                <button className="btn" onClick={() => handleAddToBasket(product.id)}>{t("addToBasket")}</button>
+                <button
+                  className="btn"
+                  onClick={() => handleAddToBasket(product.id)}
+                >
+                  {t("addToBasket")}
+                </button>
                 <button
                   className="btn btn-secondary"
                   onClick={() => handleDelete(wishlist.id, product.id)}
@@ -161,6 +179,6 @@ export default function ShoppingListItem({ products, wishlist }: ShoppingListIte
           </div>
         );
       })}
-    </div >
+    </div>
   );
 }

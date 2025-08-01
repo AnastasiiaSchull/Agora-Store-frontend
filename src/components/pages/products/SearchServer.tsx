@@ -75,7 +75,7 @@ export default async function SearchServer(props: {
       products = searchResponse.data;
       // если ничего не найдено —fuse.js
       if (!products.length) {
-        const all = await fetchAllProducts();
+        const { data: all } = await api.get("/api/products/all");
         const fuse = new Fuse(all, {
           keys: ["name", "brand.name", "subcategory.name", "category.name"],
           includeScore: true,
@@ -93,8 +93,6 @@ export default async function SearchServer(props: {
           const queryWithoutSpaces = mappedQuery.replace(/\s+/g, "");
           fuseResults = fuse.search(queryWithoutSpaces);
         }
-        console.log("search for:", mappedQuery);
-        console.log("res:", fuseResults);
 
         products = fuseResults.map((r) => r.item);
       }

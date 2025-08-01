@@ -1,7 +1,7 @@
 import {cookies} from "next/headers";
 import ShoppingListClient from "@/components/pages/account/ShoppingListClient";
 import decryptData from "@/services/session";
-import {fetchWishlists} from "@/services/wishlist-service";
+import {fetchWishlists} from "@/services/wishlist-service"; 
 import api from "@/utils/axios";
 
 export default async function ShoppingListPage() {

@@ -4,6 +4,7 @@ import type { Wishlist } from "@/types/wishlist";
 import Spinner from "@/components/ui/Spinner";
 import { createWishlist } from "@/services/wishlist-service";
 import "@/styles/shopping-list.css";
+import api from "@/utils/axios";
 
 export default function CustomWishlistSelect({
   wishlists,
@@ -55,10 +56,13 @@ export default function CustomWishlistSelect({
     setIsLoading(true);
 
     try {
-      const newWishlist = await createWishlist({
+      const body = {
         name: newListName.trim(),
         customer: { id: customerId },
-      });
+      };
+
+      const response = await api.post("/api/Wishlist/create", body);
+      const newWishlist = response.data;
 
       setLocalWishlists((prev) => [...prev, newWishlist]);
       closeModal();
@@ -116,7 +120,9 @@ export default function CustomWishlistSelect({
       {isModalOpen && (
         <div className="modal-overlay">
           <div className="modal">
-            <button className="modal-close" onClick={closeModal}>×</button>
+            <button className="modal-close" onClick={closeModal}>
+              ×
+            </button>
             <div className="title">{w("createNewList")}</div>
             <label className="list-name">
               {w("listName")}
@@ -132,7 +138,9 @@ export default function CustomWishlistSelect({
             <div className="modal-footer">
               <div className="footer-text">
                 <p>{w("celebrationQuestion")}</p>
-                <p><a href="#">{w("createGiftList")}</a></p>
+                <p>
+                  <a href="#">{w("createGiftList")}</a>
+                </p>
               </div>
               <div className="modal-actions">
                 <button className="btn btn-secondary" onClick={closeModal}>
@@ -143,7 +151,11 @@ export default function CustomWishlistSelect({
                   onClick={handleCreateList}
                   disabled={isLoading}
                 >
-                  {isLoading ? <Spinner size="small" color="#fff" /> : w("create")}
+                  {isLoading ? (
+                    <Spinner size="small" color="#fff" />
+                  ) : (
+                    w("create")
+                  )}
                 </button>
               </div>
             </div>
