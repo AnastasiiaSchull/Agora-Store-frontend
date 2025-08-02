@@ -32,6 +32,22 @@ export default function ChatPage() {
             .build();
 
         connect.on("ReceiveMessage", (sender, messageText, sentAt) => {
+            if (sender !== "admin") {
+                if (Notification.permission === "granted") {
+                    new Notification("New client message", {
+                        body: messageText
+                    });
+                } else if (Notification.permission !== "denied") {
+                    Notification.requestPermission().then(permission => {
+                        if (permission === "granted") {
+                            new Notification("New client message", {
+                                body: messageText
+                            });
+                        }
+                    });
+                }
+            }
+
             setMessages(prev => [...prev, {
                 sender,
                 text: messageText,
@@ -59,6 +75,22 @@ export default function ChatPage() {
         });
 
         connect.on("ReceiveImage", (image) => {
+            if (image.sender !== "admin") {
+                if (Notification.permission === "granted") {
+                    new Notification("New client image", {
+                        body: `Sent image: ${image.fileName}`
+                    });
+                } else if (Notification.permission !== "denied") {
+                    Notification.requestPermission().then(permission => {
+                        if (permission === "granted") {
+                            new Notification("New client image", {
+                                body: `Sent image: ${image.fileName}`
+                            });
+                        }
+                    });
+                }
+            }
+
             setMessages(prev => [...prev, {
                 sender: image.sender,
                 text: `<img src="${image.base64Image}" alt="${image.fileName}" style="max-width: 200px;" />`,
