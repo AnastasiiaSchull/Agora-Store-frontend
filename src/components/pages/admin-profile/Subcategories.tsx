@@ -21,7 +21,7 @@ export default async function SubcategoriesPage(props: {
     if (response.status !== 200) throw new Error("ошибка при получении подкатегории");
     const subcategories = response?.data;
     const page = parseInt(searchParams?.page || "1");
-    const pageSize = parseInt(searchParams?.pageSize || "10");
+    const pageSize = parseInt(searchParams?.pageSize || "4");
     const totalCount = subcategories.length;
     const locale = await getTranslations('AdminPanel');
   const paginatedSubcategories = subcategories.slice(
