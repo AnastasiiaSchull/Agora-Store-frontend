@@ -35,15 +35,19 @@ export default function YourAddresses() {
                 }
 
                 const userId = parseInt(storedUserId, 10);
-
+                let userInfo: UserInfo;
+                const response = await api.get(`/api/account/get-user/${userId}`, {
+                    withCredentials: true
+                });
+                userInfo = response.data;
                 const [addressesRes, profile] = await Promise.all([
                     api.get(`/api/addresses/user/${userId}`, {
                     }).then((res) => {
                         if (res.status !== 200) throw new Error(`Ошибка запроса: ${res.status}`);
                         return res.data;
                     }),
+                    userInfo
 
-                    fetchUserProfile(userId.toString()),
                 ]);
 
 

@@ -8,6 +8,8 @@ import YourOrdersTabs from './YourOrdersTabs';
 import "@/styles/your-orders.css";
 import "@/styles/globals.css";
 import decryptData from "@/services/session";
+import api from "@/utils/axios";
+import {CustomerOrder} from "@/types/account";
 
 type YourOrdersSearchParams = {
     months?: string;
@@ -24,9 +26,17 @@ export default async function YourOrders(props: {
     const searchParams = props.searchParams;
     // Парсим значение months из query, если есть
     const months = searchParams?.months ? parseInt(searchParams.months) : undefined;
-
-    const orders = await fetchYourOrders(id, months);
     const userId = (await decryptData(id)) ?? "";
+    const url = new URL(`/api/order/get-orders-by-customer/${userId}`);
+    if (months) {
+        url.searchParams.append("months", months.toString());
+    }
+    let orders: CustomerOrder[];
+    const response = await api.get(url.toString(), {
+        withCredentials: true
+    });
+    orders = response.data;
+
 
     const page = parseInt(searchParams?.page || "1");
     const pageSize = parseInt(searchParams?.pageSize || "10");
