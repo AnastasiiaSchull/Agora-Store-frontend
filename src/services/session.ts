@@ -1,12 +1,12 @@
 import CryptoJS from "crypto-js"; //npm install --save-dev @types/crypto-js
 
+const secretKey = process.env.SESSION_SECRET;
 const decryptData = async (cookie: string) => {
   if (!cookie) {
     console.error("Cookie is undefined or empty");
     return null;
   }
 
-  const secretKey: string = process.env.SESSION_SECRET || "";
   if (!secretKey) {
     console.error("Secret key is missing");
     return null;
