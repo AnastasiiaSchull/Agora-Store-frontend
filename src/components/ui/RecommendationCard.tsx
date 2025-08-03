@@ -98,12 +98,13 @@ export function RecommendationCard({
         </div>
       ) : (
         <>
-          <Image
+          <img
             className="recommendation-image"
             src={image || "/default-product.png"}
             alt={title}
             width={310}
             height={310}
+            style={{ objectFit: "contain" }}
           />
           <div>
             <p className="recommendation-title">{title}</p>
