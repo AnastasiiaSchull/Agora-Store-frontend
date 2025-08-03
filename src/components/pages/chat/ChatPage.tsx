@@ -4,6 +4,9 @@ import { useEffect, useState, useRef } from "react";
 import * as signalR from "@microsoft/signalr";
 import "@/styles/chat-client.css";
 import Swal from "sweetalert2";
+import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import axios from "axios";
 
 interface ChatMessage {
     sender: string;
@@ -21,6 +24,10 @@ export default function ChatPage() {
 
     const clientName = "client";
     const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+    const locale = useTranslations("Chat");
+    const pathname = usePathname();
+    const currentLocale = pathname.split("/")[1];
 
     useEffect(() => {
         const connect = new signalR.HubConnectionBuilder()
@@ -41,12 +48,12 @@ export default function ChatPage() {
             setMessages([]);
 
             Swal.fire({
-                title: "Chat Finished",
-                text: "The conversation has been cleared for both sides.",
+                title: locale("chatFinished"),
+                text: locale("chatCleared"),
                 icon: "success",
                 confirmButtonText: "OK"
             }).then(() => {
-                window.location.href = "http://localhost:3000/en";
+                window.location.href = `http://localhost:3000/${currentLocale}`;
             });
 
             console.log("Chat was cleared by someone");
@@ -65,8 +72,8 @@ export default function ChatPage() {
         });
 
         Swal.fire({
-            title: "Important",
-            text: "If you leave or close this page, the chat will be cleared for both sides.",
+            title: locale("chatImportant"),
+            text: locale("chatWarning"),
             icon: "warning",
             confirmButtonText: "OK"
         });
@@ -148,21 +155,19 @@ export default function ChatPage() {
 
     const handleFinishChat = async () => {
         try {
-            await fetch("http://localhost:5193/api/chat/clear", {
-                method: "DELETE"
-            });
+            await axios.delete(`${baseUrl}/api/chat/clear`);
 
             setMessages([]);
 
             await connectionRef.current?.stop();
 
             Swal.fire({
-                title: "Chat Finished",
-                text: "The conversation has been cleared for both sides.",
+                title: locale("chatFinished"),
+                text: locale("chatCleared"),
                 icon: "success",
                 confirmButtonText: "OK"
             }).then(() => {
-                window.location.href = "http://localhost:3000/en";
+                window.location.href = `http://localhost:3000/${currentLocale}`;
             });
 
             console.log("Chat finished and messages cleared.");
@@ -173,7 +178,7 @@ export default function ChatPage() {
 
     return (
         <div className="main-grid">
-            <h1 className="chat-title">CHAT</h1>
+            <h1 className="chat-title">{locale("chat")}</h1>
             <div className="chat-grid">
                 {messages.map((msg, index) => (
                     <div
@@ -182,7 +187,7 @@ export default function ChatPage() {
                         style={{ alignItems: msg.sender === "client" ? "flex-end" : "flex-start" }}
                     >
                         <div className={`sender-label ${msg.sender}`}>
-                            {msg.sender === "client" ? "You" : "Admin"}
+                            {msg.sender === "client" ? locale("you") : locale("admin")}
                         </div>
                         <div className={`message message-${msg.sender}`}>
                             <div dangerouslySetInnerHTML={{ __html: msg.text }} />
@@ -207,7 +212,7 @@ export default function ChatPage() {
                 </button>
                 <input
                     className="chat-input"
-                    placeholder="Ask anything"
+                    placeholder={locale("ask")}
                     value={input}
                     onChange={e => setInput(e.target.value)}
                     onKeyDown={e => {
@@ -221,7 +226,7 @@ export default function ChatPage() {
 
             {canSend && (
                 <div className="chat-finish-wrapper">
-                    <button className="finish-button" onClick={handleFinishChat}>FINISH CHAT</button>
+                    <button className="finish-button" onClick={handleFinishChat}>{locale("finishChat")}</button>
                 </div>
             )}
         </div>

@@ -19,6 +19,7 @@ export default async function ShoppingListPage() {
         headers: {
             'Cache-Control': 'no-store',
         },
+        withCredentials: true
     });
     if (response.status !== 200) {
         console.error(`Failed to fetch wishlists. Status: ${response.status}`);

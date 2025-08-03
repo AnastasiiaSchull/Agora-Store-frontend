@@ -198,7 +198,7 @@ label {
   height: 45px; /* высота кнопки, чтобы не прыгало */
 }
 @media (max-width: 440px) {
-  .main-div {
+  .auth-main-div {
     justify-content: center;
     padding: 0 0.5625rem; /* 0 9px */
     overflow-x: hidden;
@@ -214,7 +214,7 @@ label {
   .submit-btn {
     width: 100%;
   }
-  .left-section {
+  .auth-left-section {
     display: none;
   }
   .social-btn {

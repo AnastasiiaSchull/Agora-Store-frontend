@@ -38,7 +38,7 @@ function Login() {
             });
             if (response.status !== 200) {
                 const errorData = await response.data;
-                router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorData.message)}`);
+                router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorData)}`);
             } else {
                 const data = await response.data;
                 localStorage.setItem("userId", data.userId);
