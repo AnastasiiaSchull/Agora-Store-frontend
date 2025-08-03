@@ -42,6 +42,10 @@ function Login() {
             } else {
                 const data = await response.data;
                 localStorage.setItem("userId", data.userId);
+                document.cookie = `jwt=${data.jwt}; path=/; max-age=1800; SameSite=None; Secure`;
+                document.cookie = `id=${data.encryptedId}; path=/; max-age=1800; SameSite=None; Secure`;
+                document.cookie = `role=${data.encryptedRole}; path=/; max-age=1800; SameSite=None; Secure`;
+                document.cookie = `userId=${data.encryptedUserId}; path=/; max-age=1800; SameSite=None; Secure`;
                 router.push(`/${currentLocale}/`);
             }
         } catch (error) {
