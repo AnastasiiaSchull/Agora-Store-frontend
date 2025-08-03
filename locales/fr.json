@@ -94,7 +94,7 @@
     "deliverTo": "Livrer à",
     "country": "Pays",
     "languageCode": "FR",
-    "faq": "Foire aux questions" 
+    "faq": "Foire aux questions"
   },
   "AdminBusiness": {
     "dashboard": "Tableau de bord",
@@ -316,7 +316,24 @@
     "appliesTo": "S'applique à",
     "actions": "Actions",
     "selectAtLeastOneTarget": "Veuillez sélectionner au moins une option",
-    "selectTargetDescription": "Vous devez choisir l'une des options : catégories, sous-catégories, marques ou tous les produits"
+    "selectTargetDescription": "Vous devez choisir l'une des options : catégories, sous-catégories, marques ou tous les produits",
+    "chat": "Chat"
+  },
+  "Chat": {
+    "chatFinished": "Chat terminé",
+    "chatCleared": "La conversation a été effacée pour les deux parties.",
+    "chatImportant": "Important",
+    "chatWarning": "Si vous quittez ou fermez cette page, le chat sera effacé pour les deux parties.",
+    "chat": "CHAT",
+    "you": "Vous",
+    "admin": "Admin",
+    "ask": "Posez votre question",
+    "finishChat": "TERMINER LA DISCUSSION",
+    "newMessage": "Nouveau message client",
+    "newImage": "Nouvelle image client",
+    "sentImage": "Image envoyée",
+    "client": "Client",
+    "wait": "Veuillez patienter jusqu'à ce que le client commence..."
   },
   "RegisterUser": {
     "title": "CRÉER UN COMPTE",

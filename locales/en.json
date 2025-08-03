@@ -354,7 +354,24 @@
     "appliesTo": "Applies to",
     "actions": "Actions",
     "selectAtLeastOneTarget": "Please select at least one option",
-    "selectTargetDescription": "You must choose one of: categories, subcategories, brands or all products"
+    "selectTargetDescription": "You must choose one of: categories, subcategories, brands or all products",
+    "chat": "Chat"
+  },
+  "Chat": {
+    "chatFinished": "Chat Finished",
+    "chatCleared": "The conversation has been cleared for both sides.",
+    "chatImportant": "Important",
+    "chatWarning": "If you leave or close this page, the chat will be cleared for both sides.",
+    "chat": "CHAT",
+    "you": "You",
+    "admin": "Admin",
+    "ask": "Ask anything",
+    "finishChat": "FINISH CHAT",
+    "newMessage": "New client message",
+    "newImage": "New client image",
+    "sentImage": "Sent image",
+    "client": "Client",
+    "wait": "Wait for client to start..."
   },
   "ResetPassword": {
     "title": "RESET PASSWORD",

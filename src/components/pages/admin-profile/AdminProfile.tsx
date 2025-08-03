@@ -96,7 +96,7 @@ function AdminProfile() {
       ],
     },
     {
-      name: "Chat",
+      name: locale("chat"),
       id: "chat",
       href: `/${currentLocale}/admin-profile/chat`,
     },
