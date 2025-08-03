@@ -316,7 +316,24 @@
     "appliesTo": "Gilt für",
     "actions": "Aktionen",
     "selectAtLeastOneTarget": "Bitte wählen Sie mindestens eine Option",
-    "selectTargetDescription": "Sie müssen eine der folgenden Optionen wählen: Kategorien, Unterkategorien, Marken oder alle Produkte"
+    "selectTargetDescription": "Sie müssen eine der folgenden Optionen wählen: Kategorien, Unterkategorien, Marken oder alle Produkte",
+    "chat": "Chat"
+  },
+  "Chat": {
+    "chatFinished": "Chat beendet",
+    "chatCleared": "Der Chat wurde für beide Seiten gelöscht.",
+    "chatImportant": "Wichtig",
+    "chatWarning": "Wenn Sie diese Seite verlassen oder schließen, wird der Chat für beide Seiten gelöscht.",
+    "chat": "CHAT",
+    "you": "Sie",
+    "admin": "Admin",
+    "ask": "Stellen Sie Ihre Frage",
+    "finishChat": "CHAT BEENDEN",
+    "newMessage": "Neue Kundennachricht",
+    "newImage": "Neues Kundenbild",
+    "sentImage": "Gesendetes Bild",
+    "client": "Kunde",
+    "wait": "Warten Sie, bis der Kunde den Chat startet..."
   },
   "RegisterUser": {
     "title": "EIN KONTO ERSTELLEN",
