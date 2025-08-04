@@ -6,7 +6,7 @@ const decryptData = async (cookie: string) => {
     console.error("Cookie is undefined or empty");
     return null;
   }
-
+  console.log("secret", secretKey);
   if (!secretKey) {
     console.error("Secret key is missing");
     return null;
@@ -16,6 +16,7 @@ const decryptData = async (cookie: string) => {
   const iv = CryptoJS.enc.Hex.parse("00000000000000000000000000000000"); 
 
   try {
+
 
     const bytes = CryptoJS.AES.decrypt(cookie, key, { iv: iv });
 
