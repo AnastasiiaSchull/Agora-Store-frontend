@@ -48,11 +48,13 @@ function RegisterUserPage() {
             // check if email already exists
             const response = await api.get(`/api/account/check-email?email=${encodeURIComponent(email)}`);
             const data = await response.data;
+
             if (data.exists) {
                 setEmailError(locale("EmailAlreadyExists"));
             } else {
                 setEmailError("");
             }
+
         } catch (error) {
             console.error("Error checking email:", error);
             setEmailError(locale("EmailCheckError"));
@@ -88,17 +90,23 @@ function RegisterUserPage() {
                     "Content-Type": "application/json",
                 },
             });
-
-            if (response.status !== 200) {
+            if (response.status !== 201) {
                 throw new Error("Failed to register user");
             }
+            const data =  response.data;
 
             setSubmitSuccess(locale("RegistrationSuccess"));
+            localStorage.setItem("userId", data.userId);
+            document.cookie = `jwt=${data.jwt}; path=/; max-age=1800; SameSite=None; Secure`;
+            document.cookie = `id=${data.encryptedId}; path=/; max-age=1800; SameSite=None; Secure`;
+            document.cookie = `role=${data.encryptedRole}; path=/; max-age=1800; SameSite=None; Secure`;
+            document.cookie = `userId=${data.encryptedUserId}; path=/; max-age=1800; SameSite=None; Secure`;
             setTimeout(() => {
                 router.push("/en"); // Перенаправление на страницу входа
-            }, 2000);
+            }, 1000);
         } catch (error) {
             setSubmitError(locale("RegistrationFailed"));
+            console.log("E", error)
         }finally {
             setIsSubmitting(false); // stop submitting
         }
