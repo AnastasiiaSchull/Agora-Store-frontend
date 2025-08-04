@@ -33,9 +33,9 @@ function Login() {
 
         try {
             const response = await api.post("/api/account/login", {email, password}, {
-                withCredentials: true,
                 headers: {"Content-Type": "application/json"}
             });
+
             if (response.status !== 200) {
                 const errorData = await response.data;
                 router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorData)}`);
@@ -51,7 +51,7 @@ function Login() {
         } catch (error) {
             console.error("Error", error);
         } finally {
-            setIsLoading(false); //stop loading
+            setIsLoading(false);
         }
     };
 
@@ -77,7 +77,7 @@ function Login() {
                             />
 
                             <div className="error-div">
-                                {error && <p style={{color: "red"}}>{locale(error)}</p>}
+                                {error && <p style={{color: "red", textAlign: "center", margin: "10px 0"}}>{decodeURIComponent(error)}</p>}
                             </div>
 
                             <div className="remember-forgot">

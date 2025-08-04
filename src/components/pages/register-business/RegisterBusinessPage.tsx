@@ -122,8 +122,13 @@ function RegisterBusinessPage() {
       if (response.status !== 200) {
         throw new Error("Failed to register business");
       }
-
+      const data = await response.data;
       setSubmitSuccess(localeUs("RegistrationSuccess"));
+      localStorage.setItem("userId", data.userId);
+      document.cookie = `jwt=${data.jwt}; path=/; max-age=1800; SameSite=None; Secure`;
+      document.cookie = `id=${data.encryptedId}; path=/; max-age=1800; SameSite=None; Secure`;
+      document.cookie = `role=${data.encryptedRole}; path=/; max-age=1800; SameSite=None; Secure`;
+      document.cookie = `userId=${data.encryptedUserId}; path=/; max-age=1800; SameSite=None; Secure`;
       setTimeout(() => {
         router.push(`/${currentLocale}/`); // Перенаправление на Home Page
       }, 2000);

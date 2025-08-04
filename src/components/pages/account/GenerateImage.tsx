@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import {GiftCard} from "@/types/account";
+import {useTranslations} from "next-intl";
 
 type Props = {
     giftCard: GiftCard;
 }
 export default function GenerateImage({giftCard}: Props) {
     const [imageUrl, setImageUrl] = useState<string | null>(null);
-
+    const t = useTranslations("GiftCard");
 
     useEffect(() => {
         const canvas = document.createElement("canvas");
@@ -43,10 +44,9 @@ export default function GenerateImage({giftCard}: Props) {
         <div>
             {imageUrl && (
                 <div>
-                    <p>Ваша картинка:</p>
                     <img src={imageUrl} alt="Generated" style={{ border: "1px solid #ccc" }} />
                     <br />
-                    <a href={imageUrl} download="giftcard.png">Скачать картинку</a>
+                    <a href={imageUrl} download="giftcard.png">{t("download")}</a>
                 </div>
             )}
         </div>

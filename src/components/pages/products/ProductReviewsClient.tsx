@@ -7,13 +7,13 @@ import { BasicProductReview } from "@/types/product-review";
 import StarRating from "@/components/ui/StarRating";
 import "@/styles/reviews.css";
 import Spinner from "@/components/ui/Spinner";
-import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect"
+import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect";
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 
 export default async function ProductRewiewsClient({
   product,
   reviews,
-  searchParams
+  searchParams,
 }: {
   product: Product;
   reviews: BasicProductReview[];
@@ -29,12 +29,17 @@ export default async function ProductRewiewsClient({
   const pageSize = parseInt(searchParams?.pageSize || "10");
 
   const totalReviews = reviews.length;
-  const paginatedReviews = reviews.slice((page - 1) * pageSize, page * pageSize);
+  const paginatedReviews = reviews.slice(
+    (page - 1) * pageSize,
+    page * pageSize
+  );
 
-  const ratingCounts = [1, 2, 3, 4, 5].map((rating) => ({
-    rating,
-    count: reviews.filter((r) => Number(r.rating) === rating).length,
-  })).sort((a, b) => b.rating - a.rating);
+  const ratingCounts = [1, 2, 3, 4, 5]
+    .map((rating) => ({
+      rating,
+      count: reviews.filter((r) => Number(r.rating) === rating).length,
+    }))
+    .sort((a, b) => b.rating - a.rating);
   console.log("Product JSON:", JSON.stringify(product, null, 2));
   return (
     <div className="container">
@@ -43,11 +48,23 @@ export default async function ProductRewiewsClient({
         <div className="product-image">
           {product.imagePath ? (
             <div style={{ width: 100, height: 100, position: "relative" }}>
-              <Image
+              {/* <Image
                 src={product.imagePath}
                 alt={product.name ?? "Product"}
                 fill // важно: использовать fill вместо width/height
                 style={{ objectFit: "contain" }}
+              /> */}
+              <img
+                src={product.imagePath}
+                alt={product.name ?? "Product"}
+                style={{
+                  objectFit: "contain",
+                  width: "100%",
+                  height: "100%",
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                }}
               />
             </div>
           ) : (
@@ -56,7 +73,10 @@ export default async function ProductRewiewsClient({
         </div>
 
         <div className="product-info">
-          <a href={`/${locale}/products/${product.id}`} className="reviews-product-name link">
+          <a
+            href={`/${locale}/products/${product.id}`}
+            className="reviews-product-name link"
+          >
             {product.name} {product.description}
           </a>
           {product.store?.id && (
@@ -72,7 +92,10 @@ export default async function ProductRewiewsClient({
 
       <div className="reviews">
         <div className="review-card">
-          <span style={{ marginBottom: "10px", fontSize: "18px" }} >{l("averageRating")}</span> <StarRating rating={product.rating} />
+          <span style={{ marginBottom: "10px", fontSize: "18px" }}>
+            {l("averageRating")}
+          </span>{" "}
+          <StarRating rating={product.rating} />
         </div>
         <div className="review-card">
           {ratingCounts.map(({ rating, count }) => (
@@ -82,11 +105,19 @@ export default async function ProductRewiewsClient({
               <div className="progress">
                 <div
                   className="progress-fill"
-                  style={{ width: totalReviews ? `${(count / totalReviews) * 100}%` : "0%" }}
+                  style={{
+                    width: totalReviews
+                      ? `${(count / totalReviews) * 100}%`
+                      : "0%",
+                  }}
                 ></div>
                 <span
                   className="rating-count"
-                  style={{ left: `calc(${totalReviews ? (count / totalReviews) * 100 : 0}% + 4px)` }}
+                  style={{
+                    left: `calc(${
+                      totalReviews ? (count / totalReviews) * 100 : 0
+                    }% + 4px)`,
+                  }}
                 >
                   {count}
                 </span>

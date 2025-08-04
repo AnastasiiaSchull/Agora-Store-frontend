@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ShoppingCart, Star, StarOff } from "lucide-react";
 import type { Product } from "@/types/product";
 import "@/styles/product-grid.css";
@@ -13,16 +12,17 @@ import Spinner from "@/components/ui/Spinner";
 import { useEffect, useState } from "react";
 import { fetchDiscounts } from "@/services/admin-profile";
 import api from "@/utils/axios";
-import {Discount} from "@/types/admin-profile";
+import { Discount } from "@/types/admin-profile";
 
 export function ProductCard({ product }: { product: Product }) {
   console.log("ProductCard data:", product);
   const [discountName, setDiscountName] = useState<string | null>(null);
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   useEffect(() => {
     async function load() {
-      const res = await api.get("/api/discount"); 
-      const discounts:Discount[] = res.data;
+      const res = await api.get("/api/discount");
+      const discounts: Discount[] = res.data;
       const matched =
         discounts.find((d) => d.products?.some((p) => p.id === product.id)) ??
         discounts.find((d) =>
@@ -113,11 +113,20 @@ export function ProductCard({ product }: { product: Product }) {
               <Spinner size="small" />
             </div>
           ) : (
-            <Image
-              src={product.imagePath || "/default-product.png"}
+            // <Image
+            //   src={product.imagePath || "/default-product.png"}
+            //   alt={product.name || "photo"}
+            //   fill
+            //   style={{ objectFit: "contain" }}
+            // />
+            <img
+              src={
+                product.imagePath?.startsWith("http")
+                  ? product.imagePath
+                  : `${baseUrl}${product.imagePath}`
+              }
               alt={product.name || "photo"}
-              fill
-              style={{ objectFit: "contain" }}
+              style={{ objectFit: "contain", width: "100%", height: "100%" }}
             />
           )}
         </div>
@@ -134,8 +143,14 @@ export function ProductCard({ product }: { product: Product }) {
             }}
           >
             {isReviewLoading ? (
-              <div style={{ textAlign: "center", paddingLeft:"90px", width: "100%" }}>
-              <Spinner size="small" />
+              <div
+                style={{
+                  textAlign: "center",
+                  paddingLeft: "90px",
+                  width: "100%",
+                }}
+              >
+                <Spinner size="small" />
               </div>
             ) : (
               <>
