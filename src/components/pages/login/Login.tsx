@@ -33,21 +33,21 @@ function Login() {
 
         try {
             const response = await api.post("/api/account/login", {email, password}, {
-                withCredentials: true,
                 headers: {"Content-Type": "application/json"}
             });
-            if (response.status !== 200) {
-                const errorData = await response.data;
-                router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorData)}`);
-            } else {
-                const data = await response.data;
-                localStorage.setItem("userId", data.userId);
-                router.push(`/${currentLocale}/`);
-            }
-        } catch (error) {
-            console.error("Error", error);
+            const data = await response.data;
+            localStorage.setItem("userId", data.userId);
+            document.cookie = `jwt=${data.jwt}; path=/; max-age=1800; SameSite=None; Secure`;
+            document.cookie = `id=${data.encryptedId}; path=/; max-age=1800; SameSite=None; Secure`;
+            document.cookie = `role=${data.encryptedRole}; path=/; max-age=1800; SameSite=None; Secure`;
+            document.cookie = `userId=${data.encryptedUserId}; path=/; max-age=1800; SameSite=None; Secure`;
+            router.push(`/${currentLocale}/`);
+
+        } catch (error: any) {
+            let errorMessage = error.response.data.message ?? "Login went wrong";
+            router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorMessage)}`);
         } finally {
-            setIsLoading(false); //stop loading
+            setIsLoading(false);
         }
     };
 
@@ -73,7 +73,7 @@ function Login() {
                             />
 
                             <div className="error-div">
-                                {error && <p style={{color: "red"}}>{locale(error)}</p>}
+                                {error && <p style={{color: "red", textAlign: "center", margin: "10px 0"}}>{decodeURIComponent(error)}</p>}
                             </div>
 
                             <div className="remember-forgot">

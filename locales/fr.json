@@ -637,5 +637,8 @@
   },
   "Error": {
     "Payment went wrong, try later": "Le paiement a échoué. Réessayez plus tard."
+  },
+  "GiftCard": {
+    "download": "Télécharger"
   }
 }

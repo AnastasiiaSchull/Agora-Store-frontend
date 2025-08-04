@@ -9,7 +9,7 @@ interface AccountCardProps {
 
 export function AccountCard({ icon, title, description, href }: AccountCardProps) {
   return (
-    <Link href={href} className="account-card">
+    <a href={href} className="account-card">
       <div className="account-card-icon">
         {icon}
       </div>
@@ -17,6 +17,6 @@ export function AccountCard({ icon, title, description, href }: AccountCardProps
         <h3>{title}</h3>
         <p>{description}</p>
       </div>
-    </Link>
+    </a>
   );
 }

@@ -38,50 +38,50 @@ const checkUserRole = async (req: NextRequest) => {
 
 
 export default async function middleware(req: NextRequest) {
-  // const pathname = req.nextUrl.pathname;
-  // const locale = pathname.split("/")[1];
-  // const supportedLocales = ["en", "de", "fr", "uk"];
-  // const currentLocale = supportedLocales.includes(locale) ? locale : "en";
-  //
-  // const path = req.nextUrl.pathname;//current link path
-  // let isPrivateLink: boolean = false;
-  //
-  // const privateLinks = [ //the list of private links for every role
-  //   { role: "Seller", link: `/${currentLocale}/seller-profile/:path*` },
-  //   { role: "Customer", link: `/${currentLocale}/account/:path*` },
-  //   { role: "Customer", link: `/${currentLocale}/checkout/:path*` },
-  //   { role: "Seller", link: `/${currentLocale}/checkout/:path*` },
-  //   { role: "Admin", link: `/${currentLocale}/admin-profile/:path*` }
-  // ];
-  //
-  // for (const item of privateLinks) { // here i sort through every items in list
-  //   const baseLink = item.link.replace(":path*", "").replace(/\/$/, "");
-  //   if (path === baseLink || path.startsWith(baseLink + "/")) { //if current path and some link coincided, i begin checking others field
-  //     isPrivateLink = true;
-  //     const result = await checkUserRole(req); //here i make request to the back-end side
-  //     const role = result;
-  //     if (result === 'redirect-to-login') {
-  //
-  //       return NextResponse.redirect(new URL(`/${currentLocale}/login`, req.url));
-  //     }
-  //
-  //     if(role == item.role){ //if the role (which i got from backend) coincided with the role from item
-  //
-        return createMiddleware(routing)(req); // i allow user go to the page 
-        
-  //     }
-  //   }
-  //
-  // };
-  //
-  // if(isPrivateLink){
-  //   return NextResponse.redirect(new URL(`/${currentLocale}/403`, req.url));
-  // }
-  // else{
-  //   return createMiddleware(routing)(req);
-  // }
+  const pathname = req.nextUrl.pathname;
+  const locale = pathname.split("/")[1];
+  const supportedLocales = ["en", "de", "fr", "uk"];
+  const currentLocale = supportedLocales.includes(locale) ? locale : "en";
 
-  
+  const path = req.nextUrl.pathname;//current link path
+  let isPrivateLink: boolean = false;
+
+  const privateLinks = [ //the list of private links for every role
+    { role: "Seller", link: `/${currentLocale}/seller-profile/:path*` },
+    { role: "Customer", link: `/${currentLocale}/account/:path*` },
+    { role: "Customer", link: `/${currentLocale}/checkout/:path*` },
+    { role: "Seller", link: `/${currentLocale}/checkout/:path*` },
+    { role: "Admin", link: `/${currentLocale}/admin-profile/:path*` }
+  ];
+
+  for (const item of privateLinks) { // here i sort through every items in list
+    const baseLink = item.link.replace(":path*", "").replace(/\/$/, "");
+    if (path === baseLink || path.startsWith(baseLink + "/")) { //if current path and some link coincided, i begin checking others field
+      isPrivateLink = true;
+      const result = await checkUserRole(req); //here i make request to the back-end side
+      const role = result;
+      if (result === 'redirect-to-login') {
+
+        return NextResponse.redirect(new URL(`/${currentLocale}/login`, req.url));
+      }
+
+      if(role == item.role){ //if the role (which i got from backend) coincided with the role from item
+
+        return createMiddleware(routing)(req); // i allow user go to the page
+
+      }
+    }
+
+  };
+
+  if(isPrivateLink){
+    return NextResponse.redirect(new URL(`/${currentLocale}/403`, req.url));
+  }
+  else{
+    return createMiddleware(routing)(req);
+  }
+
+
 
 }
 

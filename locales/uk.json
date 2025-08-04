@@ -639,5 +639,8 @@
   },
   "Error": {
     "Payment went wrong, try later": "Оплата пройшла невдало. Спробуйте пізніше."
+  },
+  "GiftCard": {
+    "download": "Завантажити"
   }
 }
