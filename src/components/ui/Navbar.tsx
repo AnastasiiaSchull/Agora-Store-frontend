@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getUserRole, RoleResponse } from "@/services/user";
 import api from "@/utils/axios";
+import Cookies from "js-cookie";
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
@@ -24,8 +25,12 @@ export default function Navbar() {
   useEffect(() => {
     const fetchRole = async () => {
       try {
+        const jwt = Cookies.get("jwt");
         const response = await api.get("/api/account/get-user-role", {
           withCredentials: true,
+          headers: {
+            "JWT": `${jwt}`
+          }
 
         });
         if (response.status === 200) {

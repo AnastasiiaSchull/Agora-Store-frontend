@@ -27,7 +27,8 @@ export default async function YourOrders(props: {
     // Парсим значение months из query, если есть
     const months = searchParams?.months ? parseInt(searchParams.months) : undefined;
     const userId = (await decryptData(id)) ?? "";
-    const url = new URL(`/api/order/get-orders-by-customer/${userId}`);
+    const base = process.env.NEXT_PUBLIC_API_BASE_URL;
+    const url = new URL(`/api/order/get-orders-by-customer/${userId}`, base);
     if (months) {
         url.searchParams.append("months", months.toString());
     }

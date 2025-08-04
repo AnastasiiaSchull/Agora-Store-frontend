@@ -35,17 +35,21 @@ function Login() {
             const response = await api.post("/api/account/login", {email, password}, {
                 headers: {"Content-Type": "application/json"}
             });
-            const data = await response.data;
-            localStorage.setItem("userId", data.userId);
-            document.cookie = `jwt=${data.jwt}; path=/; max-age=1800; SameSite=None; Secure`;
-            document.cookie = `id=${data.encryptedId}; path=/; max-age=1800; SameSite=None; Secure`;
-            document.cookie = `role=${data.encryptedRole}; path=/; max-age=1800; SameSite=None; Secure`;
-            document.cookie = `userId=${data.encryptedUserId}; path=/; max-age=1800; SameSite=None; Secure`;
-            router.push(`/${currentLocale}/`);
 
-        } catch (error: any) {
-            let errorMessage = error.response.data.message ?? "Login went wrong";
-            router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorMessage)}`);
+            if (response.status !== 200) {
+                const errorData = await response.data;
+                router.push(`/${currentLocale}/login?error=${encodeURIComponent(errorData)}`);
+            } else {
+                const data = await response.data;
+                localStorage.setItem("userId", data.userId);
+                document.cookie = `jwt=${data.jwt}; path=/; max-age=1800; SameSite=None; Secure`;
+                document.cookie = `id=${data.encryptedId}; path=/; max-age=1800; SameSite=None; Secure`;
+                document.cookie = `role=${data.encryptedRole}; path=/; max-age=1800; SameSite=None; Secure`;
+                document.cookie = `userId=${data.encryptedUserId}; path=/; max-age=1800; SameSite=None; Secure`;
+                router.push(`/${currentLocale}/`);
+            }
+        } catch (error) {
+            console.error("Error", error);
         } finally {
             setIsLoading(false);
         }
