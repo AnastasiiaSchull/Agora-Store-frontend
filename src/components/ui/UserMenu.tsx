@@ -48,12 +48,22 @@ export default function UserMenu({ user }: Props) {
       : `/${locale}/account`
     : `/${locale}/login`;
 
+  const deleteAuthCookies = () => {
+    const authCookies = ['jwt', 'id', 'role', 'userId'];
+    
+    authCookies.forEach(cookieName => {
+      document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=None; Secure`;
+    });
+  };
+
   const handleLogout = async () => {
     await api.post("/api/account/logout", null, {
       withCredentials: true,
     });
 
     localStorage.removeItem("userId");
+    deleteAuthCookies();
+    
     window.location.reload();
   };
 
