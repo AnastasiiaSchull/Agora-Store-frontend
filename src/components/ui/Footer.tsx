@@ -29,45 +29,45 @@ export function Footer() {
     {
       title: t("getToKnowUs"),
       links: [
-        { key: "careers", href: "#" },
-        { key: "blog", href: "#" },
-        { key: "aboutAgora", href: "#" },
-        { key: "investorRelations", href: "#" },
-        { key: "devices", href: "#" },
-        { key: "science", href: "#" },
+        { key: "careers", href: "/" },
+        { key: "blog", href: "/" },
+        { key: "aboutAgora", href: "/" },
+        { key: "investorRelations", href: "/" },
+        { key: "devices", href: "/" },
+        { key: "science", href: "/" },
       ],
     },
     {
       title: t("makeMoneyWithUs"),
       links: [
         { key: "sellProducts", href: "/register-business" },
-        { key: "sellBusiness", href: "#" },
-        { key: "sellApps", href: "#" },
-        { key: "affiliate", href: "#" },
-        { key: "advertise", href: "#" },
-        { key: "selfPublish", href: "#" },
-        { key: "hostHub", href: "#" },
-        { key: "seeMoreMoney", href: "#" },
+        { key: "sellBusiness", href: "/" },
+        { key: "sellApps", href: "/" },
+        { key: "affiliate", href: "/" },
+        { key: "advertise", href: "/" },
+        { key: "selfPublish", href: "/" },
+        { key: "hostHub", href: "/" },
+        { key: "seeMoreMoney", href: "/" },
       ],
     },
     {
       title: t("paymentProducts"),
       links: [
-        { key: "businessCard", href: "#" },
-        { key: "shopPoints", href: "#" },
-        { key: "reloadBalance", href: "#" },
-        { key: "currencyConverter", href: "#" },
+        { key: "businessCard", href: "/" },
+        { key: "shopPoints", href: "/" },
+        { key: "reloadBalance", href: "/" },
+        { key: "currencyConverter", href: "/" },
       ],
     },
     {
       title: t("letUsHelpYou"),
       links: [
-        { key: "covid", href: "#" },
+        { key: "covid", href: "/" },
         { key: "account", href: "/account", auth: true },
         { key: "orders", href: "/account/orders", auth: true },
-        { key: "shippingRates", href: "#" },
+        { key: "shippingRates", href: "/" },
         { key: "returns", href: "/account/orders", auth: true },
-        { key: "manageDevices", href: "#" },
+        { key: "manageDevices", href: "/" },
         { key: "help", href: "/account/chat", auth: true },
         { key: "faq", href: "/faq" },
       ],
@@ -87,7 +87,12 @@ export function Footer() {
 
                 return (
                   <li key={i}>
-                    <Link href={`/${locale}${link.href}`}>{t(link.key)}</Link>
+                    <Link
+                      href={`/${locale}${link.href}`}
+                      className={link.href === "/" ? "no-cursor" : ""}
+                    >
+                      {t(link.key)}
+                    </Link>
                   </li>
                 );
               })}
