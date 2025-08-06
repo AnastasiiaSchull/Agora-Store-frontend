@@ -15,6 +15,7 @@ export default function NavbarMobile() {
   const t = useTranslations("Navbar");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [role, setRole] = useState<string | null>(null);
+  const [user, setUser] = useState<RoleResponse>();
 
   useEffect(() => {
     const fetchRole = async () => {
@@ -26,6 +27,7 @@ export default function NavbarMobile() {
         let roleData: RoleResponse | null = response.data;
         if(roleData?.role){
           setRole(roleData.role);
+          setUser(roleData);
         }
       } 
       }  catch (error: any) {
@@ -72,7 +74,7 @@ export default function NavbarMobile() {
         </div>
       </div>
       {isMenuOpen && (
-        <MobileMenu onClose={() => setIsMenuOpen(false)} role={role} />
+        <MobileMenu onClose={() => setIsMenuOpen(false)} role={role} user={user}/>
       )}
     </header>
   );

@@ -18,7 +18,10 @@ type Props = {
   user: RoleResponse | undefined;
 };
 export default function UserMenu({ user }: Props) {
-  const [userInfo, setUserInfo] = useState<RoleResponse | null>(null);
+  const [userInfo, setUserInfo] = useState<(RoleResponse & UserInfo) | null>(
+    null
+  );
+
   const [isLoading, setIsLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -30,7 +33,22 @@ export default function UserMenu({ user }: Props) {
       setIsLoading(false);
       return;
     }
-    setUserInfo(user);
+    //setUserInfo(user); 
+
+    // запрашиваем имя
+    api
+      .get(`/api/account/get-user/${user.userId}`, {
+        withCredentials: true,
+      })
+      .then((res) => {
+        setUserInfo({ ...user, ...res.data }); // объединяем данные
+      })
+      .catch((err) => {
+        console.error("Ошибка при получении профиля:", err);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
 
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -48,12 +66,22 @@ export default function UserMenu({ user }: Props) {
       : `/${locale}/account`
     : `/${locale}/login`;
 
+  const deleteAuthCookies = () => {
+    const authCookies = ['jwt', 'id', 'role', 'userId'];
+    
+    authCookies.forEach(cookieName => {
+      document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=None; Secure`;
+    });
+  };
+
   const handleLogout = async () => {
     await api.post("/api/account/logout", null, {
       withCredentials: true,
     });
 
     localStorage.removeItem("userId");
+    deleteAuthCookies();
+    
     window.location.reload();
   };
 
@@ -66,7 +94,9 @@ export default function UserMenu({ user }: Props) {
         {isLoading ? (
           <Spinner size="small" />
         ) : userInfo ? (
-          <span>{t("hello")}</span>
+          <span>
+            {t("hello")},{userInfo.name}
+          </span>
         ) : (
           <img src="/icons/user.svg" alt="User" width={20} height={20} />
         )}

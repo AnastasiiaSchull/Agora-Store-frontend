@@ -29,13 +29,7 @@ export default async function Orders({
   }
 
   if (filterValue != "") {
-    const res = await api.get(`/api/order/get-filtered-orders-by-store`, {
-      params: {
-        id: parseInt(params.id),
-        filterField,
-        filterValue,
-      },
-    });
+    const res = await api.get(`/api/order/get-filtered-orders-by-store/id=${parseInt(params.id)}&filterField=${filterField}&filterValue=${filterValue}`);
     data = res.data;
   }
   const paginatedOrders = data.slice((page - 1) * pageSize, page * pageSize);

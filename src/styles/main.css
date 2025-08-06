@@ -887,3 +887,7 @@ body {
 .navbar-top-group {
   gap: clamp(0.5rem, 1vw, 1.5rem);
 }
+
+.no-cursor {
+  cursor: default;
+}

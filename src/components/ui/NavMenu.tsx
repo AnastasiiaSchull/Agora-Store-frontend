@@ -12,7 +12,7 @@ export function NavMenu() {
   const [role, setRole] = useState<string | null>(null);
 
   const navItems = [
-    { key: "todaysDeals", href: "#" },
+    { key: "todaysDeals", href: "/" },
     { key: "buyAgain", href: "/account/orders", auth: true },
     { key: "customerService", href: "/account", auth: true },
     { key: "giftCards", href: "/account/gift-card/buy", auth: true },
@@ -37,7 +37,7 @@ export function NavMenu() {
 
   const getHref = (item: any) => {
     if (item.auth && (!role || role !== "Customer")) {
-      return "#"; // блокируем переход
+      return "/";
     }
     return `/${locale}${item.href}`;
   };
@@ -57,7 +57,15 @@ export function NavMenu() {
   return (
     <nav className="nav-menu">
       {itemsToRender.map((item) => (
-        <a key={item.key} href={getHref(item)}>
+        <a
+          key={item.key}
+          href={getHref(item)}
+          className={
+            item.href === "/" || (item.auth && (!role || role !== "Customer"))
+              ? "no-cursor"
+              : ""
+          }
+        >
           {t(item.key)}
         </a>
       ))}
