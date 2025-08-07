@@ -54,8 +54,8 @@ export function SearchBar() {
     if (currentLocale !== "en") {
       try {
         const response = await api.post("/api/translate", {
-          query: value,
-          lang: currentLocale,
+          text: value,
+          locale: currentLocale,
         });
         value = response.data.translatedText;
       } catch (err) {

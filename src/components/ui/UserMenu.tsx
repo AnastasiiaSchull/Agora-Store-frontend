@@ -13,6 +13,7 @@ import {
 import { logout } from "@/services/auth";
 import { useTranslations } from "next-intl";
 import api from "@/utils/axios";
+import {useRouter} from "next/navigation";
 
 type Props = {
   user: RoleResponse | undefined;
@@ -27,7 +28,7 @@ export default function UserMenu({ user }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
   const locale = useLocale();
   const t = useTranslations("Navbar");
-
+  const router = useRouter();
   useEffect(() => {
     if (!user) {
       setIsLoading(false);
@@ -81,8 +82,9 @@ export default function UserMenu({ user }: Props) {
 
     localStorage.removeItem("userId");
     deleteAuthCookies();
-    
+    router.push(`/${locale}`)
     window.location.reload();
+
   };
 
   return (

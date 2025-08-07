@@ -125,7 +125,7 @@ export default function ReturnProduct({ orderItemId }: Props) {
   return (
     <div>
       {isMobile ? <NavbarMobile /> : <Navbar />}
-      <h1 className="page-title">{t("returnProductTitle")}</h1>
+      <div className="customer-service-page-title">{t("returnProductTitle")}</div>
 
       <form className="feedback-form" onSubmit={handleSubmit}>
         <textarea
