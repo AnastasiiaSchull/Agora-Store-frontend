@@ -77,7 +77,7 @@ export default function YourProductReview() {
       <div className="page-title margin-product">{locale("HowWasTheItem")}</div>
       <div className="product-info margin-product">
         <div className="product-image-wrapper">
-          <img src={productImage || ""} alt={productName || ""} className="review-product-image" />
+          <img src={productImage || ""} alt={productName || ""} className="your-orders-product-image" />
         </div>
         <div className="product-text">
           <a href="#" className="product-title">

@@ -49,7 +49,7 @@ export default function CustomerService() {
 
   return (
     <div className="customer-service-container">
-      <div className="page-title">
+      <div className="customer-service-page-title">
         {t("How can we help you")}
       </div>
       <form className="feedback-form" onSubmit={handleSubmit}>
