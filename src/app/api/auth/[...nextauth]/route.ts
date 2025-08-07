@@ -17,7 +17,6 @@ const handler = NextAuth({
         signIn: "/login",
     },
 
-
     callbacks: {
 
         async signIn({ user }) {

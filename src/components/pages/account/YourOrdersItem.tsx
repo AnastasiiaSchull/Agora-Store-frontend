@@ -77,9 +77,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
       case "RefundRequested":
         return {
           label: locale("buyItAgain"),
-          action: () => {
-            /* переход на покупку */
-          }
+          action: () => router.push(`/${currentLocale}/products/${order.productId}`)
         };
       default:
         return {
@@ -100,7 +98,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
           </div>
           <div className="order-info-item">
             <p className="label">{locale("total")}</p>
-            <p className="value">{order.priceAtMoment}</p>
+            <p className="value">${order.priceAtMoment}</p>
           </div>
           <div className="order-info-item">
             <p className="label">{locale("dispatchTo")}</p>
