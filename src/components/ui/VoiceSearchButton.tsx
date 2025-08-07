@@ -84,7 +84,7 @@ export default function VoiceSearchButton({ setQuery }: Props) {
           formData.append("audio", blob, "voice.wav");
           formData.append("locale", currentLocale);
 
-          const response = await api.post("/api/translate/audio", formData, {
+          const response = await api.post("/api/audio/upload",  formData, {
             headers: {
               "Content-Type": "multipart/form-data",
             },

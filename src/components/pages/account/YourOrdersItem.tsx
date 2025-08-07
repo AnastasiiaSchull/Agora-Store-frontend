@@ -28,11 +28,6 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
 
   const currentLocale = pathname.split("/")[1];
 
-  const parseOrderDate = (dateStr: string): Date => {
-    const [day, month, year] = dateStr.split("/");
-    return new Date(Number(year), Number(month) - 1, Number(day));
-  };
-
   // --- Tooltip auto-close and outside click ---
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
@@ -88,12 +83,19 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
   const primaryAction = getPrimaryAction();
 
   // --- Date logic ---
+  const parseOrderDate = (dateStr: string): Date => {
+    const [day, month, year] = dateStr.split("/");
+    return new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  };
+
   const orderDate = parseOrderDate(order.date);
   const today = new Date();
-  orderDate.setHours(0, 0, 0, 0);
-  today.setHours(0, 0, 0, 0);
+  orderDate.setUTCHours(0, 0, 0, 0);
+  today.setUTCHours(0, 0, 0, 0);
 
-  const diffInDays = Math.floor((today.getTime() - orderDate.getTime()) / (1000 * 60 * 60 * 24));
+  const diffInDays = Math.floor(
+    (today.getTime() - orderDate.getTime()) / (1000 * 60 * 60 * 24)
+  );
   const canReturn = diffInDays <= 30 && (order.status === "Delivered" || order.status === "Completed");
 
   const formattedDate = new Intl.DateTimeFormat(localeURL, {
