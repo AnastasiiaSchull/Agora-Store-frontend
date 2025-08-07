@@ -4,8 +4,7 @@ import "@/styles/your-orders.css";
 import { useState, useEffect, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useTranslations, useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
-import { usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 
 const getStatusColor = (status: string) =>
@@ -22,30 +21,31 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
   const locale = useTranslations("YourOrders");
   const l = useTranslations("AdminBusiness");
   const localeURL = useLocale();
+  const pathname = usePathname();
+  const router = useRouter();
   const [showTooltip, setShowTooltip] = useState(false);
   const tooltipRef = useRef<HTMLSpanElement>(null);
-  const router = useRouter();
-  const pathname = usePathname();
 
   const currentLocale = pathname.split("/")[1];
-  // Закрытие при клике вне или через 3 секунды
+
+  const parseOrderDate = (dateStr: string): Date => {
+    const [day, month, year] = dateStr.split("/");
+    return new Date(Number(year), Number(month) - 1, Number(day));
+  };
+
+  // --- Tooltip auto-close and outside click ---
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
 
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        tooltipRef.current &&
-        !tooltipRef.current.contains(event.target as Node)
-      ) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (tooltipRef.current && !tooltipRef.current.contains(event.target as Node)) {
         setShowTooltip(false);
       }
-    }
+    };
 
     if (showTooltip) {
       document.addEventListener("mousedown", handleClickOutside);
-      timeoutId = setTimeout(() => {
-        setShowTooltip(false);
-      }, 3000);
+      timeoutId = setTimeout(() => setShowTooltip(false), 3000);
     }
 
     return () => {
@@ -67,9 +67,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
       case "Completed":
         return {
           label: locale("getProductSupport"),
-          action: () => {
-            /* переход на страницу поддержки */
-          }
+          action: () => router.push(`/${currentLocale}/account/customer-service`)
         };
       case "Cancelled":
       case "Refunded":
@@ -86,7 +84,23 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
         };
     }
   };
+
   const primaryAction = getPrimaryAction();
+
+  // --- Date logic ---
+  const orderDate = parseOrderDate(order.date);
+  const today = new Date();
+  orderDate.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+
+  const diffInDays = Math.floor((today.getTime() - orderDate.getTime()) / (1000 * 60 * 60 * 24));
+  const canReturn = diffInDays <= 30 && (order.status === "Delivered" || order.status === "Completed");
+
+  const formattedDate = new Intl.DateTimeFormat(localeURL, {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  }).format(orderDate);
 
   return (
     <div className="order-card">
@@ -94,7 +108,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
         <div className="order-info-left">
           <div className="order-info-item">
             <p className="label">{locale("orderPlaced")}</p>
-            <p className="value">{order.date}</p>
+            <p className="value">{formattedDate}</p>
           </div>
           <div className="order-info-item">
             <p className="label">{locale("total")}</p>
@@ -126,6 +140,7 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
           </div>
         </div>
       </div>
+
       <hr />
 
       <div className="order-body">
@@ -139,9 +154,9 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
                 <img src={order.productImage} alt={order.productName} className="your-orders-product-image" />
               </div>
               <div className="product-meta">
-                <a href={`/${currentLocale}/products/${order.productId}`} className="product-title">
+                <Link href={`/${currentLocale}/products/${order.productId}`} className="product-title">
                   {order.productName} — {order.productDescription}
-                </a>
+                </Link>
               </div>
             </div>
             <div className="buy-it-again">
@@ -153,40 +168,24 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
               </button>
             </div>
           </div>
+
           <div className="order-actions-buttons">
-            <button
-              className="primary-action"
-              onClick={primaryAction.action}
-            >
+            <button className="primary-action" onClick={primaryAction.action}>
               {primaryAction.label}
             </button>
-            {(() => {
-              const [day, month, year] = order.date.split("/");
-              const orderDate = new Date(`${year}-${month}-${day}`);
-              console.log("orderDate ->" + orderDate);
-              const today = new Date();
-              console.log("today ->" + today);
-              const diffInDays = Math.floor((today.getTime() - orderDate.getTime()) / (1000 * 60 * 60 * 24));
-              const canReturn = (diffInDays <= 30) && (order.status === "Delivered" || order.status === "Completed");
-              console.log("diffInDays ->" + diffInDays);
-              console.log("order id ->", order.id);
-              return (
-                <button
-                  className="secondary-action"
-                  disabled={!canReturn}
-                  style={!canReturn ? { opacity: 0.5, cursor: "not-allowed" } : {}}
-                  onClick={() => {
-                    if (canReturn) {
-                      router.push(`/${localeURL}/account/orders/return-product/${order.id}`, {
-                        scroll: true,
-                      });
-                    }
-                  }}
-                >
-                  {locale("returnProduct")}
-                </button>
-              );
-            })()}
+
+            <button
+              className="secondary-action"
+              disabled={!canReturn}
+              style={!canReturn ? { opacity: 0.5, cursor: "not-allowed" } : {}}
+              onClick={() => {
+                if (canReturn) {
+                  router.push(`/${localeURL}/account/orders/return-product/${order.id}`, { scroll: true });
+                }
+              }}
+            >
+              {locale("returnProduct")}
+            </button>
 
             <button
               className="secondary-action"
@@ -198,16 +197,20 @@ export default function YourOrderItem({ order, id }: { order: any, id: string })
             >
               {locale("writeProductReview")}
             </button>
-            <button className="secondary-action" onClick={() =>
-              router.push(
-                `/${localeURL}/account/review-seller?userId=${id}&storeName=${encodeURIComponent(order.storeName)}&sellerId=${encodeURIComponent(order.sellerId)}`
-              )
 
-            }
-            >{locale("leaveSellerFeedback")}</button>
+            <button
+              className="secondary-action"
+              onClick={() =>
+                router.push(
+                  `/${localeURL}/account/review-seller?userId=${id}&storeName=${encodeURIComponent(order.storeName)}&sellerId=${encodeURIComponent(order.sellerId)}`
+                )
+              }
+            >
+              {locale("leaveSellerFeedback")}
+            </button>
           </div>
         </div>
       </div>
-    </div >
+    </div>
   );
 }
