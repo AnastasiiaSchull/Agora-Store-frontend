@@ -9,6 +9,7 @@ type PageSearchParamsType = {
     months?: string;
     page?: string;
     pageSize?: string;
+    tab?: 'orders' | 'returns'; 
 };
 
 export default async function YourOrdersPage(props: { searchParams: Promise<PageSearchParamsType> }) {
