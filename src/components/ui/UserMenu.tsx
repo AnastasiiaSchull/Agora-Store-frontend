@@ -75,9 +75,9 @@ export default function UserMenu({ user }: Props) {
   };
 
   const handleLogout = async () => {
-    await api.post("/api/account/logout", null, {
-      withCredentials: true,
-    });
+    // await api.post("/api/account/logout", null, {
+    //   withCredentials: true,
+    // });
 
     localStorage.removeItem("userId");
     deleteAuthCookies();
