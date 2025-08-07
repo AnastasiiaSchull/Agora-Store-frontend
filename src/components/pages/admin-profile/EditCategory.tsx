@@ -60,7 +60,7 @@ export default function EditCategory({ categoryId }: EditCategoryProps) {
 
     return (
         <div className="page-container">
-            <div className="sidebar">
+            <div className="sidebar2">
                 <AdminProfile/>
             </div>
 

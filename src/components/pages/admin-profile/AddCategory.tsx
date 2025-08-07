@@ -37,7 +37,7 @@ export default function AddCategory() {
 
     return (
         <div className="page-container">
-            <div className="sidebar">
+            <div className="sidebar2">
                 <AdminProfile />
             </div>
 

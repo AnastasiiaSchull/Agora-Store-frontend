@@ -71,7 +71,7 @@ export default function Sellers() {
     };
 
     return (
-        <div className="page-container">
+        <div className="main-div">
             <div className="sidebar">
                 <AdminProfile />
             </div>
