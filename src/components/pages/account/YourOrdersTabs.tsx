@@ -4,36 +4,41 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import YourOrderItem from './YourOrdersItem';
 
-export default function OrdersTabs({ orders, id }: { orders: any[]; id: string }) {
-  const [activeTab, setActiveTab] = useState<'orders' | 'returns'>('orders');
-  const t = useTranslations('YourOrders'); 
+import { useSearchParams, useRouter } from "next/navigation";
 
-  const filtered = orders.filter(order =>
-    activeTab === 'orders'
-      ? !['Refunded', 'PartialRefunded', 'RefundRequested'].includes(order.status)
-      : ['Refunded', 'PartialRefunded', 'RefundRequested'].includes(order.status)
-  );
+const YourOrdersTabs = ({ orders, id }: { orders: any[]; id: string }) => {
+  const t = useTranslations('YourOrders');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const currentTab = searchParams.get('tab') as 'orders' | 'returns' ?? 'orders';
+
+  const handleTabChange = (tab: 'orders' | 'returns') => {
+    const newParams = new URLSearchParams(searchParams.toString());
+    newParams.set('tab', tab);
+    newParams.set('page', '1'); // сбрасываем пагинацию
+    router.push(`?${newParams.toString()}`);
+  };
 
   return (
     <div>
       <div className="tab-switcher">
         <button
-          className={`tab-button ${activeTab === 'orders' ? 'active' : ''}`}
-          onClick={() => setActiveTab('orders')}
+          className={`tab-button ${currentTab === 'orders' ? 'active' : ''}`}
+          onClick={() => handleTabChange('orders')}
         >
           {t('Orders')}
         </button>
         <button
-          className={`tab-button ${activeTab === 'returns' ? 'active' : ''}`}
-          onClick={() => setActiveTab('returns')}
+          className={`tab-button ${currentTab === 'returns' ? 'active' : ''}`}
+          onClick={() => handleTabChange('returns')}
         >
           {t('Returns')}
         </button>
       </div>
 
       <div className="orders-container">
-        {filtered.length > 0 ? (
-          filtered.map((order, index) => (
+        {orders.length > 0 ? (
+          orders.map((order, index) => (
             <YourOrderItem key={index} order={order} id={id} />
           ))
         ) : (
@@ -42,4 +47,5 @@ export default function OrdersTabs({ orders, id }: { orders: any[]; id: string }
       </div>
     </div>
   );
-}
+};
+export default YourOrdersTabs;
