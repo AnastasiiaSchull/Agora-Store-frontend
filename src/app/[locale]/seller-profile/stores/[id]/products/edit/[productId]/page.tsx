@@ -12,11 +12,6 @@ const EditProductPage = async (props : { params: Promise<Props> }) => {
     let product: ProductForSeller;
     const response = await api.get(`/api/products/details/${params.productId}`);
     product =  response.data;
-    if(response.status == 200){
-        console.log("productCheck", product);
-
-    }
-
     let files: File[] = [];
      if(product.imagesUrls !== undefined) {
          if (Array.isArray(product.imagesUrls)) {
