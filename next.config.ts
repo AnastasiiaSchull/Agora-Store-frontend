@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
         hostname: "agorastore.pp.ua",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "api.agorastore.pp.ua",
+        pathname: "/**",
+      },
     ],
   },
 };
