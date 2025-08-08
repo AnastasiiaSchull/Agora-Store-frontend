@@ -21,9 +21,8 @@ interface Props {
         id: string;
     };
     product: ProductForSeller;
-    files: File[];
 }
-function  UpdateProduct({ params, product, files }: Props) {
+function  UpdateProduct({ params, product }: Props) {
 
     const locale = useTranslations("AdminBusiness");
     const pathname = usePathname();
@@ -65,7 +64,27 @@ function  UpdateProduct({ params, product, files }: Props) {
 
     useEffect(() => {
         setImagePreviews(product?.imagesUrls);
-        setSelectedFiles(files);
+        
+        // Create files from image URLs on the client side
+        const createFilesFromUrls = async () => {
+            if (product?.imagesUrls && Array.isArray(product.imagesUrls)) {
+                const files: File[] = [];
+                for (const url of product.imagesUrls) {
+                    try {
+                        const response = await fetch(url);
+                        const blob = await response.blob();
+                        const file = new File([blob], `image.jpg`, { type: 'image/jpeg' });
+                        files.push(file);
+                    } catch (error) {
+                        console.error('Error creating file from URL:', error);
+                    }
+                }
+                setSelectedFiles(files);
+            }
+        };
+        
+        createFilesFromUrls();
+        
         const fetchData = async () => {
             try {
                 const [brandsRes, categoriesRes, subcategoriesRes] = await Promise.all([
@@ -81,9 +100,7 @@ function  UpdateProduct({ params, product, files }: Props) {
             }
         };
         fetchData();
-
-
-    }, []);
+    }, [product?.imagesUrls]);
 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault();

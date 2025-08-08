@@ -1,4 +1,4 @@
-import {GetProduct, createFile, GetProductForSeller} from "@/services/products";
+import {GetProduct, GetProductForSeller} from "@/services/products";
 import UpdateProduct from "@/components/pages/seller-profile/UpdateProduct";
 import {ProductForSeller} from "@/types/seller-profile";
 import api from "@/utils/axios";
@@ -12,19 +12,9 @@ const EditProductPage = async (props : { params: Promise<Props> }) => {
     let product: ProductForSeller;
     const response = await api.get(`/api/products/details/${params.productId}`);
     product =  response.data;
-    let files: File[] = [];
-     if(product.imagesUrls !== undefined) {
-         if (Array.isArray(product.imagesUrls)) {
-             for (const url of product.imagesUrls) {
-                 const file = await createFile(url);
-                 files.push(file);
-             }
-         }
-
-     }
 
     return (
-      <UpdateProduct product={product} params={params} files={files}/>
+      <UpdateProduct product={product} params={params} />
     );
 }
 export default EditProductPage;

@@ -98,17 +98,7 @@ export async function GetProductForSeller(
   return data;
 }
 
-export async function createFile(url: string) {
-  let response = await fetch(url);
-  console.log("response of create file: ", response);
-  let data = await response.blob();
-  let metadata = {
-    type: "image/jpeg",
-  };
-  let file = new File([data], "test.jpg", metadata);
-  console.log("File", file);
-  return file;
-}
+
 export async function GetProductsByIds(
   ids: number[]
 ): Promise<ProductForBasket[]> {
