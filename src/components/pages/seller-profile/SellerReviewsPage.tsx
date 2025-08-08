@@ -79,9 +79,9 @@ export default async function SellerReviewsPage() {
           <SellerProfile sellerId={sellerId} />
         </div>
         <div className="right-section">
-          <div className={`${robotoCondensed.className} page-title`}>
+          <h1 className={`${robotoCondensed.className} page-title`}>
             {locale("review")}
-          </div>
+          </h1>
           <div className="reviews">
             <div className="review-card">
               {locale("totalReviews")}:

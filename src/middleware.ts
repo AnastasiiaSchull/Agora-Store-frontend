@@ -26,7 +26,6 @@ const checkUserRole = async (req: NextRequest) => {
 
     //   return 'access-denied';
     // }
-    console.log("R", response.data.role);
     const data = await response.data;
     return data.role;
 
