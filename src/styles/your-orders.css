@@ -253,6 +253,25 @@ body {
   white-space: normal;
 }
 
+.rew{
+  display: -webkit-box;
+  -webkit-line-clamp: 3; 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-info-rew {
+  display: flex;
+  flex-direction: row; /* Элементы идут слева направо */
+  align-items: flex-start; /* Выравнивание по верхнему краю */
+  gap: 1rem; /* Расстояние между картинкой и текстом */
+}
+
+.product-text-rew {
+  flex-grow: 1; /* Текст занимает оставшееся место */
+}
+
 .product-details {
   display: flex;
   flex-direction: column;

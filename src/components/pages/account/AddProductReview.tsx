@@ -75,12 +75,12 @@ export default function YourProductReview() {
     <div>
       {isMobile ? <NavbarMobile /> : <Navbar />}
       <div className="page-title margin-product">{locale("HowWasTheItem")}</div>
-      <div className="product-info margin-product">
+      <div className="product-info-rew margin-product">
         <div className="product-image-wrapper">
           <img src={productImage || ""} alt={productName || ""} className="your-orders-product-image" />
         </div>
-        <div className="product-text">
-          <a href="#" className="product-title">
+        <div className="product-text-rew">
+          <a href="#" className="product-title rew">
             {productName} — {productDescription}
           </a>
         </div>
