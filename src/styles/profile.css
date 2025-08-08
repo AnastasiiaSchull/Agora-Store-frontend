@@ -388,8 +388,8 @@ h1 {
 
   .upper-info {
     gap: 5rem; /* 80px */
-    margin-left: 3.4375rem; /* 55px */
-    margin-right: 11.25rem; /* 180px */
+    /*margin-left: 3.4375rem; !* 55px *!*/
+    /*margin-right: 11.25rem; !* 180px *!*/
   }
 
   .child-of-upper-info {
