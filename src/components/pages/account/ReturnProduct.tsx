@@ -18,8 +18,8 @@ type Props = {
 };
 
 export default function ReturnProduct({ orderItemId }: Props) {
-  const t = useTranslations("YourOrders");  
-  const l = useTranslations("AdminBusiness"); 
+  const t = useTranslations("YourOrders");
+  const l = useTranslations("AdminBusiness");
   const isMobile = useIsMobile();
   const router = useRouter();
   const pathname = usePathname();
@@ -108,7 +108,11 @@ export default function ReturnProduct({ orderItemId }: Props) {
       }
 
       const response = await api.post("/api/return", form);
-      setSubmitSuccess(response.data);
+
+      const successMessage =
+        response.data?.message || "Your return request has been submitted.";
+      setSubmitSuccess(successMessage);
+
       setFormData({ message: "", photo: null });
       setImagePreview(null);
 
@@ -116,7 +120,12 @@ export default function ReturnProduct({ orderItemId }: Props) {
         router.push(`/${currentLocale}/account/orders`);
       }, 2000);
     } catch (error: any) {
-      setSubmitError(error.message || t("generic"));
+      const errorMessage =
+        error?.response?.data?.message ||
+        error?.response?.data?.error ||
+        error.message ||
+        t("generic");
+      setSubmitError(errorMessage);     
     } finally {
       setIsSubmitting(false);
     }

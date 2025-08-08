@@ -38,10 +38,10 @@ export default function CustomerService() {
           "Content-Type": "application/json",
         }
       });
-      setSubmitSuccess(response.data);
+      setSubmitSuccess(response.data?.message || "Feedback sent successfully!");
       setFormData({ name: "", email: "", message: "" });
     } catch (error: any) {
-      setSubmitError(error || "An error occurred");
+      setSubmitError(error?.response?.data?.message || error.message || "An error occurred");      
     } finally {
       setIsSubmitting(false);
     }
