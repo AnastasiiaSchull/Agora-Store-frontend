@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { Product } from "@/types/product";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { Footer } from "@/components/ui/Footer";
-import Navbar from "@/components/ui/Navbar";
 import ProductGallery from "@/components/ui/ProductGallery";
 import SimilarProductsGrid from "./SimilarProductsGrid";
 import { useEffect, useState } from "react";
@@ -214,13 +212,16 @@ export default function ProductDetailsClient({
           <div className="product-details-container">
             <div className="product-left">
               <div className="product-main-image">
-                <Image
+                <img
                   src={selectedImage}
-                  // src={product.imagePath || "/default-product.png"}
                   alt={product.name ?? "Product"}
                   width={500}
                   height={500}
-                  style={{ objectFit: "contain" }}
+                  style={{
+                    objectFit: "contain",
+                    maxWidth: "100%",
+                    height: "auto",
+                  }}
                 />
               </div>
 
