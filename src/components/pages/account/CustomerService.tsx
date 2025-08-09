@@ -38,10 +38,10 @@ export default function CustomerService() {
           "Content-Type": "application/json",
         }
       });
-      setSubmitSuccess(response.data);
+      setSubmitSuccess(response.data?.message || "Feedback sent successfully!");
       setFormData({ name: "", email: "", message: "" });
     } catch (error: any) {
-      setSubmitError(error || "An error occurred");
+      setSubmitError(error?.response?.data?.message || error.message || "An error occurred");      
     } finally {
       setIsSubmitting(false);
     }
@@ -49,7 +49,7 @@ export default function CustomerService() {
 
   return (
     <div className="customer-service-container">
-      <div className="page-title">
+      <div className="customer-service-page-title">
         {t("How can we help you")}
       </div>
       <form className="feedback-form" onSubmit={handleSubmit}>

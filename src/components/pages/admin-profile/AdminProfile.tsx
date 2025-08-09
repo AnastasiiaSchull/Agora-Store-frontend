@@ -22,6 +22,7 @@ function AdminProfile() {
   const router = useRouter();
   const [navigatingTo, setNavigatingTo] = useState<string | null>(null);
 
+
   const handleNavigation = (url: string) => {
     setNavigatingTo(url);
     requestAnimationFrame(() => {
@@ -29,8 +30,8 @@ function AdminProfile() {
     });
   };
 
-  const isActive = (href: string) => {
-    return navigatingTo === href;
+  const isRouteActive = (href: string) => {
+      return pathname === href || navigatingTo === href;
   };
 
   const menuItems = [
@@ -117,7 +118,7 @@ function AdminProfile() {
           <Link
             href={item.href}
             className={`${robotoCondensed.className} menu-item ${
-              !item.subItems && isActive(item.href) ? "active" : ""
+              !item.subItems && isRouteActive(item.href) ? "active" : ""
             }`}
             onClick={(e) => {
               if (item.subItems) {
@@ -157,7 +158,7 @@ function AdminProfile() {
                   key={sub.id}
                   href={sub.href}
                   className={`submenu-item ${
-                    isActive(sub.href) ? "active" : ""
+                    isRouteActive(sub.href) ? "active" : ""
                   }`}
                   onClick={() => handleNavigation(sub.href)}
                 >

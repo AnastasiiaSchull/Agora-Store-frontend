@@ -35,6 +35,9 @@ function Login() {
             const response = await api.post("/api/account/login", {email, password}, {
                 headers: {"Content-Type": "application/json"}
             });
+            if(response.status !== 200) {
+                throw new Error(response.data);
+            }
             const data = await response.data;
             localStorage.setItem("userId", data.userId);
             document.cookie = `jwt=${data.jwt}; path=/; max-age=1800; SameSite=None; Secure`;

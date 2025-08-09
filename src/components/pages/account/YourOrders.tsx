@@ -4,17 +4,18 @@ import { cookies } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import { PaginationWithLinks } from "@/components/ui/pagination/paginationWithLinks";
 import PaginationClientSelect from "@/components/ui/pagination/paginationClientSelect";
-import YourOrdersTabs from './YourOrdersTabs';
+import  YourOrdersTabs  from '@/components/pages/account/YourOrdersTabs';
 import "@/styles/your-orders.css";
 import "@/styles/globals.css";
 import decryptData from "@/services/session";
 import api from "@/utils/axios";
-import {CustomerOrder} from "@/types/account";
+import { CustomerOrder } from "@/types/account";
 
 type YourOrdersSearchParams = {
     months?: string;
     page?: string;
     pageSize?: string;
+    tab?: 'orders' | 'returns';
 };
 
 export default async function YourOrders(props: {
@@ -42,8 +43,16 @@ export default async function YourOrders(props: {
     const page = parseInt(searchParams?.page || "1");
     const pageSize = parseInt(searchParams?.pageSize || "10");
 
-    const totalCount = orders.length;
-    const paginatedOrders = orders.slice((page - 1) * pageSize, page * pageSize);
+    const tab = searchParams?.tab ?? 'orders';
+
+    const filteredOrders = orders.filter(order =>
+        tab === 'orders'
+            ? !['Refunded', 'PartialRefunded', 'RefundRequested'].includes(order.status)
+            : ['Refunded', 'PartialRefunded', 'RefundRequested'].includes(order.status)
+    );
+
+    const totalCount = filteredOrders.length;
+    const paginatedOrders = filteredOrders.slice((page - 1) * pageSize, page * pageSize);
 
 
     return (

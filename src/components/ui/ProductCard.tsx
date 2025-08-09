@@ -15,7 +15,6 @@ import api from "@/utils/axios";
 import { Discount } from "@/types/admin-profile";
 
 export function ProductCard({ product }: { product: Product }) {
-  console.log("ProductCard data:", product);
   const [discountName, setDiscountName] = useState<string | null>(null);
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
 

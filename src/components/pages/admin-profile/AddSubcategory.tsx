@@ -19,8 +19,8 @@ async function AddSubcategory() {
   const categories = response.data;
   return (
     <div>
-      <div className={"main-div"}>
-        <div className="sidebar">
+      <div className="page-container">
+        <div className="sidebar2">
           <AdminProfile />
         </div>
         <div className="background-image admin-content">

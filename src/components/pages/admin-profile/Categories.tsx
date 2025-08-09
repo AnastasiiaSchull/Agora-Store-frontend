@@ -58,7 +58,7 @@ export default function Categories() {
 
     return (
         <div className="page-container">
-            <div className="sidebar">
+            <div className="sidebar2">
                 <AdminProfile />
             </div>
 

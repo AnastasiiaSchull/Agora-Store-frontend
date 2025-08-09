@@ -35,11 +35,11 @@ async function UpdateSubcategory({ subcategoryId }: Props) {
 
   return (
     <div>
-      <div className={"main-div"}>
-        <div className="sidebar">
+      <div className="page-container">
+        <div className="sidebar2">
           <AdminProfile />
         </div>
-        <div className="content-subcategory background-image">
+        <div className="background-image admin-content">
           <h1 className={`${robotoCondensed.className}`}>
             {locale("UPDATE SUBCATEGORY")}
           </h1>
