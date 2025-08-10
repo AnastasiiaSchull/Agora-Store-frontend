@@ -173,15 +173,6 @@ export function ProductCard({ product }: { product: Product }) {
                     />
                   )
                 )}
-                {/* <span
-                  style={{
-                    marginLeft: "4px",
-                    fontSize: "13px",
-                    color: "#0000EE",
-                  }}
-                >
-                  ({product.reviewCount} reviews)
-                </span> */}
               </>
             )}
           </div>
