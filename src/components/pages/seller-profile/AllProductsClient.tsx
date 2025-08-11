@@ -33,8 +33,6 @@ export default function AllProductsClient({products, page, pageSize, id, totalCo
     const filterValue = searchParams.get("filterValue") || "";
     const locale = useTranslations("AdminBusiness");
     const handleFilterChange = (field: string, value: string) => {
-
-
         if (filterField === field && filterValue === value) return;
         const params = new URLSearchParams(searchParams.toString());
         params.set("filterField", field);
@@ -57,7 +55,8 @@ export default function AllProductsClient({products, page, pageSize, id, totalCo
 
     const filterOptions = [
         { value: "name", label: locale("Name") },
-        { value: "status", label: locale("Status") }
+        { value: "status", label: locale("Status") },
+        { value: "id", label: "ID" }
     ];
 
     return(

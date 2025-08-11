@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import { useTranslations } from 'next-intl';
 import YourOrderItem from './YourOrdersItem';
 
@@ -19,6 +19,12 @@ const YourOrdersTabs = ({ orders, id }: { orders: any[]; id: string }) => {
     router.push(`?${newParams.toString()}`);
   };
 
+    useEffect(() => {
+        sessionStorage.removeItem("selectedAddress");
+        sessionStorage.removeItem("GiftCardId");
+        sessionStorage.removeItem("checkoutProducts");
+        sessionStorage.removeItem("total");
+    }, []);
   return (
     <div>
       <div className="tab-switcher">

@@ -27,8 +27,12 @@ async function AllProducts({ params, searchParams }: AllProductsProps) {
     const filterValue = (searchParams?.filterValue || "").toLowerCase();
     let data: ProductForSeller[] = [];
     if (filterValue == "") {
-        const response = await api.get(`/api/products/get-all-by-seller/${parseInt(params.id)}`);
+        const response = await api.get(`/api/products/get-all-by-store/${parseInt(params.id)}`);
         data = response.data;
+    }
+    if (filterValue != "") {
+        const res = await api.get(`/api/products/get-filtered-products-by-store/id=${parseInt(params.id)}&filterField=${filterField}&filterValue=${filterValue}`);
+        data = res.data;
     }
     const responce = await api.get(`/api/sellers/${params.id}`);
     let seller:Seller;
