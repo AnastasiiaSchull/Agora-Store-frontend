@@ -74,14 +74,22 @@ function SubmitButton({cart, customerId}: Props) {
                 const liqpayData: LiqpayModel = await response.data;
                 setLiqpayData(liqpayData);
             }
-            else
+            else{
+                clearSessionStorage();
                 router.push(`/${currentLocale}/account/orders`);
+            }
 
         } catch (err) {
             console.error("Payment error:", err);
         }
     };
 
+    const clearSessionStorage = () => {
+        sessionStorage.removeItem("selectedAddress");
+        sessionStorage.removeItem("GiftCardId");
+        sessionStorage.removeItem("checkoutProducts");
+        sessionStorage.removeItem("total");
+    }
 
 
     return (
