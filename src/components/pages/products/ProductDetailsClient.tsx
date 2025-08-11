@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { Product } from "@/types/product";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { Footer } from "@/components/ui/Footer";
-import Navbar from "@/components/ui/Navbar";
 import ProductGallery from "@/components/ui/ProductGallery";
 import SimilarProductsGrid from "./SimilarProductsGrid";
 import { useEffect, useState } from "react";
@@ -46,9 +44,19 @@ export default function ProductDetailsClient({
   const [selectedWishlistId, setSelectedWishlistId] = useState<number | null>(
     null
   );
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
+
+  const buildSrc = (u?: string) => {
+    if (!u) return "/default-product.png"; 
+    if (u.startsWith("http")) return u; 
+    if (!baseUrl) return u; 
+    return `${baseUrl}${u}`;
+  };
+
   const [selectedImage, setSelectedImage] = useState<string>(
-    product.imagePath || product.imagesUrls?.[0] || "/default-product.png"
+    buildSrc(product.imagePath || product.imagesUrls?.[0])
   );
+
   const router = useRouter();
   console.log("Store:", product.store);
   console.log("Seller:", product.sellerId);
@@ -214,13 +222,20 @@ export default function ProductDetailsClient({
           <div className="product-details-container">
             <div className="product-left">
               <div className="product-main-image">
-                <Image
-                  src={selectedImage}
-                  // src={product.imagePath || "/default-product.png"}
+                <img
+                  src={
+                    selectedImage?.startsWith("http")
+                      ? selectedImage
+                      : `${baseUrl}${selectedImage}`
+                  }
                   alt={product.name ?? "Product"}
                   width={500}
                   height={500}
-                  style={{ objectFit: "contain" }}
+                  style={{
+                    objectFit: "contain",
+                    maxWidth: "100%",
+                    height: "auto",
+                  }}
                 />
               </div>
 

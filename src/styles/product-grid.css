@@ -207,7 +207,7 @@ a p {
   display: flex;
   justify-content: left;
   align-items: center;
-  gap:10px;
+  gap: 10px;
 }
 
 .results-header {
@@ -306,8 +306,8 @@ a p {
   position: absolute;
   top: 100%;
   /* left: -20px;  */
-  background-color: #4d4d4d; 
-  color: #facc15; 
+  background-color: #4d4d4d;
+  color: #facc15;
   padding: 4px 8px;
   font-size: 0.8rem;
   white-space: nowrap;
@@ -321,4 +321,51 @@ a p {
 .discount-badge-wrapper:hover .custom-tooltip {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .product-rating-grid {
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.75rem;
+  }
+
+  .product-rating-grid svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .product-footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .price-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-grid-similar {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 769px) and (max-width: 1199px) {
+  .product-grid-similar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-grid-similar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }

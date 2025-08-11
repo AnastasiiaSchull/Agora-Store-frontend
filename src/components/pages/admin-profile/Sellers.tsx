@@ -72,7 +72,7 @@ export default function Sellers() {
 
     return (
         <div className="main-div">
-            <div className="sidebar">
+            <div className="sidebar2">
                 <AdminProfile />
             </div>
 
