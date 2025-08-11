@@ -12,19 +12,23 @@ const EditProductPage = async (props : { params: Promise<Props> }) => {
     let product: ProductForSeller;
     const response = await api.get(`/api/products/details/${params.productId}`);
     product =  response.data;
-    let files: File[] = [];
-     if(product.imagesUrls !== undefined) {
-         if (Array.isArray(product.imagesUrls)) {
-             for (const url of product.imagesUrls) {
-                 const file = await createFile(url);
-                 files.push(file);
-             }
-         }
-
-     }
+    // let files: File[] = [];
+    //  if(product.imagesUrls !== undefined) {
+    //      if (Array.isArray(product.imagesUrls)) {
+    //          for (const url of product.imagesUrls) {
+    //              const imagePath = url.split('/images/')[1];
+    //              const response = await api.get(`/api/products/image/${encodeURIComponent(imagePath)}`, {
+    //                  responseType: 'blob'
+    //              });
+    //              const file = new File([response.data], `image.jpg`, { type: 'image/jpeg' });
+    //              files.push(file);
+    //          }
+    //      }
+    //
+    //  }
 
     return (
-      <UpdateProduct product={product} params={params} files={files}/>
+      <UpdateProduct product={product} params={params} />
     );
 }
 export default EditProductPage;

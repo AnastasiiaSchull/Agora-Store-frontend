@@ -21,9 +21,8 @@ interface Props {
         id: string;
     };
     product: ProductForSeller;
-    files: File[];
 }
-function  UpdateProduct({ params, product, files }: Props) {
+function  UpdateProduct({ params, product }: Props) {
 
     const locale = useTranslations("AdminBusiness");
     const pathname = usePathname();
@@ -65,7 +64,36 @@ function  UpdateProduct({ params, product, files }: Props) {
 
     useEffect(() => {
         setImagePreviews(product?.imagesUrls);
-        setSelectedFiles(files);
+        
+
+        const createFilesFromUrls = async () => {
+            if (product?.imagesUrls && Array.isArray(product.imagesUrls)) {
+                const files: File[] = [];
+                for (const url of product.imagesUrls) {
+                    try {
+
+                        const imagePath = url.split('/images/')[1];
+                        console.log('Attempting to fetch image path:', imagePath);
+
+                        const response = await api.get(`/api/products/image/${encodeURIComponent(imagePath)}`, {
+                            responseType: 'blob'
+                        });
+                        
+                        const blob = response.data;
+                        const file = new File([blob], `image.jpg`, { type: 'image/jpeg' });
+                        files.push(file);
+                        console.log('Successfully created file for:', imagePath);
+                    } catch (error) {
+                        console.error('Error creating file from URL:', error);
+                        continue;
+                    }
+                }
+                setSelectedFiles(files);
+            }
+        };
+        
+        createFilesFromUrls();
+        
         const fetchData = async () => {
             try {
                 const [brandsRes, categoriesRes, subcategoriesRes] = await Promise.all([
@@ -81,9 +109,7 @@ function  UpdateProduct({ params, product, files }: Props) {
             }
         };
         fetchData();
-
-
-    }, []);
+    }, [product?.imagesUrls]);
 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault();
@@ -184,7 +210,7 @@ function  UpdateProduct({ params, product, files }: Props) {
             setImagePreviews([]);
             setTimeout(() => {
                 router.push(`/${currentLocale}/seller-profile/stores/${params.id}/products`);
-            }, 2000);
+            }, 500);
         } catch (error: any) {
             console.error("Error submitting form:", error);
             setSubmitError(locale("storeAddFailed") + ": " + error.message);
