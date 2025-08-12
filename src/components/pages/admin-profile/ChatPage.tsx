@@ -31,7 +31,8 @@ export default function ChatPage() {
     useEffect(() => {
         const connect = new signalR.HubConnectionBuilder()
             .withUrl(`${baseUrl}/chatHub`, {
-                transport: signalR.HttpTransportType.LongPolling
+                skipNegotiation: true,
+                transport: signalR.HttpTransportType.WebSockets
             })
             .configureLogging(signalR.LogLevel.Debug)
             .withAutomaticReconnect()
