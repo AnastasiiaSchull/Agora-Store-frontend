@@ -32,8 +32,7 @@ export default function ChatPage() {
     useEffect(() => {
         const connect = new signalR.HubConnectionBuilder()
             .withUrl(`${baseUrl}/chatHub`, {
-                skipNegotiation: true,
-                transport: signalR.HttpTransportType.WebSockets
+                transport: signalR.HttpTransportType.ServerSentEvents
             })
             .configureLogging(signalR.LogLevel.Debug)
             .withAutomaticReconnect()
@@ -56,7 +55,7 @@ export default function ChatPage() {
                 icon: "success",
                 confirmButtonText: "OK"
             }).then(() => {
-                window.location.href = `http://localhost:3000/${currentLocale}`;
+                window.location.href = `https://agorastore.pp.ua/${currentLocale}`;
             });
 
             console.log("Chat was cleared by someone");
@@ -170,7 +169,7 @@ export default function ChatPage() {
                 icon: "success",
                 confirmButtonText: "OK"
             }).then(() => {
-                window.location.href = `http://localhost:3000/${currentLocale}`;
+                window.location.href = `https://agorastore.pp.ua/${currentLocale}`;
             });
 
             console.log("Chat finished and messages cleared.");

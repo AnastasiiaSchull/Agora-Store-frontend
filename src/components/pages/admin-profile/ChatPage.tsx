@@ -31,8 +31,7 @@ export default function ChatPage() {
     useEffect(() => {
         const connect = new signalR.HubConnectionBuilder()
             .withUrl(`${baseUrl}/chatHub`, {
-                skipNegotiation: true,
-                transport: signalR.HttpTransportType.WebSockets
+                transport: signalR.HttpTransportType.ServerSentEvents
             })
             .configureLogging(signalR.LogLevel.Debug)
             .withAutomaticReconnect()
@@ -184,7 +183,7 @@ export default function ChatPage() {
 
     return (
         <div className="page-container">
-            <div className="sidebar">
+            <div className="sidebar2">
                 <AdminProfile />
             </div>
 
