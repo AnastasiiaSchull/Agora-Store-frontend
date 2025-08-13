@@ -88,7 +88,7 @@ function ProductCards({ products }: Props) {
           total += item.deliveryPrice; // here i additioning delivery prices
         });
       }
-    });
+    }); 
     setSubtotal(total);
   }, [quantities, selectedProductsDeliveryOption]);
   useEffect(() => {
@@ -316,12 +316,12 @@ function ProductCards({ products }: Props) {
 
               <div className="info-right">
                 {item.discountedPrice ? (
-                  <p className="price">
+                  <div  className="price info-price">
                     <span className="old-price">${item.price.toFixed(2)}</span>{" "}
-                    <span style={{ color: "red" }}>
+                    <span className="new-price" style={{ color: "red" }}>
                       ${item.discountedPrice.toFixed(2)}
                     </span>
-                  </p>
+                  </div>
                 ) : (
                   <p className="price">${item.price.toFixed(2)}</p>
                 )}

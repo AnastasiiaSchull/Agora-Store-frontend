@@ -29,7 +29,7 @@ async function BasketServer(){
 
     return (
         <div  className={"basket-main-div"}>
-            <div className="page-title padding-title">{t("SHOPPING BASKET")}</div>
+            <div className={"products-container page-title "}>{t("SHOPPING BASKET")}</div>
             <ProductCards products={products}></ProductCards>
         </div>
     );
