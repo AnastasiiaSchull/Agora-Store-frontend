@@ -332,7 +332,7 @@ input[type="checkbox"] {
     flex-wrap: wrap; 
     gap: 0.5rem 1rem;
     align-items: flex-start;
-    margin-left: 30px;
+    margin-left: 15px;
   }
   .info-left {
     flex: 1 1 55%;
