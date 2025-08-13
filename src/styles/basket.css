@@ -1,5 +1,8 @@
-.padding-title {
-  padding: 0 0 0 11.4375rem; /* 183px */
+.page-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-inline: inherit; 
 }
 
 .product-card {
@@ -10,12 +13,6 @@
   background-color: #ffffff;
   box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
   margin: 1.25rem 0; /* 20px 0 */
-}
-
-.products-container {
-  display: inline-block;
-  padding: 0 14.375rem 0 11.25rem; /* 230px 180px */
-  width: fit-content;
 }
 
 .subtotal-container {
@@ -98,7 +95,7 @@ input[type="checkbox"] {
   text-decoration: line-through;
   color: #888;
   font-size: 2rem;
-}/*уже такой стиль есть*/
+} 
 
 .actions {
   display: flex;
@@ -147,20 +144,12 @@ input[type="checkbox"] {
 }
 
 @media (min-width: 1900px) {
-  .padding-title {
-    padding: 0 0 0 24.375rem; /* 390px */
-  }
-
   .products-container {
     padding: 0 0 0 24.375rem; /* 390px */
   }
 }
 
 @media (min-width: 1740px) and (max-width: 1899px) {
-  .padding-title {
-    padding: 0 0 0 19.375rem; /* 310px */
-  }
-
   .products-container {
     padding: 0 0 0 19.375rem; /* 310px */
   }
@@ -171,36 +160,10 @@ input[type="checkbox"] {
     align-items: center;
     justify-content: center;
   }
-  .padding-title {
-    margin-right: auto;
-    padding: 0 0 0 0.625rem; /* 10px */
-    font-size: 1.25rem; /* 20px */
-  }
-
-  .product-card {
-    width: 300px;
-  }
-
-  .basket-product-info {
-    flex-direction: column;
-    margin: 0.625rem; /* 10px */
-    align-items: normal;
-    height: 180px;
-  }
-
-  .products-container {
-    padding: 0;
-  }
 
   .subtotal-container {
     width: 300px;
     font-size: 1rem; /* 16px */
-  }
-
-  .image {
-    width: 80px;
-    height: 80px;
-    margin: 1.5625rem 0 4.6875rem 0.625rem; /* 25px 0 75px 10px */
   }
 
   input[type="checkbox"] {
@@ -248,11 +211,172 @@ input[type="checkbox"] {
     text-overflow: ellipsis;
     white-space: normal;
   }
-  .actions {
-    gap: 0.625rem; /* 10px */
-  }
-  .submit-btn {
-    width: 300px;
-    height: 40px;
+}
+
+.products-container {
+  display: block; 
+  width: min(100%, 75rem); 
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 6vw, 12rem); 
+  box-sizing: border-box;
+}
+
+.product-card {
+  display: flex;
+  flex-wrap: wrap; 
+  width: 100%; 
+  max-width: 62.5rem; 
+  height: auto; 
+  gap: 1rem;
+}
+
+.image {
+  width: clamp(5rem, 20vw, 7.5rem);
+  height: auto;
+  margin: 2rem 0.625rem 2rem 2rem;
+}
+
+.info-right {
+  min-width: unset; 
+  margin-right: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .products-container {
+    padding-inline: clamp(1rem, 4vw, 3rem);
   }
 }
+
+/* контейнер страницы */
+.basket-main-div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.products-container {
+  display: block;
+  width: 100%;
+  max-width: 62.5rem; /* ~1000px */
+  margin: 0 auto;
+  padding-inline: 1rem; /* боковые поля */
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 62.5rem; 
+  min-height: 200px;
+  background-color: #fff;
+  box-shadow: 3px 3px 10px rgba(187, 187, 187, 0.5);
+  margin: 1.25rem 0;
+}
+
+.product-card input[type="checkbox"] {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+}
+.old-price {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 1.25rem;
+}
+
+.subtotal-container {
+  width: 100%;
+  max-width: 62.5rem;
+  height: auto;
+  min-height: 80px;
+  margin: 1.25rem 0;
+  background: #fff;
+  box-shadow: 3px 3px 10px rgba(187, 187, 187, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 1.25rem;
+}
+
+.submit-btn {
+  margin-left: auto;
+  width: 19.375rem; /* 310px */
+  height: 3rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .products-container {
+    padding: 0;
+  }
+  .product-card .image {
+    grid-column: 1 / 2;
+    grid-row: 1 / 5;
+    width: 95px;
+    height: 95px;
+    margin: 0;
+    object-fit: contain;
+    margin-top: 15px;
+  }
+  .basket-product-info {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 0.5rem 1rem;
+    align-items: flex-start;
+    margin-left: 30px;
+  }
+  .info-left {
+    flex: 1 1 55%;
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+    margin-bottom: 8px;
+  }
+  .info-right {
+    flex: 1 1 45%;
+    align-items: flex-end;
+    margin-right: 0;
+    margin-left: 0;
+  }
+  /* цена столбиком, справа */
+  .price {
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-end;
+    margin: 0;
+    line-height: 1.15;
+  }
+  .price .old-price {
+    font-size: 1rem;
+    color: #888;
+    text-decoration: line-through;
+  }
+  .price .new-price {
+    font-size: 1.25rem;
+    color: #e11;
+  }
+  .quantity-counter {
+    margin-top: 0.25rem;
+  }
+  .actions {
+    margin-top: 0.5rem;
+    gap: 0.5rem;
+  }
+  .product-card input[type="checkbox"] {
+    margin-bottom: 15px;
+    margin-left: 5px;
+  }
+  .submit-btn {
+    margin-left:0;
+    margin-right: 0;
+    width: 100%;
+  }
+}
+
