@@ -1,19 +1,17 @@
-"use client"
+"use client";
 
 import StoreProfile from "@/components/pages/seller-profile/StoreProfile";
 import SubmitButton from "@/components/ui/SubmitButton";
-import {useTranslations} from "next-intl";
-import {useEffect, useState} from "react";
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import "@/styles/profile.css";
 import "@/styles/menu-profile.css";
 import "@/styles/add-product.css";
 import "@/styles/globals.css";
-import { useRouter } from "next/navigation";
-import {usePathname} from "next/navigation";
-import {ProductForSeller} from "@/types/seller-profile";
+import { useRouter, usePathname } from "next/navigation";
+import { ProductForSeller } from "@/types/seller-profile";
 import api from "@/utils/axios";
-import {router} from "next/client";
-
+import Swal from "sweetalert2";
 
 interface Props {
     params: {
@@ -23,18 +21,20 @@ interface Props {
     product: ProductForSeller;
     files: File[];
 }
-function  UpdateProduct({ params, product, files }: Props) {
 
+function UpdateProduct({ params, product, files }: Props) {
     const locale = useTranslations("AdminBusiness");
     const pathname = usePathname();
     const currentLocale = pathname.split("/")[1];
     const [imagePreviews, setImagePreviews] = useState<string[]>([]);
     const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
     const [brands, setBrands] = useState<{ id: number; name: string }[]>([]);
-    const [categories, setCategories] = useState<{ id: number; name: string }[]>([]);
-    const [subcategories, setSubcategories] = useState<{ id: number; name: string }[]>([]);
-    const [submitError, setSubmitError] = useState("");
-    const [submitSuccess, setSubmitSuccess] = useState("");
+    const [categories, setCategories] = useState<{ id: number; name: string }[]>(
+        []
+    );
+    const [subcategories, setSubcategories] = useState<
+        { id: number; name: string }[]
+    >([]);
     const [isDragOver, setIsDragOver] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const router = useRouter();
@@ -44,7 +44,7 @@ function  UpdateProduct({ params, product, files }: Props) {
         id: product.id,
         productName: product.name,
         description: product.description,
-        brandId: product.id,
+        brandId: product.brandId,
         categoryId: product.categoryId,
         subcategoryId: product.subcategoryId,
         price: price,
@@ -52,7 +52,6 @@ function  UpdateProduct({ params, product, files }: Props) {
         imagesPath: product.imagesPath,
         files: [] as File[],
     });
-
 
     useEffect(() => {
         const previews = selectedFiles.map((file) => URL.createObjectURL(file));
@@ -68,11 +67,13 @@ function  UpdateProduct({ params, product, files }: Props) {
         setSelectedFiles(files);
         const fetchData = async () => {
             try {
-                const [brandsRes, categoriesRes, subcategoriesRes] = await Promise.all([
-                    api.get("/api/brands"),
-                    api.get("/api/categories"),
-                    api.get("/api/subcategories")
-                ]);
+                const [brandsRes, categoriesRes, subcategoriesRes] = await Promise.all(
+                    [
+                        api.get("/api/brands"),
+                        api.get("/api/categories"),
+                        api.get("/api/subcategories"),
+                    ]
+                );
                 setBrands(brandsRes.data);
                 setCategories(categoriesRes.data);
                 setSubcategories(subcategoriesRes.data);
@@ -81,8 +82,6 @@ function  UpdateProduct({ params, product, files }: Props) {
             }
         };
         fetchData();
-
-
     }, []);
 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -90,14 +89,14 @@ function  UpdateProduct({ params, product, files }: Props) {
         e.stopPropagation();
         setIsDragOver(false);
 
-        const droppedFiles = Array.from(e.dataTransfer.files).filter(file =>
+        const droppedFiles = Array.from(e.dataTransfer.files).filter((file) =>
             file.type.startsWith("image/")
         );
         const updatedFiles = [...selectedFiles, ...droppedFiles];
         setSelectedFiles(updatedFiles);
-        setFormData(prev => ({
+        setFormData((prev) => ({
             ...prev,
-            files: updatedFiles
+            files: updatedFiles,
         }));
     };
 
@@ -117,36 +116,38 @@ function  UpdateProduct({ params, product, files }: Props) {
         const files = e.target.files;
         if (files) {
             const selected = Array.from(files);
-            setSelectedFiles(prev => [...prev, ...selected]);
-            setFormData(prev => ({
+            setSelectedFiles((prev) => [...prev, ...selected]);
+            setFormData((prev) => ({
                 ...prev,
-                files: selected
+                files: selected,
             }));
         }
     };
 
     const removeImage = (indexToRemove: number) => {
-
         const updatedFiles = selectedFiles.filter((_, i) => i !== indexToRemove);
         setSelectedFiles(updatedFiles);
-        setFormData(prev => ({
+        setFormData((prev) => ({
             ...prev,
-            files: updatedFiles
+            files: updatedFiles,
         }));
     };
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const handleChange = (
+        e:
+            | React.ChangeEvent<HTMLInputElement>
+            | React.ChangeEvent<HTMLTextAreaElement>
+            | React.ChangeEvent<HTMLSelectElement>
+    ) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
+        setFormData((prev) => ({
             ...prev,
-            [name]: value
+            [name]: value,
         }));
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setSubmitError("");
-        setSubmitSuccess("");
         setIsSubmitting(true);
 
         try {
@@ -161,46 +162,43 @@ function  UpdateProduct({ params, product, files }: Props) {
             form.append("stockQuantity", formData.stockQuantity.toString());
             form.append("imagesPath", formData.imagesPath);
 
-            selectedFiles.forEach((file, index) => {
+            selectedFiles.forEach((file) => {
                 form.append("images", file);
             });
 
-            const response = await api.put(`/api/products/update/${product.id}`, form);
+            await api.put(`/api/products/update/${product.id}`, form);
 
-            setSubmitSuccess(locale("productAddedSuccess"));
-            setFormData({
-                id: 0,
-                productName: "",
-                description: "",
-                brandId: 0,
-                categoryId: 0,
-                subcategoryId: 0,
-                price: 0,
-                stockQuantity:0,
-                imagesPath: "",
-                files: [],
+            await Swal.fire({
+                title: locale("productEditedSuccess"),
+                icon: "success",
+                timer: 2000,
+                showConfirmButton: false,
             });
-            setSelectedFiles([]);
-            setImagePreviews([]);
-            setTimeout(() => {
-                router.push(`/${currentLocale}/seller-profile/stores/${params.id}/products`);
-            }, 2000);
+
+            router.push(
+                `/${currentLocale}/seller-profile/stores/${params.id}/products`
+            );
         } catch (error: any) {
             console.error("Error submitting form:", error);
-            setSubmitError(locale("storeAddFailed") + ": " + error.message);
+            await Swal.fire({
+                title: locale("productEditFailed"),
+                text: error.message,
+                icon: "error",
+                confirmButtonText: "OK",
+            });
         } finally {
             setIsSubmitting(false);
         }
     };
 
-    return(
+    return (
         <div>
             <div className="main-div">
                 <div className="left-section">
                     <StoreProfile storeId={Number(params.id)} />
                 </div>
                 <div className="right-section">
-                    <div className="page-title-addstore">{locale("addProduct")}</div>
+                    <div className="page-title-addstore">{locale("editProduct")}</div>
                     <form className="add-product-form" onSubmit={handleSubmit}>
                         <div className="form-columns">
                             {/* Left Column */}
@@ -211,41 +209,54 @@ function  UpdateProduct({ params, product, files }: Props) {
                                     onDragLeave={handleDragLeave}
                                     onDrop={handleDrop}
                                 >
-                                <div className={`image-preview-container ${imagePreviews?.length > 0 ? "has-images" : ""}`}>
-                                    {imagePreviews?.length === 0 ? (
-                                        <label htmlFor="files" className="upload-label">
-                                            <span style={{ color: '#0000EE' }}>{locale("clickToUpload")}</span>
-                                            <span style={{ color: '#000' }}>&nbsp;{locale("dragAndDrop")}</span>
-                                            <br />
-                                            <small>{locale("supports")}</small>
-                                            <input
-                                                type="file"
-                                                id="files"
-                                                name="files"
-                                                multiple
-                                                accept="image/png, image/jpeg"
-                                                style={{ display: "none" }}
-                                                onChange={handleFileChange}
-                                            />
-                                        </label>
-                                    ) : (
-                                        imagePreviews?.map((src, index) => (
-                                            <div key={index} className="preview-wrapper">
-                                                <img src={src} alt={`preview-${index}`} className="image-preview" />
-                                                <button
-                                                    type="button"
-                                                    className="delete-button"
-                                                    onClick={() => removeImage(index)}
-                                                >
-                                                    ×
-                                                </button>
-                                            </div>
-                                        ))
-                                    )}
-                                </div>
+                                    <div
+                                        className={`image-preview-container ${imagePreviews?.length > 0 ? "has-images" : ""
+                                            }`}
+                                    >
+                                        {imagePreviews?.length === 0 ? (
+                                            <label htmlFor="files" className="upload-label">
+                                                <span style={{ color: "#0000EE" }}>
+                                                    {locale("clickToUpload")}
+                                                </span>
+                                                <span style={{ color: "#000" }}>
+                                                    &nbsp;{locale("dragAndDrop")}
+                                                </span>
+                                                <br />
+                                                <small>{locale("supports")}</small>
+                                                <input
+                                                    type="file"
+                                                    id="files"
+                                                    name="files"
+                                                    multiple
+                                                    accept="image/png, image/jpeg"
+                                                    style={{ display: "none" }}
+                                                    onChange={handleFileChange}
+                                                />
+                                            </label>
+                                        ) : (
+                                            imagePreviews?.map((src, index) => (
+                                                <div key={index} className="preview-wrapper">
+                                                    <img
+                                                        src={src}
+                                                        alt={`preview-${index}`}
+                                                        className="image-preview"
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        className="delete-button"
+                                                        onClick={() => removeImage(index)}
+                                                    >
+                                                        ×
+                                                    </button>
+                                                </div>
+                                            ))
+                                        )}
+                                    </div>
                                 </div>
 
-                                <div className="block-title">{locale("productInformation")}</div>
+                                <div className="block-title">
+                                    {locale("productInformation")}
+                                </div>
                                 <input
                                     type="text"
                                     placeholder={locale("productName")}
@@ -264,24 +275,45 @@ function  UpdateProduct({ params, product, files }: Props) {
                                     required
                                 />
 
-                                <select name="brandId" value={formData.brandId} required onChange={handleChange}>
+                                <select
+                                    name="brandId"
+                                    value={formData.brandId}
+                                    required
+                                    onChange={handleChange}
+                                >
                                     <option value="">{locale("brand")}</option>
                                     {brands.map((brand) => (
-                                        <option key={brand.id} value={brand.id}>{brand.name}</option>
+                                        <option key={brand.id} value={brand.id}>
+                                            {brand.name}
+                                        </option>
                                     ))}
                                 </select>
 
-                                <select name="categoryId" value={formData.categoryId} required onChange={handleChange}>
+                                <select
+                                    name="categoryId"
+                                    value={formData.categoryId}
+                                    required
+                                    onChange={handleChange}
+                                >
                                     <option value="">{locale("category")}</option>
                                     {categories.map((category) => (
-                                        <option key={category.id} value={category.id}>{category.name}</option>
+                                        <option key={category.id} value={category.id}>
+                                            {category.name}
+                                        </option>
                                     ))}
                                 </select>
 
-                                <select name="subcategoryId" value={formData.subcategoryId} required onChange={handleChange}>
+                                <select
+                                    name="subcategoryId"
+                                    value={formData.subcategoryId}
+                                    required
+                                    onChange={handleChange}
+                                >
                                     <option value="">{locale("subcategory")}</option>
                                     {subcategories.map((subcategory) => (
-                                        <option key={subcategory.id} value={subcategory.id}>{subcategory.name}</option>
+                                        <option key={subcategory.id} value={subcategory.id}>
+                                            {subcategory.name}
+                                        </option>
                                     ))}
                                 </select>
                             </div>
@@ -307,8 +339,6 @@ function  UpdateProduct({ params, product, files }: Props) {
                                     required
                                     onChange={handleChange}
                                 />
-                                {submitError && <p className="error-text">{submitError}</p>}
-                                {submitSuccess && <p className="success-text">{submitSuccess}</p>}
                                 <br />
                                 <div>
                                     <SubmitButton isLoading={isSubmitting} color="white" />
@@ -321,4 +351,5 @@ function  UpdateProduct({ params, product, files }: Props) {
         </div>
     );
 }
+
 export default UpdateProduct;
