@@ -192,6 +192,8 @@
     "supports": "Pris en charge : JPEG, PNG",
     "productAddedSuccess": "✅ Produit ajouté avec succès !",
     "productAddFailed": "❌ Échec de l’ajout du produit",
+    "productEditedSuccess": "✅ Produit modifié avec succès !",
+    "productEditFailed": "❌ Échec de la modification du produit",
     "dragAndDrop": "ou faites glisser et déposez",
     "Edit": "Modifier",
     "Delete": "Supprimer",
@@ -239,7 +241,8 @@
     "ReturnStatusUpdatedSuccessfully": "Le statut du retour a été mis à jour avec succès.",
     "FailedToUpdateReturnStatus": "Échec de la mise à jour du statut du retour.",
     "SelectReturnStatus": "Sélectionnez un statut de retour",
-    "Change": "Changer"
+    "Change": "Changer",
+    "editProduct": "MODIFIER LE PRODUIT"
   },
   "AdminPanel": {
     "dashboard": "Tableau de bord",
