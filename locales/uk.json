@@ -194,6 +194,8 @@
     "supports": "Підтримується: JPEG, PNG",
     "productAddedSuccess": "✅ Продукт успішно додано!",
     "productAddFailed": "❌ Не вдалося додати продукт",
+    "productEditedSuccess": "✅ Продукт успішно відредаговано!",
+    "productEditFailed": "❌ Не вдалося відредагувати продукт",
     "dragAndDrop": "або перетягніть і відпустіть",
     "Edit": "Редагувати",
     "Delete": "Видалити",
@@ -241,7 +243,8 @@
     "ReturnStatusUpdatedSuccessfully": "Статус повернення успішно оновлено.",
     "FailedToUpdateReturnStatus": "Не вдалося оновити статус повернення.",
     "SelectReturnStatus": "Виберіть статус повернення",
-    "Change": "Змінити"
+    "Change": "Змінити",
+    "editProduct": "РЕДАГУВАТИ ПРОДУКТ"
   },
   "AdminPanel": {
     "dashboard": "Панель",
