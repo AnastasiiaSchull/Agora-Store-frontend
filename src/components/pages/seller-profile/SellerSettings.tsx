@@ -96,7 +96,7 @@ export default function SellerSettingsPage() {
             </div>
 
             <div className="content">
-                <h1 className="title">{t("settings2")}</h1>
+                <h1>{t("settings2")}</h1>
 
                 {user ? (
                     <div className="settings-grid">

@@ -157,3 +157,6 @@ hr {
   align-items: center;
   gap: 0.625rem; /* Расстояние между текстом и звездами */
 }
+h1 {
+  padding: 3.125rem 4rem 0 4.0625rem; /* 50px 64px 0px 65px */
+}
