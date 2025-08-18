@@ -2,7 +2,7 @@
   font-size: 2rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
-  padding-inline: inherit; 
+  padding-inline: inherit;
 }
 
 .product-card {
@@ -34,7 +34,7 @@
 }
 
 .image {
-  margin: 2.5rem 0.625rem 2.5rem 2.5rem; /* 40px 10px 40px 40px */
+  margin: 3rem 0.625rem 2.5rem 2.5rem; 
 }
 
 input[type="checkbox"] {
@@ -95,7 +95,7 @@ input[type="checkbox"] {
   text-decoration: line-through;
   color: #888;
   font-size: 2rem;
-} 
+}
 
 .actions {
   display: flex;
@@ -214,30 +214,30 @@ input[type="checkbox"] {
 }
 
 .products-container {
-  display: block; 
-  width: min(100%, 75rem); 
+  display: block;
+  width: min(100%, 75rem);
   margin: 0 auto;
-  padding-inline: clamp(1rem, 6vw, 12rem); 
+  padding-inline: clamp(1rem, 6vw, 12rem);
   box-sizing: border-box;
 }
 
 .product-card {
   display: flex;
-  flex-wrap: wrap; 
-  width: 100%; 
-  max-width: 62.5rem; 
-  height: auto; 
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 62.5rem;
+  height: auto;
   gap: 1rem;
 }
 
 .image {
-  width: clamp(5rem, 20vw, 7.5rem);
+  width: clamp(6rem, 20vw, 10rem);
   height: auto;
   margin: 2rem 0.625rem 2rem 2rem;
 }
 
 .info-right {
-  min-width: unset; 
+  min-width: unset;
   margin-right: 1rem;
 }
 
@@ -266,7 +266,7 @@ input[type="checkbox"] {
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 62.5rem; 
+  max-width: 62.5rem;
   min-height: 200px;
   background-color: #fff;
   box-shadow: 3px 3px 10px rgba(187, 187, 187, 0.5);
@@ -275,11 +275,16 @@ input[type="checkbox"] {
 
 .product-card input[type="checkbox"] {
   position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%); /*вверх на половину высоты */
   width: 20px;
   height: 20px;
   margin: 0;
+}
+
+.product-card .image {
+margin-left: 45px;
 }
 
 .price {
@@ -329,7 +334,7 @@ input[type="checkbox"] {
   }
   .basket-product-info {
     display: flex;
-    flex-wrap: wrap; 
+    flex-wrap: wrap;
     gap: 0.5rem 1rem;
     align-items: flex-start;
     margin-left: 15px;
@@ -348,7 +353,7 @@ input[type="checkbox"] {
   /* цена столбиком, справа */
   .price {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     align-items: flex-end;
     margin: 0;
     line-height: 1.15;
@@ -370,13 +375,19 @@ input[type="checkbox"] {
     gap: 0.5rem;
   }
   .product-card input[type="checkbox"] {
+    top: auto;            /* убираем центрирование */
+    transform: none;      /* отменяем translate */
+    left: 0.75rem;
+    bottom: 1rem;
+    width: 20px;
+    height: 20px;
     margin-bottom: 15px;
     margin-left: 5px;
   }
+
   .submit-btn {
-    margin-left:0;
+    margin-left: 0;
     margin-right: 0;
     width: 100%;
   }
 }
-
