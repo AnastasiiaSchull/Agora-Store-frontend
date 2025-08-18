@@ -105,6 +105,8 @@ label {
 .btn-container {
   padding-top: 1.875rem; /* 30px */
   padding-bottom: 1.875rem; /* 30px */
+  display: flex;
+  justify-content: center;
 }
 
 .btn-container2 {

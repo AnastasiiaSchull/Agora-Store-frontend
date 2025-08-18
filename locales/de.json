@@ -192,6 +192,8 @@
     "supports": "Unterstützt: JPEG, PNG",
     "productAddedSuccess": "✅ Produkt erfolgreich hinzugefügt!",
     "productAddFailed": "❌ Fehler beim Hinzufügen des Produkts",
+    "productEditedSuccess": "✅ Produkt erfolgreich bearbeitet!",
+    "productEditFailed": "❌ Bearbeitung des Produkts fehlgeschlagen",
     "dragAndDrop": "oder per Drag & Drop",
     "Edit": "Bearbeiten",
     "Delete": "Löschen",
@@ -239,7 +241,8 @@
     "ReturnStatusUpdatedSuccessfully": "Rücksende-Status erfolgreich aktualisiert.",
     "FailedToUpdateReturnStatus": "Fehler beim Aktualisieren des Rücksende-Status.",
     "SelectReturnStatus": "Rücksende-Status auswählen",
-    "Change": "Ändern"
+    "Change": "Ändern",
+    "editProduct": "PRODUKT BEARBEITEN"
   },
   "AdminPanel": {
     "dashboard": "Armaturenbrett",

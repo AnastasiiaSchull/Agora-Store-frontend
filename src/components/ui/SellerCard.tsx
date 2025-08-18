@@ -34,7 +34,7 @@ export default function SellerCard({ id, name, surname, isBlocked }: Props) {
         if (!confirmResult.isConfirmed) return;
 
         try {
-            const res = await api.put(`http://localhost:5193/api/sellers/${action}/${id}`);
+            const res = await api.put(`/api/sellers/${action}/${id}`);
 
             if (res.status !== 200) throw new Error(`Failed to ${action} seller`);
 

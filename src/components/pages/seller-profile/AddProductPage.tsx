@@ -155,7 +155,7 @@ export default function AddProductPage({ storeId }: AddProductPageProps) {
       const message = err.response?.data || "Failed to add product";
       console.error("Submit error:", message);
       await Swal.fire({
-        title: locale("storeAddFailed"),
+        title: locale("productAddFailed"),
         text: err.message,
         icon: "error",
         confirmButtonText: "OK",

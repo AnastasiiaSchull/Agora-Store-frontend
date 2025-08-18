@@ -229,6 +229,8 @@
     "supports": "Supports: JPEG, PNG",
     "productAddedSuccess": "✅ Product successfully added!",
     "productAddFailed": "❌ Failed to add product",
+    "productEditedSuccess": "✅ Product successfully edited!",
+    "productEditFailed": "❌ Failed to edit product",
     "dragAndDrop": "or drag and drop",
     "Edit": "Edit",
     "Delete": "Delete",
@@ -276,7 +278,8 @@
     "ReturnStatusUpdatedSuccessfully": "Return status updated successfully.",
     "FailedToUpdateReturnStatus": "Failed to update return status.",
     "SelectReturnStatus": "Select return status",
-    "Change": "Change"
+    "Change": "Change",
+    "editProduct" : "EDIT PRODUCT"
   },
   "AdminPanel": {
     "dashboard": "Dashboard",
