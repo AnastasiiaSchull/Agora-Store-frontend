@@ -1,9 +1,9 @@
-name: Deploy Frontend to Test Server
+name: Deploy Frontend to Prod Server
 
 on:
   push:
     branches:
-      - test_production
+      - main
 
 jobs:
   deploy-frontend:
@@ -24,7 +24,7 @@ jobs:
 
       - name: Deploy frontend to test server via SSH
         run: |
-          ssh -o StrictHostKeyChecking=no dev@172.17.9.24 "bash -s" <<EOF
+          ssh -o StrictHostKeyChecking=no dev@172.17.9.22 "bash -s" <<EOF
             if [ ! -d ~/agora-frontend ]; then
               git clone https://agorastore2025:${GH_PAT_PROD}@github.com/agorastore2025/agora-frontend.git ~/agora-frontend
             fi
@@ -32,7 +32,7 @@ jobs:
             cd ~/agora-frontend
 
             git fetch origin
-            git reset --hard origin/test_production
+            git reset --hard origin/main
 
             # Создаём или перезаписываем .env.production
             echo "GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}" > .env.production
