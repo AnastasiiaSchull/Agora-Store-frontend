@@ -10,7 +10,7 @@ jobs:
     runs-on: [self-hosted, frontend]
 
     env:
-      GH_PAT: ${{ secrets.GH_PAT }}
+      GH_PAT_PROD: ${{ secrets.GH_PAT_PROD }}
       NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
@@ -26,7 +26,7 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no dev@172.17.9.24 "bash -s" <<EOF
             if [ ! -d ~/agora-frontend ]; then
-              git clone https://agorastore2025:${GH_PAT}@github.com/agorastore2025/agora-frontend.git ~/agora-frontend
+              git clone https://agorastore2025:${GH_PAT_PROD}@github.com/agorastore2025/agora-frontend.git ~/agora-frontend
             fi
 
             cd ~/agora-frontend
