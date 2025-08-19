@@ -25,11 +25,11 @@ jobs:
       - name: Deploy frontend to test server via SSH
         run: |
           ssh -o StrictHostKeyChecking=no dev@172.17.9.22 "bash -s" <<EOF
-            if [ ! -d ~/agora-frontend ]; then
+            if [ ! -d /mnt/agora/agora-frontend ]; then
               git clone https://agorastore2025:${GH_PAT_PROD}@github.com/agorastore2025/agora-frontend.git /mnt/agora/agora-frontend
             fi
 
-            cd /agora-frontend
+            cd /mnt/agora/agora-frontend
 
             git fetch origin
             git reset --hard origin/main
@@ -52,6 +52,7 @@ jobs:
             docker system prune -f
 
             # Подключаем к общей сети, если нужно
+            docker network create agora-network || true
             docker network connect agora-network agora-front
 
             docker restart nginx-proxy
