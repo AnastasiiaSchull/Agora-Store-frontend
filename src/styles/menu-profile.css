@@ -1,0 +1,110 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar {
+  width: 330px;
+  background: #181818;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 3.125rem; /*50px*/
+  min-height: 100vh;
+  flex-grow: 1; /* Позволяет занять всю доступную высоту */
+}
+
+.logo {
+  font-size: 3rem; /* 48px */
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 3.125rem; /* 50px */
+  padding: 0 3.4375rem; /* 0 55px */
+  text-align: left;
+  width: 100%;
+}
+
+.menu-item-container {
+  display: flex;
+  width: 330px;
+  flex-direction: column;
+}
+
+.menu-item {
+  display: flex;
+  width: 100%;
+  height: 70px;
+  align-items: center; /* выравнивание по вертикали */
+  background: transparent;
+  color: white;
+  font-size: 1.875rem; /* 30px */
+  font-weight: 600;
+  text-align: left;
+  /*padding-left: 110px;*/
+  padding: 0 3.4375rem; /* 0 55px */
+  border: none;
+  cursor: pointer;
+}
+
+.menu-item.active {
+  background: #ffb000;
+}
+
+.content {
+  flex: 1;
+  padding: 3.125rem; /* 50px */
+  position: relative;
+}
+
+/*h1 {*/
+/*  padding: 3.125rem 0 0 4rem; !* 50px 0 0 64px *!*/
+/*}*/
+
+.store-name {
+  position: absolute;
+  left: 10.3125rem; /* 165px */
+  top: 18rem; /* 288px */
+  color: white;
+  font-size: 1.25rem; /* 20px */
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  line-height: 1.25rem; /* 20px */
+  word-wrap: break-word;
+}
+
+.arrow {
+  margin-left: 0.625rem; /* 10px */
+  font-size: 0.75rem; /* 12px */
+  transition: transform 0.3s ease;
+}
+
+.arrow.up {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  display: flex;
+  flex-direction: column;
+}
+
+.submenu-item {
+  background: none;
+  align-items: center; /* выравнивание по вертикали */
+  border: none;
+  color: white;
+  font-size: 1.4375rem; /* 23px */
+  text-align: left;
+  padding: 0 3.4375rem; /* 0 55px */
+  cursor: pointer;
+  height: 40px;
+}
+
+.submenu-item.active {
+  background: #ffb000;
+}
+
+a {
+  text-decoration: none;
+}

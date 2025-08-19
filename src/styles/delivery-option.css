@@ -1,0 +1,70 @@
+/*.right-section {*/
+/*  height: 100%;*/
+/*  background-image: url("/images/Add Delivery Options.svg");*/
+/*  background-repeat: no-repeat;*/
+/*  background-size: cover;*/
+/*  background-position: right bottom;*/
+/*  flex-grow: 1;*/
+/*  padding: 0;*/
+/*  position: relative;*/
+/*}*/
+
+/*btn-container {*/
+/*  padding: 0.75rem; !* 12px *!*/
+/*  background-color: black;*/
+/*  color: white;*/
+/*  font-weight: bold;*/
+/*  cursor: pointer;*/
+/*  border: none;*/
+/*  margin-top: 1.25rem; !* 20px *!*/
+/*}*/
+
+/*.left-section {*/
+/*}*/
+
+.background-image-delivery-form{
+  background-image: url("/images/Add Delivery Options.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right bottom;
+  height: 100%;
+  width: 100%;
+  flex-grow: 1
+}
+
+input,
+select {
+  border: none;
+  border-bottom: 1px solid #969696;
+  width: 310px;
+  height: 50px;
+  font-size: 1rem; /* 16px */
+  outline: none;
+}
+
+.delivery-option-container {
+  position: relative;
+  margin: 3.125rem auto auto 2.5rem;
+  /*height: 90%;*/
+  /*right: 35%;*/
+}
+
+.form-container-delivery-option {
+  width: 310px;
+  margin: auto;
+  justify-content: space-between;
+}
+
+/*.main-div {*/
+/*  height: 100vh;*/
+/*  width: 100%;*/
+/*}*/
+
+.delivery-title {
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 2.5rem; /* 40px */
+  font-weight: 600;
+  margin-bottom: 0.9375rem; /* 15px */
+  margin: 0;
+  padding: 0;
+}

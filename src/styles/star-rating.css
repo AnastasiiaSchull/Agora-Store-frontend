@@ -1,0 +1,47 @@
+.star-rating-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem; /* 6px */ /* расстояние между числом и звездами */
+}
+
+.rating-value {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #000;
+  line-height: 1;
+}
+
+.star-rating {
+  position: relative;
+  display: inline-block;
+  font-size: 1.07rem;
+  line-height: 1;
+  width: 80px;
+  height: 1em; /* помогает выровнять по вертикали */
+}
+
+.star-rating-bg,
+.star-rating-fill {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 80px;
+}
+
+.star-rating-bg {
+  color: #e0e0e0;
+  z-index: 1;
+}
+
+.star-rating-fill {
+  color: #ffc300;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.star {
+  margin-right: 0.125rem; /* 2px */
+}

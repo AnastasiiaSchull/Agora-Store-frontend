@@ -1,0 +1,178 @@
+.discount-main-div {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  min-width: 100vw;
+  min-height: 100vh;
+}
+
+.discount-left-section {
+  flex: 0 0 330px;
+  background: #181818;
+  min-width: 330px;
+  max-width: 330px;
+}
+
+.discount-right-section {
+  flex: 1;
+  background-color: white;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-direction: column;
+  margin-bottom: 6.25rem; /* 100px */
+  max-width: 1270px;
+  padding-top: 50px;
+  padding-left: 40px;
+  padding-right: 150px;
+  align-content: start;
+}
+
+.discount-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 40vw;
+}
+
+.discount-form-group label {
+  cursor: pointer;
+  height: 2rem;
+}
+.discount-form-group input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.discount-form-heading {
+  font-size: 1.25rem;
+}
+
+.discount-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.discount-checkbox-list {
+  margin-top: 0.5rem;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.discount-form-input {
+  height: 2rem;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  border-radius: 0;
+  width: 100%;
+  font-size: 1rem;
+  background: transparent;
+}
+
+.discount-form-input::placeholder {
+  color: #999;
+}
+
+.discount-form-select {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  border-radius: 0;
+  width: 100%;
+  font-size: 1rem;
+  background: transparent;
+  height: 2rem;
+}
+
+.discount-form-checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: black;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.discount-h1 {
+  font-size: 2.5rem;
+  margin-right: auto;
+  padding: 0;
+}
+
+input[type="submit"].discount-submit-btn {
+  background-color: #000;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 310px;
+  height: 50px;
+  margin: 0;
+}
+
+.discount-submit-btn:hover {
+  background-color: #333;
+}
+
+.discount-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.discount-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.discount-table th,
+.discount-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #ccc;
+  text-align: left;
+}
+
+.discount-table th {
+  background-color: #f8f8f8;
+  font-weight: 600;
+}
+
+/* обёртка для кнопок */
+.discount-actions-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.discount-btn {
+  background-color: #000;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.discount-btn:hover {
+  background-color: #333;
+}
+
+.discount-checkbox-list {
+  display: flex;
+  flex-wrap: wrap;         
+  gap: 0.75rem;
+  max-height: 200px;        
+  overflow-y: auto;          
+  background-color: #f9f9f9;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.discount-checkbox-list label {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}

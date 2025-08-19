@@ -1,0 +1,232 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.auth-main-div {
+  height: 100vh;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-center-div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 300px;
+  margin: auto;
+}
+
+.auth-form-div {
+  margin-top: 1.25rem; /* 20px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9375rem; /* 15px */
+}
+
+.auth-right-section {
+  flex: 1;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-left-section {
+  flex: 2;
+  position: relative;
+}
+
+h1 {
+  font-size: 2.5rem; /* 40px */
+  margin-right: auto;
+}
+
+input {
+  border: none;
+  border-bottom: 1px solid #969696;
+  width: 310px;
+  height: 50px;
+}
+
+input,
+input::placeholder {
+  font-size: 1rem; /* 16px */
+}
+
+input:focus {
+  outline: none;
+}
+
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  width: 310px;
+  margin-top: 1.25rem; /* 20px */
+  align-items: center;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem; /* 5px */
+}
+
+.forgot-password {
+  color: #000;
+  text-decoration: none;
+  font-size: 0.875rem; /* 14px */
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+}
+
+label {
+  font-size: 0.875rem; /* 14px */
+}
+
+.btn-container {
+  padding-top: 1.875rem; /* 30px */
+  padding-bottom: 1.875rem; /* 30px */
+  /*display: flex;*/
+  /*justify-content: center;*/
+}
+
+.btn-container2 {
+  padding-top: 0.625rem; /* 10px */
+  padding-bottom: 0.625rem; /* 10px */
+}
+
+.submit-btn {
+  background-color: #000;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 310px;
+  height: 50px;
+}
+
+.customer-btn {
+  background-color: #000;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.seller-btn {
+  background-color: #000;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background-color: #bbb;
+}
+
+.or {
+  margin: 0 0.625rem; /* 0 10px */
+  color: #bbb;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem; /* 10px */
+  width: 320px;
+  height: 50px;
+  border: 1px solid #ccc;
+  background-color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.language-select-div {
+  position: absolute;
+  top: 70px;
+  right: 120px;
+  color: black;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: transparent;
+}
+
+.language-select {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+}
+
+.error-div {
+  margin-right: auto;
+  padding-top: 0.9375rem; /* 15px */
+}
+
+.spinner-wrapper {
+  display: flex;
+  width: 310px;
+  justify-content: center;
+  align-items: center;
+  height: 45px; /* высота кнопки, чтобы не прыгало */
+}
+@media (max-width: 440px) {
+  .auth-main-div {
+    justify-content: center;
+    padding: 0 0.5625rem; /* 0 9px */
+    overflow-x: hidden;
+  }
+  input {
+    width: 290px;
+  }
+  h1 {
+    margin-right: auto;
+    margin-left: 0.8125rem; /* 13px */
+    font-size: 1.5625rem; /* 25px */
+  }
+  .submit-btn {
+    width: 100%;
+  }
+  .auth-left-section {
+    display: none;
+  }
+  .social-btn {
+    width: 290px;
+  }
+  .remember-forgot {
+    justify-content: center;
+    gap: 3.125rem; /* 50px */
+  }
+  .btn-container2 {
+    padding: 0.625rem; /* 10px */
+  }
+}

@@ -1,0 +1,96 @@
+.product-filters-sidebar {
+  width: 100%;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* 24px */
+  font-size: 0.875rem; /* 14px */
+}
+
+.filter-section-title {
+  font-weight: bold;
+  margin-bottom: 0.5rem; /* 8px */
+}
+
+.brand-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* 8px */
+  margin-bottom: 0.375rem; /* 6px */
+}
+.brand-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.see-more-btn {
+  background: none;
+  border: none;
+  color: #1a4dd8;
+  font-size: 0.875rem; /* 14px */
+  cursor: pointer;
+  padding: 0;
+  margin-top: 0.375rem; /* 6px */
+}
+
+.filter-price-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem; /* 10px */
+  margin-bottom: 0.9375rem; /* 15px */
+  padding: 0.3125rem; /* 5px */
+}
+
+.price-ok-button {
+  background-color: black;
+  color: white;
+  padding: 0.375rem 0.75rem; /* 6px 12px */
+  border: none;
+  font-size: 0.875rem; /* 14px */
+  cursor: pointer;
+  margin-top: 0 !important;
+  flex:0 0 auto;
+}
+
+.filter-price-inputs {
+  display:inline-flex;       
+  align-items:center;
+  gap:0.5rem;
+  flex:0 0 auto;            
+  width:auto; 
+}
+
+.product-filters-sidebar .filter-price-inputs input {
+  width: 50px;
+  height: 30px;
+  padding: 0.25rem; /* 4px */
+  border: 1px solid #ccc;
+  text-align: center;
+  font-size: 0.875rem; /* 14px */
+  background-color: white;
+  color: black;
+  margin-bottom:0;
+}
+
+element.style {
+  height: 30px !important;
+}
+
+.account-title h1, h3 {
+  font-size: 16px;
+}
+@media (max-width: 768px) {
+  .product-filters-sidebar {
+    display: none;
+  }
+}
+
+input[type="checkbox"] {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.brand-item{
+  height: 1rem;
+}

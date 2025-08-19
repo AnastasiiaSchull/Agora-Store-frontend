@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600&display=swap");
+
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.875rem; /* 20px 30px */
+}
+
+.background {
+  flex: 1;
+  background-image: url("/images/Add Address.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: bottom;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.logo-img {
+  width: 150px;
+  height: auto;
+}
+
+.container {
+  width: 310px;
+  font-family: Roboto, sans-serif;
+}
+
+.title {
+  font-size: 36px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem; /* 40px */
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.section-title {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  margin-top: 1.25rem; /* 20px */
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.info-text {
+  font-size: 0.75rem; /* 12px */
+}
+
+.info-div {
+  width: 310px;
+  height: 45px;
+  font-size: 0.75rem; /* 12px */
+}
+
+.select-input {
+  border: none;
+  border-bottom: 1px solid #969696;
+  width: 310px;
+  height: 50px;
+  font-size: 1rem;
+}
+
+option {
+  font-size: 1rem;
+}
+
+p {
+  width: 310px;
+  height: 50px;
+}
+
+.error-text {
+  color: red;
+  font-size: 0.75rem; /* 12px */
+  margin-top: 0.3125rem; /* 5px */
+}
+
+.success-text {
+  color: green;
+  font-size: 1rem;
+  margin-top: 0.3125rem; /* 5px */
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0.9375rem 1.25rem; /* 15px 20px */
+  }
+
+  .container,
+  .info-div,
+  .select-input,
+  p {
+    width: 100%;
+    max-width: 310px;
+  }
+
+  .background {
+    background-image: none;
+  }
+
+  .logo-img {
+    width: 88px;
+    height: 23px;
+  }
+
+  .section-title {
+    font-size: 1rem; /* 16px */
+    font-weight: 600;
+    margin-top: 1.25rem; /* 20px */
+  }
+
+  .select-input {
+    font-size: 0.875rem; /* 14px */
+  }
+
+  .title {
+    font-size: 1.5625rem; /* 25px */
+  }
+}
