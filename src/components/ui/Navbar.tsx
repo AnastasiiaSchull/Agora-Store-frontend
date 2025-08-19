@@ -111,10 +111,10 @@ export default function Navbar() {
       {/* нижний ряд */}
       <div className="navbar-bottom">
         {/* бургер-меню и All */}
-        <div className="navbar-burger">
-          <Image src="/icons/menu.svg" alt="Menu" width={20} height={20} />
-          <span>{t("all")}</span>
-        </div>
+        {/*<div className="navbar-burger">*/}
+        {/*  <Image src="/icons/menu.svg" alt="Menu" width={20} height={20} />*/}
+        {/*  <span>{t("all")}</span>*/}
+        {/*</div>*/}
 
         {/* навигация */}
         <NavMenu />

@@ -68,8 +68,8 @@ export default function NavbarMobile() {
       <div className="navbar-bottom">
         {/* бургер-меню и All */}
         <div className="navbar-burger">
-          <Image src="/icons/menu.svg" alt="Menu" width={20} height={20} />
-          <span>{t("all")}</span>
+          {/*<Image src="/icons/menu.svg" alt="Menu" width={20} height={20} />*/}
+          {/*<span>{t("all")}</span>*/}
           <NavMenu />
         </div>
       </div>
