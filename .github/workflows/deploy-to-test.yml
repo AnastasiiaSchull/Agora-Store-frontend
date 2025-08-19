@@ -29,7 +29,7 @@ jobs:
               git clone https://agorastore2025:${GH_PAT_PROD}@github.com/agorastore2025/agora-frontend.git /mnt/agora/agora-frontend
             fi
 
-            cd ~/agora-frontend
+            cd /agora-frontend
 
             git fetch origin
             git reset --hard origin/main
