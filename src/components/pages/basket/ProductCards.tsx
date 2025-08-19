@@ -88,7 +88,7 @@ function ProductCards({ products }: Props) {
           total += item.deliveryPrice; // here i additioning delivery prices
         });
       }
-    }); 
+    });
     setSubtotal(total);
   }, [quantities, selectedProductsDeliveryOption]);
   useEffect(() => {
@@ -271,28 +271,27 @@ function ProductCards({ products }: Props) {
       {productList.map((item, index) => (
         <div key={index}>
           <div className={"product-card"}>
-            <input
-              type={"checkbox"}
-              style={{ width: "20px", height: "20px" }}
-              onChange={(e) =>
-                handleSelectedProducts(
-                  item.id,
-                  item.discountedPrice ?? item.price
-                )
-              }
-              checked={selectedProductsDeliveryOption.some(
-                (option) => option.productId === item.id
-              )}
-            />
-            <img
-              key={item.id || index}
-              src={item.imagePath}
-              alt={item.imagePath}
-              width={120}
-              height={120}
-              className={"image"}
-            />
-
+              <input
+                type={"checkbox"}
+                style={{ width: "20px", height: "20px" }}
+                onChange={(e) =>
+                  handleSelectedProducts(
+                    item.id,
+                    item.discountedPrice ?? item.price
+                  )
+                }
+                checked={selectedProductsDeliveryOption.some(
+                  (option) => option.productId === item.id
+                )}
+              />
+              <img
+                key={item.id || index}
+                src={item.imagePath}
+                alt={item.imagePath}
+                width={120}
+                height={120}
+                className={"image"}
+              />
             <div className="basket-product-info">
               <div className="info-left">
                 <p className="name-of-product">{item.name}</p>
@@ -316,7 +315,7 @@ function ProductCards({ products }: Props) {
 
               <div className="info-right">
                 {item.discountedPrice ? (
-                  <div  className="price info-price">
+                  <div className="price info-price">
                     <span className="old-price">${item.price.toFixed(2)}</span>{" "}
                     <span className="new-price" style={{ color: "red" }}>
                       ${item.discountedPrice.toFixed(2)}
