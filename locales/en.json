@@ -566,7 +566,10 @@
     "REVIEW ITEMS AND DELIVERY": "REVIEW ITEMS AND DELIVERY",
     "PAY": "PAY",
     "Sold by": "Sold by",
-    "Quantity": "Quantity"
+    "Quantity": "Quantity",
+    "noAddressTitle": "No Delivery Address Found",
+    "noAddressDescription": "Please add a delivery address to continue with your order",
+    "addNewAddress": "Add New Address"
   },
   "AddAddress": {
     "somethingWrong": "Something went wrong. Try again.",

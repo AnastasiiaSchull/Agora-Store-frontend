@@ -82,8 +82,8 @@ export default function UserMenu({ user }: Props) {
 
     localStorage.removeItem("userId");
     deleteAuthCookies();
-    router.push(`/${locale}`)
-    // window.location.reload();
+    window.location.href = `/${locale}`;
+
 
   };
 
