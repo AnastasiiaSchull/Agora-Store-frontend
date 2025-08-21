@@ -564,7 +564,10 @@
     "REVIEW ITEMS AND DELIVERY": "VÉRIFIER LES ARTICLES ET LA LIVRAISON",
     "PAY": "PAYER",
     "Sold by": "Vendu par",
-    "Quantity": "Quantité"
+    "Quantity": "Quantité",
+    "noAddressTitle": "Aucune adresse de livraison trouvée",
+    "noAddressDescription": "Veuillez ajouter une adresse de livraison pour continuer votre commande",
+    "addNewAddress": "Ajouter une nouvelle adresse"
   },
   "AddAddress": {
     "somethingWrong": "Une erreur s'est produite. Réessayez.",
