@@ -564,7 +564,10 @@
     "REVIEW ITEMS AND DELIVERY": "ARTIKEL UND LIEFERUNG PRÜFEN",
     "PAY": "BEZAHLEN",
     "Sold by": "Verkauft von",
-    "Quantity": "Menge"
+    "Quantity": "Menge",
+    "noAddressTitle": "Keine Lieferadresse gefunden",
+    "noAddressDescription": "Bitte fügen Sie eine Lieferadresse hinzu, um mit Ihrer Bestellung fortzufahren",
+    "addNewAddress": "Neue Adresse hinzufügen"
   },
   "AddAddress": {
     "somethingWrong": "Etwas ist schiefgelaufen. Versuche es erneut.",

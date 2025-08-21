@@ -27,8 +27,9 @@ export default async function CheckoutAddressServer() {
       <div className="checkout-container">
         <div className="checkout-left">
           <h1 className={"title"}>{t("DELIVERY ADDRESSES")}</h1>
-          <Addresses addresses={addresses} user={user} />
-          <CheckoutContinueButton />
+          <Addresses addressesProps={addresses} user={user} />
+          {addresses.length > 0 && <CheckoutContinueButton />}
+
         </div>
 
         <div className="checkout-right">
