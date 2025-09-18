@@ -1,9 +1,10 @@
 name: Deploy Frontend to Test Server
 
 on:
-  push:
-    branches:
-      - test_production
+  workflow_dispatch: {}
+# push:
+#   branches:
+#     - test_production
 
 jobs:
   deploy-frontend:
